@@ -1017,6 +1017,16 @@ the LDA of the MEIs against the images tells them apart held out (entry 16, d' 5
 for spontaneous against image-evoked and before DOI against after, so the difference between an MEI and an image
 lies mostly in directions it does not draw. The patterns are numbers only.
 
+**"Even the MEI which are basically 1D sit there? Really? Hmm"** (his). Checked from the stored activity, no twin
+(a scratch script): the twin's neural activity at an MEI less its activity at the middle grey screen, all 548
+neurons, all 548 MEIs, medians. The MEI's own neuron goes from 0.41 under the screen to 0.94 under its MEI, and is
+4% of the squared departure (1% to 10%); the departure is spread over 88 neurons (participation; a natural image's
+137); 304 of the 548 neurons move by more than 0.05 (an image: 384); its size over all neurons is 2.66 against an
+image's 3.31, so 0.80 of it. From the images' mean grey the same (5%, 70 neurons, 0.77). **As the twin sees it an
+MEI is not 1D**: atomic in the image, one feature at one place, and a population pattern nearly an image's size in
+the activity. Why so many neurons move is not measured; my reading is that receptive fields overlap, so a patch made
+for one neuron falls on its neighbours' fields.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
