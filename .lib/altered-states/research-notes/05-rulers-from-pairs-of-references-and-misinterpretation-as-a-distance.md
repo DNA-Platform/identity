@@ -46,8 +46,10 @@ Doug, 2026-11-28, in the order he said it:
   of deform: grey moved and never changed (optical flow, diffeomorphic registration), which never reproduces the
   change exactly and leaves a leftover; and grey as an amount that is moved (optimal transport), which always
   exists, is unique and reproduces it exactly once the two totals are made equal. His joint rank normalization onto
-  0 to 1 is the preprocessing. His to say: which meaning, and whether to try it on the seven reference images. The
-  search of vision neuroscience was not back when this was written.
+  0 to 1 is the preprocessing. In vision neuroscience (entry 13) comparing by a fitted transformation is
+  established for population activity and for cortical maps, and no paper found does it between images made from
+  activity: this use would be new, and is labelled so wherever shown. His to say: which meaning, and whether to try
+  it on the seven reference images.
 - **On his seven reference images the 329-cell twins' metamers are visibly weaker** than the score below suggests
   (entries 10 and 11): the lemur's eye and the beetle's stripes are mostly lost. The pipeline's summary figure shows
   the seven since 2026-11-29.
@@ -576,3 +578,112 @@ as an amount with none), and whether to try it on the seven reference images.
     https://link.springer.com/article/10.1023/B:VISI.0000036836.66311.97
 12. Yang, Engquist, Sun and Froese, optimal transport for seismic inversion: https://arxiv.org/abs/1612.05075
 13. POT documentation: https://pythonot.github.io/quickstart.html
+
+### 13. Do people in vision neuroscience compare representations by a transformation: what the reading found (2026-11-29)
+
+**Asked.** *"search the neuroscience repersentation literature especially for vision to see if people do things like
+this to assess relationships between representations"*.
+
+**Answer.** Between the activity of two populations, and between cortical maps, yes: comparing by a fitted
+transformation is established. **Between two images made from activity (reconstructions, metamers, MEIs), no**: no
+paper found compares them by a deformation of the image. A search that finds none does not show there is none.
+
+**Images.**
+- **How reconstructions are compared to their target in the papers read:** pixel correlation, structural
+  similarity, identification in a network's features, human judgement. Seven full texts were searched for the words
+  optical flow, deformation, optimal transport and Wasserstein and hold none of them: Shen 2019, Ozcelik and
+  VanRullen 2023, MindEye 2023, Bauer 2026, Yoshida and Ohki 2020, Rakhimberdina's 2021 survey, Feather 2023.
+- **A warp that is itself the measurement, but of the cortical surface and not the image:** retinotopic map
+  registration (Benson 2014; Benson and Winawer 2018: *"characterize retinotopic maps from several subjects in terms
+  of the precise warping from visual field to visual cortex"*; Tu 2022).
+- **A warp of the image that is applied, never fitted between two images:** diffeomorphic stimuli as a control
+  (Stojanoski and Cusack 2014: *"the least amount of scrambling necessary to remove recognition"*); stability of a
+  representation to deformation (Mallat 2012; Bruna and Mallat 2013; Petrini 2021).
+- **A path between two images, its length measured in a representation, not a warp:** representational geodesics
+  and straightening (Hénaff and Simoncelli 2016; Hénaff, Goris and Simoncelli 2019); eigendistortions (Berardino
+  2017).
+- **Nearest to ours.** Bashiri, Baroni, Antolík and Sinz 2025 (ICLR) fit an affine transformation of pixel
+  coordinates to align MEI-type objects between macaque V1 neurons (relayed by a summarizing tool, not read raw).
+  Optimal transport is used on texture statistics with macaque recordings (Vacher 2020), on saliency maps (Bylinskii
+  2019) and on hippocampal spatial maps (Aoun 2023, preprint). In anatomy, deformation-based morphometry (Ashburner
+  1998) does statistics on the deformation's own parameters.
+
+**Population activity.**
+
+| | what it does | a transformation fitted | citations as counted |
+|---|---|---|---|
+| representational similarity analysis (Kriegeskorte 2008, 2013) | compares stimulus-by-stimulus dissimilarity matrices | none, by design | 2,405 |
+| hyperalignment (Haxby 2011) | rotates each subject's voxel space into a common one | an orthogonal matrix a subject; reports classification after it, not its size | 513 |
+| canonical correlation, SVCCA, CKA (Raghu 2017; Kornblith 2019) | similarity unchanged by linear maps | canonical correlation fits maps; CKA fits none | CKA 3,030, mostly machine learning |
+| shape metrics (Williams, Kunz, Kornblith and Linderman 2021) | the distance left after the best orthogonal, linear or permutation alignment | yes; what is left is the metric | 202 |
+| optimal transport (Khosla and Williams 2023; Thual 2022; Takeda 2025) | soft matching of neurons, stimuli or cortical surfaces | yes, a transport plan | 34 to 64 |
+| drift (Deitch 2021; Aitken 2022; Gallego 2020) | whether the similarity structure holds across days; alignment across days | only Gallego, in motor cortex | 254; 34; 347 |
+
+By these counts the standard in visual neuroscience is representational similarity analysis, then linear regression
+and hyperalignment; shape metrics and optimal transport are recent. The counts mix three indexes.
+
+**Drug, attention, context, state, learning.**
+- **Drug: none found** using deformation, alignment or transport. DOI in mouse V1 (Michaiel, Parker and Niell 2019)
+  used gain measures: *"basic retinotopic organization, tuning properties, and receptive field structure remain
+  intact"*. DMT in humans (Pais 2024): *"the mean pRF sizes in V1 significantly increase in the peripheral visual
+  field"*.
+- **Attention:** receptive-field positions shift toward the attended place (Womelsdorf 2006; Klein, Harvey and
+  Dumoulin 2014: *"spatial attention attracts pRF preferred positions across the entire visual field"*; Vo 2017). A
+  displacement of the visual-field map, reported as the result.
+- **Context:** Ringach 2019, mouse V1 population activity: *"an affine transform can account for the effects of
+  masking"*.
+- **State:** Franke 2022 reports a shift in colour selectivity with behavioural state from a deep network model; a
+  tuning measure, abstract only read.
+- **Learning** in visual cortex by Procrustes or transport: none found.
+
+**What it means for what he wants.** The method is canonical where it comes from (entry 12) and has no precedent
+found where we would use it. A deformation between a metamer before DOI and after would be new in vision
+neuroscience, so wherever it is shown it carries the method's published name and source and says that this use is
+new. The established practices beside it: for images, pixel correlation and identification in features; for a
+change of state, a shift of receptive-field positions; for population activity, representational similarity
+analysis, and shape distance when the transformation is the question.
+
+**To read first, in full, before any of this is on a slide** (I have not): Williams 2021 (a distance defined as
+what is left after alignment); Benson and Winawer 2018 (a warp used as the measurement); Bashiri 2025 (a fitted
+transformation of the image between MEI-type objects); Klein 2014 (a change of state as a displacement of the
+visual-field map); Ringach 2019 (mouse V1, the transformation between conditions is the result).
+
+**Effort and limits.** 14 web searches, 5 PubMed searches (the one for reconstructions returned no records), 7
+full texts searched by term, about 50 abstracts. Not verified: Mallat's journal, the SVCCA count, the survey's first
+author; the quotes from Haxby's methods and from Bashiri came through a summarizing tool; whether Franke 2022
+compared MEIs.
+
+**Sources read in the search, 2026-11-29** (full text unless marked).
+- Williams and coauthors 2021: https://arxiv.org/abs/2110.14739
+- Haxby and coauthors 2011: https://pmc.ncbi.nlm.nih.gov/articles/PMC3201764/
+- Kornblith and coauthors 2019 (abstract): https://arxiv.org/abs/1905.00414
+- Raghu and coauthors 2017 (abstract): https://arxiv.org/abs/1706.05806
+- Kriegeskorte, Mur and Bandettini 2008 (abstract): https://pubmed.ncbi.nlm.nih.gov/19104670/
+- Khosla and Williams 2023 (abstract): https://arxiv.org/abs/2311.09466
+- Thual and coauthors 2022 (abstract): https://arxiv.org/abs/2206.09398
+- Takeda and coauthors 2025: https://pubmed.ncbi.nlm.nih.gov/40343275/
+- Deitch, Rubin and Ziv 2021 (abstract): https://pubmed.ncbi.nlm.nih.gov/34433077/
+- Gallego and coauthors 2020: https://pmc.ncbi.nlm.nih.gov/articles/PMC7007364/
+- Benson and Winawer 2018: https://pmc.ncbi.nlm.nih.gov/articles/PMC6340702/
+- Benson and coauthors 2014 (abstract): https://pubmed.ncbi.nlm.nih.gov/24676149/
+- Stojanoski and Cusack 2014 (abstract): https://pubmed.ncbi.nlm.nih.gov/25301014/
+- Mallat (abstract): https://arxiv.org/abs/1101.2286 ; Bruna and Mallat (abstract): https://arxiv.org/abs/1203.1513
+- Berardino and coauthors 2017 (abstract): https://arxiv.org/abs/1710.02266
+- Hénaff and Simoncelli 2016 (abstract): https://arxiv.org/abs/1511.06394
+- Hénaff, Goris and Simoncelli 2019 (abstract): https://pubmed.ncbi.nlm.nih.gov/31036946/
+- Shen and coauthors 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6347330/
+- Ozcelik and VanRullen 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10511448/
+- Scotti and coauthors 2023 (MindEye): https://arxiv.org/abs/2305.18274
+- Bauer, Margrie and Clopath 2026: https://pmc.ncbi.nlm.nih.gov/articles/PMC12975128/
+- Yoshida and Ohki 2020: https://pmc.ncbi.nlm.nih.gov/articles/PMC7018721/
+- Rakhimberdina and coauthors 2021: https://pmc.ncbi.nlm.nih.gov/articles/PMC8722107/
+- Feather and coauthors 2023: https://pmc.ncbi.nlm.nih.gov/articles/PMC10620097/
+- Bashiri and coauthors 2025 (relayed): https://iclr.cc/virtual/2025/poster/28569
+- Bylinskii and coauthors 2019: https://arxiv.org/abs/1604.03605
+- Vacher and coauthors 2020 (abstract): https://pubmed.ncbi.nlm.nih.gov/36420050/
+- Michaiel, Parker and Niell 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6559379/
+- Pais and coauthors 2024 (abstract): https://pubmed.ncbi.nlm.nih.gov/38964563/
+- Klein, Harvey and Dumoulin 2014 (abstract): https://pubmed.ncbi.nlm.nih.gov/25242220/
+- Womelsdorf and coauthors 2006 (abstract): https://pubmed.ncbi.nlm.nih.gov/16906153/
+- Vo, Sprague and Serences 2017 (abstract): https://pubmed.ncbi.nlm.nih.gov/28242794/
+- Ringach 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6814762/
