@@ -1059,6 +1059,41 @@ and the twin trains on 4,873 images, so N cannot equal the number of image sampl
 
 **Asked, his to answer:** what N is, and whether to train this twin now.
 
+### 20. The twin trained with spontaneous samples as the grey screen (2026-11-29)
+
+**His words.** *"Yeah train it now but make it a resource for this. It should be just like the twin trained for the
+three-recording match in the pipeline buth with the first N samples. It probably needs to be more than 10... 100?
+How do we decide?"*; *"Do you think 10 is okay? Will that be enough to put it in there? Or do we need to weight it a
+bit more?"*; *"Well run a few and report the result. We don't want to fit it. Maybe use the metamer as a
+measure?"*; *"If 10 is enough to get the metamer relative to the other metamers at least by contrast, then we have
+it. If not, maybe we need more"*; *"Maybe they need to be spread out a bit more than consectutive. It could be
+random in some way but with a fixed seed for reproducibility"*; *"This should be interesting"*.
+
+**Why 10 looked too few, from the data, before training.** A pre-DOI spontaneous sample varies by 0.33 a neuron
+about its mean (SD); the gap the twin must cross, its grey screen less the spontaneous mean, is 0.125 a neuron. The
+mean of the first N consecutive samples against the mean of the later half: error 0.81 of the gap at 10, 0.53 at
+100, 0.20 at 1,000; the gap's pattern over neurons recovered at r 0.73, 0.89, 0.95.
+
+**Made.** `src/analyses/spontaneity-and-emptiness/emptiness/grey_trained.py`, phase `grey-trained`. The pipeline's
+three-match pre-DOI twin trained again by the pipeline's own `train_seed` on its own loaders, every seed, with N
+samples added to the training tier: the picture the middle grey screen (127.5, +0.2015 in the twin's pixels), the
+responses N pre-DOI spontaneous samples on the twin's 622 cells in its units. N = 10, 100, 1,000, nested, drawn with
+seed 0 from the first half of the recording (1,211 samples); the second half is shown to no twin. Validation and
+test are the pipeline's, images only. The lab's loss scales with the dataset's size, which is N larger: not chosen,
+it follows. A resource of the analysis: checkpoints under its own `artifacts/<dataset>/seeds/`, tag
+`grey-screen-<N>`, never among the pipeline's twins. The dataset that adds the samples was checked here on a
+stand-in recording (the samples join the training tier only; a batch keeps the lab's form).
+
+**The measure, his:** the metamer. For each twin, the metamers of its own answer to the grey screen (the
+reference), of the mean of the second half of pre-DOI spontaneous, and of the mean of post-DOI spontaneous;
+contrast first. If the twin has learned what the grey screen does, the pre-DOI metamer is blank. Also read: each
+seed's validation correlation, the 100 test images predicted against recorded, and where its grey screen and
+images land on the two LDA axes (`twin_pairs.py grey-trained`).
+
+**Nothing is chosen by fit:** the three are run and reported.
+
+**Running:** launched 2026-11-29 on David's box, about 35 minutes. The result is appended here when it is home.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
