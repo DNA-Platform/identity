@@ -44,9 +44,12 @@ Doug, 2026-11-28, in the order he said it:
 - **The first goal is the pipeline, and it comes before anything else here.** Doug, 2026-11-28, when I had put the
   3D look in front of him: *"But I didn't ask you to do this. Wasn't the first goal to get the pipeline run with all
   four matched, and then the two twins on that space to see what MEI and metamers look like? How many cells?"* 329.
-- **The pipeline has the pair on the cells of all four recordings** (entry 1). In 33977 under Suite2P it is 329
-  cells. Its twins, MEIs and stimulus metamers are being made on the box by
-  `run-20261128-2055-all-four-recordings-33977`; nothing of it has been seen yet.
+- **The pipeline has the pair on the cells of all four recordings, and its run is home** (entries 1 and 6). In
+  33977 under Suite2P it is 329 cells. The two twins score as the pair on the pre-post cells does (FEVE 0.56 and
+  0.62), and make the same MEIs cell for cell (0.94 against 0.30 for a different cell); the metamers of the test
+  images pick out their own stimulus a little less often (0.92 against 0.95). Shown to him 2026-11-28.
+- **Open, his to say:** which route to all four recordings these twins should use. The table gives 329 cells; the
+  chain the fourth deck's 548 cells come by gives 366 reliable before and after DOI (entry 6).
 - **My reading of the technique was given to him on 2026-11-28 and is not yet confirmed** (below). Two questions
   are with him: in question 2, whether the predicted neural activity joins the class as extra members or is added
   onto each recorded sample; in question 3, which metamers (the 100 of the test images, or also those of
@@ -265,3 +268,43 @@ alone, a row a group). The 3D figure, the third LDA and its two angles are gone.
   Listed on the plot, not drawn: the axes are at right angles there.
 
 **Not said.** What the two numbers mean together is his to read; I have given no reading of them.
+
+### 6. The twins on the cells of all four recordings, their MEIs and metamers: home (2026-11-28)
+
+**Asked.** *"Wasn't the first goal to get the pipeline run with all four matched, and then the two twins on that space
+to see what MEI and metamers look like?"*; *"I want to see MEI and metamers, like we have for just the two image
+evoked, but with the cells matched on all four"*.
+
+**Done.** `run-20261128-2055-all-four-recordings-33977`, exit 0, 46 minutes by its own clock, closed (main
+`6f6e2b517`). Both twins trained in about 20 minutes, the 658 MEIs in 21 (1.63 s an MEI), the 300 metamers in 3.5.
+
+**How the cells go from three recordings to all four** (33977 Suite2P; *"So how does it decrease from the 3-matched
+to all four?"*).
+
+| | matched | reliable before DOI | reliable before and after DOI |
+|---|---|---|---|
+| three recordings (the moments' twin) | 1,619 | 622 | |
+| all four, by matched's table (the pre and post image cells a direct match) | 1,177 | 489 | 329 |
+| all four, by the chain the fourth deck's cells come by | 1,340 | 548 | 366 |
+
+Most of the loss is reliability in the post-DOI image recording. The chain is pre-DOI images, to pre-DOI
+spontaneous, to post-DOI spontaneous, on to post-DOI images (`blank-twin.npz` `rows`); for 438 of its 548 cells the
+two image cells are also each other's direct match. I had treated the two routes as one count. The new twins use the
+table, 329; which route they should use is his to say and I have told him both numbers.
+
+**Seen** (figures looked at: the MEI comparison's first page, the metamers' summary, the pre-DOI twin's health figure).
+- The twins, FEVE median: pre-DOI 0.556 (the pair on the pre-post cells 0.547), post-DOI 0.622 (0.643).
+- Each cell's MEI from the new twin against the same cell's MEI from the pair on the pre-post cells, the pipeline's
+  aligned correlation, median over the 329: 0.938 pre-DOI (10% to 90%: 0.85 to 0.97), 0.935 post-DOI; against a
+  different cell's MEI 0.30 and 0.28. The twins trained on 329 cells make the MEIs the twins trained on 931 make.
+- Before DOI against after, the same cell: 0.812 (the same cells in the older pair 0.802; a different cell 0.28).
+- The metamers of the 100 test images. Re-evoke, median: 0.739 pre-DOI, 0.716 post-DOI, 0.685 the pre-DOI twin
+  reading the post-DOI responses (the older pair 0.675, 0.687, 0.623). How often a metamer picks out its own
+  stimulus (the pipeline's sliding identification, 0.5 chance): 0.916, 0.914, 0.879 (the older pair 0.951, 0.952,
+  0.946). No metamer passes the pipeline's convergence gate, in this pair or the older one.
+
+**Where the figures are.** `src/pipelines/mei/artifacts/33977-suite2p/all-four-recordings/figures/` (comparison.png,
+14 pages, the spectrum and filter) and the same under `metamer` (metamers.png, 6 pages, the spectra).
+
+**Not done.** No metamers of spontaneous samples for these twins. Nothing yet reads post-DOI image-evoked in the
+space; that is what these cells are for.
