@@ -1127,6 +1127,22 @@ two bits add.
 **What it rests on.** What "image present" means on that axis is entry 19's open point (the grey screen through
 the twin reads +85); entry 20's twins test it.
 
+**His own form, the same hour, and the better one.** *"We would have guessed it's image evoked, and then one bit of
+information changes our mind, so we still have this many bits that are image like but no image is present?"* (and,
+of my square: *"I like how you see it"*; *"I am just suggesting"*). An observer who knows only the no-DOI recordings
+sees a post-DOI spontaneous sample and concludes image-evoked; one bit is revealed, no image was shown; the mind
+changes and the evidence stays. Its form is the surprise of the revealed bit,
+
+$$\text{imaginary}(r) = -\log_2 P(\text{no image} \mid r) = \log_2\left(1 + 2^{W_I(r)}\right),$$
+
+about 0 when the activity already says no image and about $W_I$ when it says image. It is the classifier's
+log-loss on the true answer, in bits: standard. From the saved scores: pre-DOI spontaneous told "no image" 0.00
+bits; pre-DOI image-evoked told "image" 0.00; post-DOI spontaneous told "no image" 67.07 (median 66.7, 39 to 95),
+99.96% of its samples surprised by more than one bit. The two forms on one line: DOI moves the image evidence from
+-103 to +67, 170 bits, of which 103 undo the certainty that no image is there and 67 are evidence that one is; his
+is the 67, zero whenever the activity agrees with what is on the screen. These are LDA's own bits; the third deck's
+calibrated QDA put the same quantity at +5.6.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
