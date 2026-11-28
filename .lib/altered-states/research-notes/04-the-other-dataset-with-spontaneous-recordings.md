@@ -28,8 +28,13 @@ Doug, 2026-11-25, whole:
 
 ## Where it stands
 
-*(edited, never appended; last edited 2026-11-25, late night)*
+*(edited, never appended; last edited 2026-11-28)*
 
+- **Closed, 2026-11-28, at Doug's word** (*"I don't want to focus on it so maybe you can take 5 minutes and finish
+  that up"*). The answer to his two questions (what happened to the recording and why we leave it; what the dataset
+  can still tell us) is the first section of the report's cover,
+  [Where it ends](../../../src/reports/mouse-34452/.cover.md#where-it-ends). What is wrong with the after-DOI image
+  recording is measured; why its light fell is not known and is Erin's to explain.
 - **The argument is written down in parts** in the report's cover
   ([mouse-34452](../../../src/reports/mouse-34452/.cover.md)), as Doug set them (entry 7): what a twin needs to read
   a recording; are the matched cells the same; are the recordings comparable; is the neural activity in the same
@@ -42,8 +47,8 @@ Doug, 2026-11-25, whole:
   was from position alone and is withdrawn everywhere it stood, the deck's pages 5 and 11 included. The plane, the
   match's distance, the light by region and the reliability after DOI are each cancelled out as what lowers the
   MEIs' agreement. What cannot be compared is the cells' activity in the after-DOI image recording.
-- **Next, at his word:** the deck rebuilt along the parts (the cover's task list); the same contrasts for the
-  before-DOI twin reading after-DOI responses.
+- **Not pursued:** the deck rebuilt along the parts (the cover's task list); the same contrasts for the before-DOI
+  twin reading after-DOI responses; 34452's canonical views.
 - **The goal, in his words** (entry 6): *"to see if you can recover insights about whether the dataset has any
   support for some of the techniques used in imaginary representation. The classification of why the dataset is bad
   is fine but it was already excluded"*. The "why" is done and is not the product.
