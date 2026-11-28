@@ -1143,6 +1143,24 @@ bits; pre-DOI image-evoked told "image" 0.00; post-DOI spontaneous told "no imag
 is the 67, zero whenever the activity agrees with what is on the screen. These are LDA's own bits; the third deck's
 calibrated QDA put the same quantity at +5.6.
 
+**Corrected by him: it is evidence that stands, not a misinterpretation.** Asked *"What am I trying to compute or
+define?"* I answered a judge and its error, then called the quantity the judge's surprise at the truth and a
+misinterpretation in bits. His: *"But what are you misinterpretating? You only got one bit, so you still have a
+certain number of bits of evidence for image-evoked in the absence of an image no?"* He is right; I had collapsed
+two questions. What is on the screen (image or not) is the one bit, and the experiment gives it. What kind of
+activity this is (the image-evoked kind or the spontaneous kind) is what the LDA weighs, in bits. Without DOI the
+two always agree, so evidence about the kind doubles as evidence about the screen. The bit answers the first and
+leaves the second untouched: it does not cancel the 67 bits, it changes what they are evidence for, from "an image
+is on the screen" to "activity of the image-evoked kind with no image on the screen". So the quantity is the
+weight of evidence itself, read where the bit says no image:
+
+$$\text{how imaginary}(r) = W_I(r) \quad \text{for } r \text{ known to have no image},$$
+
+signed, zero at not knowing: pre-DOI spontaneous -103 (evidence it is ordinary spontaneous activity), post-DOI
+spontaneous +67 (evidence it is image-evoked activity without an image). The same shape as the third deck's how
+imaginary. The surprise form above equals it only where W is large and positive, and its story (an error) is not
+his.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
