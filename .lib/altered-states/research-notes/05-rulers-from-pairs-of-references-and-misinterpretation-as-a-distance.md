@@ -59,8 +59,10 @@ Doug, 2026-11-28, in the order he said it:
   spread several times wider than the whole distance from MEI to pattern. I told him then that the axis was not
   reading atomic against uniform. I first wrote this chapter, and told him on 2026-11-28, as if question 4 were
   new; it is not, and what it showed is where question 4 starts.
-- **Not started:** questions 2 and 3, the 3D space, the distance, and anything with PCA first or with post-DOI
-  image-evoked. Nothing of this chapter has been run yet.
+- **The 3D space has been looked at once** (entry 2), on the 548 neurons of the fourth deck's space: three
+  separate clouds, nearly flat, and the second deck's 0.82 has a mirror (pre-DOI spontaneous at 0.81 on the axis
+  from post-DOI spontaneous to image-evoked). Shown to him 2026-11-28; he has not yet said what he makes of it.
+- **Not started:** questions 2 and 3, the distance, and anything with PCA first or with post-DOI image-evoked.
 - **Unitary** is his word and I have asked what it means: one report that characterizes 33977 end to end, or each
   report complete on its own. Not answered yet.
 
@@ -145,3 +147,37 @@ page 1 of the existing pair's MEI comparison drawn again through the changed cod
 `python -m pipelines.digital_twin 33977-suite2p --then mei,metamer --cell-set all-four-recordings`. To be seen when
 it is home: the two twins' validation beside the pair's, then the MEI comparison and the metamers
 (`src/pipelines/mei/artifacts/33977-suite2p/all-four-recordings/figures/`, and the same under `metamer`).
+
+### 2. The 3D space, a first look (2026-11-28)
+
+**Asked.** *"we can do the 3D space of LDA for each pair of pre- and post- spontaneous and pre- image evoked, and just
+look at the space"*.
+
+**Done.** `src/analyses/discriminant-analysis/three_pairs.py` (a minute or two, no GPU): for each pair of the three
+groups, the second deck's LDA by its own function (`discriminant.design`), so every sample has three positions.
+548 neurons; pre-DOI spontaneous 2,423 samples, post-DOI spontaneous 2,423, pre-DOI image-evoked 5,965. A pair's own
+samples are placed held out, the third group by the fit on all of the pair. Written up in the analysis's
+[cover](../../../src/analyses/discriminant-analysis/.cover.md); the figure is
+`src/analyses/discriminant-analysis/artifacts/33977-suite2p/three_pairs.png`, the numbers `three_pairs.json`.
+
+**Checked.** The first pair is the second deck's design again: post-DOI spontaneous at 0.8219, the stored value
+exactly.
+
+**Seen.**
+- Each pair is told apart completely, held out (100% on each side): d' 10.9 (pre-DOI spontaneous against
+  image-evoked), 13.3 (pre-DOI against post-DOI spontaneous), 9.6 (post-DOI spontaneous against image-evoked).
+- The third group on each axis, median: post-DOI spontaneous 0.82 from pre-DOI spontaneous to image-evoked;
+  image-evoked 0.62 from pre-DOI to post-DOI spontaneous; pre-DOI spontaneous 0.81 from post-DOI spontaneous to
+  image-evoked.
+- The cloud is nearly flat: 0.6% of its variance is off its best plane (within a group 3% to 9%).
+- The triangle whose sides are the three d' gives the three positions as 0.85, 0.58 and 0.81 (found 0.82, 0.62,
+  0.81). Its angles: 45 degrees at pre-DOI spontaneous, 54 at post-DOI spontaneous, 81 at image-evoked.
+
+**What it rules out, and what it does not** (my reading). It rules out reading the 0.82 alone as "post-DOI
+spontaneous is most of the way to image-evoked and pre-DOI spontaneous is not": on the mirror axis pre-DOI
+spontaneous is as far along (0.81). It does not say what separates each pair. The two spontaneous recordings differ
+in the drug and in the session; image-evoked shares its session with pre-DOI spontaneous. It says nothing about
+content, which is what question 2 puts into the classes.
+
+**Leads to.** The fourth group, post-DOI image-evoked, on cells found in all four recordings (entry 1): it shares its
+session with post-DOI spontaneous, so it is the corner this triangle lacks.
