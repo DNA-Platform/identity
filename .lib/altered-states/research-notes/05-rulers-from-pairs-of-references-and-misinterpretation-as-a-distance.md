@@ -39,7 +39,18 @@ Doug, 2026-11-28, in the order he said it:
 
 ## Where it stands
 
-*(edited, never appended; last edited 2026-11-28)*
+*(edited, never appended; last edited 2026-11-29)*
+
+- **A standard deformation between a metamer before DOI and after: read, nothing built** (entries 11 and 12). He
+  wants a canonical analysis that reproduces the change, expressed as a deformation. The reading found two meanings
+  of deform: grey moved and never changed (optical flow, diffeomorphic registration), which never reproduces the
+  change exactly and leaves a leftover; and grey as an amount that is moved (optimal transport), which always
+  exists, is unique and reproduces it exactly once the two totals are made equal. His joint rank normalization onto
+  0 to 1 is the preprocessing. His to say: which meaning, and whether to try it on the seven reference images. The
+  search of vision neuroscience was not back when this was written.
+- **On his seven reference images the 329-cell twins' metamers are visibly weaker** than the score below suggests
+  (entries 10 and 11): the lemur's eye and the beetle's stripes are mostly lost. The pipeline's summary figure shows
+  the seven since 2026-11-29.
 
 - **The first goal is the pipeline, and it comes before anything else here.** Doug, 2026-11-28, when I had put the
   3D look in front of him: *"But I didn't ask you to do this. Wasn't the first goal to get the pipeline run with all
@@ -460,3 +471,108 @@ a leftover that no deformation produces, and the leftover is what bears on patte
 change; the twin's own is the misinterpretation distance of this chapter. A metamer is constrained only in the
 cells' window, so a deformation is taken there. Not run; asked whether he wants it on the seven. Sources to be read
 before any of it is written on a slide.
+
+**His direction on the deformation, 2026-11-29 (kept here so it is not lost; the reading of sources is under way and
+its result is the next entry).** *"I want to think about that misinterpretation based on the twin - because I think
+that is very powerful, But I also think if we can find a super standard analysis here - that image change - it would
+be great. But I want something that can reproduce the change but expressed as a deformation. I would think there
+would always be a way of deforming one into the other, its just some would require noise amplification etc... but if
+we can find something super accepted, canonical etc... that would be good"*. And of the preprocessing the images
+would need (they are small and take negative values): *"you can probably rank normalized them together at the same
+time onto [0 1] if needed I suppose, and then move the bits back to the right image"*. My reading, said back to him:
+pool both images' pixels, rank them together, spread the ranks over 0 to 1, put each value back where it came from.
+A pure deformation commutes with any relabelling of grey shared by both images, so this cannot change an exact
+deformation; it does decide how mismatches are weighted, and it does not equalize the two images' totals, which
+optimal transport needs.
+
+### 12. A standard deformation: what the reading of the methods found (2026-11-29)
+
+**Asked.** *"Why don't you look for a standard way to do this and search the neuroscience repersentation literature
+especially for vision to see if people do things like this to assess relationships between representations"*;
+*"Okay let me know how the search turns out"*. Two searches. This entry is the first, the methods. The second, on
+vision neuroscience, was not back when this was written; its result is the next entry.
+
+**His sentence, tested.** *"I would think there would always be a way of deforming one into the other"*. It is true
+for one meaning of deform and false for the other, and the two meanings are named in the registration literature
+(Chen and coauthors, source 5).
+
+- **A warp that moves grey values and never changes them** ("geometric deformation", $B = A \circ \varphi^{-1}$,
+  with $\varphi$ the map that says where each point of A goes). Not always. It *"only moves intensities, it does not
+  change them"* (source 5) and *"makes it impossible to create or remove intensity, e.g., it is not possible to
+  start out from a template with a single isolated structure and deform it to a image with two isolated structures"*
+  (source 4). Avants, of brains: *"it is not yet known the extent to which brains of different individuals ... are
+  diffeomorphic to each other"* (source 3).
+- **A deformation that keeps the total** ("mass-preserving deformation": grey is an amount; where the map squeezes
+  an area the grey rises, where it spreads an area the grey falls). Always, for two positive images with the same
+  total, and optimal transport picks one. Brenier's theorem as Peyré and Cuturi state it (source 6, Theorem 2.1):
+  the optimal plan *"is unique and is supported on the graph (x, T(x)) of a 'Monge map' T"*, and *"this map T is
+  uniquely defined as the gradient of a convex function"*. It reproduces B exactly, by
+  $|\det \nabla T(x)| = A(x) / B(T(x))$ (source 7, Theorem 3.1): $T(x)$ is where the grey at $x$ goes, and
+  $|\det \nabla T(x)|$ is how much the map stretches the area around $x$. Moser's theorem is the bare statement that
+  such a map exists when the totals are equal (source 8).
+
+**The four families.**
+
+| | what it gives | reproduces B exactly | always exists | standing | code |
+|---|---|---|---|---|---|
+| dense optical flow (Horn and Schunck 1981; TV-L1, Zach, Pock and Bischof 2007) | an arrow a pixel, grey carried unchanged | no; the leftover is B minus the warped A | a best one, never an exact one | the everyday method of computer vision; in scikit-image and OpenCV (sources 1, 2) | `skimage.registration.optical_flow_tvl1` |
+| diffeomorphic registration (demons, Thirion 1998; LDDMM, Beg and coauthors 2005; SyN, Avants and coauthors 2008) | a smooth invertible warp at least cost, grey carried unchanged | no; matching is inexact | a minimiser exists; an exact one in general does not | the standard of neuroimaging: of 14 methods on brain MRI, SyN and ART *"were the only methods that attained top rank for all tests"* (Klein and coauthors 2009, source 9) | ANTsPy `ants.registration(..., type_of_transform='SyN')`; DIPY `SymmetricDiffeomorphicRegistration` |
+| metamorphosis (Miller and Younes 2001; Trouvé and Younes 2005) | a warp and a change of grey along the way | yes, because the grey term takes up what the warp cannot (source 10) | yes | specialist; research code only | none standard |
+| optimal transport (Brenier 1991; McCann 1997; Haker and coauthors 2004; Peyré and Cuturi 2019) | the map that moves A's grey onto B's with the least total of amount times distance squared | yes | yes, and unique | a theorem with reference books (Villani's monographs, named in source 6) | POT: `ot.emd`, `ot.sinkhorn`, `ot.unbalanced.sinkhorn_unbalanced` |
+
+**Which meets all of what he asked** (reproduces the change, is a deformation, always exists, canonical): optimal
+transport, alone of the four. What comes with it: the grey is treated as an amount that is moved, so the brightness
+at a place changes with how much the map squeezes or spreads there. Haker and coauthors say it of their own method:
+*"certainly not appropriate for all registration and warping problems"* (source 11). Its path from A to B is
+McCann's interpolation (source 6, Remark 7.1).
+
+**What each forces on our images.**
+- Optimal transport needs both images nonnegative and of equal total (source 12: *"requires non-negative
+  distributions and equal total masses"*). His joint rank normalization onto 0 to 1 gives the first. The second
+  needs each image divided by its own total, and the two totals are then the part of the change the deformation
+  does not hold. The way an image is made positive changes the answer (source 12 names three: add a constant, split
+  into positive and negative parts, square), so the rank normalization is a parameter that could change the result
+  and is justified where the result is shown. The unbalanced form relaxes equal totals and charges for grey made or
+  removed (source 6, section 10.2).
+- The two warps force nothing but a grey scale shared by the two images, which the joint ranking gives.
+- On pixels a map need not exist (source 6, Remark 2.4: *"Monge maps may not even exist between a discrete measure
+  to another"*): the exact solver returns a plan, which may split one pixel's grey among several destinations.
+
+**The leftover, by method.** Optical flow and registration: B minus the warped A. Metamorphosis: the grey term,
+traded against the warp by a weight. Optimal transport: none once the totals are made equal; what was removed to
+make them equal is the leftover.
+
+**Mine, not read in any source.** That a pure warp keeps the set of grey values and how the regions of each grey
+are connected (from the definition and sources 3 to 5). That the map is continuous inside our frame because a
+rectangle is convex (my use of source 7, Theorem 3.3, which needs both images bounded away from zero; the lowest
+rank is zero). That SyN's defaults suit brain volumes and not 36 by 64. That the exact solver is quick at 2,304
+pixels. That TV-L1 in scikit-image is the default to try first for the warp.
+
+**Not opened.** The originals of Horn and Schunck, Lucas and Kanade, Zach, Farnebäck, Caffarelli, McCann, Moser,
+D'Arcy Thompson and Grenander; what is said of them here is from the pages below. Read as abstracts only: Beg 2005,
+Miller and Younes 2001, Trouvé and Younes 2005, Haker 2004, Thirion 1998, Vercauteren 2009. Klein's comparison is
+brain MRI, 2009. Nothing was run: the behaviour of any of these on our metamers is untested.
+
+**Nothing is built.** His to say: which meaning of deform he wants (grey moved unchanged with a leftover, or grey
+as an amount with none), and whether to try it on the seven reference images.
+
+**Sources read in the search, 2026-11-29.**
+1. scikit-image 0.26 documentation, registration:
+   https://scikit-image.org/docs/stable/api/skimage.registration.html
+2. Horn and Schunck's method: https://en.wikipedia.org/wiki/Horn%E2%80%93Schunck_method ; TV-L1: Sánchez Pérez,
+   Meinhardt-Llopis and Facciolo, https://www.ipol.im/pub/art/2013/26/
+3. Avants, Epstein, Grossman and Gee 2008, Medical Image Analysis 12:26-41:
+   https://pmc.ncbi.nlm.nih.gov/articles/PMC2276735/
+4. Gris, Chen and Öktem, Image reconstruction through metamorphosis: https://arxiv.org/abs/1806.01225
+5. Chen and coauthors, Indirect image registration with large diffeomorphic deformations:
+   https://arxiv.org/abs/1706.04048
+6. Peyré and Cuturi 2019, Computational Optimal Transport: https://arxiv.org/abs/1803.00567
+7. De Philippis and Figalli, The Monge-Ampère equation and its link to optimal transportation:
+   https://arxiv.org/abs/1310.6167
+8. Moser's theorem: https://en.wikipedia.org/wiki/Moser%27s_trick
+9. Klein and coauthors 2009, NeuroImage 46:786-802: https://pmc.ncbi.nlm.nih.gov/articles/PMC2747506/
+10. Metamorphic geodesic regression: https://pmc.ncbi.nlm.nih.gov/articles/PMC3584322/
+11. Haker, Zhu, Tannenbaum and Angenent 2004, IJCV 60:225-240 (abstract):
+    https://link.springer.com/article/10.1023/B:VISI.0000036836.66311.97
+12. Yang, Engquist, Sun and Froese, optimal transport for seismic inversion: https://arxiv.org/abs/1612.05075
+13. POT documentation: https://pythonot.github.io/quickstart.html
