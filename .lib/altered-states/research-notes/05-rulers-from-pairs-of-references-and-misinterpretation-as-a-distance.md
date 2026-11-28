@@ -68,8 +68,10 @@ Doug, 2026-11-28, in the order he said it:
 - **The joint LDA look is his two-part analysis, LDA on similars** (entry 5;
   `src/analyses/discriminant-analysis/similar_pairs.py`), on the 548 neurons of the fourth deck's space: two axes
   with a native sense, the LDA of the two with no DOI and the LDA of the two that are spontaneous. One 2D plot, two
-  one-dimensional snapshots, and the angle between the two axes, 55.0 degrees, listed and not drawn. Post-DOI
-  spontaneous falls at 0.82 on the first; image-evoked at 0.62 on the second. It began as three pairwise LDAs and a
+  one-dimensional snapshots, and the angle between the two axes, 55.0 degrees, listed and not drawn. Read in bits
+  (entry 7): post-DOI spontaneous has +67 bits for image-evoked over pre-DOI spontaneous on the first (99.96% of its
+  samples above zero); image-evoked has +41 bits for post-DOI spontaneous over pre-DOI spontaneous on the second
+  (83% above zero). These are LDA's own bits and overstate. It began as three pairwise LDAs and a
   3D figure (entries 2 to 4); the third pair (post-DOI spontaneous against pre-DOI image-evoked) is out as *"not a
   sensbible comparison semantically"*, and a triangle I drew from the three d' is withdrawn (*"we have engineered
   the problem to classify"*). Shown to him 2026-11-28; he has not yet said what he makes of the result.
@@ -308,3 +310,30 @@ table, 329; which route they should use is his to say and I have told him both n
 
 **Not done.** No metamers of spontaneous samples for these twins. Nothing yet reads post-DOI image-evoked in the
 space; that is what these cells are for.
+
+### 7. The paired analysis read in bits, and one page for the MEIs and metamers (2026-11-28)
+
+**His words.** *"Why do you have 0 and 1 axes? I thought we interpret this in bits, with evidence for one or the other
+(or nats which we convert to bits)"*; *"I am saying that about the paired analysis"*; *"Can you convert to bits pleasee
+and update the similar_pairs image that I have open. And then point me to the MEIs and metamers or put them in a
+synthesis so I can see more easily"*.
+
+**What I had done wrong.** I drew the two axes on the second deck's scale, 0 at one group's mean and 1 at the other's,
+without asking whether that was the reading he wanted. A discriminant here is read in bits; that was already written
+down (the memory note on discriminants as instruments) and I did not apply it.
+
+**Done.** `similar_pairs.py` keeps each sample's weight of evidence: LDA's score (the log odds of the axis's second
+group against its first, equal priors, nats) over ln 2. Both figures are in bits under their old names, so an open
+image updates in place; the 0-to-1 position stays in the record only.
+
+**Seen**, bits, median (10% to 90%).
+- On the LDA of the two with no DOI, evidence for image-evoked over pre-DOI spontaneous: pre-DOI spontaneous -103
+  (-124 to -81), image-evoked +105 (+78 to +132), post-DOI spontaneous +67 (+39 to +95).
+- On the LDA of the two that are spontaneous, evidence for post-DOI spontaneous over pre-DOI spontaneous: pre-DOI
+  spontaneous -174, post-DOI spontaneous +176, image-evoked +41 (-14 to +95).
+- These are LDA's own bits. The pairs never overlap held out, and there the model's bits run large and overstate.
+
+**The MEIs and metamers on one page.** `src/pipelines/.analyses/digital-twin/synthesis/33977-suite2p-all-four-recordings.md`:
+the two twins' health figures, the 14 pages of MEIs and the 6 pages of metamers, each the pipelines' own figure
+linked where it was written (27 pictures, every link checked), with the headline numbers beside the pair on the two
+image recordings. Linked from the synthesis folder's cover.
