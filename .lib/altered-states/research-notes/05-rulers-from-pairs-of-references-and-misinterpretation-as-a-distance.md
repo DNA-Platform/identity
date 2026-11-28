@@ -357,3 +357,39 @@ with the dashed lines through them; one short line under the title saying the ax
 pipeline for 33977 Suite2P: an image and a record for each MEI of the pair on the two image recordings (931 cells,
 two twins, 3,724 files), of the new twins on all four recordings (329 cells, 1,316 files) and of October's twins
 named four-way, still stored (329 cells, 1,316 files), and 6 stacks. The new twins have 658 MEIs.
+
+### 9. The all-four twins' files fitted into the layout, and whether the twins lose power (2026-11-28)
+
+**His words.** Of a folder named `all-four-recordings` that I had put at the top of the dataset's folder: *"All four
+shouldn't be special. Don't we already do twins with just the image evoked, and then the first three, Can't you fit
+it into the ogranizational systen? Or is this really the best you can do?"* Asked where the files should go, he
+chose the same folders with the cells in the name. Then: *"So what is the result? Can you prepare a few links that I
+can click on ... to give me a sense of whether or not we can use the matched neurons on all four recordings and the
+two twins?"*; *"I am worried the twins lose too much power"*.
+
+**The layout.** A dataset's folders are by kind (figures, organized, mei, metamer) and a twin is told apart by its
+name inside them. The second pair's index, stacks and figures now sit beside the first pair's, with
+`all-four-recordings` in each name (`mei.cells.named`): `figures/comparison-all-four-recordings.png` and its pages
+folder, `organized/walker/mei_pre_all-four-recordings.npy`, `index_matched_all-four-recordings.json`;
+`figures/metamers-all-four-recordings.png` and its pages, `organized/metamer_pre_all-four-recordings.npy`. The pair
+on the pre-post cells kept every name. Written by `run-20261128-2327-all-four-recordings-names` (3 minutes; nothing
+trained, no MEI or metamer remade), closed at `7cd7d1c69`. The paths in entries 1 and 6 above are the old folder's.
+
+**Checked.** The moved figures against the old folder's, pixel for pixel: the MEI comparison's page 1 and page 14 and
+the metamers' summary, 0 pixels different. The run changed none of the existing pair's figures, stacks or index. The
+old folders are gone from both machines (seven leftover arrays removed from the box's main after looking at them);
+the synthesis page's 27 pictures load from the new names.
+
+**Do the twins lose power: the same 329 cells in the twins trained on 931 cells and in the twins trained on 329**
+(the MEI pipeline's stored per-cell FEVE, cells whose FEV clears 0.15 on the twin's scale).
+
+| | scored cells | FEVE median, trained on 931 | trained on 329 | paired difference, median (10% to 90%) | lower in the 329-cell twin |
+|---|---|---|---|---|---|
+| pre-DOI twin | 160 | 0.538 | 0.556 | +0.014 (-0.042 to +0.069) | 39% of cells |
+| post-DOI twin | 110 | 0.641 | 0.622 | -0.019 (-0.085 to +0.039) | 68% of cells |
+
+Single-trial validation correlation, each twin over its own cells: 0.267 against 0.264 pre-DOI, 0.244 against 0.252
+post-DOI. So before DOI the smaller twin loses nothing on these cells, and after DOI about 0.02 of FEVE. What is
+weaker is the metamers (entry 6), which follow the number of cells. Every one of the 329 cells is among the 931 of
+the pair on the pre-post cells, so the all-four cells can also be read from the larger twins; which to use is his
+to say and I have told him both.
