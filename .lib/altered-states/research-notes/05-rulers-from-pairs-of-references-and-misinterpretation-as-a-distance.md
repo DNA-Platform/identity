@@ -1161,6 +1161,20 @@ spontaneous +67 (evidence it is image-evoked activity without an image). The sam
 imaginary. The surprise form above equals it only where W is large and positive, and its story (an error) is not
 his.
 
+**The derivation he asked for** (*"Like, get to the thing"*; *"Is there a derivation? This has added a condition to
+something right?"*). Bayes' rule in bits, then the one bit added as a condition. With $K$ the kind of activity and
+$S$ the screen,
+
+$$\log_2 O(K{=}1 \mid r) = \log_2 O(K{=}1) + W(r), \qquad
+\log_2 O(K{=}1 \mid r, S{=}0) = \log_2 O(K{=}1 \mid S{=}0) + W(r).$$
+
+The same $W(r) = \log_2 \frac{p(r \mid K=1)}{p(r \mid K=0)}$ in both, on one assumption, stated: the activity
+depends on the screen only through its kind, $p(r \mid K, S) = p(r \mid K)$. So the condition moves the prior term
+and leaves the evidence. Imaginary is the event $K{=}1$ with $S{=}0$; its evidence is $W(r)$, +67 bits for post-DOI
+spontaneous; its prior is how likely the image-evoked kind is with no image (before DOI, 0 of 2,423 no-image
+samples were of that kind); the sample overcomes any prior disbelief weaker than 67 bits. From memory and to be
+confirmed by the search under way: Good's weight of evidence with a background condition, $W(H : E \mid G)$.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
