@@ -393,3 +393,34 @@ post-DOI. So before DOI the smaller twin loses nothing on these cells, and after
 weaker is the metamers (entry 6), which follow the number of cells. Every one of the 329 cells is among the 931 of
 the pair on the pre-post cells, so the all-four cells can also be read from the larger twins; which to use is his
 to say and I have told him both.
+
+### 10. The metamers shown with the wrong images, and the demonstrated seven (2026-11-29)
+
+**His words.** *"Did you ruin the image choices for the metamers? Those were not optional and these are not the ones I
+demonstrated. You can see them in the Caimin versus suite2p report"*; *"It looks like all the metamers are senseless
+and this was not the old result. What did you do?"*; *"Shouldn't we be looking at before and afters for those? Maybe
+we never changed the metamers on the pipeline, but I can't tell if the metamers are even sensible at all. I am
+worried you changed something"*.
+
+**What I had done.** To show the new twins' metamers I pointed him at the metamer pipeline's own summary figure. It
+picks its eight images by the pipeline's recognition score and draws the whole frame. His demonstrated images are the
+seven of the CaImAn and Suite2P report's last slide (`reports/caiman-and-suite2p/report/figures.py`, `SHOWN`:
+mountain, lemur's eye, moon, striped beetle, white dog, clock, sunglasses), drawn with the cells' window outlined.
+Only the mountain is in the pipeline's eight, for either pair. I had called the summary "the same figure the pair
+has" without checking it against the images he knows the metamers by.
+
+**Nothing in the metamers changed** (checked): `metamer/synthesis.py` has no changed line since before 2026-11-28;
+`generate.py` gained only the argument that says which pair's twins are asked; all 11,108 stored metamer files that
+existed before that day are byte-identical now (the store's sha256 at commit `07b495f4e` against today's), the
+first pair's 604 among them.
+
+**Done.** `src/pipelines/.analyses/digital-twin/synthesis/code/demonstrated.py` (no GPU, nothing made): his seven
+images in his slide's form, by the reports' own `SHOWN`, names and display function, from the pipeline's stored
+metamers. Five rows: the stimulus; the pair on the two image recordings before DOI and after; the twins on all four
+recordings before DOI and after; every metamer read by the pre-DOI twin.
+`synthesis/metamer/33977-suite2p-demonstrated.png`, at the head of the synthesis page's metamers.
+
+**Seen** (by eye; no number is taken from this figure). The first pair's before-DOI row is the slide's Suite2P row:
+the lemur's eye, the beetle's stripes, the white dog, the clock. With the 329 cells of all four recordings the
+lemur's eye before DOI is mostly lost and the beetle's stripes are less clear; the white dog and the mountain hold.
+This is a larger loss than the identification score of entry 6 suggests (0.92 against 0.95).
