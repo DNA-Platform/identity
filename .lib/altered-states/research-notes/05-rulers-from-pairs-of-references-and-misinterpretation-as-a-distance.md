@@ -1,0 +1,147 @@
+# Rulers from pairs of references, and misinterpretation as a distance
+
+- **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
+
+---
+
+The next reports on imaginary representation, as Doug set them on 2026-11-28. This chapter holds his words, my
+reading of the technique, and what is done. The reports themselves are in
+[imaginary-representation](../../../src/reports/imaginary-representation/.cover.md).
+
+Doug, 2026-11-28, in the order he said it:
+
+> *"what we want to do here is to continue developing reports in imaginary representation, and we want them to
+> represent sort of unitary characterizations of 33977 in a form that uses what was produced by the pipelines as much
+> as possible. But before we do, I want us to talk about what David recommends. He wants us to use more standard
+> techniques of creating axes, and he wants us to be mindful of what we need to do if when the number of samples in
+> LDA is small relative to the dimensionality of the signal. We might decide to run PCA first and get the first N
+> dimensions as a sanity check"*
+
+> *"Also, we were developing a twin-based method where we used the native machinery there to determine how easy it
+> would be to mistake one image for another in terms of the twin. This could be helpful for embedding."*
+
+> *"First, we want to add to the pipeline a version with all four recordings, see MEI and metamers, and see if we
+> have something useful (so add this) because we will want to look at post- image evoked too"*
+
+> *"We might ask questions like:*
+> *1. Use LDA on pre- spontaneous versus image-evoked. Where does post- spontaneous fall?*
+> *2. Use LDA on pre- spontaneous + adding model predicted neural activity for its closest featureless, versus image
+> evoked adding to the class model predicted neural activity for its associated stimulus. Where does post-
+> spontaneous fall?*
+> *3. Use LDA on each MEI versus each metamer. Where do pre- spontaneous, post- spontaneous and image evoked fall?*
+> *4. Use LDA on each MEI versus its completed pattern. Where does post- spontaneous fall?*
+> *And then we want to use that misinterpretation as a distance metric to try and triangulate how things are different
+> from each other"*
+
+> *"Analyze this and explain to me if you understand the technique. Then extend the pipeline to include all four
+> recording sessions. Also, we can do the 3D space of LDA for each pair of pre- and post- spontaneous and pre- image
+> evoked, and just look at the space"*
+
+## Where it stands
+
+*(edited, never appended; last edited 2026-11-28)*
+
+- **The pipeline has the pair on the cells of all four recordings** (entry 1). In 33977 under Suite2P it is 329
+  cells. Its twins, MEIs and stimulus metamers are being made on the box by
+  `run-20261128-2055-all-four-recordings-33977`; nothing of it has been seen yet.
+- **My reading of the technique was given to him on 2026-11-28 and is not yet confirmed** (below). Two questions
+  are with him: in question 2, whether the predicted neural activity joins the class as extra members or is added
+  onto each recorded sample; in question 3, which metamers (the 100 of the test images, or also those of
+  spontaneous samples).
+- **Two of the four questions have a first answer already, from before this chapter.** Question 1 is the second
+  deck's LDA (post-DOI spontaneous at 0.82 from pre-DOI spontaneous to image-evoked). Question 4 was a quick look on
+  2026-11-19 (`src/analyses/discriminant-analysis/mei_to_pattern.py`,
+  [Sprint 21](../projection/21-sprint-21--literal-hallucination-and-patterns.md), not in a deck): LDA with
+  Ledoit-Wolf shrinkage tells the 548 MEIs from the 548 completed patterns held out (98% at the lab's step size,
+  100% at four times it), but on its axis (0 the MEIs, 1 the patterns) pre-DOI and post-DOI spontaneous sit together
+  (medians 1.63 and 1.55 at the lab's step size; -0.57 and 0.30 at four times), the featureless screens sit at the
+  pattern end at the lab's step size (1.15), the natural images at four times (1.04), and recorded samples are
+  spread several times wider than the whole distance from MEI to pattern. I told him then that the axis was not
+  reading atomic against uniform. I first wrote this chapter, and told him on 2026-11-28, as if question 4 were
+  new; it is not, and what it showed is where question 4 starts.
+- **Not started:** questions 2 and 3, the 3D space, the distance, and anything with PCA first or with post-DOI
+  image-evoked. Nothing of this chapter has been run yet.
+- **Unitary** is his word and I have asked what it means: one report that characterizes 33977 end to end, or each
+  report complete on its own. Not answered yet.
+
+## My reading of the technique (mine until he confirms it)
+
+**LDA as a ruler.** Two groups of samples are the references. LDA finds the one direction in neural activity that
+best tells them apart, and a third group, which it never saw, is placed on that direction: 0 at the first reference,
+1 at the second. Each question is another choice of the two references, so each ruler measures another contrast.
+
+| | the two references | what the ruler measures |
+|---|---|---|
+| 1 | pre-DOI spontaneous, image-evoked, as recorded | the two recordings as they are. The second deck did this ([discriminant-analysis](../../../src/analyses/discriminant-analysis/.cover.md)): post-DOI spontaneous at 0.82. New with all four recordings: post-DOI image-evoked is placed too. |
+| 2 | each of those classes, with the twin's predicted neural activity for what was on the screen (its closest featureless screen; its own image) | the same contrast with each class held to its content. In question 1 the twin's featureless screens fell at 0.91, beside the natural images at 1.00 (Doug, 2026-11-16: *"LDA didn't tell us much if featureless and natural are the same spot"*). With the predictions inside the classes that cannot happen. |
+| 3 | every MEI, every metamer | one neuron's feature against a whole population's response made into an image |
+| 4 | every MEI, its completed pattern | a feature at one place against the same feature at every place. The three features do not tell these apart (the fourth deck: the space is invariant to pattern completion); this asks LDA for the direction that does. First tried 2026-11-19 (Where it stands): the direction is found, and recorded samples do not sit on it between its two ends. |
+
+In 3 and 4 an MEI, a pattern and a metamer each enter as the twin's neural activity at that image, as the fourth
+deck places them.
+
+**Where David's caution lands.** Questions 1 and 2 have thousands of samples in 548 dimensions (2,423 pre-DOI
+spontaneous, 5,965 image-evoked), consecutive samples correlated in time. Questions 3 and 4 have a few hundred
+members a class in a few hundred dimensions, so the data do not fix the covariance LDA needs: PCA first, or the
+shrinkage our LDA already uses (Ledoit-Wolf, scikit-learn), matters most there. PCA before LDA has not been run
+anywhere in this project. I have not yet read a source for PCA before LDA, so none is cited here.
+
+**Misinterpretation as a distance.** The twin's cost of reading x's neural activity as y,
+$T(x \to y) = \sum_i f_i(x) \log\frac{f_i(x)}{f_i(y)} - f_i(x) + f_i(y)$ with $f_i(x)$ the twin's predicted activity
+of neuron $i$, from [Interpretation as the chance of mistaking](../../theory/interpretation-as-mistakes/main.tex)
+(2026-11-13; worked in [the painting's notes](../../theory/the-painting/notes.md), sections 34 to 37; computed by
+`src/analyses/spontaneity-and-emptiness/emptiness/reinterpretation.py`). It can be taken between any two of: a
+recorded sample, a predicted neural activity, an MEI, a pattern, a metamer. To triangulate is to place post-DOI
+spontaneous by its distances to several known things at once, where a ruler gives one number. It is directed (x read
+as y is not y read as x), so it is not a metric as it stands. It is the twin's Poisson counterpart of the distance
+LDA uses. As of 2026-11-28 only spontaneous read as the 127.5 screen has been measured with it; no table between
+images is stored and no embedding was made.
+
+**The feature space and the mistakes are one construction.** Both make each image a class centred on the twin's
+prediction. In the mistakes note the variation about the prediction is the twin's Poisson law, nothing estimated; in
+the feature space (`three_qdas.py`) it is a Gaussian whose covariance is estimated from recordings. A feature there
+is a log-likelihood ratio between two classes of images, which is the note's mistake about whose class.
+
+**The 3D space.** Three groups (pre-DOI spontaneous, post-DOI spontaneous, pre-DOI image-evoked) give three pairs,
+so three rulers and three coordinates a sample. If the three rulers shared one covariance, the three directions
+would sum to zero ($\Sigma^{-1}(\mu_1 - \mu_2) + \Sigma^{-1}(\mu_2 - \mu_3) + \Sigma^{-1}(\mu_3 - \mu_1) = 0$), the
+three coordinates would sum to a constant, and the cloud would be exactly flat. With each pair's own covariance it
+need not be. To be built his way, with how flat it comes out said beside it.
+
+## Entries
+
+### 1. The pipeline, extended to all four recordings (2026-11-28)
+
+**Asked.** *"add to the pipeline a version with all four recordings, see MEI and metamers, and see if we have
+something useful"*; *"extend the pipeline to include all four recording sessions."*
+
+**My reading, acted on.** A second pair of twins, pre-DOI and post-DOI, on the cells found in all four recordings,
+so the post-DOI image recording can be read on the cells the spontaneous recordings are read on. I took "see if we
+have something useful" to mean newly trained twins whose MEIs and metamers he looks at: the existing pair already
+holds these cells among its 931, so reading its rows would have shown nothing new.
+
+**Done** (commit `0d42c105a`; the covers of
+[digital_twin](../../../src/pipelines/digital_twin/.cover.md), [mei](../../../src/pipelines/mei/.cover.md) and
+[metamer](../../../src/pipelines/metamer/.cover.md) say how).
+- The cell set `all-four-recordings`: matched's four-way rows that clear FEV 0.15 in both image recordings, the rule
+  every pre and post pair follows. 33977 under Suite2P: **329** of 1,177 (the pair has 931; the moments' twin 622,
+  of which the fourth deck's space uses 548). 314 of the 329 are in the moments' twin. Under CaImAn 123 of 393;
+  34452, 115 of 666 and 94 of 218.
+- The space keeps more cells than this pair (548 against 329) because it needs only the pre-DOI image recording
+  reliable. That rule is his to change; with FEV in the pre-DOI recording alone the post-DOI twin would be trained
+  on cells that are not reliable in its own recording.
+- The MEI and metamer pipelines make one set of products a pair. The second pair has MEIs for both twins and the
+  metamers of the test images (each twin its own, and the pre-DOI twin reading the post-DOI responses). It has no
+  metamers of spontaneous samples.
+- A name of its own: the pair trained on the four-way table from 2026-09-28 to 2026-10-20 (1,177 cells, the lab's
+  normalisation, no FEV cut) still has its files named `four-way` on disk and in the store. Untouched; whether they
+  are archived is his to say.
+
+**Checked here before the run.** The pipelines' 55 tests; parity on both of 33977's pairs (931 and 329 each side);
+page 1 of the existing pair's MEI comparison drawn again through the changed code for 33977-suite2p and
+33328-caiman, 0 of 2,687,610 pixels different from the committed figure.
+
+**Running.** `run-20261128-2055-all-four-recordings-33977`, one entry point:
+`python -m pipelines.digital_twin 33977-suite2p --then mei,metamer --cell-set all-four-recordings`. To be seen when
+it is home: the two twins' validation beside the pair's, then the MEI comparison and the metamers
+(`src/pipelines/mei/artifacts/33977-suite2p/all-four-recordings/figures/`, and the same under `metamer`).
