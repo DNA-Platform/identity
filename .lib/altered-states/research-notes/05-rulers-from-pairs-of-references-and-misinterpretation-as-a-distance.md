@@ -337,3 +337,23 @@ image updates in place; the 0-to-1 position stays in the record only.
 the two twins' health figures, the 14 pages of MEIs and the 6 pages of metamers, each the pipelines' own figure
 linked where it was written (27 pictures, every link checked), with the headline numbers beside the pair on the two
 image recordings. Linked from the synthesis folder's cover.
+
+### 8. A wrong turn: the figure redrawn where only its scale was asked (2026-11-28)
+
+**What I did.** Asked to convert the paired analysis to bits, I redrew both figures: a bit made the same length on
+both axes (so the square plot became tall and narrow), the group names at the ends of each axis replaced by long
+axis sentences, a new title, moved labels, an added line at zero.
+
+**His words.** *"You had this perfect before just with the wrong scale. Why did you change the layout, the labels
+etc..."*; *"Now the text overflows... restore it and try to edit it slightly. Keep the basic labels that explain the
+two conditions etc..."*; *"You change too much"*; *"You weren't reimagining the figure. I liked the figure. You were
+making more meaningful axes."*
+
+**Done.** Both figures are the ones he saw on the 0-to-1 scale again, with only the numbers in bits: the same title,
+layout and axis labels; each axis's own two groups named at their medians (-103 and +105 across, -174 and +175 up),
+with the dashed lines through them; one short line under the title saying the axes are in bits. Looked at rendered.
+
+**Also corrected.** I had written "MEIs: 6,362 files" of a check of the store. That is every stored file of the MEI
+pipeline for 33977 Suite2P: an image and a record for each MEI of the pair on the two image recordings (931 cells,
+two twins, 3,724 files), of the new twins on all four recordings (329 cells, 1,316 files) and of October's twins
+named four-way, still stored (329 cells, 1,316 files), and 6 stacks. The new twins have 658 MEIs.
