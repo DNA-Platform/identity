@@ -64,10 +64,10 @@ Doug, 2026-11-28, in the order he said it:
   new; it is not, and what it showed is where question 4 starts.
 - **The 3D space has been looked at once** (entry 2), on the 548 neurons of the fourth deck's space, before he
   asked for it to be done. It stays a look and goes no further until he says. I drew a triangle from its three d'
-  and he rejected it (*"we have engineered the problem to classify"*); it is withdrawn. Open from his words, not
-  started: the angle between each axis (not measured), and the one-dimensional versions he called interesting
-  (*"Where does post- fall along the two non-DOI ones. And where does image evoked fall along the two spontaneous
-  ones?"*).
+  and he rejected it (*"we have engineered the problem to classify"*); it is withdrawn. At his word the angle
+  between each axis is measured (55.0, 80.3 and 123.4 degrees) and the two one-dimensional snapshots are drawn
+  (post-DOI spontaneous at 0.82 on the LDA of the other two; image-evoked at 0.62 on the LDA of the two spontaneous
+  groups): entry 4. Shown to him 2026-11-28; he has not yet said what he makes of them.
 - **Not started:** questions 2 and 3, the distance, and anything with PCA first or with post-DOI image-evoked.
 - **Unitary** is his word and I have asked what it means: one report that characterizes 33977 end to end, or each
   report complete on its own. Not answered yet.
@@ -202,3 +202,34 @@ image-evoked, and that the two spontaneous recordings were further from each oth
 further until he says. Not started, from his words: the angle between each axis; the two one-dimensional versions.
 The lesson is in [Doing Science](../doing-science/.cover.md): his "we can do" names something for later, and the
 goal he set first is reported first.
+
+### 4. The angle between each axis, and the two one-dimensional snapshots (2026-11-28)
+
+**Asked.** *"Finish the angle analysis and the two one-dimensional snapshots - post- DOI on the LDA of the other two
+and image evoked on the LDA of the two spontaneouses. I think that is a fairer comparison"*; then *"Do that after you
+get the metamers and MEIs and twins setup for the matched cells on all four"*; then, the run still going, *"Okay so
+whule that's going, why not finish your joint LDA analysis"*.
+
+**Done.** In `src/analyses/discriminant-analysis/three_pairs.py`, parts `axes` and `one-dimensional`; 548 neurons.
+- An axis is its discriminant's weights (scikit-learn's `coef_`), a direction among the neurons, pointing from the
+  axis's 0 to its 1, fitted on all of the pair by `discriminant.fitted`. The angle is between two such directions.
+- The snapshots are drawn from the saved positions in the second deck's form, a row a group:
+  `artifacts/33977-suite2p/three_pairs-one-dimensional.png`.
+
+**Seen.**
+- Post-DOI spontaneous on the LDA of pre-DOI spontaneous (0) and image-evoked (1): 0.82 (0.69 to 0.96).
+- Image-evoked on the LDA of pre-DOI spontaneous (0) and post-DOI spontaneous (1): 0.62 (0.46 to 0.78).
+- The angle between the axis from pre-DOI spontaneous to image-evoked and the axis from pre-DOI spontaneous to
+  post-DOI spontaneous: 55.0 degrees (cosine +0.57).
+- Between the axis from pre-DOI spontaneous to image-evoked and the axis from post-DOI spontaneous to image-evoked:
+  80.3 degrees (+0.17).
+- Between the axis from pre-DOI to post-DOI spontaneous and the axis from post-DOI spontaneous to image-evoked: 123.4
+  degrees (-0.55); as lines, 56.6. One runs toward post-DOI spontaneous and the other away from it.
+- To read them by: the same axis fitted without a fifth of its samples is 7 to 10 degrees from the fit on all; two
+  unrelated directions among 548 neurons are at 90 give or take 2.4.
+
+**What it says, and what it does not** (my reading, not yet put to him as more than this). No two of the axes are
+one direction, and only the second pair is near unrelated. The axis that tells pre-DOI spontaneous from image-evoked
+and the axis that tells it from post-DOI spontaneous share a little over half of their direction (cosine 0.57).
+These are angles between what each discriminant weighs, each in its own covariance; they are not angles between the
+groups.
