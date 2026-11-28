@@ -1094,6 +1094,39 @@ images land on the two LDA axes (`twin_pairs.py grey-trained`).
 
 **Running:** launched 2026-11-29 on David's box, about 35 minutes. The result is appended here when it is home.
 
+### 21. Imaginary on a square of two bits (2026-11-29; put to him, not yet confirmed)
+
+**His words.** *"While waiting, try to think about the figure where we formalize what with the idea of introducing
+a bit for DOI and/or interoducing a bit for image present - how can we formalize something like imaginary? Do you
+see what I am getting at?"* It continues entry 17.
+
+**What I said back.** Every sample has two yes-or-no facts, was DOI given and was an image on the screen, and the
+plot measures each in bits. The three recorded groups are three corners of a square of two bits: pre-DOI
+spontaneous (no DOI, no image), pre-DOI image-evoked (no DOI, image), post-DOI spontaneous (DOI, no image); the
+fourth corner, post-DOI image-evoked, is recorded and not in this space. If the bits did not talk to each other,
+switching on DOI would move a sample straight up and an image straight across, and post-DOI spontaneous would sit
+at (-103, +175). It sits at (+67, +175).
+
+**The form.** Imaginary is the evidence for "image present" that appears when only the DOI bit is switched on:
+
+$$\text{imaginary} = E[W_I \mid \text{DOI, no image}] - E[W_I \mid \text{no DOI, no image}] = +67 - (-103) = 170 \text{ bits},$$
+
+$W_I$ the weight of evidence of the LDA of the two with no DOI. The same quantity in three units: 170 bits; 0.82 of
+an image (a real image introduces 208); 0.49 bits of image per bit of DOI (DOI introduces 348 on its own axis).
+
+**Why it is Bayesian.** The expected weight of evidence for a false hypothesis is negative (Turing and Good; from
+memory, not read today). With no image, $E[W_I]$ is -103 before DOI, as it should be, and +67 after: the evidence
+favours a statement that is false. That sign change is the content of imaginary. The one-bit form, from forced
+classification: the mutual information between the DOI bit and the image classifier's answer over spontaneous
+samples is 0.995 of 1 bit (0% and 99.96% assigned to image-evoked).
+
+**The figure it suggests, not drawn:** the plot with a hollow marker at the corner independence would give and one
+arrow across labelled with the 170 bits; the fourth recording as the missing corner, which would test whether the
+two bits add.
+
+**What it rests on.** What "image present" means on that axis is entry 19's open point (the grey screen through
+the twin reads +85); entry 20's twins test it.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
