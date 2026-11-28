@@ -41,11 +41,16 @@ Doug, 2026-11-28, in the order he said it:
 
 *(edited, never appended; last edited 2026-11-29)*
 
-- **Now: the plot goes into a new deck, `feature-spaces-lda.pdf`, and each spontaneous cluster gets five metamers**
-  (entry 14): the full cluster, the 50% and the 5% of its samples nearest image-evoked, and the 50% and the 5%
-  furthest, by the three-match twin. The metamer figure goes to him as a file first. His and my predictions are
-  written in the entry, before the run. The deformation waits (*"I like the deformation, but let's see if we get
-  interesting metamers based on that space"*).
+- **The plot is in a deck of its own, `feature-spaces-lda.pdf`, four pages, kept small at his word** (entries 14 and
+  15): the LDA page from the fourth deck, two tests composed into a space, the plot with his message to David
+  reduced beside it. No metamer is in it.
+- **The metamers of the clusters in that space: a null for the split** (entry 15). Five metamers a spontaneous
+  cluster (full, each half, each 5% nearest and furthest from image-evoked), by the three-match twin. The clusters
+  are not blank (contrast 0.09 before DOI, 0.16 after; one sample alone 0.15 and 0.25; one image-evoked sample
+  0.29), and within a cluster the five are nearly one picture. Both his prediction and mine missed. The figure is an
+  image to look at, on the monitor's black to white with references beside it. His to say what to look at next. The
+  deformation waits (*"I like the deformation, but let's see if we get interesting metamers based on that
+  space"*).
 - **A process he set down to explore, not started** (entry 14): LDA on two references that differ in one known thing
   (featureless screens against images, featureless screens against MEIs, MEIs against completed patterns), see where
   the samples fall, then split a cluster on the axis and look at each part's metamer.
@@ -770,3 +775,77 @@ stimulus, as questions 3 and 4 of this chapter's opening have them. To ask befor
 **Made.** `src/analyses/spontaneity-and-emptiness/emptiness/near_and_far.py`, phase `near-and-far`: the
 populations (no twin; checked here: 121 samples in each 5%, 1,211 in each half, the halves share none) and the ten
 metamers (the box's GPU). The run and what it shows are the next entry.
+
+### 15. The ten metamers: a null for the split, and the small deck (2026-11-29)
+
+**More of his words, before the pictures.** *"I agree with yours. I am interested in the axis - towards or away from
+image evoked. I am not sure what towards and away would look like. For DOI, should it be towards and away from image
+evoked versus towards and away from pre? too? Perhaps you can compute them all, we discuss the results as images,
+then decide what goes in the report"*; then *"I wonder if it would be - more like a natural pattern versus more like a
+repeating pattern? That would be cool. Not sure about towards and away from pre- - not evenm sure that is sensible
+and will produce something we want to show"*. So toward and away from pre-DOI spontaneous was not made.
+
+**The run.** `run-20261129-0226-near-and-far`, exit 0, about a minute, home (main `484529928`).
+
+**Seen.** `src/reports/imaginary-representation/artifacts/feature-spaces-lda/figures/near-and-far.png` and
+`near-and-far-level.png`, both looked at rendered. Contrast is the RMS of a picture about its own mean inside the part
+of the screen the neurons see, in monitor units (black 0, white 1).
+
+| | contrast |
+|---|---|
+| the grey screen, as the twin answers it | 0.00 |
+| pre-DOI spontaneous: furthest 5%, furthest 50%, full, nearest 50%, nearest 5% | 0.09, 0.09, 0.09, 0.09, 0.09 |
+| one pre-DOI spontaneous sample alone, median of 2,423 (10% to 90%) | 0.15 (0.11 to 0.20) |
+| post-DOI spontaneous, the same five | 0.17, 0.16, 0.16, 0.15, 0.13 |
+| one post-DOI spontaneous sample alone | 0.25 (0.18 to 0.32) |
+| one image-evoked sample alone, median of 5,965 | 0.29 (0.20 to 0.38) |
+
+- **The clusters are not blank.** A cluster's metamer keeps 0.63 of the contrast of one of its samples alone (0.093
+  of 0.148; 0.159 of 0.248). His prediction (the full cluster blank) and mine (the halves blank too) did not hold.
+  What survives the mean of 2,423 samples is what they share: each recording has a picture of its own.
+- **The split does almost nothing.** Against the full cluster's picture: each half r 0.995 to 0.998; the 5% furthest
+  0.99 before DOI and 0.82 after; the 5% nearest 0.91 and 0.86.
+- **My prediction of a swap did not hold.** The nearest 5%'s departure from the full cluster's picture against the
+  furthest 5%'s: r -0.04 before DOI, +0.10 after (a swap of light and dark would be near -1).
+- **One trend, after DOI only.** Toward image-evoked the picture loses contrast (0.171, 0.164, 0.159, 0.153, 0.131)
+  and its mean brightness moves back toward the grey screen's 0.45 (0.33, 0.34, 0.35, 0.37, 0.38). Before DOI the
+  contrast is flat and the brightness is 0.58 to 0.60, 0.56 in the nearest 5%.
+- **The two clusters' pictures differ:** brighter than the grey screen before DOI, darker after; the two full
+  clusters' pictures correlate 0.27. The 100 nearest zero in how imaginary, of 2026-11-11, correlate 0.78 with the
+  pre-DOI cluster's picture; the 100 highest after DOI 0.48 with the post-DOI cluster's.
+- **What qualifies the pictures.** Each re-evokes its mean sample at r 0.37 to 0.50.
+
+**As a test of whether the space selects for something that can be seen: a null.** His words on first sight: *"Hmm
+this is a non-result and we don't even get the blank result"*; then *"Well, depends. We need to have some sense of
+scale. Are those all generated in a way where they can be compared by contrast? They should all be one one axis and
+should be contrast sensitive so we can see "empty relative to whatever""*.
+
+**A wrong drawing, corrected.** I first drew each picture with its own mean taken out, on one grey scale set by the
+most contrasted of the ten. Nothing on it said what empty is. Redrawn as the monitor would show each picture (black 0
+to white 1, nothing removed), with three references made the same way beside them: the grey screen in one row, one
+sample of the cluster alone, one image-evoked sample alone. Then, of that, *"All of these need to be on the same
+contrast"*: they were, and the rows looked otherwise because their brightness differs; `near-and-far-level.png` is
+the same range with each picture's mean brightness set to the grey screen's. And of the references: *"In both cases
+the grey screen is the reference"*; *"You understand that right?"*; *"One sample isn't useful"*. Both spontaneous
+recordings were made in front of the grey screen, so each row now begins with it, and the single samples are out of
+the figure (their contrasts stay in the table above as measurements). The lesson is in
+[Doing Science](../doing-science/.cover.md).
+
+**His word on it, with the scale in front of him:** *"But... this is a null result"*. It is. What it rules out: that
+distance to image-evoked on this plot picks out, within a cluster, samples whose mean has a visibly different
+metamer. What it does not rule out: that the axes mean something; the instrument here is the metamer of a mean,
+which keeps what the samples share and re-evokes that mean at r 0.37 to 0.50.
+
+**The choice of near and far matters and was mine.** Told him: on the plot as drawn; with raw bits 57% to 84% of
+each 5% group would be the same samples.
+
+**The deck.** His: *"Be conservative about what goes in the report. Basic intro to LDA that you can take from the
+other report. We want it very simple. Perhaps a mention of composing the results of various tests to make a space.
+Put the image we like, and your distillation of the message I sent to David. And then we can look at lots of metamer
+results as images before deciding what's best"*. `src/reports/imaginary-representation/feature-spaces-lda.pdf`, four
+pages: the title; the fourth deck's LDA page as it is; two LDA tests composed into one space; the plot under its own
+title with his message to David reduced and structured beside it. No metamer is in it. Every page looked at
+rendered; the report's cover lists it.
+
+**Open, his to say.** What metamer images to look at next. Not made: toward and away from pre-DOI spontaneous; the
+picture of the nearest 5% less the furthest 5%.
