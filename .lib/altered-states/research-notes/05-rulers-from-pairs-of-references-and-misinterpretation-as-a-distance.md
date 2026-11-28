@@ -41,6 +41,15 @@ Doug, 2026-11-28, in the order he said it:
 
 *(edited, never appended; last edited 2026-11-29)*
 
+- **Now: the plot goes into a new deck, `feature-spaces-lda.pdf`, and each spontaneous cluster gets five metamers**
+  (entry 14): the full cluster, the 50% and the 5% of its samples nearest image-evoked, and the 50% and the 5%
+  furthest, by the three-match twin. The metamer figure goes to him as a file first. His and my predictions are
+  written in the entry, before the run. The deformation waits (*"I like the deformation, but let's see if we get
+  interesting metamers based on that space"*).
+- **A process he set down to explore, not started** (entry 14): LDA on two references that differ in one known thing
+  (featureless screens against images, featureless screens against MEIs, MEIs against completed patterns), see where
+  the samples fall, then split a cluster on the axis and look at each part's metamer.
+
 - **A standard deformation between a metamer before DOI and after: read, nothing built** (entries 11 and 12). He
   wants a canonical analysis that reproduces the change, expressed as a deformation. The reading found two meanings
   of deform: grey moved and never changed (optical flow, diffeomorphic registration), which never reproduces the
@@ -687,3 +696,77 @@ compared MEIs.
 - Womelsdorf and coauthors 2006 (abstract): https://pubmed.ncbi.nlm.nih.gov/16906153/
 - Vo, Sprague and Serences 2017 (abstract): https://pubmed.ncbi.nlm.nih.gov/28242794/
 - Ringach 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6814762/
+
+### 14. The plot into a report, and metamers of the clusters in its space (2026-11-29)
+
+**His words.** He showed `similar_pairs.png` to David Lipshutz, who wrote *"this looks great! Yes, very
+straightforward"*, *"Looks like post-doi spont is closer to pre doi images under both views"* and *"How does this
+compare with your previous interpretations?"*. Doug answered him: *"I think this characterizes our basic result very
+well. More formally, I suppose we could say something like this: Spontaneous neural activity in v1 appears to differ
+significantly when the mouse is administered DOI. If we were to choose to classify it in terms of the other neural
+activity we recorded in the experiment, we would conclude that it is less similar to neural activity recorded when
+the mouse was behaving similarly, and more similar to neural activity that was evoked by an image, even though no
+image is used as a stimulus when the animal was under the influence of DOI"*.
+
+To me: *"We need the similar_pairs.png in a report before we lose it ... What if, in that space, we computer
+metamers over the whole cluster pre and post DOI. And then we computed metamers in different parts - in the center,
+and then at each of the four angles near the periphery (only the 5% of datapoints most similar or even smaller).
+What about that in the imaginary representation report foler. You can call the report: feature-spaces-lda.pdf"*.
+Of the deformation of entries 12 and 13: *"I like the deformation, but let's see if we get interesting metamers
+based on that space."*
+
+**The design, as he settled it** (the center and four angles are replaced): *"Oh! I know - let's take trhee
+metamers - one with the full cluster, then for each, one with the 5% of samples nearest the image evoked, and then
+one with the 5% furthest away? That way it is relevant to the result"*; *"You can do a variation with the 50%
+nearest and 50% furthest (and then 5% in each case too in case it strengthens a trend?)"*. Asked how near and far
+are measured: *"You have the space. Can't you use distance in the space? You can ignore the angle for now, because
+it will make the result look weirder. And do the full, 50/50 and then 5 and 5. And if you can find a way of viewing
+each one so that perhaps it shows the cluster in the right color with the population the metamer is not taken over
+dimmed in some way - so that the full population looks all blue (or orange) and the others dim out a population -
+and you can put a dot in the center to show the center of the cluster that the metamer is taken over"*. And:
+*"But we have to use the three- match twin not the four"*; *"Because the metamers are not very good already"*.
+
+So: for pre-DOI spontaneous and for post-DOI spontaneous, five metamers each: the full cluster, the 50% nearest
+image-evoked, the 50% furthest, the 5% nearest, the 5% furthest. A population's metamer is the metamer of its mean
+sample (the `aggregate` phase of 2026-11-11), by the three-match twin (the moments' twin: before DOI, 622 cells, of
+which the space uses 548).
+
+**Near and far, my choice within his answer.** Distance on the plot as it is drawn: the two axes at right angles,
+each in units of the distance between its own two groups' medians (208 bits across, 350 up), to the median of the
+image-evoked cluster. I first said raw bits to him and changed it, and told him: on the plot one bit across is drawn
+1.7 times as long as one bit up, so only this makes near on the picture near in the measure. The choice changes who
+is chosen: with raw bits the halves would be 83% to 91% the same samples, the 5% groups 57% to 84%.
+
+**Predictions, before anything ran.**
+- His: *"The total cluster in each case will be blank"*; (of the first design) *"I think the center of the cluster
+  will be blank too"*; *"each of the angles might represent different things - maybe patterns. And a positive result
+  will be that it's different in the DOI cluster than in the pre- DOI"*.
+- Mine, asked *"Do you think the metamers will have some interesting structure when split in this space?"*: the
+  halves are close to blank as well; the 5% groups show structure; the nearest 5% and the furthest 5% are roughly
+  one picture with light and dark swapped, because a sample's place in the space is a weighted sum of the neurons'
+  activity. That much any such split gives; what the picture is, and whether it differs between the two clusters,
+  is the result. The precedent: the metamer of the 100 post-DOI samples highest in how imaginary kept a contrast
+  of 0.25 against 0.32 for one sample alone.
+
+**The page with the plot** (his answer on its words): *"Yes put that in, but I want you to clean up that sentence.
+Keep it professional, but reduce it to its essence, and consider making it structured or highlighted or something
+like that. Maybe the title of the plot should be the slide title and that breakdown should come afterwards"*.
+
+**A process we will explore (his; written down at his word, not started).** *"I think this can be a general method
+of making sense of these axes. We will start using the featureless screens versus the images in stimulus space,
+featureless screens versus MEI, MEI versus completed patterns - run LDA on those - and then see where data falls
+(write this down as a process we will explore). And then we can use this metamer technique to see if our space
+selects for interesting things."* As steps:
+1. Choose two references that differ in one known thing: the featureless screens against the images; the
+   featureless screens against the MEIs; the MEIs against their completed patterns.
+2. Run LDA on the two.
+3. See where the recorded samples fall on that axis.
+4. Split a cluster by its place on the axis and make the metamer of each part, to see whether the axis selects for
+   something that can be seen.
+
+My reading of "in stimulus space", not yet put to him: each reference enters as the twin's neural activity at that
+stimulus, as questions 3 and 4 of this chapter's opening have them. To ask before step 1 is built.
+
+**Made.** `src/analyses/spontaneity-and-emptiness/emptiness/near_and_far.py`, phase `near-and-far`: the
+populations (no twin; checked here: 121 samples in each 5%, 1,211 in each half, the halves share none) and the ten
+metamers (the box's GPU). The run and what it shows are the next entry.
