@@ -424,3 +424,39 @@ recordings before DOI and after; every metamer read by the pre-DOI twin.
 the lemur's eye, the beetle's stripes, the white dog, the clock. With the 329 cells of all four recordings the
 lemur's eye before DOI is mostly lost and the beetle's stripes are less clear; the white dog and the mountain hold.
 This is a larger loss than the identification score of entry 6 suggests (0.92 against 0.95).
+
+### 11. The reference images worked into the pipeline; pattern-y, and a deformation (2026-11-29)
+
+**His words.** *"Maybe we should switch to the reference images in my report, because they are a good test"*; asked
+what to switch, he chose the pipeline's summary figure; *"And they can be wored into the pipeline"*.
+
+**Done.** `pipelines/metamer/figures/metamers.py`, `REFERENCE`: the seven test images (mountain, lemur's eye, moon,
+striped beetle, white dog, clock, sunglasses), in the report's order. `metamers.png` shows them for every dataset and
+every pair of twins, in the form it had (stimulus, before DOI, after DOI, both read by the pre-DOI twin); the pages
+of all 100 are as they were. A test holds the list to the report's (`tests/test_metamer_figures.py`); the synthesis
+folder's test figure reads the pipeline's list. Redrawn here for the five datasets and for 33977 Suite2P's twins on
+all four recordings (no GPU): the six summaries changed; all 36 pages came out pixel for pixel as committed and were
+put back to their committed bytes; six spectrum figures differed from the box's by 4 to 8 pixels of rendering and
+were put back too. Looked at rendered: the two summaries of 33977 Suite2P. Not looked at: the other four.
+
+**On the seven, the two pairs side by side** (the summaries' own titles; identification before DOI / after DOI, 0.5
+chance): lemur's eye 1.00 / 1.00 with 931 cells, 0.89 / 0.87 with 329; striped beetle 0.97 / 0.64 against 0.59 /
+0.04; sunglasses 1.00 / 0.92 against 0.70 / 0.82; the mountain, the white dog and the clock at or near 1.00 in
+both.
+
+**"Do we think we see something a bit more pattern-y in the metamers?"** (his question, of the first pair's metamers
+before DOI against after, mountain, lemur's eye, moon). By eye: yes in the mountain (the mass breaks into parallel
+horizontal bands), a bit in the moon, not decidable in the lemur's eye. Across all 100 images the pipeline's own
+figure (`figures/spectrum-and-filter-pre-twin.png`) shows no more structure after DOI at any scale: after over
+before stays between 0.93 and 1.08, its band holding 1 nearly throughout. That figure averages over orientation, so
+it cannot see arrangement. Not run, offered: the MEI pipeline's orientation concentration on the 100 metamers before
+and after; and a check that it is not the noisier target after DOI.
+
+**"Is there some sort of deformation change that represents something like the minimum change that needs to be made
+to get from one to another?"** Told him, from memory and with no source read today: image registration; its
+minimum-deformation form, diffeomorphic registration (LDDMM); optical flow as the everyday relative; optimal
+transport as another minimum change that is free to tear the picture. It would give a field of arrows, one cost and
+a leftover that no deformation produces, and the leftover is what bears on pattern-y. These measure the picture's
+change; the twin's own is the misinterpretation distance of this chapter. A metamer is constrained only in the
+cells' window, so a deformation is taken there. Not run; asked whether he wants it on the seven. Sources to be read
+before any of it is written on a slide.
