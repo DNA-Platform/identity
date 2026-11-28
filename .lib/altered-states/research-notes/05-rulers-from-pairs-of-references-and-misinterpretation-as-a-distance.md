@@ -1027,6 +1027,38 @@ MEI is not 1D**: atomic in the image, one feature at one place, and a population
 the activity. Why so many neurons move is not measured; my reading is that receptive fields overlap, so a patch made
 for one neuron falls on its neighbours' fields.
 
+### 19. What the across axis cannot say, and spontaneous samples in the twin's training (2026-11-29)
+
+**His words.** *"I guess it makes sense, but then if everything is over there, it's hard to say DOI is image-like"*;
+*"We might need some spontaneous in the twin training. Like, the first N samples of pre- chosen early before the
+animal loses attention where N is equal to the other number of samples for the stimuli?"*; *"That should move the
+twin"*.
+
+**The first is right, and it bears on the deck.** On the LDA of the two with no DOI the middle grey screen through
+the twin has +85 bits for image-evoked, more than post-DOI spontaneous has (+67). So that axis says "not like
+pre-DOI spontaneous" and cannot say "like an image". The second deck found the same on its scale (the 52 featureless
+screens at 0.92, the twin's images at 1.00, post-DOI spontaneous at 0.82, all classified as images) and its slide
+said LDA makes everything else look alike. It is not only overall level: that deck's record splits post-DOI's 0.82
+into 0.12 from a uniform change of level and 0.70 from pattern. Mean levels: pre-DOI spontaneous 0.347, post-DOI
+spontaneous 0.504, image-evoked 0.499, the middle grey through the twin 0.409, images through the twin 0.495. Page 5
+of `feature-spaces-lda.pdf` is true as a classification, and its closing sentence invites the image-like reading;
+told him, his to say whether the page changes.
+
+**The second, thought through (mine until he says).** Every added sample has one input, the grey screen, so the twin
+can learn only their mean for it: its answer for the grey screen becomes the mean of those pre-DOI spontaneous
+samples, and the grey point moves to the pre-DOI spontaneous cluster by construction. What only training shows:
+what it does to the twin's answers for images, MEIs and other greys. It is the in-twin version of the third and
+fourth decks' departure (pre-DOI spontaneous less the twin's middle grey, added to the twin's classes). Not looked
+up: whether any published twin is trained with blank-screen samples; until read, a change from the published
+recipe.
+
+**Two facts from the data.** Pre-DOI spontaneous on the across axis by tenths of its recording in time order (about
+two minutes each): -99, -103, -101, -103, -105, -105, -103, -104, -106, -103, so "early" is 4 bits of 208 nearer
+image-evoked; its mean level 0.30 in the first tenth, 0.32 to 0.37 after. And N: the recording has 2,423 samples
+and the twin trains on 4,873 images, so N cannot equal the number of image samples.
+
+**Asked, his to answer:** what N is, and whether to train this twin now.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
