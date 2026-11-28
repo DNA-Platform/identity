@@ -62,12 +62,14 @@ Doug, 2026-11-28, in the order he said it:
   spread several times wider than the whole distance from MEI to pattern. I told him then that the axis was not
   reading atomic against uniform. I first wrote this chapter, and told him on 2026-11-28, as if question 4 were
   new; it is not, and what it showed is where question 4 starts.
-- **The 3D space has been looked at once** (entry 2), on the 548 neurons of the fourth deck's space, before he
-  asked for it to be done. It stays a look and goes no further until he says. I drew a triangle from its three d'
-  and he rejected it (*"we have engineered the problem to classify"*); it is withdrawn. At his word the angle
-  between each axis is measured (55.0, 80.3 and 123.4 degrees) and the two one-dimensional snapshots are drawn
-  (post-DOI spontaneous at 0.82 on the LDA of the other two; image-evoked at 0.62 on the LDA of the two spontaneous
-  groups): entry 4. Shown to him 2026-11-28; he has not yet said what he makes of them.
+- **The joint LDA look is his two-part analysis, LDA on similars** (entry 5;
+  `src/analyses/discriminant-analysis/similar_pairs.py`), on the 548 neurons of the fourth deck's space: two axes
+  with a native sense, the LDA of the two with no DOI and the LDA of the two that are spontaneous. One 2D plot, two
+  one-dimensional snapshots, and the angle between the two axes, 55.0 degrees, listed and not drawn. Post-DOI
+  spontaneous falls at 0.82 on the first; image-evoked at 0.62 on the second. It began as three pairwise LDAs and a
+  3D figure (entries 2 to 4); the third pair (post-DOI spontaneous against pre-DOI image-evoked) is out as *"not a
+  sensbible comparison semantically"*, and a triangle I drew from the three d' is withdrawn (*"we have engineered
+  the problem to classify"*). Shown to him 2026-11-28; he has not yet said what he makes of the result.
 - **Not started:** questions 2 and 3, the distance, and anything with PCA first or with post-DOI image-evoked.
 - **Unitary** is his word and I have asked what it means: one report that characterizes 33977 end to end, or each
   report complete on its own. Not answered yet.
@@ -233,3 +235,33 @@ one direction, and only the second pair is near unrelated. The axis that tells p
 and the axis that tells it from post-DOI spontaneous share a little over half of their direction (cosine 0.57).
 These are angles between what each discriminant weighs, each in its own covariance; they are not angles between the
 groups.
+
+### 5. His two-part analysis: LDA on similars (2026-11-28)
+
+**His words.** *"This doesn't do my two part analysis where you use LDA on similars - you can make 1 2D plot - the two
+that are no DOI, versus the two that are spontaneous. Those are the axes that have some native sensibility"*; *"LDA on
+post-DOI spontaneous and pre-DOI image evoked is not a sensbible comparison semantically"*; of the angle, *"You an
+list the 55 degree but don't try to plot it like that"*.
+
+**What I had done wrong.** Asked for the angle and two snapshots, I gave a table of three axes and three angles. He
+had two axes in mind, each the LDA of two groups that are alike in one thing: the two with no DOI (a grey screen
+against images) and the two that are spontaneous (before DOI against after). The third pair differs in both at once.
+
+**Done.** `src/analyses/discriminant-analysis/three_pairs.py` and its figures are replaced by
+`src/analyses/discriminant-analysis/similar_pairs.py` (a few minutes, no GPU), which holds the two axes only:
+the positions by the second deck's `discriminant.design`, the one angle, and two figures in
+`artifacts/33977-suite2p/`: `similar_pairs.png` (the one 2D plot) and `similar_pairs-one-dimensional.png` (each axis
+alone, a row a group). The 3D figure, the third LDA and its two angles are gone. Both figures looked at rendered.
+
+**Seen** (548 neurons; an axis's own two groups placed held out, the third by the fit on both).
+- On the LDA of the two with no DOI (pre-DOI spontaneous 0, image-evoked 1): post-DOI spontaneous at 0.82 (0.69 to
+  0.96). The second deck's stored 0.8219 exactly.
+- On the LDA of the two that are spontaneous (pre-DOI spontaneous 0, post-DOI spontaneous 1): image-evoked at 0.62
+  (0.46 to 0.78).
+- The medians on the 2D plot: pre-DOI spontaneous (0.01, 0.01), image-evoked (1.00, 0.62), post-DOI spontaneous
+  (0.82, 0.99).
+- The angle between the two axes, as directions among the neurons: 55.0 degrees. The same axis fitted without a
+  fifth of its samples is 7 to 10 degrees from the fit on all; unrelated directions are at 90 give or take 2.4.
+  Listed on the plot, not drawn: the axes are at right angles there.
+
+**Not said.** What the two numbers mean together is his to read; I have given no reading of them.
