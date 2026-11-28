@@ -828,8 +828,9 @@ contrast"*: they were, and the rows looked otherwise because their brightness di
 the same range with each picture's mean brightness set to the grey screen's. And of the references: *"In both cases
 the grey screen is the reference"*; *"You understand that right?"*; *"One sample isn't useful"*. Both spontaneous
 recordings were made in front of the grey screen, so each row now begins with it, and the single samples are out of
-the figure (their contrasts stay in the table above as measurements). The lesson is in
-[Doing Science](../doing-science/.cover.md).
+the figure (their contrasts stay in the table above as measurements). I first wrote this into Doing Science as a
+lesson and took it out the same day at his word (*"I worry you are bloating that book with trivia"*): it is one
+figure's detail and an instance of rules already there (one axis for what is compared; name the reference).
 
 **His word on it, with the scale in front of him:** *"But... this is a null result"*. It is. What it rules out: that
 distance to image-evoked on this plot picks out, within a cluster, samples whose mean has a visibly different
@@ -849,3 +850,124 @@ rendered; the report's cover lists it.
 
 **Open, his to say.** What metamer images to look at next. Not made: toward and away from pre-DOI spontaneous; the
 picture of the nearest 5% less the furthest 5%.
+
+**Closed, the same day.** *"Nothing of the metamers makes it to the report. It was a failed result"*. The two
+figures and their paragraph are out of the report's folder and cover; the look is drawn by the analysis itself
+(`spontaneity-and-emptiness`, phase `near-and-far-figures`, into its own `figures/`).
+
+**The deck's message, twice corrected.** Set first in a column beside the plot: *"This is good but I think it needs
+its own slide and needs to be written a bit more like it is something you would read in a paper. I like the color
+coding"*. Then, of my paper-like paragraph, which stated the classification as a fact and trailed off on the image:
+*""no image is shown" - isn't this one of the key points of the message? And don't you need to capture the LDA as a
+sort of guess? Something based on forced classification? I am not sure you have the paragraph right. Maybe you
+should see what I was trying to do rhetorically to interpret the LDA"*. His sentence makes three moves: it differs;
+*if we were to choose to classify it* in terms of the other activity recorded, *we would conclude* (a forced choice,
+so the LDA's answer is a guess among the recorded alternatives and not a statement of what the activity is); and no
+image is shown, which is the point. I then wrote "our guess would be"; his: *""guess" - guess is a bad word though.
+Try to be more formal. If asked to classify. Something like that but better"*. Page 5 now reads: *Spontaneous
+neural activity in V1 differs when the mouse is administered DOI. Asked to classify it as one of the other kinds of
+neural activity recorded in the experiment, linear discriminant analysis assigns it to activity evoked by an image,
+not to activity recorded when the mouse was behaving similarly. No image is shown while the animal is under the
+influence of DOI.* Under it: fitted on the two with no DOI, it assigns 99.96% of post-DOI spontaneous samples to
+image-evoked.
+
+### 16. LDA on pairs made by the twin: no separation (2026-11-29)
+
+**His words.** *"Let's run LDA on the featureless screens versus the images both run through the twin. Generate the
+same number of each class. And then on the other axis do LDA with each MEI versus each completed pattern (run through
+the twin) and then place the three types of activity in that space with indications for where the model-based data
+is"*. Of my reading that the featureless screens are generated to the images' number, 4,873 grey levels evenly from
+black to white: *"yes why not, unless you think it doesn't matter. But absent a better way to choose yeah why not
+like that"*. Then: *"We may end up doing MEI versus images, and then MEI versus completed pattern just for DOI as a
+separate test? Compute both sets of images, and we'll see what we like for the report if any"*. This also answers
+my open question of entry 14: "in stimulus space" is each reference passed through the twin.
+
+**His guesses, before the result.** *"Do we get good separation in this space? I would guess pre- DOI is more
+featureless and possibly negative. post-DOI is more like the images, similar to the image evoked. For the metamer
+versus completed pattern, I am just not sure"* (of the MEIs against the completed patterns).
+
+**Made.** Phase `featureless` of spontaneity-and-emptiness (`run-20261129-0250-featureless`, exit 0, home): 4,873
+uniform screens through the twin; the 52 stored screens passed through again differ from the stored activity by 0.
+`src/analyses/discriminant-analysis/twin_pairs.py`: three axes by the second deck's `discriminant.design`, each
+with the same number in both classes (4,873 and 4,873; 548 and 548; 548 MEIs and 548 of the images taken evenly, the
+other 4,325 placed), the three types of recorded activity placed and never fitted. `twin_pairs.png` (the space) and
+`twin_pairs-one-dimensional.png` (the separate tests).
+
+**Seen.** Bits, median (10% to 90%).
+
+| | featureless screens to images | MEIs to completed patterns | MEIs to images |
+|---|---|---|---|
+| the axis's own two classes, held out | -40 and +53; d' 6.4 | -20 and +20; d' 4.2 | -28 and +29; d' 5.1 |
+| pre-DOI spontaneous | +36 (-482 to +537) | -41 (-250 to +170) | +34 (-147 to +206) |
+| pre-DOI image-evoked | +52 (-429 to +522) | +21 (-201 to +248) | +33 (-128 to +186) |
+| post-DOI spontaneous | +330 (-201 to +856) | +30 (-197 to +260) | +86 (-82 to +266) |
+
+**No separation.** The recorded samples spread over hundreds of bits where the classes sit tens of bits apart, and
+the three types overlap on every axis. The known end fails: image-evoked activity lands no nearer the images than
+pre-DOI spontaneous does. His guess for pre-DOI (featureless, possibly negative) did not hold; post-DOI spontaneous
+is furthest toward the images, inside the overlap. His first sight of the space: *"Guess we can't read this"*.
+
+**The wall.** A class member is the twin's prediction, which has no trial-to-trial variation, so the covariance the
+discriminant measures evidence in is the spread of predictions over stimuli; a recorded sample varies as no
+prediction does and is thrown far out. I had written this into the module before the run as what to expect. It is
+what the fourth deck's construction answers (a class's mean from the twin, its covariance from the recording), and
+what his question 2 of this chapter's opening asks for (the twin's predicted activity added to recorded samples).
+Not built; his to say.
+
+### 17. Bits of evidence for an image per bit of evidence for DOI (2026-11-29)
+
+**His words.** *"I want you to think about a measure related to LDA that works like this - when one bit is revealed
+about DOI versus not, from a Bayesian perspective, can we infer something about how much we would guess whether an
+image is shown or not - as some sort of Bayesian measuer of imaginary that piggybacks formally off the LDA result?
+Think about the most elegant formalization of this and have it be in bits or something"*.
+
+**The form I put to him (mine until he says).** The two axes of the plot he likes are two questions asked of one
+sample $r$, each answered by an LDA as a weight of evidence in bits:
+
+$$W_D(r) = \log_2 \frac{p(r \mid \text{DOI, grey screen})}{p(r \mid \text{no DOI, grey screen})}, \qquad
+W_I(r) = \log_2 \frac{p(r \mid \text{no DOI, image})}{p(r \mid \text{no DOI, grey screen})}.$$
+
+$W_D$ is the LDA of the two that are spontaneous; $W_I$ the LDA of the two with no DOI. Reveal whether a spontaneous
+sample came before DOI or after. On average that moves each weight of evidence:
+
+$$\Delta W_D = E[W_D \mid \text{DOI}] - E[W_D \mid \text{no DOI}], \qquad
+\Delta W_I = E[W_I \mid \text{DOI}] - E[W_I \mid \text{no DOI}],$$
+
+both expectations over spontaneous samples. The measure is their ratio, bits of evidence for an image per bit of
+evidence for DOI:
+
+$$\frac{\Delta W_I}{\Delta W_D} = \frac{w_I \cdot \delta}{w_D \cdot \delta}, \qquad \delta = \bar r_{\text{post}} - \bar r_{\text{pre}},$$
+
+the second form because an LDA's score is linear in $r$ with weights $w$: it is how much of DOI's shift of
+spontaneous activity the image discriminant reads, over how much the DOI discriminant reads. In odds: each doubling
+of the odds that a sample came after DOI goes with the odds of an image multiplied by $2^{\Delta W_I / \Delta W_D}$.
+On the plot it is the lean of the line from the pre-DOI cluster to the post-DOI cluster: how far across for each
+bit up.
+
+**Computed from the saved scores of `similar_pairs.py`, nothing fitted** (a scratch script; means, bits).
+
+| | evidence for an image | evidence for DOI |
+|---|---|---|
+| pre-DOI spontaneous | -102.4 | -173.4 |
+| post-DOI spontaneous | +67.1 | +174.5 |
+| pre-DOI image-evoked | +105.3 | +41.0 |
+
+- From pre-DOI to post-DOI spontaneous: +169.5 bits for an image and +347.9 for DOI: **0.49 bits of image per bit
+  of DOI** (odds of an image times 1.40 for each doubling of the odds of DOI).
+- Each fifth of the two recordings, in time order: 0.48, 0.49, 0.49, 0.48, 0.50.
+- Sample by sample inside a cluster, the slope of $W_I$ on $W_D$: +0.40 before DOI (r +0.58), +0.50 after
+  (r +0.63). The clusters lean the way the line between them does.
+- The other way, from pre-DOI spontaneous to image-evoked: 1.03 bits of DOI per bit of image. The product of the
+  two rates is 0.50.
+- The same cross term over the image test's own span is the position already reported: 169.5 of 207.7 bits, 0.82 of
+  the way from pre-DOI spontaneous to image-evoked.
+
+**What the pieces are called, from memory, none read today:** the weight of evidence (Good; Turing), whose
+expectation under the true hypothesis is the Kullback-Leibler divergence; LDA's score as that weight under Gaussians
+of one covariance; a discriminant fitted on one contrast and read on another, cross-condition generalization
+(Bernardi and coauthors 2020). The ratio as a measure I have not seen named. To be read before any of it is on a
+slide.
+
+**Not yet shown.** That a bit here is an honest bit (these are LDA's own, which overstate; a ratio of two of them
+need not overstate alike); what the rate is for a contrast that should carry no evidence of an image (two halves of
+the pre-DOI recording), which is the reference the 0.49 needs.
