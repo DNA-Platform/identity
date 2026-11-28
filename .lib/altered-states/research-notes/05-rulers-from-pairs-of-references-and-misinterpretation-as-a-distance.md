@@ -971,3 +971,60 @@ slide.
 **Not yet shown.** That a bit here is an honest bit (these are LDA's own, which overstate; a ratio of two of them
 need not overstate alike); what the rate is for a contrast that should carry no evidence of an image (two halves of
 the pre-DOI recording), which is the reference the 0.49 needs.
+
+### 18. The twin's neural activity placed in the space already made (2026-11-29)
+
+**His words.** Of entry 16's axes: *"So for featureless to image-like, do we need to look at that as a second
+y-axis on the already pre- DOI versus image evoked, to get the separation?"*; *"Or maybe the spread is just so pale
+in comparison"* (it is: the twin's featureless screens and images are 93 bits apart where a recorded type's middle
+80% spans about 1,000; `twin_pairs-beside-recorded.png`). Then: *"Do we just want to put the featureless screens and
+the images in the space we already created?"*; *"We can put the MEI in there too later. Maybe we can make some
+images introducing those in there to get a sense of the space"*; *"If featureless isn't interesting, maybe just use
+middle gray as a reference point. Are you sure you are getting the neural activity for those correct run through
+the twin? Just double check that all standardization used to make the twin is used"*; *"Maybe make the reference
+images like a paynes grey - something like the dark of the image evoked because it is related to them"*; *"Make the
+images smaller dots until they appear diffuse like the others"*.
+
+**Done.** `twin_pairs.py in-the-recorded-space`: the twin's neural activity scored by the two axes of
+`similar_pairs.py`, each fitted on all of its own two recorded groups; never fitted. Drawn on that plot as it is,
+by its own function (the plot without added groups redraws byte for byte), one addition a step:
+`similar_pairs-with-the-middle-grey-screen.png`, then `...-and-images.png` with the images in a Payne's grey
+(#536878) as small faint dots, the size chosen by eye from five. Both looked at rendered.
+
+**Seen.** Bits, median.
+
+| | across: image-evoked over pre-DOI spontaneous | up: post-DOI over pre-DOI spontaneous |
+|---|---|---|
+| pre-DOI image-evoked, recorded | +105 | +41 |
+| images, through the twin | +103 | +40 |
+| completed patterns, through the twin | +97 | +48 |
+| MEIs, through the twin | +94 | +32 |
+| featureless screens, through the twin (4,873) | +86 | +11 |
+| the middle grey screen, through the twin | +85 | +11 |
+| pre-DOI spontaneous, recorded | -103 | -174 |
+| post-DOI spontaneous, recorded | +67 | +175 |
+
+**His reading, which the numbers bear out for all five:** *"It looks like things run through the twin end up
+looking like the data the twin was trained on in this space"*. Everything through the twin lands inside the
+image-evoked cluster; across, the five span 18 bits where pre-DOI spontaneous and image-evoked are 208 apart. The
+middle grey screen through the twin is 189 bits across from pre-DOI spontaneous, which was recorded in front of that
+screen. The MEIs and patterns are numbers only; their picture waits for his word.
+
+**The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
+`run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
+it ran on the box).
+- The pixels: a uniform screen is made with the scan's own image mean and std (114.783, 63.110); 200 frames as the
+  loader hands them to the twin against the raw frames put through (grey level - mean) / std differ by at most
+  2e-7. The middle grey 127.5 is +0.2015 in the twin's pixels. The loader's transforms: NeuroNormalizer, Subsample,
+  ToTensor. The twin is in eval mode.
+- The units: 40 test trials as the loader gives their responses, each against its nearest recorded image-evoked
+  sample of screens.npz: difference 0, the very same numbers, both from 0 to 1.
+- The stored activity, again: the middle grey 0; three screens 0.0003; 20 training images 0.0002, on activity that
+  spans 0.26 to 0.62.
+- The twin against the recording on the 100 test images, a neuron at a time: slope of recorded on predicted 0.97
+  (0.75 to 1.18), mean level 0.503 predicted and 0.504 recorded, correlation 0.54; spread over images 0.09
+  predicted against 0.17 recorded.
+
+So where the twin's activity lands is not an error of standardization. One fact of units, from the code: each
+spontaneous sample is on its own day's map, pre-DOI through the pre image recording's map (the twin's), post-DOI
+through the post image recording's.
