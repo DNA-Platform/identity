@@ -1008,7 +1008,14 @@ by its own function (the plot without added groups redraws byte for byte), one a
 looking like the data the twin was trained on in this space"*. Everything through the twin lands inside the
 image-evoked cluster; across, the five span 18 bits where pre-DOI spontaneous and image-evoked are 208 apart. The
 middle grey screen through the twin is 189 bits across from pre-DOI spontaneous, which was recorded in front of that
-screen. The MEIs and patterns are numbers only; their picture waits for his word.
+screen. The MEIs were drawn as the third step when he asked (*"How about the MEI? Where do they sit"*):
+`similar_pairs-with-the-middle-grey-screen-and-images-and-MEIs.png`, in the report's plum, looked at rendered. The
+three medians lie in a line inside the image-evoked cluster, the middle grey, then the MEIs, then the images. His
+thought on seeing the numbers: *"I would think they might be different"*. They are, in two ways, both small beside
+this space: the MEIs are their own tight group short of the images (+90 to +98 across against +95 to +110), and
+the LDA of the MEIs against the images tells them apart held out (entry 16, d' 5.1). This space's axes were built
+for spontaneous against image-evoked and before DOI against after, so the difference between an MEI and an image
+lies mostly in directions it does not draw. The patterns are numbers only.
 
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
