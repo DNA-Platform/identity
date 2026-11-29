@@ -1543,6 +1543,60 @@ built; he asked out of interest.
 spontaneous on the levers to look at next, and whether as pictures (the final-state picture drawn for recorded
 samples was described to him, not made).
 
+### 24. Why the literal hallucination report's axes are interesting: what they capture (2026-11-29)
+
+**Asked.** *"Why is it that my axes are so interesting in the literal-hallucination report. I want you to do an
+analysis there and see what it is that I was capturing. Do you agree that something related to the way I used LDA to
+bias interpretation did something interesting"*. Written in parts before running: (1) today's two LDA axes read
+sample by sample in the report's three features; (2) his construction taken apart one ingredient at a time; (3) any
+post-DOI reading given also on the pre-DOI day's map. Stops at one table. Part 1 done and reported; Part 2 offered,
+not started.
+
+**Read first, from the report's own record** (`three_qdas.json`, 2026-11-19; the fourth deck's slide 15): LDA on 548
+neurons, pre-DOI spontaneous against image-evoked, as a weighted sum of the three weights: its pre-DOI to post-DOI
+difference is literal 1.01, natural 0.01, featureful 0.03. What is fitted there: *"Nothing is fitted to separate one
+group from another, and nothing is fitted on post-DOI spontaneous"*; a description is which literal l, the
+displacement m from it, the shape C; a word's weight of evidence is a family-level Bayes factor with the other two
+words left free.
+
+**Part 1** (`similar_pairs.py three-features`; the same samples in the same order in both analyses).
+
+| what the difference between an axis's own two groups is made of | literal | natural | featureful | left over |
+|---|---|---|---|---|
+| the LDA of the two with no DOI | 0.93 | 0.03 | 0.03 | 0.01 |
+| the LDA of the two that are spontaneous | 0.84 | 0.01 | 0.12 | 0.03 |
+
+- Within a group the across axis correlates with literal at 0.77 to 0.80 and with the weighted sum at 0.77 to
+  0.82: today's across axis is his literal axis. Every image axis added today repeated it.
+- The DOI axis correlates with the sum only at 0.46 to 0.56, and the sum places image-evoked at +219 bits where the
+  axis places it at +41: that axis holds a part that is DOI's alone, absent from his three features, which were
+  defined without post-DOI. His word for the axis the same day, before this was measured: *"a bit deceptive.
+  Becuase we are getting maximum discrimination"*.
+- His three weights within a group: post-DOI spontaneous -0.01, 0.19, -0.02; image-evoked 0.12, 0.06, 0.01;
+  pre-DOI spontaneous 0.36, 0.57, 0.40. Today's two axes with each other: 0.54 to 0.63.
+
+**What he was capturing, my account, put to him.** Three things in the construction: each class's form is given by
+meaning before the discriminant sees data (its centre the twin's literal, its spread the recorded variation about
+it); each axis asks about one part with the other two free; nothing is fitted to separate the unknown group, which
+is read. Plain LDA holds one of the three (literal, the displacement). Featureful (the shape) and natural (which
+literal) are what a linear discriminant between clouds cannot read. Post-DOI spontaneous' place, pre-DOI 0 and
+image-evoked 1 (stored): literal 0.89, featureful 0.87, natural 0.27.
+
+**Said with it, as owed** (entry 23; `audit.json`, the session's map): the same post-DOI samples on the pre-DOI
+day's map read literal -50 (1% above 0), natural -4, featureful -4 (46%); classified imagined 76%, featureless 24%,
+hallucinated 0.2%. So literal and featureful capture post-DOI spontaneous against its own day's images: how DOI
+acts, bringing what images drive down to where spontaneous activity is, neuron by neuron, in place and in range.
+Featureful after DOI is each neuron's own variability (shuffled 205 against 201 as recorded; image-evoked falls from
+239 to 164 when shuffled). The picture is his canonical view; today's across axis is its x-axis. No new figure.
+
+**His direction after it.** *"I really like my imagined versus hallucinated. We have to get closer to that"*.
+Asked which way closer (2026-11-29), with three ways named: the report's three features and its classification
+run with the twin trained on spontaneous samples as the source of literals; his featureful as the second axis of
+the plot David liked; a standard published way to read the shape, so the two classes can be shown on standard
+axes as David asked. To know before the first: with the adopted twin the grey screen's literal sits in pre-DOI
+spontaneous, and *not literal* is measured by pre-DOI spontaneous' displacement from that literal, so the literal
+axis may have nothing left to measure; that is a question the run answers, not a reason against it.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
