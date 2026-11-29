@@ -1261,6 +1261,91 @@ spontaneous, 0.9996 (2,422 of 2,423), about 67 bits a sample. With one value of 
 $p(r \mid \text{image})$ and inferring $Z$ is his interpretation note; his phrase of 2026-11-18, the twin as "a
 source of truth for a hidden state". Asked whether to recast the note around it.
 
+**For and against, measured** (a scratch script, then `similar_pairs.py for-and-against`). Against a class, in bits,
+is how much less probable a sample is under it than its typical member, $(D_k^2 - n)/(2\ln 2)$, medians: pre-DOI
+spontaneous 13 against itself and 120 against image-evoked; image-evoked 152 and 46; **post-DOI spontaneous 313
+against pre-DOI spontaneous and 246 against image-evoked**, the +67 only their difference. 99.8% of post-DOI
+samples are further from image-evoked than image-evoked's own most distant sample, 99.6% further from pre-DOI
+spontaneous than its own. The shift of the mean from pre-DOI to post-DOI spontaneous: squared distance 219, of
+which 97 along the line to image-evoked (0.82 of the way) and 121 off it. So post-DOI spontaneous is nearer
+image-evoked than pre-DOI spontaneous and in neither class; a two-state hidden image model does not fit it.
+
+### 22. What the field calls it: the reading (2026-11-29)
+
+**Asked.** *"Right but do research to look for similar bayesian things defined in the literature. What are we
+trying to say"*. A search read 47 sources; what follows is its report, with what was read in full, as an abstract,
+or through a secondary source marked.
+
+**Names.**
+- **Weight of evidence** (Good 1985, *Weight of Evidence: A Brief Survey*, read in full): the log Bayes factor,
+  additive on log-odds; units the ban and deciban, *"A bit is 3.01 db"*. Turing's theorem: *"The expected factor in
+  favour of a wrong hypothesis is 1"* (the line behind the note's $2^{-t}$ bound). *"the expected weight of evidence
+  in favour of the truth is non-negative"*. The normal case: in natural units the variance of W is twice its mean
+  (the note's Gaussian check), which Good says was *"later published by Peterson, Birdsall and Fox (1954) in
+  connection with radar"*. And: *"It is disturbing that one can get a large factor against the truth."*
+- **Misleading evidence** (Royall, through Blume, arXiv 1711.01527): *"defined as strong evidence in favor of the
+  incorrect hypothesis"*, with *"the so-called Universal bound"* 1/k on its probability, which holds only when the
+  data come from one of the two hypotheses. Benchmarks: likelihood ratios of 8 and 32, 3 and 5 bits.
+- **Classifier evidence** (Dijkstra and coauthors 2020, read): *"The distance to the hyperplane indicates the
+  amount of classifier evidence present in the data"*; Schuck and Niv 2019 use the same on rest. None of the
+  decoding papers read reports it in bits.
+- **Hallucination-like percepts** (Schmack and coauthors 2021, Science, abstract; their 2022 piece read): *"defined
+  as high-confidence false detections"*, in mice and people. A behavioural report, not neural activity. Powers,
+  Mathys and Corlett 2017: *"Conditioned hallucinations occurred when subjects reported tones that were not
+  presented"*, and their caution, *"SDT is a descriptive tool that does not distinguish aberrant perceptions from
+  decisions"*.
+- **The surprise form** $\log_2(1 + 2^W)$ averaged over stimulus-absent samples is the non-target term of the
+  log-likelihood-ratio cost Cllr (Brümmer and du Preez 2006, through van Lierop 2024 and the BOSARIS paper), an
+  empirical cross-entropy, which splits into discrimination and calibration: the standard way to ask whether W's
+  bits are calibrated.
+- **Bits of image per bit of DOI: no name found.** Its denominator is Kullback's divergence J.
+
+**Spontaneous activity as a prior.** Berkes, Orbán, Lengyel and Fiser 2011 (read): the divergence between the
+distributions of spontaneous and average evoked activity, *"divergence (KL, bits/sec)"*, falling with age in
+ferret V1. Okun and coauthors 2012 (abstract): such distributions *"are dominated by fluctuations in population
+firing rate"* and *"change when brain state shifts"*. Stringer and coauthors 2019, mouse V1 (read):
+*"Stimulus-evoked and ongoing activity overlap along one dimension"*, the mean rate. No mouse V1 replication of
+Berkes found.
+
+**Psychedelics and early visual cortex.** Roseman and coauthors 2016 (abstract): *"under LSD, with eyes-closed, the
+early visual system behaves as if it were seeing spatially localized visual inputs"*. de Araujo 2012 (abstract):
+in primary visual cortex with eyes closed under ayahuasca, *"comparable in magnitude to the activation levels of
+natural image with the eyes open"*. Michaiel, Parker and Niell 2019, DOI in mouse V1 (read): *"DOI strongly reduces
+sensory-evoked activity"*; in layer 2/3 *"spontaneous rate was not affected"*. **No study found applies a
+stimulus-trained decoder to drug-state spontaneous activity** (two searches).
+
+**The most citable statement of ours:** a discriminant fitted without the drug to tell image-evoked from
+spontaneous activity assigns drug-state spontaneous activity to image-evoked, with a weight of evidence of +67 bits
+(Good 1985); hallucination-like only in Schmack's hedged sense.
+
+**Its cautions, which are today's own.** The universal bound assumes a sample comes from one of the two classes,
+and post-DOI comes from neither (above), so a large W chiefly shows it is not ordinary spontaneous activity. Linear
+classifiers give *"almost always high confidence predictions far away from the training data"* (Hein 2019,
+abstract). Calibration does not transfer under shift (Ovadia 2019). A state axis can ride on the mean-rate
+dimension. Decoding shows information *"in a format the decoder can exploit"*, not content (Kriegeskorte and
+Douglas 2019).
+
+**To read in full first:** Good 1985; Schmack 2021; Berkes 2011 with Okun 2012; van Lierop 2024; Stringer 2019.
+**Not verified:** abstracts only for Schmack 2021, Horikawa 2013, Cichy 2012, Kenet 2003, Okun 2012, Roseman 2016,
+Carhart-Harris 2016, de Araujo 2012, Gold and Shadlen 2002; Royall, Kullback and Brümmer and du Preez through
+secondary sources; each "none found" rests on two searches.
+
+**Sources, the ones leaned on.**
+- Good 1985: https://www.cs.tufts.edu/~nr/cs257/archive/jack-good/weight-of-evidence.pdf
+- Blume, likelihood study designs (Royall's terms): https://arxiv.org/abs/1711.01527
+- Dijkstra and coauthors 2020: https://pmc.ncbi.nlm.nih.gov/articles/PMC7371419/
+- Schuck and Niv 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC7241311/
+- Schmack and coauthors 2021: https://pubmed.ncbi.nlm.nih.gov/33795430/ ; 2022: https://pmc.ncbi.nlm.nih.gov/articles/PMC10375515/
+- Powers, Mathys and Corlett 2017: https://pmc.ncbi.nlm.nih.gov/articles/PMC5802347/
+- van Lierop and coauthors 2024 (Cllr): https://pmc.ncbi.nlm.nih.gov/articles/PMC11031735/ ; BOSARIS: https://arxiv.org/abs/1304.2865
+- Gneiting and Raftery 2007 (the logarithmic score): https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf
+- Berkes and coauthors 2011: https://pmc.ncbi.nlm.nih.gov/articles/PMC3065813/ ; Okun 2012: https://pubmed.ncbi.nlm.nih.gov/23197704/
+- Stringer and coauthors 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6525101/
+- Roseman and coauthors 2016: https://pmc.ncbi.nlm.nih.gov/articles/PMC6867480/
+- Michaiel, Parker and Niell 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6559379/
+- Hein and coauthors 2019: https://arxiv.org/abs/1812.05720 ; Ovadia and coauthors 2019: https://arxiv.org/abs/1906.02530
+- Kriegeskorte and Douglas 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6705607/
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
