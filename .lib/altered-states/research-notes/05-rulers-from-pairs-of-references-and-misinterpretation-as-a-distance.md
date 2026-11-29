@@ -1175,6 +1175,42 @@ spontaneous; its prior is how likely the image-evoked kind is with no image (bef
 samples were of that kind); the sample overcomes any prior disbelief weaker than 67 bits. From memory and to be
 confirmed by the search under way: Good's weight of evidence with a background condition, $W(H : E \mid G)$.
 
+**Where he took it, in his words, in order.** Of the computation: *"You could compute this, leaving each of the pre-
+out one by one, and performing this, and then perform it on each DOI with all pre- used"* (done by a scratch
+script, 2,423 fits: one by one -103.7 at the median, -123.5 to -82.3, against five blocks -102.9, -123.8 to -80.5;
+sample by sample r 0.98, 0.8 bits apart; none above zero either way; post-DOI by the fit on all identical to the
+stored). Of rigour: *"too loosey goosey - we need something formally justified starting with the meaning of this
+axis. Write down that weight of evidence. And then talk about assigning a sample. Knowing an image was shown is 100%
+of the information you need to place it. Work out the equation, like units of a physics formula"*; *"We need to
+justify it to a matheamtician and it needs a name like what one would choose in the field"*. Of the amount: *"After
+finding out image or no-image, the residual something that makes you think it should be in one class - you can
+think of it as LDA when the class is revealed, how much you still think it should be in the other class"*; the name
+**residual evidence** put to him (in classification the margin with its sign reversed; in statistics a residual),
+his *"sg"*. Then: *"But there is the opposite. We were n't sure it was in that class eihter. It might hvae been out
+in the tails (look at the post -DOI) so... it's some combination"*; *"There is a for or against component"*; *"How
+much do I have to change my world view to update my belief? We want something like the ghost of the number of bits
+of image unseen that we might believe in the make this guess"*; and **"A hidden image model!"**
+
+**The formal note.** `library/theory/weight-of-evidence-for-an-absent-stimulus/`, built with its checks: the axis
+as a weight of evidence with units; Bayes' rule in bits under a condition; what LDA computes (class means at
+$\pm d^2/(2\ln 2)$, spread $d/\ln 2$: predicted 17.3 bits, measured 16.9 and 21.1); the Neyman-Pearson lemma; the
+model-free bound $P_B(W \ge t) \le 2^{-t}$; residual evidence; the measured table; exact, measured, assumed, not
+claimed. Not yet in it: the two points below.
+
+**For and against: W is a difference of two distances.** $W(r) = [D_B^2(r) - D_A^2(r)] / (2 \ln 2)$, the sample's
+squared distance from each class in the classes' spread. It says which class the sample is nearer and nothing about
+whether it is near either. The full description is the pair. Being computed (a scratch script).
+
+**The hidden image model (his name).** $S$ the screen, observed; $Z$ the image state the cortex is in, hidden;
+$r \sim p_A$ if $Z$ is image, $p_B$ if none. The world view is $Z = S$. Changing it is allowing, with no image on
+the screen, a hidden image with probability $\theta$:
+$\log_2 O(Z{=}\text{image} \mid r, S{=}\text{none}) = \log_2 \frac{\theta}{1-\theta} + W(r)$. So $W(r)$ is the
+disbelief in hidden images, in bits, that a sample overturns, and the bits by which a hidden image explains it
+better than none. From the stored scores: pre-DOI spontaneous, best $\theta$ 0 (none of 2,423); post-DOI
+spontaneous, 0.9996 (2,422 of 2,423), about 67 bits a sample. With one value of $Z$ an image, the twin gives
+$p(r \mid \text{image})$ and inferring $Z$ is his interpretation note; his phrase of 2026-11-18, the twin as "a
+source of truth for a hidden state". Asked whether to recast the note around it.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
