@@ -41,16 +41,23 @@ Doug, 2026-11-28, in the order he said it:
 
 *(edited, never appended; last edited 2026-11-30)*
 
-- **Shown to him 2026-11-30, his to say which stands** (entry 27): the adopted twin's plot with its marks redrawn
-  (MEIs green, completed patterns turquoise, both seen in front of the recorded clouds; that twin's featureless curve
-  not drawn), and the same presentation with the regular axis across (pre-DOI spontaneous against image-evoked
-  alone, his image-free | image-evoked) and the classes with the twin's additions up. The second is a look in the
-  scratchpad, not in the module. With every featureless screen in the class, up is a second direction; with the
-  middle grey alone it is across again. Of the second: *"This is interesting"*; the completed patterns come out of
-  it; and it is drawn as two panels, the three clusters named, then the same with the MEIs laid over in turquoise:
-  *"an interesting fact in this space is that the MEI run straight through the post-DOI"*. Open, his: *"how
-  post-DOI spontaneous lis like pre- and how it's like an MEI"* (one LDA, pre-DOI spontaneous against the MEIs,
-  put to him, not run).
+- **The plot that stands (2026-11-30, entry 27)**: the regular axis across (pre-DOI spontaneous against
+  image-evoked alone, his image-free | image-evoked), the classes with the adopted twin's additions up (every
+  featureless screen in with pre-DOI spontaneous, the images in with image-evoked), two panels: the three recorded
+  clusters named, then the same with the MEIs laid over in turquoise. *"this is looking good to me"*. It is in the
+  module (`twin_pairs.py regular-and-additions`) and changes only at his word. The completed patterns are out of it.
+  *"an interesting fact in this space is that the MEI run straight through the post-DOI"*: post-DOI spontaneous is
+  centred 0.3 bits off the MEIs' line on its own day's image map; on the pre-DOI day's it is on the image-free
+  side, 12 bits under the line. His space's own figures keep the marks redrawn the same day (MEIs green, completed
+  patterns turquoise, the adopted twin's featureless curve not drawn).
+- **What makes the MEIs thin, so they can be thickened (entry 27; *"That axis is important to DOI"*)**: off the line
+  is one linear readout, natural image against uniform screen at a given amount of image-evoked. Contrast runs
+  along the line. A recording's departures give the width (17 against the cluster's 19) and overshoot the length;
+  completing the pattern gives it too (17) and moves 31 bits too far across. **Put to him, his word first**: pair
+  MEIs by the 2026-11-09 joint recipe with the adopted twin on David's box (his idea, far pairs especially); a
+  held-out version of the departures; and one LDA of pre-DOI spontaneous against the MEIs for *"how post-DOI
+  spontaneous lis like pre- and how it's like an MEI"*. The looks are in the scratchpad; their numbers are in
+  entry 27.
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
   label these axes. I think that is most important for David. Any ideas?"* Ideas were put to him the same evening
   (entry 26); his to choose.
@@ -1974,7 +1981,109 @@ up). Left, the three recorded groups, each named beside its cluster on two lines
 alone laid over, turquoise (#0DAFC0, the completed patterns being out), dots of 6 points squared at 0.4 so post-DOI
 spontaneous shows through, their median a diamond on post-DOI spontaneous' circle: (+64, +3) on (+67, +4). The other
 version (`all`: the images and the middle grey screen laid over too) renders from the same script; it was not shown,
-and its grey label still lies on the zero line.
+and its grey label still lies on the zero line. **Of `two-panels-look-meis.png` he said *"this is looking good to
+me"***: it is the reference now, changed only at his word (the two panels, the names beside the clusters, the MEIs
+in turquoise at 6 points squared and 0.4, the diamond on post-DOI spontaneous' circle, the same words on the axes).
+
+**Contrast runs along the MEIs' line** (*"What happens if you spread the MEI out to different contrasts? Like you
+keep blank the same but scale it down?"*; `two-panels-look-contrasts.png`, mode `contrasts`). The stored activity of
+each MEI faded toward the middle grey screen in tenths (phase `lowered-contrast`, the adopted twin), read by the two
+fits that place the MEIs (checks: the fits against the look's places 0; all of the contrast against the MEIs 0.0008
+bits; none against the grey screen 0.013). Medians (across, up): all (+64, +3); 0.8 (+43, -2); half (-3, -11); 0.2
+(-69, -22); none, the middle grey screen (-85, -27), at the edge of pre-DOI spontaneous. Nearest post-DOI
+spontaneous: all of the contrast on its own day's map (-3.0, -1.2 apart); 0.2 on the pre-DOI day's map (-10, +10
+apart). The streak gets longer (77 to 147 bits across, pooled) and no wider.
+
+**What makes a cluster** (*"im just curious what axis makes them a cluster because that cluster is doi nin this
+space"*; *"maybe you can figure out how to fluff up mei to fill that space"*). The MEIs' line, least squares through
+them at all of their contrast: up = -9.17 + 0.192 across. Width is the 10% to 90% range; off the line is a member's
+up less the line's at its own across.
+
+| bits | centre | across | off the line | centre off the line |
+|---|---|---|---|---|
+| MEIs | (+64, +3) | 77 | 6.6 | +0.2 |
+| MEIs, every contrast pooled | | 147 | 4.1 | |
+| the twin's images | (+103, +18) | 18 | 13.7 | +7.3 |
+| post-DOI spontaneous | (+67, +4) | 56 | 18.7 | +0.3 |
+| pre-DOI image-evoked, held out | (+105, +18) | 54 | 21.4 | +6.4 |
+| pre-DOI spontaneous, held out | (-103, -46) | 43 | 26.7 | -17.8 |
+
+Post-DOI spontaneous is centred on the MEIs' line (0.3 bits off); on the pre-DOI day's map it is 11 below it. Every
+recorded group is wide off the line, the widest with nothing on the screen, so the width is not picture content.
+*My reading, then tested:* it is what a recording adds to a picture. His noise model gives a recording of a picture
+p the moments E[r | p] = f(p) + m and Cov[r | p] = C, f the twin; a departure (the project's word: a recorded
+response less the twin's activity for what was on the screen) has mean m and covariance C. So each MEI's activity
+plus a departure is a constructed group with the moments the model gives a recording of that MEI; it is not a
+recording (modes `fluffed-evoked`, `fluffed-spontaneous`; the adopted twin's test images are in the pipeline
+twin's order, row correlation 0.970 against 0.045 for the next row; each departure paired with an MEI taken in
+turn, seed 0; all read by the fits on all).
+
+| bits | centre | across | off the line |
+|---|---|---|---|
+| MEIs, each plus a departure of the 992 responses to repeated images | (+62, +2) | 88 | 16.7 |
+| the median MEI alone plus the same departures | (+56, 0) | 48 | 15.4 |
+| MEIs, each plus a departure of the 2,423 pre-DOI spontaneous samples | (+44, -1) | 85 | 16.2 |
+| the median MEI alone plus those | (+37, -3) | 38 | 12.9 |
+| the 992 responses themselves, by the fit on all | (+104, +18) | 48 | 18.3 |
+| the twin's activity for their 100 images | (+104, +18) | 14 | 12.4 |
+| pre-DOI spontaneous, by the fit on all | (-104, -51) | 38 | 21.9 |
+
+- Width off the line goes from 7 to 17 against post-DOI spontaneous' 19, and the centre stays (evoked departures).
+- The length overshoots, 88 against 56: the constructed group runs down the line toward pre-DOI spontaneous where
+  post-DOI spontaneous is not. One MEI of middling strength plus departures (48 by 15) is nearer the cluster's
+  shape (56 by 19) than the whole streak.
+- Limits: the departures are of samples the fits saw, which narrows them by about a fifth (pre-DOI spontaneous 21.9
+  by the fit on all, 26.7 held out); a held-out version was not made. The spontaneous departures carry a mean:
+  pre-DOI spontaneous is 19 bits across from the twin's grey screen, which moves the centre to +44.
+- Shown to him: `two-panels-look-fluffed-evoked.png`, and the spontaneous one by link.
+
+**Pairs** (*"What if you did maximally excited pairs of neurons and put them on?"*; *"Would that, by your hypothesis,
+help?"*). My answer: a little, not enough. A pair's image is one picture through the twin, one activity; pictures
+alone give 12 to 14 bits off the line (the twin's activity for the 100 repeated images 12.4, their recordings 18.3),
+and more neurons driven has so far moved things along the line (the completed patterns). It is the clean test of
+his side (variety of pictures) against mine (variation of the recording). Not run: it needs new MEIs on David's
+box and his word on what a pair maximizes.
+
+**What the thin axis reads** (*"I want you to figure out what axis makes the MEI thin so we can thicken it"*; *"That
+axis is important to DOI"*; scratchpad `thin_axis_look.py`, no twin). Across is linear in the activity, and so are
+the four Gaussians' scores; up is the image class's log mean likelihood less the featureless class's. For post-DOI
+spontaneous, the MEIs, the images and image-evoked the featureless class is carried by the twin's screens (0.995 to
+1.000 of its likelihood) and the image class about evenly by its two, so off the line is one linear readout of the
+neurons there (against it, r within a group 0.9994, 0.9994, 1.0000, 0.9999; for pre-DOI spontaneous, whose class
+is carried by itself, 0.37):
+
+    off the line = (the twin's natural images over its uniform screens) - 0.19 (image-evoked over pre-DOI spontaneous)
+
+At a given amount of image-evoked, natural image against uniform screen: his natural versus featureless with the
+regular axis taken out. On it, bits (width 10% to 90%): a uniform screen at black -28, at white -23, at grey level
+64 or 191 -16, the middle grey -2 (it is the line's far end); post-DOI spontaneous on the pre-DOI day's map -12
+(22); completed patterns -3 (17); MEIs at half their contrast -1 (4); MEIs 0 (7); post-DOI spontaneous 0 (19);
+image-evoked +7 (20); the twin's images +7 (13). Uniform screens at each MEI's own mean luminance -2.5 (6). It is
+not the overall level: within post-DOI spontaneous off the line goes with a sample's mean over the neurons at 0.37
+(image-evoked 0.28, pre-DOI spontaneous 0.06), and the readout has 2.5% of its squared length along all neurons
+together. Not reported: the 100 repeated images' stored luminance and contrast, which are not in the twin's test
+images' order (row correlation -0.02).
+- So the MEIs are thin because each is one kind of content in one place: none is nearer a natural image or a
+  uniform screen than another. Down the axis is a screen-wide change of brightness; up is natural-image content.
+- *I had said pictures cannot give the width; the completed patterns do* (17 against the cluster's 19), and move
+  31 bits too far across. Faded back toward the grey screen they lose it: at 0.8 (+92, +4), 85 long, 14 wide; at
+  0.6 (+67, -1), 116 long, 10 wide. Completion's width and its move across come together.
+- Ways to thicken, as they stand: contrast 4 to 7 (along the line only); completion 17 (too far across); completion
+  faded back 10; departures 17 (88 long against 56); the median MEI plus departures 15 (48 by 15 against 56 by 19).
+
+**Pairs, after that** (*"completing the pattern was  weird"*, *"it went to the right"*; *"I figured activating pairs
+of neurons ,especially ones far away. might give some diversity and multiple patterns of diversity"*). The axis
+gives his idea a mechanism: two neurons' content in one picture is more kinds of content, which is up the axis. The
+recipe exists (`emptiness/joint.py`, 2026-11-09: the lab's MEI recipe with the objective f_i / s_i + f_j / s_j;
+close pairs at the 10th percentile of all pair distances, far at the 90th; 4 of each were made, with the pipeline's
+twin). Put to him: the same recipe with the adopted twin for a few hundred far pairs and as many close, on David's
+box. Not launched; his word first.
+
+**Built into the module** (`twin_pairs.py regular-and-additions`): the two-panel figure he approved,
+`regular-and-additions-with-the-adopted-twin.png`, the look pixel for pixel below the lines under the title (0 of
+2,149,056 different; the first line drops "a look;"). Across is checked against `similar_pairs.npz` (0). The first
+run failed that check: `design` names its second class "images", and the twin's images, passed under the same
+name, took image-evoked's place.
 
 **His question, not yet measured:** *"It would be interesting to know how post-DOI spontaneous lis like pre- and how
 it's like an MEI"*. What the numbers in hand say: on its own day's image map post-DOI spontaneous' median is the
