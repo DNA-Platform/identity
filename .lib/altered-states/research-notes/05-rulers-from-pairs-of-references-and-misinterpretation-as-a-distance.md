@@ -1894,3 +1894,12 @@ shared covariance, the recorded groups and the images held out in fifths.
 the log-likelihood ratio in bits under LDA, and name its two classes by what was done in the experiment. Across:
 spontaneous against image-evoked. Up: the model's response to a grey screen against its response to natural
 images. His words (visual, natural) defined once beside the plot.
+
+**What makes the labels simple, measured from the saved fits** (no new fit): in the pipeline twin's plot each
+axis is already one pair. Visual against image-evoked over pre-DOI spontaneous (the recorded pair): 0.9998 across
+the recorded samples, medians within 3 bits except pre-DOI spontaneous (-185 against -196). Natural against the
+twin's images over its featureless screens (the twin's pair): 0.999, medians within half a bit. The two single
+pairs with each other: 0.75 with the pipeline's twin, 0.95 with the adopted twin's saved fit (0.998 with the
+middle grey alone, above). So his two axes of this entry, image-evoked against image-free and natural against
+featureless, are the plot he calls good, and each can be labelled as one log-likelihood ratio between two named
+groups. Put to him as the recommendation; not redrawn.
