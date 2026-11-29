@@ -1716,6 +1716,33 @@ own day's map (the-literal-axis.md, section 12). In `twin_pairs.json` and `group
 unchanged byte for byte. Told to him the same day, when he asked *"Now, did you do the joint classes? I think we
 want to try to reconstruct my space using that."*
 
+**His space with the adopted twin** (2026-11-29). Of `grouped-space.png` he said *"This is good"*, asked for a
+tighter crop and smaller dots (done: each edge a quarter of the way in, the twin's dots small), and then:
+*"featureless screens ended up over there even though it was classified with the blue? I am surprised. I thought we
+used the twin trained with the screen - did you not use that one? I like that one"*. I had not: the plot was the
+pipeline's twin's, and on its visual axis I had the featureless screens in the visual class. Both said to him.
+- *What was missing:* the featureless screens through the adopted twin. Run on the box
+  (`run-20261129-1925-grey-trained-featureless`, ten seconds, both checks 0.0).
+- *What it shows:* that twin was trained with one featureless screen, the middle grey, and only the middle grey
+  reaches pre-DOI spontaneous. Its screens are a curve through grey levels: on LDA's coordinates pre-DOI
+  spontaneous (+6.2, +1.9), middle grey (+4.6, +0.2), black (+2.3, -3.3), white (+2.0, -2.9), images (-2.3, +0.6).
+- *His space, medians in bits (visual, natural):* pre-DOI spontaneous (-22, -27); post-DOI spontaneous (+30, +3) on
+  its own day's map, (-12, -23) on the pre-DOI day's; image-evoked (+53, +17); featureless screens (+30, -15); MEIs
+  (+30, +2); completed patterns (+40, +5); images (+54, +17). Visual spans 75 bits where it spanned 385. Within a
+  group visual and natural correlate at 0.06, 0.63, 0.75: with this twin the two axes are one line, and along it
+  post-DOI spontaneous sits on the MEIs.
+- *Why, by the arithmetic:* the classes are unchanged, so the visual class still holds the featureless screens, and
+  with this twin that Gaussian reaches to pre-DOI spontaneous. Visual against not visual then has little left to
+  measure in the centres, as I had expected of the three features with this twin (entry 24's note).
+- *An instrument fault found by looking, before showing:* the first render had two clumps in each recorded group.
+  The held-out blocks cut the screens by grey level, and the fold without the middle greys fitted another class
+  (its recorded samples 60 bits from the other four's). A held-out fifth of the screens is now every fifth screen,
+  for both twins; the pipeline twin's plot moved by under half a bit in the recorded medians, its featureless
+  screens from (+185, -8) to (+187, -10).
+- *Open, his:* whether the featureless class with this twin should be the middle grey alone, the one screen it was
+  trained with and the one that was on the monitor, since black to white are screens it never saw.
+`grouped-space-with-the-adopted-twin.png`, `grouped-lda-with-the-adopted-twin.png`, both looked at.
+
 **The broad search** (*"Research broadly"*; about forty searches; read status as it reported). Nothing outside the
 discriminant family is more self-evident. His cube of eight descriptions is a standard design in three fields:
 - *Statistics:* a discriminant for each factor of a factorial design (factorial MANOVA with descriptive
