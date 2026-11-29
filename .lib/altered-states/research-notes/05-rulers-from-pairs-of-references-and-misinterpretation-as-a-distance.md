@@ -1706,7 +1706,42 @@ featureless screens. Bits, medians (visual, natural): pre-DOI spontaneous (-185,
 literal at 0.75 to 0.83 and natural its natural at 0.38 to 0.67; visual with natural -0.12 to 0.27. The
 arrangement is his canonical view's. Natural is weaker than the report's (image-evoked +11 against +42); my
 reading, unchecked: one Gaussian about the average image here, every image its own centre there. Featureful is not
-in it. Shown to him 2026-11-29; the broad search still out.
+in it. Shown to him 2026-11-29.
+
+**The broad search** (*"Research broadly"*; about forty searches; read status as it reported). Nothing outside the
+discriminant family is more self-evident. His cube of eight descriptions is a standard design in three fields:
+- *Statistics:* a discriminant for each factor of a factorial design (factorial MANOVA with descriptive
+  discriminant analysis; JMP's page read, Rencher and Huberty not). Kobak et al. 2016, read in full, on why MANOVA
+  alone is not it: its projections *"are optimized to separate the contribution of ϕ from noise, not from the
+  contributions of noise and other parameters. Hence, MANOVA is not the appropriate method for demixing
+  purposes"*; their factorial LDA puts the other parameters into the within-class spread: *"find linear
+  projections that have high variance in C_ϕ and low variance in C_−ϕ"*. That is one word with the other two left
+  free, in LDA. Demixed PCA itself needs every cell filled and is built for time courses.
+- *Psychophysics:* general recognition theory (Ashby and Townsend 1986, abstract; Ashby and Soto 2015 and Soto,
+  Vucovich and Ashby 2018 read): one multivariate normal a stimulus of a factorial design; *"Component A is
+  perceptually separable from component B if the subject's perception of A does not change when the level of B is
+  varied"*; *"The optimal boundary is quadratic if the two variance-covariance matrices are unequal"*; the neural
+  form, decoding separability.
+- *Neuroscience:* cross-condition generalisation performance (Bernardi et al. 2020, preprint read in part): eight
+  conditions from three binary variables; a decoder for one variable trained on some conditions and tested on
+  disjoint ones; the parallelism score. It validates an axis; it does not read a sample.
+- *Checked and set aside:* concept activation vectors and semantic axes (SemAxis; Grand et al. 2022) match the
+  semantics, two poles of exemplars read by projection, with no covariance; attribute-based classification names
+  the product rule and assumes independence; targeted dimensionality reduction depends on the order of
+  orthogonalisation (Kobak).
+- *Sources:* Kobak 2016 https://pmc.ncbi.nlm.nih.gov/articles/PMC4887222 ; JMP
+  https://www.jmp.com/support/help/en/17.2/jmp/statistical-details-for-canonical-calculations.shtml ; Ashby and Soto
+  2015 https://ccnlab.fiu.edu/pdf/GRT_SS.pdf ; Soto, Vucovich and Ashby 2018
+  https://labs.psych.ucsb.edu/ashby/gregory/sites/labs.psych.ucsb.edu.ashby.gregory/files/pubs/sotovucovichashby2018.pdf ;
+  Bernardi 2020 https://www.biorxiv.org/content/10.1101/408633v3.full-text ; Grand 2022
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC10349641/ .
+
+**My inference from it, put to him, no paper says it.** In means the cube has two words, four cells: not visual
+and not natural is pre-DOI spontaneous; visual and not natural the twin's featureless screens; visual and natural
+the twin's images and image-evoked; not visual and natural has nothing recorded, and is imagined. The report's
+composed centre, a literal plus the offset, is the additive, main-effects model's value for that empty cell.
+Featureful is the third word and lives in the shape, which general recognition theory covers. Offered as the next
+build, not started: the natural axis with the visual difference counted as nuisance, as Kobak prescribes.
 
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
