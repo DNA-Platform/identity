@@ -1733,7 +1733,9 @@ pipeline's twin's, and on its visual axis I had the featureless screens in the v
   post-DOI spontaneous sits on the MEIs.
 - *Why, by the arithmetic:* the classes are unchanged, so the visual class still holds the featureless screens, and
   with this twin that Gaussian reaches to pre-DOI spontaneous. Visual against not visual then has little left to
-  measure in the centres, as I had expected of the three features with this twin (entry 24's note).
+  measure in the centres. Said to him as my reading: the screen that was on is pre-DOI spontaneous for this twin, so
+  not visual and featureless are one place, and visual and natural ask one question.
+- *Proposed to him, not started:* keep this twin and make the second axis featureful, the shape.
 - *An instrument fault found by looking, before showing:* the first render had two clumps in each recorded group.
   The held-out blocks cut the screens by grey level, and the fold without the middle greys fitted another class
   (its recorded samples 60 bits from the other four's). A held-out fifth of the screens is now every fifth screen,
