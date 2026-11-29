@@ -1521,9 +1521,27 @@ Evidence for a completed pattern over an MEI, bits, median (10% to 90%):
   are the twin's answers and hold no trial-to-trial variability. He accepts the spread. Not measured: whether 17
   bits is beyond the noise of a median that wide (samples half a second apart move together).
 
-**Open, his to say.** The adopted twin's own completed patterns (two hours on the box). Whether the 17 bits should
-be tested. What of post-DOI spontaneous on the levers to look at next, and whether as pictures (the final-state
-picture drawn for recorded samples was described to him, not made).
+**His verdict on that plot: a null.** *"Okay so this isn't interesting. Oh well."*; *"But yeah I don't see much on
+that figure to get me excited"*. The twin's MEIs and completed patterns separate; the recorded samples are not
+arranged by that axis. Not for a report. The 17 bits are not worth testing unless he asks.
+
+**His question after it, and the names** (*"Is there any such thing like LDA but the opposite? Like a dimension
+where there is the least variation? Not that that solves any obvious problems here"*). Abstracts and summaries
+read, not the papers. Least variation of one dataset: minor component analysis, the last principal components (Oja
+1992, https://brabeeba.github.io/neuralReadingGroup/oja1992.pdf). Of one group relative to another, one ratio of
+variances whose two ends are kept: common spatial patterns (Blankertz and coauthors 2008,
+https://doc.ml.tu-berlin.de/bbci/publications/BlaTomLemKawMue08.pdf) and contrastive PCA, high variance in a
+target and low in a background (Abid, Zhang, Bagaria and Zou 2018, https://pmc.ncbi.nlm.nih.gov/articles/PMC5976774).
+Over time: slow feature analysis (Wiskott and Sejnowski 2002,
+https://www.ini.rub.de/PEOPLE/wiskott/Abstracts/WisSej2002.html). Of the representation as the image changes:
+eigen-distortions, the smallest-eigenvalue direction of the Fisher information (Berardino, Ballé, Laparra and
+Simoncelli 2017, https://arxiv.org/abs/1710.02266v3); a metamer is that idea carried all the way. From LDA's own
+arithmetic and no paper: with two classes one direction separates them and the other 547 of 548 do not. Nothing
+built; he asked out of interest.
+
+**Open, his to say.** The adopted twin's own completed patterns (two hours on the box). What of post-DOI
+spontaneous on the levers to look at next, and whether as pictures (the final-state picture drawn for recorded
+samples was described to him, not made).
 
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
