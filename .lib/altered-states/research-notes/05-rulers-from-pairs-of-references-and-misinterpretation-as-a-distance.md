@@ -1597,6 +1597,117 @@ axes as David asked. To know before the first: with the adopted twin the grey sc
 spontaneous, and *not literal* is measured by pre-DOI spontaneous' displacement from that literal, so the literal
 axis may have nothing left to measure; that is a question the run answers, not a reason against it.
 
+**His answer:** *"The way has to be a similar technique that is standard, accepted, and can help us see it. Maybe
+some bayesian interpretation"*. So: reading first, no code. A search is out (2026-11-29), verifying candidates
+against his construction described generically: pattern component modelling and the representational models
+framework (Diedrichsen); probabilistic decoding with an encoding model and structured noise (van Bergen and
+Jehee); QDA read as its mean term and its shape term; mixture discriminant analysis; perceptual reality
+monitoring (Dijkstra and Fleming); strong priors (Powers, Mathys and Corlett); spontaneous activity as a prior
+(Berkes); family-level Bayesian model selection for one sample (Penny). It returns, for each, what it computes,
+bits for a sample or not, whether it tells content with an offset from content with none, and its standard
+picture; then the two or three closest. He picks; nothing is built before.
+
+### 25. A standard technique for imagined against hallucinated: the reading, and the combined classes (2026-11-29)
+
+**His words, in order.** *"Please let me know the results of the search. It might require compound Bayesian
+statements that get factored, or someting aboyt the nature of interpretation"* (both added to the search while it
+ran). *"We could just put more things in the same grouping. If we want a featureless interpretation, we can put the
+featureless options in as a second gaussian, and the same for the literal images. Just add more to the class right?
+And then do we perform QDA to fit things a bit more carefully?"* Of mixture discriminant analysis as its name:
+*"It's not quite justifiable. I would like if you could find something closer to LDA. But consider that option"*.
+*"Okay do shared version and LDA. It isn't like theoretically justified just yet but it is a start"*. *"I'm not
+sure you have found something that is more self-evident and perfpect for these particular semantics. I would do
+the combined classes first with LDA, and then we keep looking. See if you can make my space. Except I would do
+visual instead of literal. I think it's clearer"*; *"But you can finish your experiments too"*; *"Research
+broadly"*.
+
+**The Bayesian search (about 100 pages opened; read status as it reported).** No single named method covers the
+report's construction. The sentence it judged defensible: each sample is classified by Gaussian (quadratic,
+mixture) discriminant analysis with class means from the encoding model; evidence is the per-sample
+log-likelihood ratio in bits (weight of evidence, Good 1979); evidence about one part is the family-level marginal
+over the others (Penny et al. 2010). Ours and to be said as ours: family-level evidence for one sample (Penny's
+unit is the subject), and the offset, which has no published name.
+- *Compound statements that factor.* The accepted name is the marginal or family-level posterior,
+  p(f|x) = sum over m in f of p(m|x). Good 1979, read in full: *"The result is especially 'Bayesian' if either H
+  or H̄ is composite"*, by *"a theorem of 'weighted averages of factors'"* (Good 1950, not opened). Good's chain
+  rule is over pieces of evidence, not parts of a hypothesis. The exact factoring is the chain rule
+  p(a,b,c|x) = p(a|x) p(b|a,x) p(c|a,b,x); the three marginal readings add only if the parts are independent given
+  x.
+- *The nature of interpretation.* The sampling account (Fiser et al. 2010; Orbán et al. 2016, read in full):
+  activity is a sample from the posterior; *"the mean and the covariance of the posterior given a particular input
+  image respectively correspond to the average and covariance of the neural responses evoked by that image"*;
+  spontaneous activity *"represents samples from the prior"*. It names the two shapes prior-like and posterior-like.
+  There the encoding model's mean is itself the posterior mean, an interpretation; his literal has no counterpart.
+- *Imagined against hallucinated in print.* Dijkstra and Fleming (2023; and a preprint, version 4, not peer
+  reviewed, read in part): *"imagery and perception cannot be separated within first-order Bayesian inference"*; a
+  finite mixture with a null content state and a reality belief on sensory precision; hallucination without insight
+  *"modelled as an overestimation of sensory precision during mental imagery"*. Its outcomes are the report's three
+  classes if the offset is replaced by precision. Lau 2019 through their 2022 review: mechanisms that *"infer
+  whether current sensory signals accurately reflect the external world, our internal imagination, or noise"*.
+  Tested on behaviour and fMRI only. **My reading, put to him:** content is read from the mean and reality from the
+  precision, natural and featureful in his words, so the accepted account puts imagined against hallucinated on
+  the shape, the axis a shared covariance cannot see.
+- *Also.* QDA's two terms in Pagan, Simoncelli and Rust 2016 (read in full): f(r) = r'Qr + m'r + k, the quadratic
+  term *"exploits differences in covariance"*; no standard name for reporting the two apart. Pattern component
+  modelling compares whole datasets' second moments, not classes a sample. Strong priors need a behavioural
+  report. Stringer et al. 2019: stimulus and behaviour subspaces *"overlapped in only one dimension"*, the mean
+  rate, the nearest named counterpart of the offset. Denovellis et al. 2021: an encoding model fitted during
+  behaviour read on offline activity, a class probability a time bin, an unclassified class: the precedent for
+  the picture.
+- *Sources leaned on:* Good 1979 https://jhanley.biostat.mcgill.ca/bios601/CandH-ch0102/GoodOnTuring.pdf ; Penny
+  2010 https://pmc.ncbi.nlm.nih.gov/articles/PMC2837394 ; Orbán 2016
+  https://www.cnbc.cmu.edu/~tai/nc19journalclubs/Lengyel_Neuron_Neural_variability_probabilistic_representation.pdf ;
+  Fiser 2010 https://www.cnbc.cmu.edu/~tai/nc19journalclubs/fiser_lengyel_TCNS_2011.pdf ; Dijkstra and Fleming 2023
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC10036541/ ; preprint https://doi.org/10.31234/osf.io/36xdz_v4 ; Dijkstra,
+  Kok and Fleming 2022 https://discovery.ucl.ac.uk/10143529/1/PRMreview_FinalVersion.pdf ; Pagan, Simoncelli and Rust
+  2016 https://www.cns.nyu.edu/pub/lcv/pagan15-reprint.pdf ; Denovellis 2021
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC8476125 ; Stringer 2019 https://www.biorxiv.org/content/10.1101/306019v2.full ;
+  pattern component modelling https://www.biorxiv.org/content/10.1101/120584.full.pdf . Abstract level only:
+  Hastie and Tibshirani 1996, Schmack, Corlett, Naselaris, Ma, Knill and Pouget, Kersten, Körding.
+
+**Closer to LDA, a quick look of mine** (abstracts and summaries): LDA with more than two classes, its
+discriminant coordinates (Hastie, Tibshirani and Friedman, section 4.3.3); regularized discriminant analysis, one
+knob from LDA to QDA (Friedman 1989, https://core.ac.uk/download/194849699.pdf); SAVE variates, *"just as canonical
+variates provide a useful way to visualize LDA, so do SAVE variates help visualize QDA"* (Pardoe, Cook and Yin
+2007; Cook and Yin 2001). His verdict: not yet something self-evident and perfect for these semantics; keep
+looking, broadly. A broad search across fields is out.
+
+**The combined classes with LDA** (`twin_pairs.py grouped`; no GPU; the pipeline twin's literals, as the report
+uses). Two classes of two Gaussians each, one shared covariance, which is LDA with four classes: featureless is
+pre-DOI spontaneous and the featureless screens through the twin; image is image-evoked and the natural images
+through the twin. The four placed held out; post-DOI spontaneous, the MEIs and the completed patterns read. First
+run, bits, medians (10% to 90%):
+
+| | the image class over the featureless class | at the twin's featureless screens over pre-DOI spontaneous | the twin's images over the twin's featureless screens |
+|---|---|---|---|
+| pre-DOI spontaneous | -194 | -184 | -11 (2% above 0) |
+| post-DOI spontaneous | +1 (-7 to +9), 54% above 0 | +132 (+79 to +186), 100% | 0 (-8 to +8), 48% |
+| pre-DOI image-evoked | +12, 92% | +189 | +11, 90% |
+| the twin's MEIs; completed patterns | +2; +1 | +182; +186 | +2; +1 |
+
+- The second and third columns are his axes: within a recorded group they follow the report's literal at 0.75 to
+  0.85 and its natural at 0.38 to 0.67.
+- With the featureless screens in the class, post-DOI spontaneous is no longer assigned to the image class (+1
+  where the two-class LDA gave +67): it is at the twin's literals, as near a featureless screen's as a natural
+  image's. Visual, fully; undecided on natural.
+- LDA's own picture, the first two discriminant coordinates: the first separates pre-DOI spontaneous (+14
+  within-class standard deviations) from everything else (about -2); the second the featureless screens (-2.5)
+  from the images and image-evoked (+1.2), post-DOI spontaneous between them (-0.4) with the MEIs and the
+  completed patterns.
+- Featureful, the shape, is not in it: one shared covariance. The next step, not this one.
+`grouped-lda.png`, looked at.
+
+**His space from the combined classes** (`twin_pairs.py grouped-space`, from what `grouped` saved, no fit;
+`grouped-space.png`, looked at). Visual: the twin's featureless screens, the twin's images and image-evoked,
+combined, over pre-DOI spontaneous. Natural: the twin's images and image-evoked, combined, over the twin's
+featureless screens. Bits, medians (visual, natural): pre-DOI spontaneous (-185, -11); post-DOI spontaneous (+134,
+0), visual 100% above 0 and natural 47%; image-evoked (+200, +11); the twin's featureless screens (+185, -8), MEIs
+(+183, +1), completed patterns (+187, 0), images (+198, +11). Within a recorded group visual follows the report's
+literal at 0.75 to 0.83 and natural its natural at 0.38 to 0.67; visual with natural -0.12 to 0.27. The
+arrangement is his canonical view's. Natural is weaker than the report's (image-evoked +11 against +42); my
+reading, unchecked: one Gaussian about the average image here, every image its own centre there. Featureful is not
+in it. Shown to him 2026-11-29; the broad search still out.
+
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
 it ran on the box).
