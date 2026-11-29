@@ -41,6 +41,21 @@ Doug, 2026-11-28, in the order he said it:
 
 *(edited, never appended; last edited 2026-11-29)*
 
+- **The twin now used in this line of work is the pipeline's three-match twin trained again with 100 pre-DOI
+  spontaneous samples as the grey screen** (entry 20; his *"Great! Do the 100"*). With it the metamer of pre-DOI
+  spontaneous is blank and post-DOI spontaneous is not; its grey screen sits in the pre-DOI spontaneous cluster on
+  the two LDA axes and its images where they were. A resource of the spontaneity-and-emptiness analysis, never a
+  pipeline twin. Its MEIs and their place on the plot are running.
+- **The formalism he is building on the plot** (entry 21): the axis as a weight of evidence; the one bit, image or
+  no image, as a condition; **residual evidence**, the evidence left for the other class once the class is
+  revealed (+67 bits for post-DOI spontaneous); **the hidden image model**, his name; and the for and against, by
+  which post-DOI spontaneous is in the tails of both classes (313 bits against ordinary spontaneous, 246 against
+  image-evoked). A formal note is built: `library/theory/weight-of-evidence-for-an-absent-stimulus/`. Asked, his to
+  say: whether to recast the note around the hidden image model. A literature search for the field's names is out.
+- **What the across axis cannot say** (entry 19): with the pipeline's twin everything through the twin landed in
+  the image-evoked cluster, so being assigned to image-evoked is not being image-like; page 5 of the deck invites
+  that reading. His to say whether the page changes.
+
 - **The plot is in a deck of its own, `feature-spaces-lda.pdf`, four pages, kept small at his word** (entries 14 and
   15): the LDA page from the fourth deck, two tests composed into a space, the plot with his message to David
   reduced beside it. No metamer is in it.
@@ -1092,7 +1107,42 @@ images land on the two LDA axes (`twin_pairs.py grey-trained`).
 
 **Nothing is chosen by fit:** the three are run and reported.
 
-**Running:** launched 2026-11-29 on David's box, about 35 minutes. The result is appended here when it is home.
+**The result** (`run-20261129-0338-grey-trained`, exit 0, 22 minutes, home at `4042f4f93`).
+
+| twin | pre-DOI spontaneous, second half: metamer contrast (re-evoke r) | post-DOI spontaneous | the grey screen's own metamer | grey screen against pre-DOI spontaneous, a neuron | validation correlation | test images, r and slope |
+|---|---|---|---|---|---|---|
+| the pipeline's | 0.092 (0.38) | 0.159 (0.49) | 0.009 | 0.125 | 0.239 | 0.543, 0.97 |
+| trained with 10 | 0.076 (0.44) | 0.158 (0.48) | 0.009 | 0.121 | 0.243 | 0.544, 0.99 |
+| trained with 100 | 0.013 (0.95) | 0.129 (0.49) | 0.006 | 0.033 | 0.240 | 0.547, 0.96 |
+| trained with 1,000 | 0.017 (0.97) | 0.146 (0.49) | 0.005 | 0.026 | 0.239 | 0.549, 0.96 |
+
+- **By his rule: 10 is not enough, 100 is, 1,000 adds nothing.** At 100 the metamer of pre-DOI spontaneous samples
+  the twin never saw is flat (0.013 beside the grey screen's own 0.006), and that nearly blank picture re-evokes the
+  state at r 0.95 where the pipeline twin's best picture reached 0.38.
+- **Post-DOI spontaneous stays structured** at every N (0.13 to 0.16), about ten times the pre-DOI contrast at 100,
+  and no picture explains it better (r 0.49 throughout). This morning's failed test (entry 15: *"we don't even get
+  the blank result"*) now has both halves: the pre-DOI cluster is blank, the DOI cluster is not.
+- **It cost nothing on images:** validation correlation 0.239 to 0.243, the test images r 0.54 to 0.55, slope 0.96
+  to 0.99.
+- **It moved the twin** (*"That should move the twin"*): its grey screen's level falls from 0.409 to 0.348, the
+  level of pre-DOI spontaneous (0.347). On the two LDA axes (`twin_pairs.py grey-trained`) the grey screen goes
+  from (+85, +11), inside image-evoked, to (+78, +3) at 10, (-85, -155) at 100 and (-113, -182) at 1,000, inside
+  pre-DOI spontaneous at (-103, -174). Its images stay at (+103, +40) at every N.
+
+**Figures, both looked at rendered.** `spontaneity-and-emptiness/artifacts/33977-suite2p/figures/grey-trained.png`
+(a column a twin, a row a state, the monitor's black to white): his *"You can use this as a justification
+figure"*. `discriminant-analysis/artifacts/33977-suite2p/similar_pairs-with-the-grey-trained-twins.png`: the four
+grey screens on the plot.
+
+**Adopted: the 100** (*"Great! Do the 100"*). Asked what to run with it: *"Adopt it and then place the images and
+gray screen and MEI on there to see what we have. The MEI should be the activity pattern that results from the MEI
+training whihc looks maximally activitated by probably has some noise with it right? It might not to be the one you
+get passing the MEI though. You need to check for equivalence"*. `grey_trained.adopted` loads it;
+phase `grey-trained-exciting` makes its own MEI for every cell by the pipeline's recipe and checks the equivalence.
+Read in the MEI code: the training raises one cell at a time and computes only that cell (the readout computes the
+batch's own cells), so an MEI's activity over all neurons exists only as the finished image passed through the
+twin; the check is each cell's activation recorded at the training's last step against its activity under its
+finished image. Running, 2026-11-29; its result and the three steps on the plot are the next lines here.
 
 ### 21. Imaginary on a square of two bits (2026-11-29; put to him, not yet confirmed)
 
