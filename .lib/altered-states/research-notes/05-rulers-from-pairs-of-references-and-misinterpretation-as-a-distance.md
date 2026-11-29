@@ -1708,6 +1708,14 @@ arrangement is his canonical view's. Natural is weaker than the report's (image-
 reading, unchecked: one Gaussian about the average image here, every image its own centre there. Featureful is not
 in it. Shown to him 2026-11-29.
 
+*The session map's other reading, owed and first left out.* The post-DOI row above is on its own day's image map.
+The same samples on the pre-DOI day's image map (`windows_pst_on_pre_map`), read by the same fit: visual -96 (10%
+to 90%: -137 to -55; 0.2% above 0), natural -13 (1% above 0). Not visual, 89 bits from pre-DOI spontaneous toward
+visual, and natural as pre-DOI spontaneous reads. So in this space too, post-DOI spontaneous is visual only on its
+own day's map (the-literal-axis.md, section 12). In `twin_pairs.json` and `grouped.npz`; not drawn, the figures
+unchanged byte for byte. Told to him the same day, when he asked *"Now, did you do the joint classes? I think we
+want to try to reconstruct my space using that."*
+
 **The broad search** (*"Research broadly"*; about forty searches; read status as it reported). Nothing outside the
 discriminant family is more self-evident. His cube of eight descriptions is a standard design in three fields:
 - *Statistics:* a discriminant for each factor of a factorial design (factorial MANOVA with descriptive
