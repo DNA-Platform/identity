@@ -61,6 +61,12 @@ Doug, 2026-11-28, in the order he said it:
 - **A second axis of pre-DOI spontaneous against the twin's images repeats the across axis** (entry 23): everything
   on one line, post-DOI spontaneous 0.82 of the way on both, the MEIs on top of it. The second dimension of the
   liked plot is DOI's alone.
+- **A second axis of the MEIs against their completed patterns is a new dimension that is not DOI's** (entry 23;
+  his idea, the DOI axis being *"a bit deceptive. Becuase we are getting maximum discrimination"*): 90 degrees from
+  the across axis. By the medians spontaneous activity, before and after DOI, sits on the MEI side with the grey
+  screen, and image-evoked with the images near the completed patterns; post-DOI spontaneous sits on the MEIs on
+  both axes. Recorded samples spread nine times the classes' separation, which he accepts. Shown to him; his to
+  say what it becomes.
 - **The formalism he is building on the plot** (entry 21): the axis as a weight of evidence; the one bit, image or
   no image, as a condition; **residual evidence**, the evidence left for the other class once the class is
   revealed (+67 bits for post-DOI spontaneous); **the hidden image model**, his name; and the for and against, by
@@ -1484,9 +1490,40 @@ image-evoked agree on the levers (+0.12, +0.12).
 `saved_as`; a stray file deleted; no pipeline figure had been redrawn with it. And the first run of the MEI reading
 compared all 1,096 images to each other where 548 and the pairs were what was read: stopped and made lean.
 
-**Open, his to say.** The adopted twin's own completed patterns (two hours on the box). What of post-DOI
-spontaneous on the levers to look at next, and whether as pictures (the final-state picture drawn for recorded
-samples was described to him, not made).
+**The second axis as the MEIs against their completed patterns** (`twin_pairs.py meis-and-completed`;
+`similar_pairs-with-the-up-axis-between-MEIs-and-completed-patterns.png`, looked at; every group named beside the
+plot, since the medians sit in two tight knots under wide clouds). His words: *"I think ouy y-axis is a bit
+deceptive. Becuase we are getting maximum discrimination. You'll not that if we just think one dimensionally, the
+DOI is ebtween MEI and completed. Can you do LDA again with that as the second axis - MEI versus completed?"*; *"We
+should have less trouble with this now that we trained the twin on it"*; *"It's okay if spread is large"*; *"It needs
+to fit on this plot right?"*; *"We'll see the MEI expand"*. The adopted twin's 548 MEIs (first class) and their 548
+completed patterns (the pipeline twin's pictures through it; second class), held out d' 5.0, 55 bits apart.
+Evidence for a completed pattern over an MEI, bits, median (10% to 90%):
+
+| | bits |
+|---|---|
+| pre-DOI spontaneous | -50 (-302 to +193) |
+| the twin's grey screen | -44 |
+| post-DOI spontaneous | -33 (-298 to +230) |
+| the twin's MEIs (the first class) | -27 (-39 to -14) |
+| pre-DOI image-evoked | +18 (-215 to +257) |
+| the twin's images | +19 (-3 to +39) |
+| the twin's completed patterns (the second class) | +28 (+14 to +36) |
+
+- **A new dimension, and not DOI's:** 90 degrees from the across axis; within a recorded group a sample's two
+  values correlate at 0.08, -0.07, 0.01 (the images axis: 49 degrees, 0.67 to 0.72).
+- **By the medians** the two spontaneous recordings sit on the MEI side with the grey screen, and image-evoked with
+  the twin's images near the completed patterns. Post-DOI spontaneous is 17 bits toward the completed side from
+  pre-DOI spontaneous, and sits on the MEIs on both axes: (+67, -33) against (+64, -27).
+- **The spread is as it was this morning** (entry 16): a recorded group's 10% to 90% width is 8.6 to 9.6 times the
+  classes' separation; 39%, 44% and 54% of pre-DOI spontaneous, post-DOI spontaneous and image-evoked samples are
+  on the completed patterns' side of zero. Training the twin with spontaneous samples did not change it: the classes
+  are the twin's answers and hold no trial-to-trial variability. He accepts the spread. Not measured: whether 17
+  bits is beyond the noise of a median that wide (samples half a second apart move together).
+
+**Open, his to say.** The adopted twin's own completed patterns (two hours on the box). Whether the 17 bits should
+be tested. What of post-DOI spontaneous on the levers to look at next, and whether as pictures (the final-state
+picture drawn for recorded samples was described to him, not made).
 
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
