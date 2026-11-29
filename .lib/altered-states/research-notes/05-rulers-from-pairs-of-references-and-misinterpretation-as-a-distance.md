@@ -41,6 +41,23 @@ Doug, 2026-11-28, in the order he said it:
 
 *(edited, never appended; last edited 2026-11-29)*
 
+- **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
+  label these axes. I think that is most important for David. Any ideas?"* Ideas were put to him the same evening
+  (entry 26); his to choose.
+- **His space from the combined classes stands on the pipeline's twin** (entries 25 and 26): visual across, natural
+  up, *"This is good"* twice, its marks redrawn at his word. *"I feel like we are zeroing in on an interesting
+  space"*.
+- **With the adopted twin the space is one line, and the middle grey alone does not change that** (entry 26, a
+  look, shown to him, not built in the module). The two axes he proposed, image-evoked against image-free and
+  natural against featureless, correlate at 0.998 across the recorded samples, and the grouped version is the
+  basic one (0.97 to 1.00 within a group). This twin answers the middle grey with pre-DOI spontaneous and its
+  images sit on image-evoked, so what was visible and what was recorded are the same two places. The pipeline
+  twin's plot has a second dimension because that twin was never taught the grey screen. Open, his: what the
+  second axis is with the adopted twin (my proposal of entry 25, featureful as the shape, not started).
+- **Contrast** (entry 26): with the pipeline's twin, turning a picture's contrast down moves natural and not
+  visual, and no level gives post-DOI spontaneous; with the adopted twin contrast runs along the one line, the MEIs
+  with all of their contrast are on post-DOI spontaneous on its own day's map, and on the pre-DOI day's map the
+  nearest thing is the middle grey screen.
 - **The twin now used in this line of work is the pipeline's three-match twin trained again with 100 pre-DOI
   spontaneous samples as the grey screen** (entry 20; his *"Great! Do the 100"*). With it the metamer of pre-DOI
   spontaneous is blank and post-DOI spontaneous is not; its grey screen sits in the pre-DOI spontaneous cluster on
@@ -1798,3 +1815,82 @@ it ran on the box).
 So where the twin's activity lands is not an error of standardization. One fact of units, from the code: each
 spontaneous sample is on its own day's map, pre-DOI through the pre image recording's map (the twin's), post-DOI
 through the post image recording's.
+
+### 26. His space redrawn; contrast; the middle grey alone; two axes that are one (2026-11-29)
+
+**His words, in order.** Of `grouped-space.png`, cropped: *"This is good. Can you maybe make the blue and orange
+dots bigger. Maybe have featureless screens take up less real estate by hvaing them more diffuse, maybe change the
+color of MEI to more of that green color that was used as the third color in the imagine / hallucinated screen?
+That's a nice color. Featureless can maybe be a light gray? Identified more by the location of the grey dot in the
+center? I think this space is starting to look interesting, but we are going to have to name the axes in a way
+that David will find comprehendable"*. Then: *"What are you accomplishing with natural? We can see that in terms
+of natural, the DOI and MEI are about the same. If you simply turn down the contrast in the MEI, does that change
+how visual the MEI are? Can you produce MEI and completed patterns that match DOI just by changing their
+contrast?"* Of the adopted twin's plot: *"Thisi is where we need to make something look good. Maybe we can sample
+the space differently as more like a cluster at middle grey with some standard deviation? Or maybe just use
+middle grey and don't admit featureless? Build the discriminant with just repititions of middle grey, one for each
+blue?"*; *"It's not clear that we're making something much different from the basic one. Do we want the pre-DOI
+versus image evoked, and then the grouped version, where we put one middle grey in for each pre- in the same
+class, and one image for each image evoked - and then we don't need to show that data as is - we can show them in
+the natural way"*; *"I feel like we are zeroing in on an interesting space"*; *"Maybe image-evoked versus
+image-free is one axis, and then the other is natural versus featureless?"*; *"Natural versus featureless is biased
+towards what was visible to the animal"*; *"We need to find palatable ways to label these axes. I think that is
+most important for David. Any ideas? You can finish this round of work and then we work on that"*.
+
+**The marks** (both twins' figures, from the saved fits, no number changed): pre-DOI and post-DOI spontaneous'
+dots at 8 points squared, image-evoked's unchanged; the featureless screens' own dots a faint light grey, their
+grey mark kept; the MEIs in the classification slide's imagined green, #15803D. The completed patterns keep
+their plum: he named the MEIs only, and a completion is not a lighter MEI (2026-11-19).
+
+**What natural does in the pipeline twin's plot**, said to him: three places and no more. About -10, pre-DOI
+spontaneous and the featureless screens; about 0, post-DOI spontaneous, the MEIs and the completed patterns; about
++10, the images and image-evoked. It spans 22 bits where visual spans 385. Post-DOI spontaneous and the MEIs
+differ on visual alone, +134 against +183.
+
+**Contrast** (phase `lowered-contrast` of spontaneity-and-emptiness, `run-20261129-2155-lowered-contrast`, 25
+seconds, exit 0, home; `twin_pairs.py lowered-contrast`). Every MEI and every completed pattern at eleven levels of
+its contrast through both twins, read by the fit that reads the MEIs in `grouped`. Two meanings of turning it
+down, both stored: every pixel toward the picture's own mean (contrast alone), and toward the middle grey screen
+(the picture faded into the screen that was on), since the pictures' means are not 127.5 (MEIs' median 110).
+Checks: at level 1 the stored activity (3e-5) and his space's own place (0.0005 bits); at level 0 the twin's
+middle grey (1e-4).
+- *The pipeline's twin:* visual does not move (MEIs +183 to +179), natural does (+1.5 to -7, the featureless
+  screens' place). At every level the medians are 44 to 53 bits from post-DOI spontaneous on visual. No.
+- *The adopted twin:* contrast runs along the one line. MEIs with all of their contrast (+30.5, +1.7) are on
+  post-DOI spontaneous on its own day's map (+30.1, +2.9); completed patterns nearest at 0.7 of theirs (4 to 5
+  bits on visual, 2 to 3 on natural); on the pre-DOI day's map (-11.7, -23.1) the nearest is no contrast at all,
+  the middle grey screen (-5.8, -24.2).
+- Figures, both looked at: `grouped-space-lowered-contrast.png`,
+  `grouped-space-lowered-contrast-with-the-adopted-twin.png` (his space, a line from each group's median through
+  its median at every level).
+
+**The middle grey alone, and his two axes: a look, not built in the module** (scratchpad scripts; the
+construction is here so it can be made again). The adopted twin's groups, the featureless class the twin's neural
+activity for the middle grey screen repeated once for each pre-DOI spontaneous sample; four Gaussians with one
+shared covariance, the recorded groups and the images held out in fifths.
+- *What the repetitions do.* With equal priors a group enters by its centre and its spread, never its count, so
+  one for each blue is the same fit as one. Identical repetitions have no spread, and scikit-learn's shared
+  covariance is then exactly three quarters of the mean of the other three's (checked: 3e-16), which makes every
+  reading 4/3 larger. The look multiplies the scores by 3/4, which is the fit with the covariance shared among
+  the three groups that vary.
+- *The grouped version is the basic one.* The image class (image-evoked and the images) over the featureless class
+  (pre-DOI spontaneous and the middle grey), against the LDA of pre-DOI spontaneous and image-evoked alone (the
+  same numbers as `similar_pairs.npz`, difference 0): within a group they correlate at 0.97 to 1.00. Medians,
+  basic then grouped: pre-DOI spontaneous -103, -131; post-DOI spontaneous +67, +79 (pre-DOI day's map -59, -74);
+  image-evoked +105, +118; MEIs +64, +71; completed patterns +98, +112.
+- *His two axes are one axis.* Image-evoked over pre-DOI spontaneous (the recorded pair) and the images over the
+  middle grey (what was on the screen), from the one fit: 0.998 across the three recorded groups, 0.94 to 0.97
+  within one. Medians, across then up: pre-DOI spontaneous -132, -125; post-DOI spontaneous +90, +79 (pre-DOI
+  day's map -74, -71); MEIs +84, +70; completed patterns +127, +111; image-evoked +135, +117.
+- *Why.* For pre-DOI spontaneous samples the middle grey is 5 bits from pre-DOI spontaneous, and the images are 0
+  bits from image-evoked. This twin was trained to answer the middle grey with pre-DOI spontaneous, so what was
+  visible and what was recorded are the same two places. The pipeline twin's plot has a second dimension because
+  that twin was never taught the grey screen: its featureless screens sit with its images.
+- A cluster at the middle grey with a standard deviation was not made: the spread in grey levels would be mine to
+  choose. Each trial's own image for each image-evoked sample is stored for the 992 test samples only; the look
+  used the 4,873 training images' activity, and the count does not enter the fit.
+
+**Ideas for the axes' labels, put to him** (for David; his to choose): keep the axis a named standard quantity,
+the log-likelihood ratio in bits under LDA, and name its two classes by what was done in the experiment. Across:
+spontaneous against image-evoked. Up: the model's response to a grey screen against its response to natural
+images. His words (visual, natural) defined once beside the plot.
