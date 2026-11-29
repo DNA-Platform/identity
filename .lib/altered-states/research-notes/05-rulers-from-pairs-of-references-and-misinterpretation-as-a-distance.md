@@ -45,13 +45,17 @@ Doug, 2026-11-28, in the order he said it:
   spontaneous samples as the grey screen** (entry 20; his *"Great! Do the 100"*). With it the metamer of pre-DOI
   spontaneous is blank and post-DOI spontaneous is not; its grey screen sits in the pre-DOI spontaneous cluster on
   the two LDA axes and its images where they were. A resource of the spontaneity-and-emptiness analysis, never a
-  pipeline twin. Its MEIs and their place on the plot are running.
+  pipeline twin. Its own MEIs are made and the equivalence he asked for holds (the training's recorded activation
+  is the finished image passed through the twin, to 0.000025). On the plot its MEIs are a streak between its grey
+  screen and its images, the two axes one number for them (r 0.99), the median MEI four fifths of the way to the
+  images. Shown to him; his to say what is next with this twin.
 - **The formalism he is building on the plot** (entry 21): the axis as a weight of evidence; the one bit, image or
   no image, as a condition; **residual evidence**, the evidence left for the other class once the class is
   revealed (+67 bits for post-DOI spontaneous); **the hidden image model**, his name; and the for and against, by
   which post-DOI spontaneous is in the tails of both classes (313 bits against ordinary spontaneous, 246 against
   image-evoked). A formal note is built: `library/theory/weight-of-evidence-for-an-absent-stimulus/`. Asked, his to
-  say: whether to recast the note around the hidden image model. A literature search for the field's names is out.
+  say: whether to recast the note around the hidden image model. The field's names are read (entry 22): weight of
+  evidence, misleading evidence, classifier evidence, hallucination-like percepts; residual evidence is ours.
 - **What the across axis cannot say** (entry 19): with the pipeline's twin everything through the twin landed in
   the image-evoked cluster, so being assigned to image-evoked is not being image-like; page 5 of the deck invites
   that reading. His to say whether the page changes.
@@ -1142,7 +1146,35 @@ phase `grey-trained-exciting` makes its own MEI for every cell by the pipeline's
 Read in the MEI code: the training raises one cell at a time and computes only that cell (the readout computes the
 batch's own cells), so an MEI's activity over all neurons exists only as the finished image passed through the
 twin; the check is each cell's activation recorded at the training's last step against its activity under its
-finished image. Running, 2026-11-29; its result and the three steps on the plot are the next lines here.
+finished image.
+
+**The equivalence holds, with no noise** (run-20261129-0414-grey-trained-exciting, home; 622 cells, 17 minutes).
+|difference| between the training's recorded activation and the cell's activity under its finished image:
+0.0000025 at the median, 0.000007 at 90%, 0.000025 at most, on activations of 0.73 to 1.24 (10% to 90%; median
+0.94). The twin gives one answer for one image, so what is left is rounding. He had expected some noise (*"probably
+has some noise with it right?"*); there is none in a trained twin's forward pass.
+
+**The adopted twin on the plot** (`twin_pairs.py adopted`; three figures, one step each, each looked at rendered:
+`discriminant-analysis/artifacts/33977-suite2p/similar_pairs-with-the-adopted-twins-middle-grey-screen[-and-images[-and-MEIs]].png`).
+Bits on the two axes, medians, scored by the plot's two LDAs and never fitted:
+
+| | the pipeline's twin | the adopted twin |
+|---|---|---|
+| its middle grey screen | (+85, +11) | (−85, −155), inside pre-DOI spontaneous (−103, −174) |
+| its images | (+103, +40) | (+103, +41), on image-evoked (+105, +41) |
+| its MEIs | (+94, +32); 10% to 90% +90 to +98, +23 to +42 | (+64, +4); 10% to 90% +12 to +89, −55 to +38 |
+
+- **The twin now has two ends**, and his *"I would think they might be different"* of the MEIs holds with it: an
+  MEI is no longer placed as an image.
+- **The MEIs are a streak, not a cloud**, from the grey screen toward the images. Among them the bits on the two
+  axes correlate at r 0.99 (among the images 0.76): for an MEI the two axes give one number. The median MEI is about
+  four fifths of the way from the grey screen to the images on both axes ((64+85)/(103+85) = 0.79;
+  (4+155)/(41+155) = 0.81); a tenth are less than half way.
+- **My reading, not checked and not his:** both discriminants read an MEI as an amount, part of an image, and
+  nothing about which MEI it is. The one check (each MEI's activity projected on the line from the twin's grey
+  screen to its average image, against its bits) was offered, not run. Earlier, by the pipeline's twin, the size of
+  an MEI's departure from grey was 0.80 of an image's (entry 18); whether that is the same four fifths is not known.
+- One label on the grey-trained picture (N = 1,000) was moved left of the axis where it touched the axis line.
 
 ### 21. Imaginary on a square of two bits (2026-11-29; put to him, not yet confirmed)
 
@@ -1226,8 +1258,9 @@ samples were of that kind); the sample overcomes any prior disbelief weaker than
 confirmed by the search under way: Good's weight of evidence with a background condition, $W(H : E \mid G)$.
 
 **Where he took it, in his words, in order.** Of the computation: *"You could compute this, leaving each of the pre-
-out one by one, and performing this, and then perform it on each DOI with all pre- used"* (done by a scratch
-script, 2,423 fits: one by one -103.7 at the median, -123.5 to -82.3, against five blocks -102.9, -123.8 to -80.5;
+out one by one, and performing this, and then perform it on each DOI with all pre- used"* (done first by a scratch
+script, then by the analysis itself, `similar_pairs.py one-by-one`, with the same numbers, stored in
+similar_pairs.json and .npz; 2,423 fits: one by one -103.7 at the median, -123.5 to -82.3, against five blocks -102.9, -123.8 to -80.5;
 sample by sample r 0.98, 0.8 bits apart; none above zero either way; post-DOI by the fit on all identical to the
 stored). Of rigour: *"too loosey goosey - we need something formally justified starting with the meaning of this
 axis. Write down that weight of evidence. And then talk about assigning a sample. Knowing an image was shown is 100%
