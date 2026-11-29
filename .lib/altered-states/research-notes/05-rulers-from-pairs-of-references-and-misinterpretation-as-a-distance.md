@@ -48,7 +48,19 @@ Doug, 2026-11-28, in the order he said it:
   pipeline twin. Its own MEIs are made and the equivalence he asked for holds (the training's recorded activation
   is the finished image passed through the twin, to 0.000025). On the plot its MEIs are a streak between its grey
   screen and its images, the two axes one number for them (r 0.99), the median MEI four fifths of the way to the
-  images. Shown to him; his to say what is next with this twin.
+  images. The completed patterns (the pipeline twin's pictures, through this twin) sit at the images' end of that
+  line, on image-evoked (entry 23). His reading of the MEI result, questioned at his word: *"This makes sense"*; an
+  MEI is a neighbourhood lighting up, not one unit with noise. Open, his: this twin's own completed patterns (two
+  hours on the box).
+- **Post-DOI spontaneous accounted for in terms of the natural image and the MEI** (entry 23; his direction, *"Is
+  it driven harder? Does it have a higher mean, std? What is it like compared to pre-"*): on the levers it is above
+  a natural image and an MEI when read against its own day's images (+0.19 against +0.12 and +0.11) and below
+  pre-DOI spontaneous when read at the pre-DOI day's gain (-0.14). Every plot uses the own-day reading. Before any
+  sentence that post-DOI spontaneous is driven or image-like, both readings are given (2026-11-19, the literal
+  axis, section 12).
+- **A second axis of pre-DOI spontaneous against the twin's images repeats the across axis** (entry 23): everything
+  on one line, post-DOI spontaneous 0.82 of the way on both, the MEIs on top of it. The second dimension of the
+  liked plot is DOI's alone.
 - **The formalism he is building on the plot** (entry 21): the axis as a weight of evidence; the one bit, image or
   no image, as a condition; **residual evidence**, the evidence left for the other class once the class is
   revealed (+67 bits for post-DOI spontaneous); **the hidden image model**, his name; and the for and against, by
@@ -1378,6 +1390,103 @@ secondary sources; each "none found" rests on two searches.
 - Michaiel, Parker and Niell 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6559379/
 - Hein and coauthors 2019: https://arxiv.org/abs/1812.05720 ; Ovadia and coauthors 2019: https://arxiv.org/abs/1906.02530
 - Kriegeskorte and Douglas 2019: https://pmc.ncbi.nlm.nih.gov/articles/PMC6705607/
+
+### 23. The MEI result questioned; one line; completed patterns; post-DOI on the levers (2026-11-29)
+
+**His words, in order.** Of the adopted twin's MEIs as a streak: *"Interesting. Are you sure the MEIs look like
+maximially activated single units, which would be like a single unit wiht some noise because it's not really an
+independent lever?"*; *"yes please question the MEI result"*. Then: *"If instead of the pre- versus post- DOI, we
+did the second axis as pre- versus the images run through the model, what will we see?"*; of the pipeline twin's
+final-state picture (`exciting-final-state.png`), *"This is nice"*; *"I want to see the completed MEI in this plot,
+and I also want to see the plot with the separate LDA axis"*; of the separate axis, *"Okay so that's interesting
+It's basically one dimensional"*; *"Let's focus onthe original plot with completed patterns. You agree that the pre-
+versus images LDA didn't provide that much information, which itself is interesting"*; of the MEI reading, *"This
+makes sense"*; *"I want to understand the post- DOI spontaneous activity eventually in a similar way"*; *"similar
+meaning accouinting for it in terms of the natural image, the MEI. Is it driven harder? Does it have a higher mean,
+std? What is it like compared to pre-"*; *"But let's dp that as we get completed patterns onto our space"*.
+
+**The MEIs are not one unit with some noise** (phase `grey-trained-exciting-figures`, no twin; the functions of
+2026-11-18, `patterned_figures._single`, `final_state`, `who_is_active`, given another twin's store). A neuron's
+level: 0 as under its twin's grey screen, 1 as under its own MEI.
+
+| | the pipeline's twin | the adopted twin |
+|---|---|---|
+| the own neuron, under grey and under its MEI | 0.41, 0.94 | 0.33, 0.95 |
+| its own MEI is its best among all 548 MEIs | 99.8% of neurons | 99.8% |
+| its own MEI gives it more than every one of the 4,873 training images | 55% | 64% |
+| a neuron's largest level under those images, median | 0.97 | 0.94 |
+| other neurons at half or more, at one MEI (10% to 90%) | 9.5 (2 to 20) | 37 (8 to 71) |
+| the other neurons' mean level, at one MEI | 0.12 | 0.11 |
+| for reference, neurons at half or more under one training image | 27 (5 to 63) | 68 (32 to 110) |
+| for reference, the neurons' mean level under one training image | 0.16 | 0.12 |
+
+The two twins' MEIs are the same pictures: a neuron's two images are alike at 0.91 (0.76 to 0.97; pixel
+correlation 0.91), two different neurons' images at 0.39. So: the own unit is at its maximum among MEIs; against
+natural images it is only level; and an MEI lifts the rest of the population to 0.76 (pipeline's) or 0.85 (adopted)
+of what a natural image does. A neighbourhood lights up. Figures, looked at:
+`figures/grey-trained-exciting-final-state.png` (the four neurons of `exciting-final-state.png`),
+`figures/grey-trained-exciting-who-is-active.png`.
+
+**The streak, by the discriminant's arithmetic** (`twin_pairs.py adopted`). An MEI's activity as the grey screen's
+plus a share of the average image's departure from it plus what is left: the share is 0.83 at the median (0.52 to
+1.00), and the bits the share alone gives correlate with the MEIs' bits at r 0.96 across and 0.97 up; what is left
+has 10 and 9 bits of spread beside the MEIs' 31 and 36. The two axes read in an MEI mostly how much image activity
+it carries.
+
+**The separate LDA axis: one line** (`twin_pairs.py separate-axis`;
+`similar_pairs-with-the-up-axis-against-the-twins-images.png`; the liked plot's function takes another up axis, its
+own file unchanged byte for byte). Up as the LDA of pre-DOI spontaneous, recorded, and the adopted twin's images,
+2,423 of each, d' 15.3 held out. My guess before it ran: nearly the across axis again, post-DOI spontaneous losing
+its corner, larger bits, image-evoked wide. Found, bits on it, median (10% to 90%): pre-DOI spontaneous -255 (-300
+to -209); the twin's grey screen -194; its MEIs +154 (+29 to +221); post-DOI spontaneous +167 (+58 to +283); its
+images +261 (+236 to +286); recorded image-evoked +262 (+144 to +379). Post-DOI spontaneous is 0.82 of the way from
+pre-DOI spontaneous to image-evoked on both axes. The axes are 49 degrees apart among the neurons; within a
+recorded group a sample's two values correlate at 0.67 to 0.72. Not guessed: the MEIs land on post-DOI spontaneous,
+(+64, +154) against (+67, +167), and on the liked plot they share the across value too; only the DOI axis tells
+them apart. His reading: basically one dimensional, the axis did not provide much, which is itself interesting. What
+made the liked plot two-dimensional is the DOI axis: of post-DOI's shift, 97 is along the line to image-evoked and
+121 off it (entry 21).
+
+**Completed patterns on the liked plot** (phase `grey-trained-patterns`, run-20261129-1538, home; then
+`twin_pairs.py adopted`, a fourth step:
+`similar_pairs-with-the-adopted-twins-middle-grey-screen-and-images-and-MEIs-and-completed-patterns.png`, looked at).
+The pictures are the pipeline twin's (`corresponding.npz`), passed through the adopted twin; the adopted twin's own
+would be the whole sweep of step sizes made again, about two hours on the box, offered and not started. Completed
+patterns: (+98, +47) bits, 10% to 90% across +48 to +105, r 0.96 between the two axes; the twin's images (+103,
++41), recorded image-evoked (+105, +41), the MEIs (+64, +4). Completing an MEI moves it up the line to the images'
+end. Checks: the same pictures through the pipeline's twin give the stored activity back (0); the pipeline twin's
+MEIs through the adopted twin land at (+61, 0), beside its own (+64, +4), but neuron by neuron r 0.62, so the
+median of the completed patterns is to be trusted and not each one's place.
+
+**Post-DOI spontaneous in terms of the natural image and the MEI** (phase `grey-trained-recorded-levels`, no twin).
+A sample's mean over the neurons (the twin's units) and its mean level (0 the adopted twin's grey screen, 1 a
+neuron's own MEI), medians over samples:
+
+| | mean | mean level | neurons at half or more |
+|---|---|---|---|
+| pre-DOI spontaneous | 0.35 | 0.00 | 129 |
+| post-DOI spontaneous, through its own day's image map (`session`, what every plot uses) | 0.50 | +0.19 | 229 |
+| the same samples through the pre-DOI day's image map (`on_pre_map`) | 0.30 | -0.14 | 109 |
+| pre-DOI image-evoked | 0.50 | +0.12 | 212 |
+| a natural image, through the twin | 0.50 | +0.12 | 68 |
+| an MEI, through the twin | 0.48 | +0.11 | 38 |
+
+A neuron's post-DOI over pre-DOI, median: mean 1.51 (83% of neurons higher) and SD 1.10 on its own day's map; mean
+0.86 (32% higher) and SD 0.97 on the pre-DOI day's. So "driven harder" is yes against its own day's images and no
+at the pre-DOI day's gain, which is the finding of 2026-11-19 again (raw amplitude: image-driven 0.82 of before,
+spontaneous 0.95; `the-literal-axis.md` section 12). I had not carried that into today until this question; every
+plot of today uses the own-day reading, the pipeline's. A recorded sample is one moment and the twin's answer an
+average, so the count at half or more compares recorded with recorded only. The twin's natural image and recorded
+image-evoked agree on the levers (+0.12, +0.12).
+
+**A bug of mine, caught on its first run.** I gave `final_state` and `who_is_active` a file-name parameter called
+`name`; each already had a loop variable of that name, which overwrote it before the figure was saved. Renamed
+`saved_as`; a stray file deleted; no pipeline figure had been redrawn with it. And the first run of the MEI reading
+compared all 1,096 images to each other where 548 and the pairs were what was read: stopped and made lean.
+
+**Open, his to say.** The adopted twin's own completed patterns (two hours on the box). What of post-DOI
+spontaneous on the levers to look at next, and whether as pictures (the final-state picture drawn for recorded
+samples was described to him, not made).
 
 **The standardization check: it holds** (phase `standardization` of spontaneity-and-emptiness,
 `run-20261129-0320-standardization`, exit 0, home; the twin will not load without a GPU, his rule of 2026-09-26, so
