@@ -39,8 +39,18 @@ Doug, 2026-11-28, in the order he said it:
 
 ## Where it stands
 
-*(edited, never appended; last edited 2026-11-29)*
+*(edited, never appended; last edited 2026-11-30)*
 
+- **Shown to him 2026-11-30, his to say which stands** (entry 27): the adopted twin's plot with its marks redrawn
+  (MEIs green, completed patterns turquoise, both seen in front of the recorded clouds; that twin's featureless curve
+  not drawn), and the same presentation with the regular axis across (pre-DOI spontaneous against image-evoked
+  alone, his image-free | image-evoked) and the classes with the twin's additions up. The second is a look in the
+  scratchpad, not in the module. With every featureless screen in the class, up is a second direction; with the
+  middle grey alone it is across again. Of the second: *"This is interesting"*; the completed patterns come out of
+  it; and it is drawn as two panels, the three clusters named, then the same with the MEIs laid over in turquoise:
+  *"an interesting fact in this space is that the MEI run straight through the post-DOI"*. Open, his: *"how
+  post-DOI spontaneous lis like pre- and how it's like an MEI"* (one LDA, pre-DOI spontaneous against the MEIs,
+  put to him, not run).
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
   label these axes. I think that is most important for David. Any ideas?"* Ideas were put to him the same evening
   (entry 26); his to choose.
@@ -1903,3 +1913,74 @@ pairs with each other: 0.75 with the pipeline's twin, 0.95 with the adopted twin
 middle grey alone, above). So his two axes of this entry, image-evoked against image-free and natural against
 featureless, are the plot he calls good, and each can be labelled as one log-likelihood ratio between two named
 groups. Put to him as the recommendation; not redrawn.
+
+### 27. The marks again; the regular axis across, the additions up (2026-11-30)
+
+**His words, in order.** Of the adopted twin's `grouped-space` figure: *"Okay well small things. First, you still have
+this lily - you can do MEI in that green and completed patterns in a turquoise. I think you need to get rid of the
+featureless ones because they look like a random drawing. We can't see the MEI or completed patterns. I think you
+nmeed to give some love to the visual language of this plot"*; *"It doesn't yet show what you think"*; *"You can see
+here"* (the figure); *"THe grouping is good, and we have overlapping regions that are interesting, but we need to
+remove noise and show the good parts"*; *"Weren't we going to try a version with the regular pre-DOI versus
+image-evoked? Sumething like image-evoked versus image-frrr?"* (*"free?"*); *"And then the y-axis has the version with
+the additions to the classes?"*; *"Why don't we see the current plot I am looking at edited, and then the same
+presentation with the new axes?"*; then, of the plot with the new axes: *"This is interesting. Do we want to remove
+the completed patterns? They don't seem to be helping"*.
+
+**What the plot was hiding.** The MEIs' median, 0.3 and 1.2 bits from post-DOI spontaneous', was drawn under post-DOI
+spontaneous' dot, and the MEIs' own dots were too faint to see. The one thing I had told him the plot shows could not
+be seen in it.
+
+**The marks** (`_draw_space`: both twins' figures and the lowered-contrast figures, from the saved fits, no number
+changed).
+- The MEIs (green, #15803D) and the completed patterns (turquoise, #0DAFC0) are dots of 4 points squared at 0.7 in
+  front of the recorded clouds. At 7 and 0.85 the MEIs printed as one solid bar.
+- The turquoise was chosen by eye on the page among six: #40E0D0 and #2DD4BF are too pale to read as a name in the
+  key and minty beside the green; #00CED1 is brighter than every other colour on the page; #06B6D4 and #22B8CF read
+  as cyan. #0DAFC0 keeps its name readable and stays apart from the green, the slate and the blue.
+- A twin-made group's median is a small diamond drawn over the recorded medians, so a diamond inside a circle is two
+  medians at one place.
+- The adopted twin's featureless screens are fitted and not drawn. The pipeline twin's keep the light cloud and the
+  grey mark he asked for on 2026-11-29.
+- The key lists the twin's groups in their order along the line (MEIs, completed patterns, images).
+- LDA's own picture takes the two colours and nothing else. The axes' labels are unchanged: his to choose (entry 26).
+
+**The regular axis across, the additions up: a look, not built in the module** (scratchpad
+`regular_and_additions_look.py`; `_draw_space` takes another pair of axes with its labels, so the presentation is the
+same). Across: the LDA of pre-DOI spontaneous and image-evoked alone (the numbers of `similar_pairs.npz`; the twin's
+groups read by the fit on all), his image-free | image-evoked. Up: the image class over the featureless class, the
+same two classes with the adopted twin's additions. There are two versions of the additions.
+- *Every featureless screen in with pre-DOI spontaneous* (the module's `grouped`, its saved file). Medians (across,
+  up), bits: pre-DOI spontaneous (-103, -46); the middle grey screen (-85, -25); post-DOI spontaneous (+67, +4), and
+  the same samples on the pre-DOI day's map (-59, -32), 0.1% above 0 on either axis; MEIs (+64, +3); completed
+  patterns (+98, +6); image-evoked (+105, +18); images (+103, +18). Within a recorded group across and up correlate
+  at 0.64, 0.48, 0.51 (0.95 across the three), so up is a second direction. Shown to him as the same presentation
+  with the new axes.
+- *The middle grey alone* (entry 26's look): up is across again, 0.998 across the three recorded groups.
+
+Both pictures were put in front of him. Of the second he said *"This is interesting"* and asked whether to remove
+the completed patterns. My answer: yes, from this plot. They land on image-evoked across (+98 against +105) and lie
+over the one overlap the plot is about, the MEIs on post-DOI spontaneous; and with this twin they are the weaker
+object, the pipeline twin's pictures passed through it (its own were not made). The same look without them was drawn
+for him (`without-completed-patterns`); nothing is removed from the saved fits or the record.
+
+**Two panels, and the MEIs straight through post-DOI spontaneous.** Then: *"We might need to see a plot with just the
+three clusters labeled and then next to it, the images, grey screen and MEI overlaid. That might help"*; *"OR maybe the
+MEI just need to be layered on there - switch the MEI to the turquoise and make sure that they are diffuse enough in
+the plot where they are added so we can see - an interesting fact in this space is that the MEI run straight through
+the post-DOI"*. Drawn as a look (scratchpad `two_panels_look.py`, `two-panels-look-meis.png`): one figure, two panels
+on the same axes and limits (the regular axis across, the classes with every featureless screen and the images added
+up). Left, the three recorded groups, each named beside its cluster on two lines. Right, the same panel with the MEIs
+alone laid over, turquoise (#0DAFC0, the completed patterns being out), dots of 6 points squared at 0.4 so post-DOI
+spontaneous shows through, their median a diamond on post-DOI spontaneous' circle: (+64, +3) on (+67, +4). The other
+version (`all`: the images and the middle grey screen laid over too) renders from the same script; it was not shown,
+and its grey label still lies on the zero line.
+
+**His question, not yet measured:** *"It would be interesting to know how post-DOI spontaneous lis like pre- and how
+it's like an MEI"*. What the numbers in hand say: on its own day's image map post-DOI spontaneous' median is the
+MEIs' median; the same samples on the pre-DOI day's map sit at (-59, -32), three quarters of the way back across to
+pre-DOI spontaneous (-103). So which of the two it is like turns on which day's image map reads it. The direct
+measurement in his technique (misinterpretation as a distance) is one LDA with pre-DOI spontaneous at one end and
+the MEIs at the other, post-DOI spontaneous read on it in bits on both maps; put to him, not run.
+
+Which plot stands, and whether it goes into the module, is his.
