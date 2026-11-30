@@ -73,9 +73,11 @@ Doug, 2026-11-28, in the order he said it:
   post- axis (image-evoked itself 0.62). A match has to pass: nothing recorded after DOI goes in, and the readout
   could have said no. **Next, named to him, not started:** the recipe with the metamer's literal on David's box;
   the metamers on the regular axis (asked of him). The one-axis look is a four-step build in the scratchpad
-  (`one-axis-three.png`, shown: three steps at full width; the twin's activity given a pre-DOI spontaneous sample's
-  recorded variation, as interpreted realism is made, so that every histogram is the same kind of object and only
-  where it sits differs), not built in the module. His direction for explaining DOI: from pre-DOI plus image-like,
+  (`one-axis-actual.png`, shown: three steps at full width; the twin's activity itself, its 548 MEIs drawn as
+  smoothed bootstrap samples so that they read like the recorded groups; the version with pre-DOI spontaneous'
+  variation added, `one-axis-three.png`, he would not have called the twin's), not built in the module. On this
+  axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
+  recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
   is withdrawn: *"the animal wasn't being driven by images"*. Never launched, his word first: real N-MEIs on
   David's box.
@@ -2769,7 +2771,39 @@ either. Nothing recorded after DOI is in any row.
   spontaneous are told apart every time (above).
 - *The three-step figure:* shown; his word, *"I love how this looks but it doesn't make sense to me"*. I gave him
   the reading of each row and that the grey hill is pre-DOI spontaneous' own hill moved 19 bits (the same moments
-  re-centred on the twin's grey), and asked which part does not make sense. Not answered yet.
+  re-centred on the twin's grey), and asked which part does not make sense.
+
+*The twin's own activity, made comparable by a standard method* (his words, 2026-11-30, of the three steps drawn with
+the twin's activity plus pre-DOI spontaneous' variation: *"I want this to be meaningful, but how can you say it's
+*the twins* when you are clearly doing some kind of combination"*; *"It means you are... using the mean?"*; *"Yeah
+but we have to see the actual data. I hear you, but it is interesting to see the difference in variation. Can you
+invent some variation to make them comparabel?"*; *"The gray screen is fine as a line or maybe a grey little square
+that has a bit of width (it can be the same color as the model's rference images in color)"*; *"Like, can't you just
+kind of draw samples from the observed distribution in an interpolated way? There has to be a standard method of
+sample interpolation on sampled data to solve this problem"*; *"Like upsampling with actual datapoints, and no
+assumptions on the distribution. Good look into it. And we don't need it for the grey screen obviously. That can
+just be a little block that has the light see through grey"*).
+- What I told him: the outlined groups were a combination and the name hid it. The twin gives where the hill sits,
+  the recording gives its width; two means are in it (pre-DOI spontaneous' mean taken out of each sample, the
+  twin's answer put in its place). On the way I drew the names with "+ pre-DOI spontaneous' variation" and the
+  twin's own answers as ticks (a band that hid how narrow the images are), then as bars on the axis; neither was
+  shown, his next words came first.
+- *The standard method (looked up; the search's summaries read, not the papers):* the smoothed bootstrap: values
+  drawn from the data with replacement, each given kernel noise (Silverman 1986; as the kernelboot package's manual
+  describes it, https://search.r-project.org/CRAN/packages/kernelboot/kernelboot.pdf). The kernel's width by
+  Silverman's rule of thumb, h = 0.9 min(SD, IQR / 1.34) n^(-1/5) (Sheather 2004,
+  https://stat.cmu.edu/~rnugent/PCMI2016/papers/Sheather_StatSci_2004.pdf; easy, and it can be far off for a density
+  far from normal, the same sources say). Drawn with `scipy.stats.gaussian_kde.resample`, the width passed in (its
+  own "silverman" is another rule, its page says:
+  https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gaussian_kde.html). No shape is assumed for the
+  distribution; the one thing chosen is the width. Plain interpolation between neighbouring values would not help:
+  the roughness is the count of 548 values in bins, and interpolation keeps the counts.
+- **Drawn and shown:** `one_axis_actual.py`, `one-axis-actual.png`. The three steps at full width with the twin's
+  activity itself: its 4,873 images as 5,965 smoothed bootstrap samples (width 1.0 bits), its 548 MEIs as 2,423
+  (width 7.4 bits), its middle grey screen a little see-through block a bin wide (its height a mark only). 5-bit
+  bins for all; area 1 for all but the twin's activity for images, drawn with its top 10% above image-evoked's (at
+  0.39 of its weight). Shared area with post-DOI spontaneous: the MEIs as drawn 0.85, the 548 themselves 0.81,
+  post-DOI spontaneous' halves 0.92.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
