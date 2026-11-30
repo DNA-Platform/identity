@@ -2741,6 +2741,35 @@ image-drive shape? And that average makes the POST- spontaneous?"*).
   shape" means each neuron's own amount of image drive in raw activity.
 - The order of the recordings after DOI: he says the image recording comes after the spontaneous one. Not checked
   in the files by me.
+- His next questions, and what I told him: *"Do does each neuron just have a new base activity? That is the
+  personality of DOI? It is statistically more like image evoked?"* On the map of the image recording after DOI,
+  yes: a neuron's level in post-DOI spontaneous is its own and stable (the two halves of the recording agree at
+  0.99 over neurons; with its level at rest 0.26); like image-evoked in its average (0.50; rest 0.35), not in its
+  pattern (image-evoked has every neuron at 0.5; under DOI 10% and 90% of neurons are at 0.31 and 0.69). On the
+  map of the one before, the base is mostly the old one (0.73; 0.31 against 0.35).
+
+*One unit of pattern* (his words, 2026-11-30: *"I think there is significance to it being something like one unit of
+pattern. That is an MEI. That is something like hallucination. There is some similarity in this representation"*; a
+thumbs up to the look). Scratchpad `one_unit.py`, `one-unit.log`: how much pattern lands where post-DOI spontaneous
+sits, on the figure's axis (the regular LDA, fitted on both, bits). The adopted twin's neural activity for each
+kind of picture: its median place (10% to 90%), and the area it shares with post-DOI spontaneous when given a
+pre-DOI spontaneous sample's recorded variation (2,423 of each, 5-bit bins), on the map of the image recording
+after DOI and on the one before. Post-DOI spontaneous: +66.7 (+39 to +95) and -58.8; its own halves share 0.92 on
+either. Nothing recorded after DOI is in any row.
+- The middle grey screen -85.3: 0.00, 0.40. A fifth of an MEI, in the activity, -55.5 (-65.9 to -50.4): 0.00,
+  **0.95**; faded in the picture -68.8: 0.00, 0.74. Half of an MEI, in the activity, -10.8 (-36.7 to +1.9): 0.04,
+  0.23; faded in the picture -2.9: 0.13, 0.25. **An MEI +63.7 (+11.8 to +89.0): 0.84**, 0.04. 2 MEIs in one picture
+  +88.8 (+65.7 to +101.1): 0.64, 0.00. 4 MEIs +100.0: 0.39. 8 MEIs +104.0: 0.32. A completed pattern +98.0 (+48.0
+  to +105.2): 0.53, 0.02. An image +103.4 (+93.1 to +110.7): 0.36, 0.00.
+- *Reading, as I gave it to him:* on this axis, with post-DOI spontaneous on the map of the image recording after
+  DOI, the amount that lands on it is one MEI, and sharply: half is too little (0.04), two is already too much
+  (0.64), and a completed pattern or an image is more again. On the map of the image recording before DOI the
+  amount is a fifth of an MEI (0.95, at its halves' 0.92). So one unit against what images drive on DOI, a fifth of
+  a unit against what they drove before. Limits: one axis; over all 548 neurons an MEI's activity and post-DOI
+  spontaneous are told apart every time (above).
+- *The three-step figure:* shown; his word, *"I love how this looks but it doesn't make sense to me"*. I gave him
+  the reading of each row and that the grey hill is pre-DOI spontaneous' own hill moved 19 bits (the same moments
+  re-centred on the twin's grey), and asked which part does not make sense. Not answered yet.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
