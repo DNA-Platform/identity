@@ -3043,5 +3043,22 @@ is shown: kept to all 548 components it should give the report's axis again and 
 places hold, 0.84 and 0.82). scikit-learn's shrinkage is toward the diagonal in whatever coordinates it is given, so
 it is another estimator after the rotation. At 30 to 50 components the separation is nearly the report's (d' 10.4).
 
+**His reaction, and what I put to him for David (the same day).** Of the picture of the vector: *"This is amazing"*;
+of post-DOI spontaneous with the MEIs 0.65 and with image-evoked 0.66, *"this is amazing too!"*; then *"But we have to
+turn the first one into something David would agree with. Counting for an against an image. Bit's of evidence. it is
+really cool, but how do we make it something that he absolutely understands? He needs to know why it isn't just mean
+activity, and that needs to be self-evident in one of the measures. I like your semantics. Let's just unpack it and
+possibly change presentation? Thoughts? I like you presentation though"*. Put to him, not built: keep the two-panel
+picture and its words; unpack them in one line (bits is LDA's own score, the log of the odds of image-evoked against
+pre-DOI spontaneous, a sum over neurons of weight times activity; a positive weight counts for an image, a negative
+one against) and name the panels in David's symbols (the weights, the covariance's inverse times the difference of
+the means; the difference of the means); and make "not mean activity" a picture, the report's plot three times on one
+scale (all 548 neurons, d' 10.9; each sample's mean alone, d' 2.3, the two ends overlapping and post-DOI spontaneous
+across image-evoked; the mean taken out, d' 10.4, the same plot as the first). Scratchpad look
+`axis-reading/mean-or-pattern.png` (`mean_or_pattern_look.py`). Said with it: what the two ends differ by is itself
+0.68 along the mean, so the claim that stands is that the axis's separation and the plot do not depend on mean
+activity, not that mean activity does not differ. And the scale of the neuron-by-neuron number: on the scale of the
+image recording before DOI, post-DOI spontaneous with image-evoked 0.38 and with the MEIs 0.36.
+
 Not built into the module or a deck. Files of the look: scratchpad `axis-reading/` (`axis-reading.json`,
 `axis-reading-similar.json`, `the-vector.png`).
