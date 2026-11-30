@@ -3171,3 +3171,86 @@ the report"*.
 
 The plot of weight against evoked response is in the module and the report; the rest of this entry is looks. Files of the looks: scratchpad `axis-reading/` (`axis-reading.json`,
 `axis-reading-similar.json`, `the-vector.png`).
+
+### 29. A hidden action behind the classes: his game (2026-12-01; put to him, nothing run)
+
+Doug: *"Here's a fun game. Let's do some Bayesian analysis. Maybe this goes in theory. Perhaps something like this
+exists. Suppose we have some sort of action A and some sort of cause C. Think of the cause as being shown an image,
+and the action is hidden, but it leads to memebership. Now for the other group, we happen to know !C (use math
+notation but I don't have it on my keyboard). Can we figure out if A might have happened through some other cause -
+leading to membership in the other class - or !A"*; *"Do you see how this is related to LDA with a hidden causal
+structure?"*
+
+**What exists here already.** `library/theory/weight-of-evidence-for-an-absent-stimulus` (his, 2026-11-29) has the
+weight of evidence W, Bayes' rule in bits under a condition (its Proposition 2.2: a condition moves the prior and
+leaves W whole, provided a sample's density depends on the condition only through its class), what LDA computes, the
+Neyman-Pearson lemma, the bound that W cannot be large by chance, and the screen's one bit as the condition. Its
+classes are recordings, and its letters are A, B, C for the three recordings: the game's letters are not those.
+
+**The game, as I read it.** C: an image is shown; ¬C: none is. A: a hidden action; ¬A: it did not happen. x: a sample.
+Membership follows A, whatever caused A. The structure: C causes A, A makes x, and some other cause D can also cause
+A. One assumption does the work, and it is his note's own proviso under a new name: activity depends on the cause
+only through the action, p(x | A, C) = p(x | A).
+
+**Bayes, for a sample with ¬C known:**
+
+    P(A | x, ¬C) / P(¬A | x, ¬C)  =  [ p(x | A) / p(x | ¬A) ]  ×  [ P(A | ¬C) / P(¬A | ¬C) ]
+
+The first factor is what the sample says (in bits, the weight of evidence for the action). The second is the odds,
+before looking, that the action happens with no image, which is to say through another cause. With C ruled out, "A
+happened" and "A happened through another cause" are one event. So the answer to his question is yes, up to that
+prior.
+
+**Where LDA comes in.** The LDA was fitted on the cause (image-evoked against pre-DOI spontaneous), not on the
+action. The two are the same in the elegant case: an image always produces the action, P(A | C) = 1, and with no
+image and no DOI the action never happens, P(A | ¬C) = 0 in that recording. Then the two recordings are the two hidden
+classes and the LDA's bits are the first factor. Off that case, let the action happen at rate π in the no-image
+recording. That recording is then a mixture, π p(x | A) + (1 − π) p(x | ¬A), and with λ the true ratio p(x | A) /
+p(x | ¬A) and Λ the ratio a classifier fitted on the cause estimates,
+
+    Λ = λ / (π λ + 1 − π).
+
+Λ rises with λ, so the samples keep their order, and Λ never exceeds 1/π: a classifier fitted on the cause understates
+the evidence for the action, and is capped. (Derived here in two lines; I expect it is the standard result of
+learning from positive and unlabelled examples, which I have not read.)
+
+**What the recording already says against the simplest form.** If the action is all or none and makes the same
+activity whatever caused it, a group in which it happens some of the time is a mixture of the two ends: some samples
+at image-evoked's place and the rest at pre-DOI spontaneous'. Post-DOI spontaneous is one cluster at 0.82 of the way
+(0.69 to 0.96), short of image-evoked. So either the action comes in degrees, or the action through another cause
+makes other activity than the action through an image, and then the one assumption fails.
+
+**Names of what may exist, none read this session:** learning from positive and unlabelled examples; classification
+with labels that are a noisy version of the class; the noisy-OR gate and explaining away in Bayesian networks;
+probabilities of causation; and signal detection theory, where activity that says "image" with no image shown is a
+false alarm.
+
+**Put to him:** is A all or none in his game, or can it happen in part? Nothing is written in theory until he says.
+
+**His answer, and the document** (the same evening). To my question whether A is all or none: *"I would compel you to
+imagine a bimodal pre-DOI versus image-evoked. And this analysis would then help us assess hopefully the evidence
+that membership happens through a different cause than the one we control. You see how we can then ask something of
+the DOI, because we know not C"*. So: two modes, the action all or none, the elegant case; post-DOI spontaneous being
+one cluster between the ends is a fact for later and not an objection to the game.
+
+**The standing direction for this document, in his words. Read before every step:** *"So I want you to make a latex
+document, and we are going to go very slow, setting up the LDA problem, how it is solved, relate it to this problem,
+and then let's find a way to slowly, formally at each step as per a derivation, and you won't go all the way you will
+go one tiny algebraic step at a time to get closer and have to explain it to me and get my green light before the
+next. And we will figure out how to then ask of an existing or new sample known to be not C, what weight of evidence
+to we have to believe A. It could also work symmetrically for C and !A"*.
+
+- **The document:** `library/theory/discriminant-analysis-with-a-hidden-cause/` (*Linear discriminant analysis with a
+  hidden causal structure*, author Doug, "we"). Built by `python library/theory/build.py
+  discriminant-analysis-with-a-hidden-cause`.
+- **Its letters:** a sample is r (as his other note writes it); C an image is on the screen, ¬C none is, and a
+  sample's label is which held; A the hidden action, not yet in the mathematics. "Groups" are by label; a sample's
+  "membership", which of two kinds of activity it is, is by the action. The two words are kept apart.
+- **Written, and waiting for his green light: Step 1,** the problem linear discriminant analysis is given. Sample;
+  label; the two groups and their densities p(r | C) and p(r | ¬C); the prior; the problem, the posterior odds
+  P(C | r) / P(¬C | r); the model (each group Gaussian, means μ_C and μ_¬C, one covariance Σ; scikit-learn's user
+  guide 1.2.2, read today); and the picture of two modes, drawn from the model.
+- **The steps I expect, each one algebraic move, none taken:** Bayes' rule for each label; their ratio, where the
+  sample's own probability cancels; the logarithm, which turns the product into a sum (the weight of evidence plus
+  the prior); the Gaussian's formula put in; the square expanded and the term shared by the two groups cancelled,
+  which is what makes it linear; then the hidden action.
