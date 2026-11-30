@@ -73,9 +73,10 @@ Doug, 2026-11-28, in the order he said it:
   post- axis (image-evoked itself 0.62). A match has to pass: nothing recorded after DOI goes in, and the readout
   could have said no. **Next, named to him, not started:** the recipe with the metamer's literal on David's box;
   the metamers on the regular axis (asked of him). The one-axis look is a four-step build in the scratchpad
-  (`one-axis-actual.png`, shown: three steps at full width; the twin's activity itself, its 548 MEIs drawn as
-  smoothed bootstrap samples so that they read like the recorded groups; the version with pre-DOI spontaneous'
-  variation added, `one-axis-three.png`, he would not have called the twin's), not built in the module. On this
+  (`one-axis-grid.png`, shown: three steps at full width; the twin's activity itself; one grid of 2.5-bit bins,
+  every group drawn as smoothed bootstrap samples of its own values so that all read alike; the version with
+  pre-DOI spontaneous' variation added, `one-axis-three.png`, he would not have called the twin's), not built in
+  the module. He means it for David and then the report (*"when we get it right"*). On this
   axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
   recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
@@ -2804,6 +2805,32 @@ just be a little block that has the light see through grey"*).
   bins for all; area 1 for all but the twin's activity for images, drawn with its top 10% above image-evoked's (at
   0.39 of its weight). Shared area with post-DOI spontaneous: the MEIs as drawn 0.85, the 548 themselves 0.81,
   post-DOI spontaneous' halves 0.92.
+- His word on it: *"Thta looks good! Need to get the twin's activity for images to be upsampled and a little taller.
+  Maybe get the grey screen a little taller and thinner? You fixed MEI but not twin images"*. The images had been
+  upsampled (5,965 draws); they looked unfixed because they are narrow, five 5-bit bins wide. Changed, those three
+  things only (`one-axis-actual.png` now): the twin's activity for images in 1.25-bit bins (2.5 looked at too), so
+  that each group has a like number of bins across its 10% to 90% (pre-DOI spontaneous 7.6, image-evoked 10.0,
+  post-DOI spontaneous 11.3, the images 13.8, the MEIs 16.0), its top 25% above image-evoked's (0.44 of its
+  weight); the grey block half a bin wide and 0.72 of pre-DOI spontaneous' top.
+- Then, his words: *"for the MEI, you might want the turquoise to be less transparent right because it doesn't stand
+  out as much. I would say you want to move the twins activity title up a little more so you can increate the
+  height Notice how much we aren't using height, so if it has to be like that, label from the side and allow the
+  reference imagfes to be taller? Or find a way to make the main figure thicker"*; of the images in 1.25-bit bins,
+  *"Now oversampled... is there no way to have the bins alight in bin width and have everything fit to a grid?"*;
+  *"do you see how much I want things to be snapped to a grid of bin widths where different things have different
+  heights. Even the ones you have could be sampled more than they are?"*; of the MEIs on post-DOI spontaneous in
+  5-bit bins, *"You might even have that already here"*; and *"We are going to put this in the report when we get
+  it right, after I send it to David"*.
+- **Drawn and shown:** `one_axis_grid.py`, `one-axis-grid.png`. One grid of 2.5-bit bins for every group (4 bits
+  looked at too: the images go back to five bars), the grey screen's block one bin of it. Every group, recorded or
+  the twin's, drawn the same way: 20,000 smoothed bootstrap samples of its own values (Silverman's widths: pre-DOI
+  spontaneous 2.8 bits, image-evoked 3.0, post-DOI spontaneous 4.2, the images 1.0, the MEIs 7.4; a group's SD as
+  drawn is within 2.5% of its own). Area 1 for all but the twin's activity for images, its top 40% above
+  image-evoked's (0.45 of its weight). The names at the side, in the empty stretch between the two ends, so the
+  bars use the row's height. The MEIs' fill stronger (0.34). Shared area of the MEIs with post-DOI spontaneous as
+  drawn 0.84; the values themselves in 5-bit bins 0.81; post-DOI spontaneous' halves 0.92.
+- It goes to David first and into the report after, at his word; then it is built into the module, not kept as a
+  scratchpad look.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
