@@ -47,16 +47,21 @@ Doug, 2026-11-28, in the order he said it:
   clusters named, then the same with the MEIs laid over in turquoise. *"this is looking good to me"*. It is in the
   module (`twin_pairs.py regular-and-additions`) and changes only at his word. The completed patterns are out of it.
   *"an interesting fact in this space is that the MEI run straight through the post-DOI"*: post-DOI spontaneous is
-  centred 0.3 bits off the MEIs' line on its own day's image map; on the pre-DOI day's it is on the image-free
-  side, 12 bits under the line. His space's own figures keep the marks redrawn the same day (MEIs green, completed
-  patterns turquoise, the adopted twin's featureless curve not drawn).
-- **What makes the MEIs thin, so they can be thickened (entry 27; *"That axis is important to DOI"*)**: off the line
-  is one linear readout, natural image against uniform screen at a given amount of image-evoked. Contrast runs
-  along the line. A recording's departures give the width (17 against the cluster's 19) and overshoot the length;
-  completing the pattern gives it too (17) and moves 31 bits too far across. **Put to him, his word first**: pair
-  MEIs by the 2026-11-09 joint recipe with the adopted twin on David's box (his idea, far pairs especially); a
-  held-out version of the departures; and one LDA of pre-DOI spontaneous against the MEIs for *"how post-DOI
-  spontaneous lis like pre- and how it's like an MEI"*. The looks are in the scratchpad; their numbers are in
+  centred 0.3 bits off the MEIs' line on the map of the image recording after DOI; on the map of the image
+  recording before DOI it is on the image-free side, 12 bits under the line (one mouse, one day, consecutive
+  recordings: never "day's map"). His space's own figures keep the marks redrawn the same day (MEIs green,
+  completed patterns turquoise, the adopted twin's featureless curve not drawn).
+- **What makes the MEIs thin, and the recipe as I gave it to him (entry 27; *"That axis is important to DOI"*; *"I
+  need t ounderstand what you think the recipe is"*)**: off the line is one linear readout, natural image against
+  uniform screen at a given amount of image-evoked. An MEI through the twin is every neuron's average answer (grey,
+  one neuron raised); a recorded moment is black and white. Picture changes slide an MEI along the line (contrast,
+  brightness, blur, size); more MEIs in one picture climb off it, whichever neurons they are. **The recipe, mine,
+  awaiting his word:** a pre-DOI spontaneous sample (the middle grey screen as recorded), less the twin's activity
+  for the middle grey screen, plus the twin's activity for an MEI: (+44, -1), 85 long, 16 wide against post-DOI
+  spontaneous' (+67, +4), 56 by 19. Not run: the same with several MEIs in one picture. The draw I had put to him
+  (each neuron on or off, the twin's level its chance) is withdrawn: *"the animal wasn't being driven by images"*.
+  Asked of him: whether the MEI is combined with the middle grey in the picture or in the activity. Never
+  launched, his word first: real N-MEIs on David's box. The looks are in the scratchpad; their numbers are in
   entry 27.
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
   label these axes. I think that is most important for David. Any ideas?"* Ideas were put to him the same evening
@@ -73,7 +78,8 @@ Doug, 2026-11-28, in the order he said it:
   second axis is with the adopted twin (my proposal of entry 25, featureful as the shape, not started).
 - **Contrast** (entry 26): with the pipeline's twin, turning a picture's contrast down moves natural and not
   visual, and no level gives post-DOI spontaneous; with the adopted twin contrast runs along the one line, the MEIs
-  with all of their contrast are on post-DOI spontaneous on its own day's map, and on the pre-DOI day's map the
+  with all of their contrast are on post-DOI spontaneous on the map of the image recording after DOI, and on the
+  map of the image recording before DOI the
   nearest thing is the middle grey screen.
 - **The twin now used in this line of work is the pipeline's three-match twin trained again with 100 pre-DOI
   spontaneous samples as the grey screen** (entry 20; his *"Great! Do the 100"*). With it the metamer of pre-DOI
@@ -88,8 +94,9 @@ Doug, 2026-11-28, in the order he said it:
   hours on the box).
 - **Post-DOI spontaneous accounted for in terms of the natural image and the MEI** (entry 23; his direction, *"Is
   it driven harder? Does it have a higher mean, std? What is it like compared to pre-"*): on the levers it is above
-  a natural image and an MEI when read against its own day's images (+0.19 against +0.12 and +0.11) and below
-  pre-DOI spontaneous when read at the pre-DOI day's gain (-0.14). Every plot uses the own-day reading. Before any
+  a natural image and an MEI when read against the image recording after DOI (+0.19 against +0.12 and +0.11) and
+  below pre-DOI spontaneous when read at the gain of the image recording before DOI (-0.14). Every plot uses the
+  first reading. Before any
   sentence that post-DOI spontaneous is driven or image-like, both readings are given (2026-11-19, the literal
   axis, section 12).
 - **A second axis of pre-DOI spontaneous against the twin's images repeats the across axis** (entry 23): everything
@@ -2321,6 +2328,26 @@ are a thin line; raising more neurons at once moves an MEI up toward DOI's sprea
 darkening and blurring move it down, and neither turns grey into black and white. **Waiting on him:** how the
 twin's grey is to be drawn into a moment (his noise model), and which seeing "like seeing" is meant against, before
 the drug or on it.
+
+**The recipe, asked for** (*"Okay but the animal wasn't being driven by images. You are looking for a simplification
+like - do we combine MEI WITH medium grey in some sense through composition?"*; *"I need t ounderstand what you
+think the recipe is"*). His objection is to the draw I had put to him: a moment drawn around the twin's activity
+for an MEI treats post-DOI spontaneous as a recording of a picture, and the screen was the middle grey. The draw
+is withdrawn. What I told him, mine until he says:
+- *The recipe:* a pre-DOI spontaneous sample (the middle grey screen as the animal recorded it, already black and
+  white), less the twin's activity for the middle grey screen, plus the twin's activity for an MEI. A constructed
+  group, not a recording. It is the group measured above as "MEIs, each plus a departure of the 2,423 pre-DOI
+  spontaneous samples": (+44, -1), 85 long, 16.2 wide; with the median MEI alone (+37, -3), 38 by 12.9; post-DOI
+  spontaneous (+67, +4), 56 by 18.7.
+- *What it gets and misses:* the width; 23 bits short across, because pre-DOI spontaneous sits 19 bits to the
+  image-free side of the twin's own grey screen; too long with every MEI.
+- *Two ways to combine an MEI with the middle grey, and they differ:* in the picture (the MEI faded toward grey,
+  then the twin: along the line, 4 to 7 wide) and in the activity (the recipe: 16 wide).
+- *How much MEI,* measured for the MEIs alone: all of their contrast against the image recording after DOI, about
+  a fifth against the one before (10 bits off on each axis).
+- *Not run:* the recipe with several MEIs in one picture. By arithmetic from the unions' moves (two together +21
+  across, +4 off the line) the centre would be near (+65, +7); a guess, medians do not add.
+- *Asked of him:* whether he means the MEI combined with the grey in the picture or in the activity.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
