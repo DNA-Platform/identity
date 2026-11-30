@@ -73,7 +73,8 @@ Doug, 2026-11-28, in the order he said it:
   post- axis (image-evoked itself 0.62). A match has to pass: nothing recorded after DOI goes in, and the readout
   could have said no. **Next, named to him, not started:** the recipe with the metamer's literal on David's box;
   the metamers on the regular axis (asked of him). The one-axis look is a four-step build in the scratchpad
-  (`one-axis-steps.png`, shown), not built in the module. The draw I had put to him
+  (`one-axis-equal-area-4-8.png`, shown: the twin's own neural activity, every histogram the same weight; nothing
+  "moved onto", which he doubts and which adds smoothness only), not built in the module. The draw I had put to him
   is withdrawn: *"the animal wasn't being driven by images"*. Never launched, his word first: real N-MEIs on
   David's box.
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
@@ -2626,6 +2627,43 @@ Please help me correct myself if I am suggesting things to try that are not cons
   it shows is how far the twin falls short; the MEIs near post-DOI spontaneous on the regular axis is not put in.
 - The test a match has to pass, as I put it to him: nothing recorded after DOI goes into the thing, and the readout
   could have said no.
+
+*The build was not the look: the same weight, and "moved onto"* (his words, 2026-11-30, of `one-axis-steps.png`
+against `moved-look.png`: *"You can't see that this isn't even close to that plot? Was that not on the same axis?
+Look how you could see the images and evoked superimposed. Look how the MEI and DOI overlapped. Look how smooth the
+MEI was. Look how all distributions represented probability of 1 with teh same integral"*; *"You had it so they all
+were comparable distributions. WHat happened"*; then, of the light outlined group of `moved-look.png`: *"Oh this
+wasn't what I thought it was, but you can replace that light color with the image evoked. It will push things down,
+but it should look like a distribution with the saem weight"*; of its lower row: *"I don't know what moving onto
+means but I am not sure this is meaningful?"*).
+- *What went wrong, mine:* the two plots are on the same axis and hold different objects. `moved-look.png`'s outlined
+  groups are pre-DOI spontaneous samples moved onto the twin's pictures (2,423 constructed samples each); the build
+  holds the twin's own neural activity (548 MEIs, 4,873 images, no sample in them). I had not told him so when he
+  set them side by side, and he had taken the outlined group for the images. And where `moved-look.png` draws every
+  bar as a share of its group (each histogram area 1), I had drawn each histogram to its own peak, to hide that the
+  twin's images stand three times as tall; I then gave him the differences as choices after he had said "exactly".
+- *Drawn on my first reading and set aside, not shown:* `one_axis_moved_build.py`, `one-axis-moved-build.png` (the
+  four steps with the moved-onto groups).
+- *Drawn as he then said, and shown:* `one_axis_equal_area.py`, `one-axis-equal-area-4-8.png`. The four steps with
+  the twin's own neural activity; a bar's height is the share of its group per 4 bits, so every histogram has area
+  1 and the steps share one height scale (peaks: the images 0.242, pre-DOI spontaneous 0.097, image-evoked 0.076,
+  post-DOI spontaneous 0.073, the MEIs 0.065); the images stand tall and the rest sit lower. Recorded filled; the
+  twin's a light fill under an outline; post-DOI spontaneous on top of image-evoked; the solid line the middle grey
+  screen; no medians. Bins 4 bits, the MEIs 8 (the 4-bit variant, `one-axis-equal-area-4-4.png`, is ragged).
+- *What I told him of "moved onto":* the sample, less the mean of pre-DOI spontaneous, plus the twin's neural
+  activity for the picture; on this axis, which is linear, that is the twin's histogram blurred by pre-DOI
+  spontaneous' width. With post-DOI spontaneous the MEIs alone share 0.80 and moved onto 0.82 (its halves 0.90), so
+  it added smoothness and no evidence; the figure does not need it.
+
+*What defines the standing level* (his words, of "What is missing is DOI's own standing level in each neuron":
+*"and what do you think defines that standing level?"*). My answer, mine until he says, from the numbers under
+"What the best recipe leaves": a level is read against the neuron's own image-driven activity in the neighbouring
+image recording (0.5 is as active with nothing on the screen as images make it), so two things define it: what the
+neuron does with nothing on the screen after DOI, and what images drive in it after DOI. Mostly the second: on one
+map the levels are rest's (0.73), the change of map raises 91% of neurons by an amount of each neuron's own (+0.199,
+spread 0.159), and what the recipe cannot make goes with the change of map at 0.56 and with the samples' own change
+at 0.40. So no picture has it: it is how DOI changed each neuron's range, and the twin holds the range before DOI.
+Not known: why one neuron loses more image drive than another (not the place of its MEI, 0.13).
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
