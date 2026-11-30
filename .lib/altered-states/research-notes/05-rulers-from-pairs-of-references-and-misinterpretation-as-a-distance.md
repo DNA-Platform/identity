@@ -75,9 +75,13 @@ Doug, 2026-11-28, in the order he said it:
   the metamers on the regular axis (asked of him). **The one-axis plot is in the module and in the report** (*"This
   is good. I think this is about as good as it can be"*): `twin_pairs.py one-axis` (three steps at full width; the
   twin's activity itself; one grid of 2.5-bit bins, every group drawn as smoothed bootstrap samples of its own
-  values so that all read alike; the axis's own two groups held out, as the deck's page 3 says), and pages 6 to 9
-  of `feature-spaces-lda.pdf`, added after its five: the plot's lines broken up, the plot, what it shows in formal
-  English (my words, waiting for his), and the twin's training as the last page. For David. On this
+  values so that all read alike; the axis's own two groups held out, as the deck's page 3 says), and pages 6 to 12
+  of `feature-spaces-lda.pdf`, after its five, in his order of 2026-12-01: the twin (Walker 2019's figure), its
+  training with pre-DOI spontaneous, three pages on the MEI (examples, the completed pattern, the activity that
+  goes with one), the plot, and what it shows in formal English (my words, waiting for his). For David, who has
+  seen the plot: *"There is a surprising amount of overlap between mei and post doi spontaneous!"*; *"I wonder if
+  this axis is measuring mean neural activity?"* **Next, Doug's to open: what this dimension means** (*"we are
+  going to dive into what this dimension actually menas"*); not started. On this
   axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
   recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
@@ -2872,6 +2876,65 @@ cool method of showing that we didn't do damage to the representation of somethi
   message. Moving it before the plot is one line in the deck's script.
 - On the scale of the image recording before DOI the MEIs share 0.03 with post-DOI spontaneous: the coincidence is
   on the scale of the image recording after DOI only, and page 7 says which scale is drawn.
+
+**The deck in his order, 2026-12-01.** Shown the nine pages, with the training page pasted: *"How about one slide to
+motivate the twin, maybe with a figure from a paper about it. And then this one to show how we used spontaneous. And
+then that slide with lots of info isn't necessary. We want to avoid a lot of that"*. Then, message by message while
+I built: of the slide with lots on it, *"Oh I see, so maybe you could include an MEI or a few next to that part. You
+will have already introduced the twin right?"*; of its panel (filled, outlined, block), *"This I think we are
+handling with labels"*; *"You can find reference MEI. The Caiman suite2p might have good examples"*; *"On the MEI
+slide, we could say that they represent a single unit of a pattern. Maybe you can even show a few with their
+completed pattern just to make the point that the thing that is similar to the DOI is something visual"*; *"you have
+a little figure that shows an MEI and how much activiation goes along with it. SOmeone might imagine that it is like
+a delta but it is not"*, *"Not a slide, an image"*; *"Try noit to put too much on one slide. WE can have three MEI -
+examples ones, the activity that goes along with one, and the completed pattern (think what order those would be
+best in) can be three slides"*; *"Otherwise the reader doesn't know what they are associating with the blue
+distribution"*; and, shown a scratch look of the example neurons in two rows, a twin a row, *"Maybe these but 4 rows
+by three columns and cut the rightmost one"*.
+
+- **Twelve pages.** 1 to 5 as they were. 6, the twin: Figure 1 of Walker et al. 2019 (the inception loop), cut by
+  the figures script from page 2 of the PDF the library holds, with what the twin is, what it is for, what the
+  paper showed, and that here no picture from the twin was shown to the mouse. 7, the twin's training with pre-DOI
+  spontaneous as the grey screen, the page he pasted, moved up; its last words now point at the pages after. 8, 9
+  and 10, the MEI, one thing a page. 11, the plot. 12, what it shows. The plot and its message are as they were:
+  rendered beside the nine-page deck, they differ in the footer's page count only.
+- **The three MEI pages, and their order, which is mine:** the pictures first, then the activity, because the
+  activity is what the plot after them places. 8, *An MEI is the picture that most excites one neuron*: six
+  neurons' MEIs, three across, each by the pipeline's twin above the same neuron's by the twin trained with 100
+  spontaneous samples. The neurons are the ones he had chosen by eye for the CaImAn and Suite2P report; seven of
+  its eight are among the 548 and the six drawn are the first six in that report's order (the one he cut was the
+  seventh). 9, *An MEI represents a single unit of a pattern*, his sentence as the title: the fourth deck's six
+  exemplary neurons, each one's MEI beside its completed pattern, by the same function, without the step size
+  under each; these are the pipeline's twin's, and the page says so. 10, *The twin's neural activity for an MEI is
+  not one neuron alone*: the analysis's own image of four neurons by the twin the plot uses
+  (`grey-trained-exciting-final-state.png`, redrawn byte for byte); 37 other neurons at half or more of the level
+  their own MEI gives them (8 to 71), 68 under a natural image; its last line names what the next page draws, in
+  the plot's colour for it.
+- **The page with lots on it is gone, and one thing went with it that is on no page now:** how the plot's groups
+  are drawn alike (20,000 smoothed bootstrap samples of each group's own values, one grid of 2.5-bit bins, the
+  same area, the twin's activity for images 40% above image-evoked's top). It is in the plot page's notes, with
+  the pages the method comes from. Put to him as one small line he can have back under the plot.
+- **Which twin made which picture:** the examples on page 8 show both; the completed patterns on page 9 are the
+  pipeline's twin's (none has been made with the twin trained with spontaneous samples); the activity on page 10
+  and everything on the plot is the trained twin's. Over all 548 neurons a neuron's two MEIs are alike 0.91 at the
+  median (0.76 to 0.97), two different neurons' 0.39.
+- **In the code:** `patterned_figures.py` gains `examples_by_twin` and two ways of writing a figure it already
+  drew onto a report's page (`final_state(to=)`, `sweep_examples(steps_named=False)`); the report's figures script
+  cuts the paper's figure and calls them. Page 12's words are still mine and wait for his.
+
+**David has seen the plot** (Slack, 2026-12-01; Doug showed me the thread). Doug's account to him, in his words: the
+same LDA that separates pre-DOI image-evoked from pre-DOI spontaneous (image-free); the twin generates *"reference
+neural activity"* (*"I like calling it reference neural activity, but you prefer model-generated neural activity"*);
+*"the result of interest, I hope, is that the neural activity associated with an MEI has the same structure in this
+one-dimensional projection as the post-DOI spontaneous activity"*; *"We don't exactly know what that means. We don't
+know how relevant it is. But I think it's provocative."* David: *"There is a surprising amount of overlap between
+mei and post doi spontaneous!"*; *"I wonder if this axis is measuring mean neural activity?"* Doug to me: *"We can
+hold off on discussing, but we are going to dive into what this dimension actually menas"*. Not discussed and not
+measured here: **the next question is what this dimension means, David's question of mean neural activity first,
+and it is Doug's to open.** One sentence of his account differs from the record and I told him: the twin was not
+trained by removing the first 100 pre-DOI spontaneous samples. The 100 are drawn at random with a fixed seed from
+the first half of the recording (1,211 of 2,423), and none is removed from the group the plot draws and the LDA is
+fitted on (all 2,423).
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
