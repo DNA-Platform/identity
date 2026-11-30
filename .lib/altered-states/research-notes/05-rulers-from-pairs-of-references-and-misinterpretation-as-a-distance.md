@@ -63,8 +63,11 @@ Doug, 2026-11-28, in the order he said it:
   from rest (cannot be told by a linear readout of all neurons or on the two axes) and among images. For post-DOI
   spontaneous it lands on its place (shared area on the regular axis 0.82 of 0.90; two axes 0.59) and is told
   apart over all neurons every time, no nearer than image-evoked itself. Its defect: 13% of values outside 0 to
-  1. **Next, named to him, not started:** which neurons carry what is left; a swap that keeps the range; the
-  leftover's metamer on David's box. The one-axis histogram look (the three recorded groups, then the twin's grey
+  1. **What it leaves is post-DOI spontaneous' own pattern of standing levels over the neurons**: not rest's (0.26),
+  in no picture shown (best of 24,542 literals 0.37, where the grey screen has rest's at 0.97) and a quarter in the
+  picture made for it (its metamer re-evokes it at 0.49; pre-DOI spontaneous' at 0.95). **Next, named to him, not
+  started:** a swap that keeps the range; a readout that sees the pairings; the recipe with the metamer's literal
+  on David's box. The one-axis histogram look (the three recorded groups, then the twin's grey
   screen, MEIs and images) is in the scratchpad, shown to him, not built in the module. The draw I had put to him
   is withdrawn: *"the animal wasn't being driven by images"*. Never launched, his word first: real N-MEIs on
   David's box.
@@ -2458,6 +2461,51 @@ difference of means against the shared spread, not the pairings.
 - *Not done, named as next:* which neurons carry what is left of post-DOI spontaneous after the best recipe; a way
   of swapping that keeps the range (keep the moment's ranks across the neurons, let the literal set each neuron's
   range); the picture of what is left (its metamer, on David's box).
+
+*What the best recipe leaves, and whether a picture has it* (the first of those; scratchpad `leftover_look.py`,
+`nearest_literal.py`, `recipes/leftover.npz`; numbers, no figure). The best recipe's mean over samples is the MEIs'
+mean literal, so what a linear readout of all neurons tells apart is, neuron by neuron, post-DOI spontaneous' mean
+less that: each neuron's own standing level.
+- *A neuron's mean level, its mean over the 548 neurons and its spread over them (SD):* pre-DOI spontaneous 0.347,
+  0.164; image-evoked 0.499, 0.007 (the map makes it so); the MEIs' mean literal 0.470, 0.052; the images' 0.497,
+  0.008; the twin's grey 0.348, 0.157 (with pre-DOI spontaneous' levels 0.97); post-DOI spontaneous 0.504, 0.148 on
+  the map of the image recording after DOI, and 0.306, 0.161 on the one before.
+- **Withdrawn:** my *"every neuron in the middle of its range"* (the feel, above). On the map of the image
+  recording after DOI the neurons average the middle and are spread around it almost as at rest: 10% and 90% of
+  neurons at 0.31 and 0.69 (at rest 0.15 and 0.57); 50 neurons below 0.3 and 53 above 0.7 (at rest 227 and 12).
+- *They are other levels than rest's:* a neuron's level at rest with its level in post-DOI spontaneous, 0.26 on the
+  map of the image recording after DOI, 0.73 on the one before.
+- *What is left* (after map): spread over neurons 0.145; in a neuron's own spread among the samples, median 0.27,
+  22% of neurons beyond 0.5 and 5% beyond 1; a tenth of the neurons carry 86% of its square; 2% of it is common
+  to all neurons. With the place of the neuron's MEI on the screen +0.13 down, -0.13 across. Least squares on
+  pre-DOI spontaneous' levels, the MEIs' mean literal and the twin's grey holds 0.08 of its variance over neurons
+  (0.54 on the map of the image recording before DOI, all of it pre-DOI spontaneous' levels).
+- *Which side moved, neuron by neuron* (the same post-DOI spontaneous samples through the two maps; their levels go
+  together at 0.48): the change of map is +0.199 a neuron with a spread of 0.159 and raises 91% of neurons; on one
+  map post-DOI spontaneous less pre-DOI spontaneous is -0.041 a neuron, spread 0.119. What is left goes with the
+  change of map at 0.56 and with what the samples did on one map at 0.40. Both carry it; the larger part is what
+  images drive having changed neuron by neuron.
+- *Is there a picture with that pattern of levels?* Among 24,542 literals of the adopted twin (4,873 images, 548
+  MEIs, 4,873 uniform screens, 8,220 unions, 6,028 MEIs at lower contrast), the best over the 548 neurons: for
+  pre-DOI spontaneous' levels 0.97 (its two halves agree at 0.996); for post-DOI spontaneous' on the map of the
+  image recording after DOI **0.37, 14% of the pattern** (halves 0.994; every kind of picture 0.34 to 0.37); on
+  the one before 0.73. The recipe with that one literal is told apart as before (d' 10.4; an MEI 10.1).
+- *The picture made for it:* the metamer of post-DOI spontaneous' mean exists (phase `grey-trained`, Cobos' recipe
+  from the blank, the adopted twin; `grey-trained.json`). Its re-evoked activity goes with its target at **0.49**
+  (24% of the pattern), where pre-DOI spontaneous' metamer has 0.95 and the grey screen's 1.00; it is not blank
+  (contrast 0.129 against 0.013). So the picture the twin itself makes for those levels holds a quarter of them.
+- *Not a finding:* the row with the group's own levels put in the recipe read 0.26. The levels were computed from
+  the samples it was tested against, and a linear readout sees only levels.
+- *Reading, said to him:* what the recipe lacks is post-DOI spontaneous' own pattern of standing levels over the
+  neurons; three quarters of it is in no picture, shown or made. Limits: this twin and its 548 neurons; the linear
+  readout does not see the pairings, where post-DOI spontaneous also differs from rest (0.20 against 0.55 to 0.60
+  with itself, above).
+- *Still to do:* the swap that keeps the range; the pairings (a readout that sees them); the recipe with the
+  metamer's literal (a forward pass on David's box).
+- **His word on it** (2026-11-30, of the table's result that no recipe makes post-DOI spontaneous over all
+  neurons): *"It makes sense that DOI is off the grid for the twin"*. Asked of him in return: whether the recipe
+  is to be proven on the part of post-DOI spontaneous a picture can give, or the part no picture gives is the
+  thing to characterize.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
