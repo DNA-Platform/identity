@@ -80,8 +80,13 @@ Doug, 2026-11-28, in the order he said it:
   training with pre-DOI spontaneous, three pages on the MEI (examples, the completed pattern, the activity that
   goes with one), the plot, and what it shows in formal English (my words, waiting for his). For David, who has
   seen the plot: *"There is a surprising amount of overlap between mei and post doi spontaneous!"*; *"I wonder if
-  this axis is measuring mean neural activity?"* **Next, Doug's to open: what this dimension means** (*"we are
-  going to dive into what this dimension actually menas"*); not started. On this
+  this axis is measuring mean neural activity?"* **What this dimension means, opened 2026-12-01 (entry 28, a
+  look):** the weights are half up and half down (54% positive; cosine with an average 0.12); what the two ends
+  differ by is mostly more activity (83% of neurons); the axis is not mean neural activity (the mean over neurons
+  carries 12% of the distance between the ends, the mean alone puts post-DOI spontaneous on image-evoked, and with
+  the mean taken out of every sample the plot is the same); post-DOI spontaneous and the MEIs coincide on the axis
+  and are no more alike neuron by neuron (0.65) than post-DOI spontaneous and image-evoked (0.66). PCA first is
+  run and held at his word, with one fix owed before it is shown. On this
   axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
   recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
@@ -2921,8 +2926,9 @@ by three columns and cut the rightmost one"*.
 - **In the code:** `patterned_figures.py` gains `examples_by_twin` and two ways of writing a figure it already
   drew onto a report's page (`final_state(to=)`, `sweep_examples(steps_named=False)`); the report's figures script
   cuts the paper's figure and calls them. Page 12's words are still mine and wait for his.
-- **Shown the twelve pages:** *"Beautiful! Thank you"*. The pages stand as built, and a page changes only at his
-  word. Page 12's words are mine; he has seen them in both builds and has not changed them.
+- **Shown the twelve pages:** *"Beautiful! Thank you"*; and, when I wrote that page 12's words still waited for
+  his, *"I like all the slides"*. The pages stand as built, page 12's words with them, and a page changes only at
+  his word.
 
 **David has seen the plot** (Slack, 2026-12-01; Doug showed me the thread). Doug's account to him, in his words: the
 same LDA that separates pre-DOI image-evoked from pre-DOI spontaneous (image-free); the twin generates *"reference
@@ -2952,3 +2958,90 @@ measurement in his technique (misinterpretation as a distance) is one LDA with p
 the MEIs at the other, post-DOI spontaneous read on it in bits on both maps; put to him, not run.
 
 Which plot stands, and whether it goes into the module, is his.
+
+### 28. Reading the axis's vector, for David (2026-12-01; a look, shown to him, not built)
+
+Doug, with the deck done: *"Shall we work on interpreting the dimension for David? He would like to know if this
+result holds if you reduce the dimension first with PCA. I would extend that to ask how many dimenions do we need to
+preserve the effect (or what is the gain from each dimension)"*. Then: *"But I think that just builds intuition. Can
+you just read the vector that represents this dimension? Is it, on the one hand, an all positive vector representing
+an average? Does it have some neurons up and other s down? What makes those groups similar? Are there standard ways
+of understanding an LDA dimension?"*; *"We can just focus on the vector first and trying to make sense of it"*; *"We
+can do PCA after"*. David's own question (Slack): *"I wonder if this axis is measuring mean neural activity?"*
+
+The axis is the regular one, the LDA of pre-DOI spontaneous and pre-DOI image-evoked, as the report's second plot
+draws it. The look runs the analysis's own code (`discriminant.design`, `discriminant.fitted`,
+`twin_pairs.adopted_groups`) from the scratchpad (`axis_reading.py`, `axis_reading_similar.py`); it reproduces the
+report's numbers before anything is read off it (-102.9, +105.2, +66.7, +63.7 bits; shared area 0.81).
+
+**Standard ways of reading an LDA dimension, as far as I have read them.**
+
+- *The weights are not the signal.* Haufe et al. 2014 (NeuroImage 87:96), abstract only, by Europe PMC; the
+  publisher's page refuses and the paper is not open access, so its formula is unread: *"the interpretation of
+  backward model parameters can lead to wrong conclusions"*; *"significant nonzero weights may also be observed at
+  channels"* unrelated to the process; they *"propose a procedure for transforming backward models into forward
+  models"*. MNE-Python's pages implement it and call the two things filters and patterns
+  (mne.tools/stable/generated/mne.decoding.LinearModel.html: the patterns are *"more neurophysiologically
+  interpretable"* than the filters).
+- *Classical discriminant analysis reads two tables:* the standardized coefficients, and the structure matrix, *"the
+  canonical structure, also known as canonical loading or discriminant loading"*, the correlations between each
+  variable and the discriminant function (stats.oarc.ucla.edu/spss/output/discriminant-analysis/).
+- *The score is a sum over neurons* (scikit-learn's user guide 1.2.2.2: the log posterior is linear in x), so a
+  distance on the axis splits exactly into parts. That step is arithmetic, mine.
+
+**What the vector is (548 neurons).**
+
+| | |
+|---|---|
+| weights, neurons with a positive weight | 54% (46% negative) |
+| weights, cosine with the uniform vector (an average over neurons) | 0.12 |
+| the difference of the two ends' means, neurons higher under an image than at rest | 83% |
+| that difference, cosine with the uniform vector | 0.68 |
+| weights against that difference, cosine | 0.66 |
+| covariance times weights (the pattern) against that difference, cosine | 0.99995 |
+| structure coefficients, neurons positive | 90% (median 0.06) |
+| the distance between the two ends' means | 207 bits |
+| of it, carried by the mean over neurons (the uniform direction) | 12% |
+| of it, from neurons with a negative weight | 14% |
+| neurons that carry half of it, from the largest share down | 42 |
+
+So it is not an all-positive vector and not an average: about half the neurons count for an image and half against.
+What the two ends differ by is mostly more activity (83% of neurons higher under an image), and the pattern
+recovered from the weights is that difference. The negative weights are the standard case: a weight is set by the
+difference of means and by what a neuron shares with the others.
+
+**David's sentence, tested two ways** (each the same LDA, the two ends held out):
+
+| the LDA of | d' of the two ends | post-DOI spontaneous | the twin's MEIs | shared, MEIs | shared, image-evoked |
+|---|---|---|---|---|---|
+| all 548 neurons (the report's) | 10.9 | 0.82 | 0.81 | 0.81 | 0.39 |
+| each sample's mean over its neurons alone | 2.3 | 1.00 | 0.84 | 0.60 | 0.84 |
+| every sample with its mean over neurons taken out | 10.4 | 0.80 | 0.81 | 0.79 | 0.34 |
+
+Positions are medians, 0 at pre-DOI spontaneous' mean and 1 at image-evoked's; shared is the area shared with
+post-DOI spontaneous in bins of 1/40 of the distance between the ends (its own halves share 0.92, 0.84 and 0.93).
+The mean alone separates the ends weakly and puts post-DOI spontaneous on image-evoked, because on the scale of the
+image recording after DOI its mean over neurons is image-evoked's (0.50 and 0.50; pre-DOI spontaneous 0.35, the
+twin's grey screen 0.35, its images 0.50, its MEIs 0.48; on the scale of the image recording before DOI, 0.30).
+With the mean taken out of every sample the plot is the same. **The axis is not measuring mean neural activity.**
+Within the twin's MEIs, though, an MEI's place tracks its mean over neurons (r 0.91; image-evoked 0.37, post-DOI
+spontaneous 0.28, pre-DOI spontaneous -0.10).
+
+**What makes post-DOI spontaneous and the MEIs land together.** A group's mean place is the sum over neurons of
+weight times (its mean less rest's). Image-evoked 1.00 = 0.12 from the mean over neurons + 0.88 from the pattern
+across neurons; the twin's images 0.99 = 0.12 + 0.87; post-DOI spontaneous 0.82 = 0.12 + 0.70; the MEIs 0.77 = 0.10
++ 0.68; the twin's grey screen 0.09 = 0.00 + 0.09; post-DOI spontaneous on the scale of the image recording before
+DOI 0.22 = -0.03 + 0.25. Both carry the whole of the mean part and about four fifths of the pattern part. Neuron by
+neuron (r across the 548 of mean shifts from rest): the MEIs with image-evoked 0.96, so the MEIs' mean activity is
+image-evoked's mean pattern at about four fifths strength; post-DOI spontaneous with image-evoked 0.66 and with the
+MEIs 0.65. What each falls short of image-evoked by, neuron by neuron, correlates 0.44 between the two. So on the
+axis the two coincide, and neuron by neuron post-DOI spontaneous is no more like the MEIs than like image-evoked
+itself. The axis reads one number a sample: how far along the weights it is.
+
+**PCA first** was run in the same look and is held at his word (*"We can do PCA after"*). One thing to fix before it
+is shown: kept to all 548 components it should give the report's axis again and does not (d' 5.7 against 10.9; the
+places hold, 0.84 and 0.82). scikit-learn's shrinkage is toward the diagonal in whatever coordinates it is given, so
+it is another estimator after the rotation. At 30 to 50 components the separation is nearly the report's (d' 10.4).
+
+Not built into the module or a deck. Files of the look: scratchpad `axis-reading/` (`axis-reading.json`,
+`axis-reading-similar.json`, `the-vector.png`).
