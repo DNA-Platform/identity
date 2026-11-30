@@ -55,14 +55,19 @@ Doug, 2026-11-28, in the order he said it:
   need t ounderstand what you think the recipe is"*)**: off the line is one linear readout, natural image against
   uniform screen at a given amount of image-evoked. An MEI through the twin is every neuron's average answer (grey,
   one neuron raised); a recorded moment is black and white. Picture changes slide an MEI along the line (contrast,
-  brightness, blur, size); more MEIs in one picture climb off it, whichever neurons they are. **The recipe, mine,
-  awaiting his word:** a pre-DOI spontaneous sample (the middle grey screen as recorded), less the twin's activity
-  for the middle grey screen, plus the twin's activity for an MEI: (+44, -1), 85 long, 16 wide against post-DOI
-  spontaneous' (+67, +4), 56 by 19. Not run: the same with several MEIs in one picture. The draw I had put to him
-  (each neuron on or off, the twin's level its chance) is withdrawn: *"the animal wasn't being driven by images"*.
-  Asked of him: whether the MEI is combined with the middle grey in the picture or in the activity. Never
-  launched, his word first: real N-MEIs on David's box. The looks are in the scratchpad; their numbers are in
-  entry 27.
+  brightness, blur, size); more MEIs in one picture climb off it, whichever neurons they are.
+- **The recipe and composition (entry 27; *"This would be an amazing thing to prove!! Or something similar. Now how
+  can we invent composition"*)**: a pre-DOI spontaneous sample moved from the grey screen onto an MEI. Composition
+  as put to him is take apart and put together, its way of swapping chosen where the answer is recorded: less the
+  recorded mean of what was on the screen, plus the twin's activity for the new picture. That swap gives seeing
+  from rest (cannot be told by a linear readout of all neurons or on the two axes) and among images. For post-DOI
+  spontaneous it lands on its place (shared area on the regular axis 0.82 of 0.90; two axes 0.59) and is told
+  apart over all neurons every time, no nearer than image-evoked itself. Its defect: 13% of values outside 0 to
+  1. **Next, named to him, not started:** which neurons carry what is left; a swap that keeps the range; the
+  leftover's metamer on David's box. The one-axis histogram look (the three recorded groups, then the twin's grey
+  screen, MEIs and images) is in the scratchpad, shown to him, not built in the module. The draw I had put to him
+  is withdrawn: *"the animal wasn't being driven by images"*. Never launched, his word first: real N-MEIs on
+  David's box.
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
   label these axes. I think that is most important for David. Any ideas?"* Ideas were put to him the same evening
   (entry 26); his to choose.
@@ -2348,6 +2353,111 @@ is withdrawn. What I told him, mine until he says:
 - *Not run:* the recipe with several MEIs in one picture. By arithmetic from the unions' moves (two together +21
   across, +4 off the line) the centre would be near (+65, +7); a guess, medians do not add.
 - *Asked of him:* whether he means the MEI combined with the grey in the picture or in the activity.
+
+**Composition, and the recipe's relatives** (his words, in order, of the recipe quoted back to me: *"This would be an
+amazing thing to prove!! Or something similar. Now how can we invent composition"*; *"And I like hypotheses that are
+like that if that one isn't right so imagine the space of similar things"*; *"What if, in yiur exploration of this,
+you try to visualize the 1D space of spontaneous vs image evoked without groups, and then show the three main ones,
+and then middle grey, images, and MEI - that should, if done well with histograms - make the point that there is
+something similar"*; of my reading what we hold first, *"I don't think we had anything concrete but pleaes look for
+ideas"*; *"Solve both of these probkens at once, but do take great liberty to explore composition and how to satisfy
+your recipe"*).
+
+*Ideas found in the library* (read 2026-11-30; none of it was run on recordings):
+- His three verbs, and my reading of them as three operations (subjective-identity notes, 2026-11-06, of *"Are you
+  factorizing neural signals into parts that compose, connect, describe ... is there research on techniques to probe
+  for structure like this or can we invent it? We have the power to experiment on this thing by inputting images"*):
+  compose is a sum, the whole is the parts added; connect is an interaction, the parts plus what they do to each
+  other, the bond; describe is a factorization. The same note asks in which space a thing comes apart: the picture,
+  the twin's terms, or the neurons' activity.
+- The two-bar test of compose against connect (the same note's table): the response to A and B together less the
+  responses to each alone; 0 means the parts add, otherwise the difference is their bond. Today's unions are that
+  test on MEIs (a joint MEI is 5 to 10 bits short of the two's sum across).
+- The swap (objectifying-a-representation.md, section 4): swap a part of the representation between two inputs and
+  check that the output follows the composition's prediction; *"swap pre-DOI components into post-DOI activity"* was
+  written there as a thing to adapt. The recipe is a swap of the literal under a recorded moment.
+- *"Add an atom to the blank's activity and make the metamer: the particle painted onto the wall"* (the same
+  section): the metamer of a composed sample is the picture of the composition. Needs the twin, on David's box.
+- *"the particle composed of one symbol and one literal"* (his, in the-technique.md, item 7): the bond of reference.
+- The composed picture (the-painting notes): two MEIs on one canvas at an amount the monitor can hold, the activity
+  at the composed picture against the two alone. Today's unions at strengths are that.
+- *"representations need to be taken apart in the language of the twin. We need a compositional understanding of
+  representations and their interpretations"* (his, 2026-11-17, discrimination-semantics notes).
+
+*The regular axis alone, in histograms: a look* (scratchpad `one_axis_look.py`; `one-axis-look-lines.png` shown to
+him, `one-axis-look-behind.png` the same with each recorded group faint behind the twin's row in the same place).
+My reading of "without groups": the regular LDA of pre-DOI spontaneous and image-evoked alone, no classes with the
+twin's additions; the numbers are `regular-and-additions`' saved across, nothing fitted. A row a group in the form
+of `similar_pairs-one-dimensional.png`: the three recorded, then the adopted twin's middle grey screen (one screen,
+a stem), its MEIs, its images, in the same order along the axis. Bins of 4 bits for the recorded groups, 8 for the
+548 MEIs (4 was ragged), 2 for the 4,873 images (4 was three boxes); each row between its 0.5% and 99.5% members.
+- Medians, a recorded group and the twin's partner under it: pre-DOI spontaneous -103, the middle grey screen -85;
+  post-DOI spontaneous +67, the MEIs +64; image-evoked +105, the images +103.
+- For two of the three the recorded group is its partner spread out: the grey screen is one place inside pre-DOI
+  spontaneous (-124 to -81), the images (93 to 111) are inside image-evoked (78 to 132).
+- The third is not that: the MEIs (12 to 89) reach further to the image-free side than post-DOI spontaneous (39 to
+  95) and stop short on the other. Same centre, another shape.
+
+*Composition as I put it to him* (mine until he says). Two operations on a recorded sample: take apart (the sample
+less the twin's activity for what was on the screen) and put together (what is left, on another literal). Four laws
+that make it composition and not arithmetic I chose: (1) back on its own literal a sample is itself; (2) among
+images it gives the recording; (3) from the grey screen it gives seeing; (4) it stays what a neuron can do, 0 to 1.
+How "less" and "plus" are done is the open choice, and laws 2 and 3 choose it with no DOI data.
+
+*The recipe's relatives, one table* (scratchpad `recipes_family.py`, `recipes/recipes-family.json` and `.npz`;
+`moved_look.py`, `moved-look.png` shown to him). A row is a constructed group named by its arithmetic: a moment (a
+pre-DOI spontaneous sample; a response to a repeated image), a literal (the grey screen; a fifth or half of an MEI;
+an MEI; 2, 4 or 8 MEIs in one picture; an image) and a way of swapping (less the twin's grey plus; less pre-DOI
+spontaneous' mean plus; times, over the twin's grey; the first in log odds; the first in the sinusoidal map's
+angle). It is set against a recorded group four ways: the area its histogram shares with the group's on the
+regular axis (4-bit bins); held-out accuracy of QDA on the two axes; held-out accuracy and d' of LDA (Ledoit-Wolf)
+on all 548 neurons; neurons below 0.1 and above 0.9 of their range at once, with the share of values outside 0 to
+1. The accuracy is a classifier two-sample test (Lopez-Paz and Oquab 2017, https://arxiv.org/abs/1610.06545, the
+abstract read: at chance when the two are one distribution). The one on all neurons is linear: it reads a
+difference of means against the shared spread, not the pairings.
+- *The ends.* A group's own two halves: shared area 0.90 to 0.95, two axes 0.47 to 0.51, all neurons 0.48 to 0.56
+  (the spontaneous groups 0.54 to 0.56, which the lag-one anticorrelation flagged above would give).
+- *Law 2, the swap among images:* a response less the twin's activity for its image plus the twin's for another
+  image, against the half of the responses not used: 0.88 (the halves 0.87), 0.52, 0.47 (d' -0.2). Cannot be told.
+- *Law 3, from the grey screen to seeing,* a pre-DOI spontaneous sample onto the twin's images, against
+  image-evoked. Less the twin's grey: centre +84.7, 0.59, 0.71, 0.88 (d' 2.4): told. Less pre-DOI spontaneous' own
+  mean: +102.3, 0.91 (the halves 0.95), 0.54, 0.42 (d' -0.4): cannot be told. The reverse, a response less its
+  literal put on the grey: with the twin's grey 0.59, 0.85, 0.90; with pre-DOI spontaneous' mean 0.86 (0.94), 0.55,
+  0.58 (d' 0.4). The other ways fail it: times 0.29, 0.86, 0.98; log odds 0.00, 1.00, 1.00; the angle 0.03, 0.99,
+  0.99.
+- *So the recordings choose:* less the recorded mean of what was on the screen, plus the twin's activity for the
+  new picture. The twin's own grey is 19 bits to the image-evoked side of pre-DOI spontaneous' mean, and that gap
+  was the recipe's 23 bits short.
+- *Law 4 fails for it:* 13 to 14% of the values are outside 0 to 1, and a constructed moment has 45 neurons silent
+  and 81 full where image-evoked has 109 and 109 (the swap among images 86 and 88 against 106 and 115). The ways
+  that stay in range fail law 3. Nothing tried satisfies both. This is his position of 2026-11-16 with numbers: the
+  moments hold, the sample-level sum does not.
+- *The recipe, against post-DOI spontaneous on the map of the image recording after DOI* ((+66.7, off the line
+  +0.3), 57 long, 18.8 wide; 148 silent, 141 full). Shared area, two axes, all neurons (d'):
+  pre-DOI spontaneous itself 0.00, 1.00, 1.00 (14.1); image-evoked itself 0.38, 0.82, 1.00 (9.9); the MEIs alone
+  0.80, 0.70, 1.00 (7.2, their own spread being small); **less pre-DOI spontaneous' mean plus an MEI: (+62.5,
+  +0.1), 85 by 14.3; 0.82, 0.59, 1.00 (10.1)**; less the twin's grey plus an MEI, as first written: (+43.6, -0.3),
+  84 by 16.4; 0.63, 0.68, 1.00 (10.4); less the twin's grey plus 2 MEIs in one picture: (+68.2, +4.8), 53 by 15.0;
+  0.91, 0.64, 1.00 (10.6), two errors cancelling (19 short, 21 over); 4 MEIs (+81.0, +9.4) 0.68, 0.80; 8 MEIs
+  (+85.3, +12.3) 0.60, 0.86; an image (+84.7, +7.7) 0.64, 0.75; a response less its literal plus an MEI (+61.5,
+  -0.4), 91 by 17.1; 0.78, 0.60, 1.00 (9.3).
+- *Against the same samples on the map of the image recording before DOI* ((-59.2, -11.9), 42 by 22.3; 261 silent,
+  58 full): pre-DOI spontaneous itself 0.15, 0.92, 1.00 (7.4); plus a fifth of an MEI (-75.0, -16.0) 0.60, 0.70
+  (7.4); plus half (-30.6, -7.2) 0.45, 0.78 (8.0); in log odds plus an MEI (-40.0, -12.7) 0.60, 0.73 (7.9); plus an
+  MEI 0.07, 0.96 (8.8). About a third of an MEI would centre it. Nothing lowers d' below pre-DOI spontaneous' own.
+- *Reading, said to him:* the way of swapping that gives seeing from rest puts rest on post-DOI spontaneous' place
+  on our axes (0.82 of 0.90; 0.59 where 0.5 cannot tell) and does not make post-DOI spontaneous: over all neurons
+  it is told every time, no nearer than image-evoked itself, though nearer than rest. The same swap makes seeing,
+  so what is missing is in post-DOI spontaneous and not in the swap: a pattern of means over the neurons that no
+  MEI, union or image gives.
+- *The tool's published name, a tool and not the idea's name:* a fitted value plus a resampled residual is the
+  residual bootstrap's construction (Freedman 1981, Annals of Statistics 9:1218,
+  https://projecteuclid.org/journals/annals-of-statistics/volume-9/issue-6/Bootstrapping-Regression-Models/10.1214/aos/1176345638.full;
+  the abstract and secondary descriptions read, not the paper). It holds when the residuals' spread does not depend
+  on the input, which is his Cov[r | p] = C.
+- *Not done, named as next:* which neurons carry what is left of post-DOI spontaneous after the best recipe; a way
+  of swapping that keeps the range (keep the moment's ranks across the neurons, let the literal set each neuron's
+  range); the picture of what is left (its metamer, on David's box).
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
