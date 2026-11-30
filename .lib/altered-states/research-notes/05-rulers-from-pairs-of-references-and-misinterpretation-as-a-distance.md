@@ -2503,9 +2503,68 @@ less that: each neuron's own standing level.
 - *Still to do:* the swap that keeps the range; the pairings (a readout that sees them); the recipe with the
   metamer's literal (a forward pass on David's box).
 - **His word on it** (2026-11-30, of the table's result that no recipe makes post-DOI spontaneous over all
-  neurons): *"It makes sense that DOI is off the grid for the twin"*. Asked of him in return: whether the recipe
-  is to be proven on the part of post-DOI spontaneous a picture can give, or the part no picture gives is the
-  thing to characterize.
+  neurons): *"It makes sense that DOI is off the grid for the twin"*; then *"But you can compose based on the DOI
+  responses that are observed"*; *"We just need a truly justifiable form of composing. Is it like maximizing while
+  maintaining a pre-DOI moment?"*.
+
+*Composing with the responses that were observed: a moment's ranks, a group's ranges* (scratchpad
+`ranks_and_ranges.py`, `recipes/ranks-and-ranges.json`; my answer to his two sentences, mine until he says). A
+recorded group gives two things. The ranks of a moment: for each neuron, where the sample stands among that
+neuron's own values in its group (ties, many at 0 and 1, broken at random, seed 0). The ranges of a group: each
+neuron's observed values, so its level, its spread and how often it is at 0 or 1. Composed: the ranks of a moment
+of one group, each neuron given the value at that rank among another group's values. Every value is one the neuron
+was recorded at, so nothing leaves 0 to 1 (law 4, which the plain difference failed). The split of a joint
+distribution into each variable's own distribution and the ranks' joint one is Sklar's theorem
+(https://en.wikipedia.org/wiki/Copula_(statistics), found by search, the page's summary read); the move is quantile
+mapping, and it is the answer to "the least change to the moment that gives each neuron its observed range" (in one
+dimension the order-keeping map is the least-cost one; from memory, not read). The ranks do not depend on which
+image recording's map is used (a map is increasing in each neuron), and the table shows it: post-DOI spontaneous'
+ranks give the same rows from either map.
+- Ranges from a group's even samples, set against its odd ones. Read as before, plus a readout that sees which
+  neurons go together: held-out accuracy of QDA on the first K principal components of the two groups together (K
+  10, 30, 100), and r between the two groups' pairwise correlations. The ends: the group's own even samples (0.50,
+  0.50, 0.44 to 0.50), and its ranges with every neuron's rank drawn alone, so no neurons together (told at 0.85 to
+  0.93, and 1.00 for image-evoked): the readout sees pairings.
+- **Post-DOI spontaneous' ranges (map of the image recording after DOI), odd samples at (+66.7, +0.3), 57 by 18.8.**
+  Shared area on the regular axis, two axes, pairs seen at K 10, 30, 100, pairings: its own even samples 0.90, 0.50,
+  0.50, 0.50, 0.44, 0.60; no neurons together (+67.1, +0.4), 54 by 16.3: 0.91, 0.55, 0.93, 0.92, 0.86, 0.00;
+  **pre-DOI spontaneous' ranks (+67.1, +0.4), 50 by 16.8: 0.90, 0.55, 0.87, 0.89, 0.86, 0.21**; image-evoked's
+  ranks (+67.5, +0.6), 51 by 20.0: 0.92, 0.53, 0.98, 0.99, 0.99, 0.08. Silent and full 144 to 147 and 141 to 146 in
+  every row (148 and 141 recorded). The same on the map of the image recording before DOI: pre-DOI spontaneous'
+  ranks 0.93, 0.51, 0.87, 0.91, 0.87, 0.25.
+- Pre-DOI spontaneous' ranges: post-DOI spontaneous' ranks 0.94, 0.51, 0.86, 0.89, 0.87, 0.26; image-evoked's 0.91,
+  0.54, 0.97, 0.99, 0.97, 0.11. Image-evoked's ranges: either spontaneous group's ranks 0.98 to 1.00, pairings
+  0.09 to 0.10 (its own 0.97).
+- *Reading:* (1) on our two axes post-DOI spontaneous is its neurons' ranges: any moments given those ranges, even
+  with no neurons together, cannot be told from it there (0.53 to 0.55) and share its histogram (0.90 to 0.92, the
+  halves 0.90); which neurons go together only narrows the cluster off the line a little (16.3 against 18.7). (2)
+  A pre-DOI moment given post-DOI spontaneous' ranges is told apart by the readout that sees pairings at 0.87 to
+  0.89, where no pairings at all is told at 0.86 to 0.93: rest's way of going together is a small part of post-DOI
+  spontaneous' (0.21 of 0.60). (3) Seeing's way of going together is further from it than none at all (0.98 to
+  0.99; 0.08). Post-DOI spontaneous' pairings are its own.
+
+*One axis, superimposed, as a build* (his words, in order: *"Oh did we see the 1D analysis? I wondered if the
+metamers would look like DOI in 1D"*; of `moved-look.png`, which he had open, *"No this is no different... it should
+be a 1D projection from the x-axis of our other plot that uses the twin trained with the 100 frame pre-DOI data"*;
+*"It would have pre- on the left, and it would have bost on the right near evoked, and then we would see gray near
+pre- and we would see the MEI"*; of the look drawn a row a group, *"Oh that is what you show, but I was hoping to get
+one axis which shows all superimposed"*; *"Maybe it shows you building. Imagine this with the pre- DOI on there, and
+then the second plot is superimposed on top of the first one"*; *"I don't think you need the mean on there - it's
+just a distracting line and that could be what the middle gray looks like"*; *"I just wabnt to show that we will see
+a really nice result and we can build off of MEI and DOI being similar in some way"*; *"Maybe three axes - first are
+pre- and image evoked, then the images and grey screen, then DOI then MEI (four?)"*).
+- Drawn as he last said it (scratchpad `one_axis_build.py`, `one-axis-build.png`, shown): the across axis of the
+  two-panel plot alone, four steps on the same axis, each the one before with what it names added, everything on
+  one baseline: (1) pre-DOI spontaneous and pre-DOI image-evoked; (2) the twin's images and its middle grey screen;
+  (3) post-DOI spontaneous; (4) the MEIs. Filled, recorded; outlined, the twin's; the one vertical line, the grey
+  screen; each histogram to its own peak; no medians; a step names only what it adds. Bins 4 bits recorded, 8 the
+  MEIs, 2 the images.
+- Drawn on the way and not shown: `one-axis-superimposed.png` (all six on one axis, medians as marks on the
+  baseline) and `building-look.png` (the three recorded groups with pre-DOI spontaneous moved onto the twin's
+  images and MEIs as outlines).
+- *The metamers on this axis:* a metamer exists for every pre-DOI and post-DOI spontaneous sample and every image
+  trial (`every-metamers.npz`, the pipeline's twin, phase `every`). Their neural activity through the adopted twin
+  is not stored: a forward pass on David's box. Asked of him whether to run it.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
