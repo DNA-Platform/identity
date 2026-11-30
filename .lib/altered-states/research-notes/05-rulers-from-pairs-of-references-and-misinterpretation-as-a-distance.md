@@ -91,8 +91,10 @@ Doug, 2026-11-28, in the order he said it:
   neurons at the two ends, looked into: right before DOI, half right after, and their MEIs and completed patterns
   no different in kind (a null). The evoked response's scale: every neuron's image-evoked mean is one half, so it
   is one half less the pre-DOI spontaneous level. The three-way picture (all neurons, the mean alone, the mean
-  taken out) is pinned: *"Let's put a pin in whether we will show it"*. PCA first is run and held at his word,
-  with one fix owed before it is shown. On this
+  taken out) is pinned: *"Let's put a pin in whether we will show it"*. **The report stands at thirteen pages**
+  (shown page 13: *"Right now, the report is good. I don't thiunk we need to complicate it. Good job"*): the two
+  handfuls, the null on their MEIs and the three-way picture stay looks, and nothing is added without his word.
+  PCA first is run and held at his word, with one fix owed before it is shown. On this
   axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
   recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
