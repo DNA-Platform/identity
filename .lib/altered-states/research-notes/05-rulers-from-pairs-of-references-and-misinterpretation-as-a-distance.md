@@ -3086,5 +3086,36 @@ figure was shown (the lesson is in Doing Science):
 
 Files: `axis-reading/axis-reading-tally.json` (`axis_reading_tally.py`).
 
+**The labels of the weights' panel, his.** Of my two sentences on what a sign does: *"this is you interpreting one of
+the two bins right? But it makes sense, it's just that it's a 54/46 (or whatever) positive negative weight"*; then
+*"You can specify that the positive values are for the image-evoked class, so you can specify it as positiove weight
+(bits) for image-evoked class?"* Yes: the score is evidence for the image-evoked class over the pre-DOI spontaneous
+class, so the panel now says "54% of neurons, positive weight (bits) for the image-evoked class" and "46% of neurons,
+negative weight (bits) for the pre-DOI spontaneous class", its axis "bits for the image-evoked class, per unit of a
+neuron's activity". "Counts for an image" and "counts against" are my reading of the two sides and are off the
+picture. Nothing else on it changed.
+
+**The two panels, neuron by neuron.** Of the other panel (what the two ends differ by): *"Okay so what does this
+mean? I don't get the point"*; then *"how do we correlate them?"* One dot a neuron, its weight against how much it
+rises under an image (its mean under an image less its mean at rest): r 0.79 (Spearman 0.75). By least squares the
+weight is 12.1 bits for each unit of rise, and it changes sign at a rise of 0.13 (0.12 to 0.14 over resamplings of the
+neurons; 0.14 from the regression the other way), where the average neuron rises 0.15. So a neuron's weight follows
+how much it rises under an image against how much the neurons rise in general: more than about the average,
+positive; less, or a fall, negative. That is the two panels in one picture, and it is why a rise that every neuron
+shares moves the axis little. The panel alone has no point: its title names what is plotted and not why it is there.
+Scratchpad look `axis-reading/weights-against-difference.png` (`weights_against_difference.py`); no line is drawn
+through the dots. Of its first form, with a count in every corner and a note at the sign change: *"Better, but "under
+and image" isn't terminology. Can we make it more like the other one? There is a lot of text here. Can we simply have
+the meaning in the names of the axes and units and the title?"* So nothing is written inside the plot now. Title:
+"LDA weight against the difference of class means", under it "548 neurons, one dot each; r = 0.79". Across: "a
+neuron's mean activity (0 to 1): image-evoked class less pre-DOI spontaneous class". Up: "a neuron's weight (bits for
+the image-evoked class, per unit of its activity)". **"Under an image" and "at rest" are not his terms; the classes
+are named image-evoked and pre-DOI spontaneous on every figure.** The first picture's second panel still carries
+the old words and waits for his word. Then: *"Better. Make the plot smaller and give the title and axes room to
+breath. If you want to put one small notes. The axes aren't really helping me that much. Can you say something a bit
+more concise?"* So the plot is smaller in its page; across is "mean activity: image-evoked − pre-DOI spontaneous", up
+is "weight (bits for image-evoked)"; and one small note, bottom right, with a tick on the zero line: "the weight
+changes sign at 0.13; the average neuron is at 0.15". An axis name is a few words: the quantity and its unit.
+
 Not built into the module or a deck. Files of the look: scratchpad `axis-reading/` (`axis-reading.json`,
 `axis-reading-similar.json`, `the-vector.png`).
