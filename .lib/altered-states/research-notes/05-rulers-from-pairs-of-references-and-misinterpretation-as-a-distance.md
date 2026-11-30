@@ -85,8 +85,14 @@ Doug, 2026-11-28, in the order he said it:
   differ by is mostly more activity (83% of neurons); the axis is not mean neural activity (the mean over neurons
   carries 12% of the distance between the ends, the mean alone puts post-DOI spontaneous on image-evoked, and with
   the mean taken out of every sample the plot is the same); post-DOI spontaneous and the MEIs coincide on the axis
-  and are no more alike neuron by neuron (0.65) than post-DOI spontaneous and image-evoked (0.66). PCA first is
-  run and held at his word, with one fix owed before it is shown. On this
+  and are no more alike neuron by neuron (0.65) than post-DOI spontaneous and image-evoked (0.66). **A neuron's
+  weight against its evoked response** (r 0.79; one dot a neuron, his words on it) is in the module
+  (`similar_pairs.py weights`) and is page 13 of the deck; David, sent it: *"very nice"*. His thought about the
+  neurons at the two ends, looked into: right before DOI, half right after, and their MEIs and completed patterns
+  no different in kind (a null). The evoked response's scale: every neuron's image-evoked mean is one half, so it
+  is one half less the pre-DOI spontaneous level. The three-way picture (all neurons, the mean alone, the mean
+  taken out) is pinned: *"Let's put a pin in whether we will show it"*. PCA first is run and held at his word,
+  with one fix owed before it is shown. On this
   axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
   recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
@@ -3116,6 +3122,50 @@ breath. If you want to put one small notes. The axes aren't really helping me th
 more concise?"* So the plot is smaller in its page; across is "mean activity: image-evoked − pre-DOI spontaneous", up
 is "weight (bits for image-evoked)"; and one small note, bottom right, with a tick on the zero line: "the weight
 changes sign at 0.13; the average neuron is at 0.15". An axis name is a few words: the quantity and its unit.
+Asked whether weight goes on the bottom (*"Do we want weight on the bottom? Weight as a function of..."*): kept up,
+weight as a function of the difference, and turned only if the plot is stacked under the weights' histogram. And of
+the difference of class means: *"I don't get - I do but it doesn't jump out at me"*. Named for what it is, a neuron's
+**evoked response** (its mean in image-evoked less its mean in pre-DOI spontaneous): the title is "A neuron's LDA
+weight against its evoked response", across "evoked response (image-evoked − pre-DOI spontaneous)", the note "weight
+changes sign at 0.13; average evoked response 0.15". The name is my proposal and waits for his word.
 
-Not built into the module or a deck. Files of the look: scratchpad `axis-reading/` (`axis-reading.json`,
+**Sent to David, and his thought** (Slack, 2026-12-01; Doug showed me). Doug, with the plot: *"Is this a
+straightforward figure? The vector that represents the result of LDA is not a population mean. It is positive as
+often as it is negative. We can explain a good portion of the variance based on neuron activation when evoked less
+spontaneous activation"*; *"post-DOI spontaneous activity is correlated 0.66 with both the MEI and the image evoked
+activity, but it's overall weight is more similar to an MEI"*. David: *"very nice"*; *"at the extremes it looks like
+there are a handful of neurons in the bottom left that are "most responsive during pre-DOI spontaneous and least
+responsive during pre-DOI image evoked and post-DOI spontaneous", and another handful of neurons that are "most
+responsive during pre-DOI image evoked and post-DOI spontaneous and least responsive during pre-DOI spontaneous""*;
+*"might be interesting to look at those neurons' MEIs. like maybe those MEIs relate to your pattern idea"*. Doug:
+*"David responded well. Care to look into his thought"*; and of the plot, *"Oh we will need to put that figure into
+the report"*.
+
+- **The two handfuls** (the eight most negative weights, the eight most positive; mean activity; a look,
+  `extremes_look.py`). Most negative: pre-DOI spontaneous 0.85, image-evoked 0.47, post-DOI spontaneous 0.62 on
+  the scale of the image recording after DOI and 0.79 on the scale of the one before. Most positive: 0.08, 0.50,
+  0.38 and 0.13. All 548: 0.35, 0.50, 0.50, 0.31. So his reading of before DOI is right, and of after DOI half
+  right: on the scale of the image recording after DOI both handfuls move toward their image-evoked level and not
+  all the way; on the scale of the one before they barely move. Across the 548 a neuron's weight goes with its
+  change after DOI at r 0.55 (0.31 on the scale of the recording before).
+- **Their MEIs, each beside its completed pattern** (the pipeline's twin's; `axis-reading/extremes-negative.png`,
+  `extremes-positive.png`): both ends have ordinary MEIs, small edges, bars and spots. By eye I took the positive
+  end's completed patterns for more striped; the count is 3 of 8 that repeat in each handful. Over all 548, by the
+  pattern analysis's own measure (`patterned.repeats`, a repeat of one half or more): 57% of the neurons with a
+  positive weight and 56% of those with a negative one; weight against repeat r 0.01; by fifths of the weights 54,
+  58, 54, 59, 58%. **A null: the weight picks out no kind of MEI and no kind of pattern.** The eye's impression of
+  eight against eight was an example and not a result.
+- **The scale of the plot's horizontal axis, which his reading turned up.** A neuron's activity is its level on its
+  own image recording's map, so its image-evoked mean is one half (542 of 548 within 0.01), and across neurons the
+  evoked response is one half less the pre-DOI spontaneous level (r -0.999; 98% of its variance). His phrase, most
+  responsive during pre-DOI spontaneous, is the more exact one for the bottom left. "Evoked response" was my name
+  for the axis and Doug sent it to David under that name; the plot is right as drawn, and the page in the report
+  says what the scale is in one line. Told to Doug before the page was built.
+- **Into the module and the report.** `similar_pairs.py weights` (the weights by `discriminant.fitted` on all of
+  both groups, as `angle` reads them; `weights.png`; the record in `similar_pairs.json`; with `onto` the plot alone);
+  it gives the look's numbers again. Page 13 of `feature-spaces-lda.pdf`: the plot under its own title, his two
+  sentences to David with their numbers beside it, the one line on the scale under it. Pages 1 to 12 are as they
+  were but for the footer's page count.
+
+The plot of weight against evoked response is in the module and the report; the rest of this entry is looks. Files of the looks: scratchpad `axis-reading/` (`axis-reading.json`,
 `axis-reading-similar.json`, `the-vector.png`).
