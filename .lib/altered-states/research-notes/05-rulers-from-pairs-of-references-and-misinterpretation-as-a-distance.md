@@ -3254,3 +3254,47 @@ to we have to believe A. It could also work symmetrically for C and !A"*.
   sample's own probability cancels; the logarithm, which turns the product into a sum (the weight of evidence plus
   the prior); the Gaussian's formula put in; the square expanded and the term shared by the two groups cancelled,
   which is what makes it linear; then the hidden action.
+
+**One equation at a time, and his design** (the same evening). I had written "Step 1" with five displayed
+expressions and explained them in chat as plain text. Doug: *"I think what we would do is first run LDA on pre- +
+post- spontaneous, versus image-evoked. And then wee how we might classify things"*; *"We're going to have to work in
+a latex document do get that rendering. That is FAR too much math for me to greenlight in one pass. You're going to
+work one equation at a time"*.
+
+- **The unit is one displayed equation,** added to the LaTeX document, built, and read by him in the PDF, where it
+  renders. Chat carries the link, one sentence on what the equation is, and the question. The lesson is in Doing
+  Science.
+- **The document now:** where it is going and the setting, in words; then one equation, Bayes' rule for one label,
+  P(C | r) = p(r | C) P(C) / p(r), with its four parts named. The Gaussian model and the picture of two modes are
+  out until their own equation comes.
+- **The setting is his design:** two groups by label, image-evoked (C) against the spontaneous samples of before and
+  after DOI together (¬C). That LDA has not been run.
+- **The equations I expect after it, none written:** the same rule for ¬C; their ratio, where p(r) cancels; the
+  logarithm; the Gaussian's formula; the two put in; the shared square cancelled; then the hidden action.
+
+**Does something equal to this exist?** (*"Also does something equal to this exist already? It's like LDA with
+cause-effect structure"*.) Yes: learning from positive and unlabelled examples. Read today, from the paper itself
+(Elkan and Noto, *Learning classifiers from only positive and unlabeled data*, KDD 2008, sections 2 and 3;
+cseweb.ucsd.edu/~elkan/posonly.pdf):
+
+- Their letters: x an example, y its true class, s = 1 if the example is labelled; *"Only positive examples are
+  labeled, so y = 1 is certain when s = 1, but when s = 0, then either y = 1 or y = 0 may be true."* Ours: y is the
+  hidden action A, s is the cause C, x is the sample r.
+- Their equation 1, p(s = 1 | x, y = 0) = 0, is ours as: an image is never on the screen without the action.
+- Their assumption, *"selected completely at random"*, equation 2, p(s = 1 | x, y = 1) = p(s = 1 | y = 1), which
+  they restate as *"s and x are conditionally independent given y"*, is ours as: activity depends on the cause only
+  through the action.
+- **Lemma 1:** p(y = 1 | x) = p(s = 1 | x) / c, with c = p(s = 1 | y = 1). A classifier fitted on the cause is the
+  classifier for the action up to one constant; *"f is an increasing function of g"*, so the two rank samples alike.
+- **Equation 3, his question's answer in the all-or-none case:** p(y = 1 | x, s = 0) = ((1 − c) / c) · p(s = 1 | x)
+  / (1 − p(s = 1 | x)). For a sample known not to carry the cause, the probability of the action is a constant
+  times the posterior odds of the cause, which is what LDA computes.
+- **A cap:** *"g > p(s = 1|y = 1) is impossible ... it is impossible for any example x to belong to the "positive"
+  class for g with a high degree of certainty."* This bears on his design and is a test it can run: if post-DOI
+  spontaneous were the action as image-evoked is, an LDA of image-evoked against pre- and post-DOI spontaneous
+  together could not tell post-DOI spontaneous from image-evoked with certainty. Not run; not yet put to him as an
+  equation.
+- What is not in the paper and is his: the reading as cause and effect (their s is which positives happened to be
+  labelled); linear discriminant analysis and bits; and asking it of a recording made under a drug. Mixture
+  discriminant analysis (Hastie and Tibshirani 1996: each class a mixture of Gaussians with one covariance) is a
+  second relative, known to me from abstracts only.
