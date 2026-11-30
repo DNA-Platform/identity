@@ -2085,6 +2085,231 @@ box. Not launched; his word first.
 run failed that check: `design` names its second class "images", and the twin's images, passed under the same
 name, took image-evoked's place.
 
+**The goal he set, and the room he gave** (2026-11-30). Asked which box run, he answered neither: of pairs, *"I do
+if we think it will help"*; of the LDA of pre-DOI spontaneous against the MEIs, *"No I want to know how we can modify
+an MEI to be more like DOI in this space"*; then *"You should explore using whatever is at your disposal to answer
+the question"*; *"You can do fundamental research as you like to build a hypothesis. Maybe you can look at the
+vectors in this space to see what it selects"*; *"You can use both machines"*; *"Have some freedom and explore
+please"*. The parts, said to him before running: (1) here, what the thin axis selects among the neurons; (2) on
+the box, the MEI pictures edited and passed through the twin, then the picture change that moves an MEI along the
+thin axis by the twin's own gradient; (3) the pictures the twin gives DOI samples by the published metamer recipe.
+
+*Also at his word, the figure:* *"We want the images and the grey screen denoted on here too and labeled like the
+other ones"*, *"So we can see how they overlay"*, *"But don't let that ruin your research"*: the right panel of
+`regular-and-additions-with-the-adopted-twin.png` now carries the twin's images and its middle grey screen, named
+as the others are (commit cd941983c); the left panel is as it was.
+
+**Part 1, what the thin axis selects** (scratchpad `what_it_selects.py`, no twin). A discriminant's weights are not
+the activity it reads, so the readout is turned into its pattern, each neuron's change in activity for one bit of
+the readout among a group's members, cov(activity, readout) / var(readout) (Haufe et al. 2014, NeuroImage 87:96,
+https://pubmed.ncbi.nlm.nih.gov/24239590; the paper and its claim confirmed by search, the formula from memory,
+its section not re-read).
+- *A null.* Among post-DOI spontaneous samples the thin pattern is most of the population rising together: 83% of
+  neurons rise, the pattern's mean is 0.91 of its spread, a tenth of the neurons carry 42% of its squared length.
+  It is not a visible kind of neuron: with a neuron's MEI's place across and down the screen -0.03 and -0.01, with
+  its size -0.11; the ten that rise most and the ten that fall most have MEIs like any others (looked at,
+  `what-it-selects.png`, not shown to him: a figure of a null, its heading cut off). With the twin's activity for
+  natural images less uniform screens +0.34, which is the axis's own definition. The pattern differs by group:
+  post-DOI with image-evoked 0.43, with pre-DOI 0.46.
+- *A lead.* Across the 548 MEIs, where an MEI itself sits goes with its picture: off the line with its size -0.63
+  (the energy-weighted RMS radius of its change from its mean), its mean luminance +0.42, its contrast -0.34, its
+  neuron's thin weight +0.41; along the line with its mean luminance -0.71 (contrast +0.18, size +0.10). The MEIs'
+  pictures: mean luminance 107 (97 to 119), contrast 13.0 grey levels (10.1 to 17.2), size 12.5 px (7.9 to 18.5).
+  A uniform screen at an MEI's own mean luminance is already 53 bits across from the grey screen (-32 against -85),
+  so part of an MEI's place along the line is its brightness, not its pattern: a fact about this twin, which was
+  taught one grey.
+- *Hypothesis, correlational so far:* an MEI's height on the thin axis is how local its picture is; the same MEI
+  made larger should move down and smaller up.
+
+**Part 2a, the causal test, launched** (spontaneity-and-emptiness phase `edited`, commit of 2026-11-30; forward
+passes): each of the 548 MEIs as made (the check), magnified x 0.5, 0.71, 1.41, 2 about its place, brighter by
+-20, -10, +10, +20 grey levels, blurred by 1 and 2 px, and with a far (90th percentile of distance between places,
+15 px at the median) or near (10th, 3.3 px) neuron's MEI added in the same picture. Tried here without the twin:
+a factor of 1 returns the picture (2e-16); x 0.5 and x 0.71 give that share of the size; x 1.41 gives 1.07 and
+x 2 gives 1.18, because the frame crops a magnified MEI, so the edit is named magnified, not sized, and each edit's
+measured size is recorded.
+
+**Part 2a, the result: standard edits move an MEI along its line, not off it** (`run-20261130-0236-edited`, 2.7
+seconds of forward passes, exit 0, home; the check: an MEI passed as made against its stored activity 3.5e-5;
+scratchpad `edited_look.py`, `edits_moves.py`, `edits-moves.png`, shown to him). Each MEI against itself as made,
+median move in bits, along the line (across) then off it: magnified x 0.5 -31.5, -1.8; x 0.71 -14.7, -0.9; x 1.41
++6.1, -0.5; x 2 +8.4, -1.8; darker by 20 +26.5, -2.7; by 10 +14.5, -1.2; brighter by 10 -12.4, +0.7; by 20 -19.5,
++0.6; blurred 1 px -9.4, -1.3; 2 px -33.2, -3.1; with a near neuron's MEI +16.1, +2.8; with a far neuron's +26.1,
++4.3. Every edit pooled (7,124 pictures): 88.6 long, 8.7 wide off the line, against post-DOI spontaneous' 56 and
+19 (its 10% and 90% off the line: -8.6, +10.1).
+- *The size hypothesis is wrong:* smaller and larger both move slightly down. The -0.63 across MEIs was between
+  neurons, not an effect of size.
+- *The one edit that moves up is a second MEI in the picture, far more than near.* His pairs, in his direction; 4
+  bits for one added MEI.
+- His words through this: *"If so, isn't this what the MEI pairs would fix? I have created these before. You
+  basically get the combination of two MEIs into a bigger one like a join receptive field"*; *"I don't want to bias
+  you"*; *"Please vet this idea as if it were yours but maybe take a look at a joint MEI (you might need an equal
+  size constraint too when run) of neurons close versus far, and see"*; *"But please keep visualizing the pattern
+  and inventing your own hypothesis"*; *"You understand the joint MEI is like conditioning two neurons (or N) to be
+  maximally excited together?"*; *"It's not a sum and it looks more like a union"*; *"If not somelike like an MEI but
+  wider, what do you think migjt lead to the widening"*; *"Have you tried standard image adjustments? Brightness of
+  MEI, contrast etc...?"*; *"Moving the whole axis up? Multiplying?"*; *"Why not play around with image transforms
+  and see why looking at what the axis selects using data?"*; *"What make the DOI data look different?"*; *"You can
+  use the twin to see which image transforms correspond to what neural activity changes to correlate it to how the
+  DOI data vary"*.
+
+**The eight joint MEIs that exist** (`joint.npz`, 2026-11-09, the pipeline's twin; scratchpad `joint_look.py`; read
+as moves only). Close pairs: one neuron takes the picture (presence 0.94 and 0.47, 0.90 and 0.45, 0.85 and 0.06,
+0.94 and 0.71), the joint picture 0.98 of its two MEIs' mean size. Far pairs: both, side by side, each weaker (0.58
+and 0.83, 0.76 and 0.57, 0.34 and 0.93, 0.73 and 0.56), 1.21 of the size. A joint MEI's activity is 5 to 10 bits
+short of the two's sum across (a union, not a sum, his words) and sits by the two's mean: across +1.5 (close), +1.8
+(far); thin axis +1.3, +1.8. So an equal-size constraint (both neurons equally present) matters most for close
+pairs.
+
+**What I told him might widen it, if not a wider MEI**, most likely first: (1) what the animal is doing, which the
+twin does not see (checked: `film.answers` gives the twin the image alone, one channel); (2) a screen-wide change
+in light, as a pupil that varies under a constant grey screen would be (the psychedelic's effect on the pupil is
+from memory, no reference read); (3) more than one thing at once, his union.
+
+**Next, running or to run:** each transform's change in neural activity against how the DOI samples shift and vary
+(scratchpad `transforms_and_doi.py`, his suggestion); a wider set of standard transforms on the box (multiply,
+gamma, invert, sharpen, low-pass, noise, shift, rotate, mask to the MEI's own patch, the background alone,
+scrambled phase; unions of 2 to 8 MEIs at matched strength); real joint MEIs with the adopted twin, close against
+far, with both neurons equally present.
+
+**Each transform's change in neural activity against how the DOI samples vary** (his suggestion; scratchpad
+`transforms_and_doi.py`; 15 transforms: the 12 edits, contrast to half about two centres, completion). A
+transform's change is each MEI's activity after it less as made, averaged over the MEIs, a number a neuron.
+- Every transform changes activity in nearly one direction, "the MEIs less the grey screen": r over the neurons
+  -0.98 (contrast to half), -0.89 (smaller), -0.83 (blur 2 px), +0.70 (darker), +0.73 (a far MEI added), +0.50
+  (completion). One knob, how strongly a picture drives the population; hence the line.
+- None goes with how post-DOI spontaneous varies sample to sample (with its three leading principal components,
+  at most 0.16). Those hold 3.5%, 2.2%, 1.2% of its variance; the first is 95% of neurons of one sign and is pre-DOI
+  spontaneous' first (|cos| 0.78).
+- Share of a group's sample-to-sample variance inside the transforms' 15 directions (random 0.027): between MEIs
+  0.58, between the twin's images 0.49, image-evoked samples 0.110, pre-DOI spontaneous 0.054, post-DOI spontaneous
+  0.051 (the most any 15 directions hold: 0.13 for either spontaneous group). Pictures' ways of differing cover
+  pictures and almost none of how spontaneous samples differ, the same for pre and post.
+- The shift does line up: post less pre with "MEIs less grey" 0.62 (image-evoked less pre: 0.66).
+
+**Reading it as a language, in neural space** (*"Can't you just look at what it is choosing in neural activity space
+and real that like language?"*; *"I am surprised that you, a sort of pattern seeing being, can't read it"*; *"Yeah I
+wouldn't think too much in image space. Think in neural space ,but try to *feel* it like a language"*; scratchpad
+`read_it.py`, `read-it.png` shown; `feel_it.py`, `feel_it_ceiling.py`).
+- *What the thin axis chooses among DOI samples is volume, not vocabulary.* The tenth highest and the tenth lowest
+  on it at the same across (thin +11.9 and -11.7): no neuron up by half its spread in the lowest group, one in the
+  highest; 81% of neurons higher in the highest; no relation to an MEI's place (-0.03, -0.05). Over all 2,423
+  samples the thin axis goes with how many neurons are up at once +0.34 (+0.36 with across held) and with the
+  sample's level +0.38; the two are one quantity (0.98); with how spread over the screen the active neurons are
+  -0.04. About 220 of 548 neurons are above their own mean in a sample (181 to 268). Level is a sixth of the thin
+  axis's spread; the rest I could not read with the MEIs as a dictionary.
+- *How long an utterance is* (neurons above the value an image takes them to one time in ten): pre-DOI spontaneous
+  33 (15 to 59), image-evoked 53, post-DOI spontaneous 76 (48 to 120) on its own day's map and 28 on the pre-DOI
+  day's. The map decides. The twin's activity never crosses that mark (it gives the average answer): patterns can
+  be compared with the twin, loudness cannot.
+- *Common words:* how often each neuron is up, post against pre 0.33 (0.67 on the pre-DOI day's map).
+- *What a word means in use:* for each neuron the population in the twentieth of a group's samples where it is
+  highest, less the group's mean (its company), against its definition, the twin's activity for its own MEI less
+  the grey screen; the rank of its own definition among all 548: image-evoked 0.99 (83% in the best tenth),
+  pre-DOI spontaneous 0.85 (41%), post-DOI spontaneous 0.84 (38%), on the pre-DOI day's map 0.83. Under DOI a word
+  is used in its visual sense no more than at rest.
+- *Which words go together* (pairwise correlations, r over the 149,878 pairs), with the ceiling from odd against
+  even samples: pre with itself 0.55, post 0.60, image-evoked 0.97; pre with post 0.20, pre with image-evoked 0.10,
+  post with image-evoked 0.07. A word's company: with itself 0.96 to 0.97 (rank), between any two groups 0.83 to
+  0.85.
+- *The feel, said to him:* DOI uses rest's common words, each in its visual sense no more than rest does; its
+  pairings are mostly new and are not seeing's. Cautions: a day passed between pre and post, and the control (the
+  image-evoked recording after DOI against before) was not loaded; "visual sense" leans on the twin's MEIs as
+  definitions, an instrument that reads 0.99 when an image is on.
+
+**N-MEI** (*"Consider like N-MEI, where you select N neurons at random and try to maximally excite all equally at
+once. But just consider or to run a test"*). Considered: a far MEI added moved +26 along and +4.3 off the line,
+steeper than the line (0.36 against 0.19), and contrast moves along the line only, so a union at lower strength
+should sit above the line, higher with N; blur goes the other way. My hypothesis, said to him: at a given amount
+of image-evoked the thin axis reads how much is on at once, from a blurred MEI below to several at once above.
+Refuted if N-MEIs do not climb with N at matched strength, or climb and never reach DOI's 10 bits. The reading
+above (volume) is the same idea from the recorded side. The test: phase `transformed` (N stored MEIs in one
+picture, 2 to 8, at three strengths; blur; the standard adjustments; written, checked here without the twin, not
+yet launched because the first run's close was still in its last step), then real N-MEIs optimised so the least
+excited of the N is as excited as possible, N = 1 as the check.
+
+**Part 2b, unions climb the thin axis with N** (`run-20261130-0310-transformed`, home; 41 edits; the check 0.0008
+bits; scratchpad `transformed_look.py`). N stored MEIs in one picture (random other neurons), each MEI against
+itself, medians: along the line then off it at full strength: 2 together +21.4, +3.8; 3 +30.6, +6.7; 4 +35.3, +8.5;
+6 +38.8, +10.6; 8 +40.4, +11.5. At the MEI's own across (read between the union's three strengths): 2 +1.4 (448
+MEIs could be matched), 3 +2.1 (299), 4 +2.8 (178), 6 +6.6 (39), 8 +8.1 (14); weaker strengths are needed to match
+more at 6 and 8. The prediction (climbs with N at matched strength, reaches DOI's upper spread) held. Standard
+adjustments mostly slide along the line; off it the largest are the darkening ones, down: gamma 1.4 -5.1, pixels
+x 0.8 -4.6, blur 3 and 4 px -3.8, -3.9, the rest alone -2.9; up: contrast x 1.5 +2.4, 1/f noise +1.7. Every edit
+pooled (21,372 pictures): 12.9 wide off the line, -4.1 to +8.8, against DOI's 18.7, -8.6 to +10.1. Up is more
+neurons excited together; down is darker and blurrier; the top is about reached, the bottom is not.
+
+**Companions** (*"Well that's not quite our question. We can simulate different neurons together"*; phase
+`companions`, commit 5cf9facf3, queued behind the close of the second run): each neuron's MEI in one picture with
+the MEIs of its companions under DOI, at rest, when seeing, and at random; 2, 4, 8 together, three strengths.
+Built here without the twin: a neuron's correlation with its 7 companions 0.11 under DOI, 0.11 at rest, 0.22 when
+seeing; companions in common of 7: DOI and rest 0.53, DOI and seeing 0.42, either and random 0.1; companions' MEIs
+7 px apart (random 8.5).
+
+**Music, and looking** (*"is there no room for that loudness to come through as patterns? Our space still places the
+DOI closer to the image evoked"*; *"I would recommend music more than language"*; *"Music is a type of language"*;
+*"Seeing has a song"*; *"Did you try to print activiy to images and just look at it and see what it's like/ Or print it
+to letters and spaces and just see what it reads like?"*; *"Hve you read English where the positions of the line can
+be mixed but the mix is fixed"*; of the un-mixed look, *"thats amazing"*; *"neurons that detect seeing?"*;
+*"remember to feel it"*. Scratchpad `hear_it.py`, `just_look.py`, `unmixed_look.py` and `unmixed-look.png` (shown),
+`drone_count.py`, `drone_blocks.py`, `detect_seeing.py`.)
+- *In time:* from 1 s on a sample resembles the next at 0.05, fading to 0.015 by a minute, the same at rest and
+  under DOI (seeing 0). A sample's best match a minute or more away 0.17 against 0.15 shuffled, the same at rest
+  and under DOI. Neurons up at once by two-minute stretches: DOI 75 to 85, rising; rest 22 to 43. **At half a
+  second a sample is anti-correlated with the next (-0.20 rest, -0.23 DOI): not believed; a question about how
+  the half-second samples are made, for Erin's list.**
+- *Un-mixed:* the neurons ordered so those that go together when seeing are neighbours (average linkage on one
+  minus the pairwise correlation over the even image-evoked samples, optimal leaf order). Neighbours are alike at
+  0.19 when seeing (held-out samples), 0.05 at rest and under DOI (random order 0.03). By eye: seeing is rows
+  (whole runs light together and the next row differs), rest is columns (each neuron keeps its level), DOI is
+  columns too, brighter on its own map.
+- *What I said I saw, and the count:* in 14 printed lines a stretch of neighbours (positions 56 to 76) looked held
+  on under DOI. Counted: half or more of that stretch in the top tenth of its range at once in 0.4% of rest
+  samples, 4.6% of seeing, **25% of DOI on its own day's map, 1.2% on the pre-DOI day's**. All 34 runs of 16 gain
+  on DOI's own map (+0.05 to +0.24 of their neurons, repeating 0.99 between odd and even samples, the runs quiet
+  at rest gaining most, -0.65); on the pre-DOI day's map the median run loses 0.01. A first count on groups cut
+  from the tree (one of 309, one of 113) was too blunt and showed nothing.
+- *Withdrawn:* "DOI is in seeing's key at 0.66 (0.38 on the pre-DOI day's map)". It correlated two differences
+  from the same rest level. Done per neuron with the area under the ROC curve and rest split in two: detects seeing
+  (image-evoked against rest) and held under DOI correlate +0.66, but detects seeing is the neuron's rest level
+  (-1.00: on the sinusoidal map every neuron's image-evoked activity fills its range alike), and with rest level
+  taken out the relation is +0.12 (+0.05 on the pre-DOI day's map). Oldham's change against midpoint: -0.10, -0.02.
+- *The feel, said to him:* rest has characters (each neuron its own level); seeing has moments (everyone moves
+  together, then changes); DOI on its own day's scale is the characters dissolving, every neuron in the middle of
+  its range, whole stretches often lit, and no moments forming; on the pre-DOI day's scale it is a quiet rest.
+  **What DOI spontaneous activity is like depends almost entirely on which day's images it is measured against;**
+  the MEIs' line, the long utterances, the lit stretch and the 0.66 were that one fact each time.
+
+**Corrected by him, and it changes the reading** (*"We only have one day"*; *"No mouse is the same"*; *"There is only
+a few consecutive recordings"*). Everything above that says "its own day's map" or "the pre-DOI day's map" means the
+image recording after DOI and the image recording before it: one mouse, one day, a few recordings one after
+another, the same cells. So: the caution that a day may have changed the pairings is withdrawn (only the drug and
+the time within one session separate rest from DOI); and the two readings are two references, seeing before the
+drug and seeing on the drug, not an instrument's nuisance. Said to him in those terms: on DOI, with nothing on
+the screen, each neuron is as active as images make it at that same time; against what images drove before the
+drug it is a quiet rest. (Memory `one-day-consecutive-recordings`; older text in the notes and covers keeps "day"
+until those files are next edited.)
+
+**What is missing from an MEI** (*"Okay so then you have figured out why DOI is like images. So how do you then look
+at the MEIs and see if you can see what is pissing?"*; scratchpad `meis_missing.py`, `meis-missing.png`, shown). The
+twin's activity printed beside the recordings, one order, one grey scale. A recorded moment is black and white:
+neurons in the bottom tenth of their range at once, and in the top tenth: rest 225 and 70, post-DOI spontaneous 148
+and 141, image-evoked 109 and 109. The twin speaks in grey: for its MEIs and its natural images alike every neuron
+is between 0.34 and 0.60 of its range, none in the bottom tenth, one in the top; a neuron uses 0.20 of its range
+across MEIs against 0.96 across DOI samples. An MEI is that grey with its own neuron at 0.95 (rank 1 of 548) and
+every other at 0.47. The twin gives each neuron's average answer to a picture, and an average of on and off is
+grey. This is the day in one fact: the MEIs are a thin line because grey has nowhere to spread; a departure gave
+the width because it is the on and off the twin averaged away; a union climbs because each MEI adds one more
+neuron raised; no image adjustment thickens them because it only moves the grey. Put to him: to make an MEI like
+DOI in neural space the grey has to be turned back into a moment, each neuron on or off with the twin's level as
+its chance; how the draw is made is a choice about his noise model, his to say. Not built.
+
+**Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
+are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
+the launch of phase `companions`. Not yet done: read the companions run; unions at weaker strengths for 6 and 8;
+real N-MEIs (one picture optimised so the least excited of the N is as excited as possible), for random neurons
+and for DOI's companions.
+
 **His question, not yet measured:** *"It would be interesting to know how post-DOI spontaneous lis like pre- and how
 it's like an MEI"*. What the numbers in hand say: on its own day's image map post-DOI spontaneous' median is the
 MEIs' median; the same samples on the pre-DOI day's map sit at (-59, -32), three quarters of the way back across to
