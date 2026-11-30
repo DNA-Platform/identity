@@ -72,11 +72,12 @@ Doug, 2026-11-28, in the order he said it:
   DOI is its own. The recipe with an MEI, which takes nothing from after DOI, gets half way on the pre- against
   post- axis (image-evoked itself 0.62). A match has to pass: nothing recorded after DOI goes in, and the readout
   could have said no. **Next, named to him, not started:** the recipe with the metamer's literal on David's box;
-  the metamers on the regular axis (asked of him). The one-axis look is a four-step build in the scratchpad
-  (`one-axis-grid.png`, shown: three steps at full width; the twin's activity itself; one grid of 2.5-bit bins,
-  every group drawn as smoothed bootstrap samples of its own values so that all read alike; the version with
-  pre-DOI spontaneous' variation added, `one-axis-three.png`, he would not have called the twin's), not built in
-  the module. He means it for David and then the report (*"when we get it right"*). On this
+  the metamers on the regular axis (asked of him). **The one-axis plot is in the module and in the report** (*"This
+  is good. I think this is about as good as it can be"*): `twin_pairs.py one-axis` (three steps at full width; the
+  twin's activity itself; one grid of 2.5-bit bins, every group drawn as smoothed bootstrap samples of its own
+  values so that all read alike; the axis's own two groups held out, as the deck's page 3 says), and pages 6 to 9
+  of `feature-spaces-lda.pdf`, added after its five: the plot's lines broken up, the plot, what it shows in formal
+  English (my words, waiting for his), and the twin's training as the last page. For David. On this
   axis the amount of pattern that lands on post-DOI spontaneous is one MEI (a fifth of one on the map of the image
   recording before DOI). His direction for explaining DOI: from pre-DOI plus image-like,
   nothing recorded after DOI (*"the water froze"*). The draw I had put to him
@@ -2831,6 +2832,46 @@ just be a little block that has the light see through grey"*).
   drawn 0.84; the values themselves in 5-bit bins 0.81; post-DOI spontaneous' halves 0.92.
 - It goes to David first and into the report after, at his word; then it is built into the module, not kept as a
   scratchpad look.
+
+**Into the report, at his word** (the same evening). *"This is good. I think this is about as good as it can be. Can
+we find a way to integrate this into the report that has the last picture? And then I will share it with David? We
+probably want to break up that huge chunk of text. And then maybe follow it up with another expression in English
+that is a bit formal which expresses what we have learned from this one"*; then *"Oh, we want to put a slide in
+there about the training of the twin"*; *"Remember the slide where you showed like 10 / 100 / 1000 and it had some
+cool method of showing that we didn't do damage to the representation of something else"*; and, with
+`grey-trained.png` pasted, *"Maybe this as a slide after the ones we have, just to justify what we did here"*.
+
+- **The report that has the last picture** is the fifth deck, `feature-spaces-lda.pdf`, the one with the plot David
+  liked. Its five pages are as they were: rebuilt, they differ from the pages before only in the footer's page
+  count (73 pixels a page, "2 / 5" now "2 / 9").
+- **The figure is in the module:** `twin_pairs.py one-axis` (`one_axis`, `smoothed_bootstrap`), from what
+  `regular-and-additions` saved; `one-axis-with-the-adopted-twin.png`, its numbers in `twin_pairs.json`. With `onto`
+  it writes the plot alone onto the report's page.
+- **One thing differs from the look he approved, and I told him before building:** the look placed the axis's own two
+  groups by the fit on both (pre-DOI spontaneous −104.0, SD 14.6; image-evoked +103.7, SD 19.5). The deck's page 3
+  says an axis's own two groups are placed held out, and the module does that (−102.9, SD 16.9; +105.2, SD 21.1),
+  so the report's plot uses the held-out values and agrees with the plot on page 4. Post-DOI spontaneous, the twin's
+  images and its MEIs are the same numbers in both. With image-evoked wider, the twin's activity for images is
+  drawn at 0.42 of its weight (0.45 in the look). The look in the scratchpad is superseded by the module's figure.
+- **Four pages added:** 6, the plot's own four lines broken up (filled, outlined, block; an MEI; the twin; drawn
+  alike), the pages the method comes from printed beneath; 7, the plot under its own title, with the one line on
+  the scale post-DOI spontaneous is read on (after DOI; on the scale of the image recording before DOI its median
+  is −59 bits); 8, what it shows, set as page 5 is; 9, the twin's training, the metamer figure drawn by its own
+  analysis (`grey_trained.figures`, `onto`; the committed figure redrawn through the changed code is byte for byte
+  the same), last, as the justification.
+- **Page 8's words are mine and wait for his:** *On the axis that separates pre-DOI spontaneous neural activity from
+  activity evoked by an image, the digital twin of the same neurons places the middle grey screen with the first
+  and natural images with the second. Post-DOI spontaneous activity lies between them, and its distribution there
+  largely coincides with that of the twin's activity for most exciting images, each a picture optimized to drive a
+  single neuron. Nothing recorded after DOI enters the axis, the twin or those pictures.* Under it: shared area 0.81
+  in 5-bit bins on the values themselves (post-DOI spontaneous' own halves 0.92; the twin's activity for natural
+  images 0.21; image-evoked 0.37); medians +64 and +67 bits. His own sentence on what it means (*"something like
+  one unit of pattern. That is an MEI. That is something like hallucination"*) is not on the page: it is his to
+  put there.
+- **Where I placed the training page is my reading of "after the ones we have":** last, after the plot and its
+  message. Moving it before the plot is one line in the deck's script.
+- On the scale of the image recording before DOI the MEIs share 0.03 with post-DOI spontaneous: the coincidence is
+  on the scale of the image recording after DOI only, and page 7 says which scale is drawn.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
