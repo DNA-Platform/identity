@@ -2304,6 +2304,24 @@ neuron raised; no image adjustment thickens them because it only moves the grey.
 DOI in neural space the grey has to be turned back into a moment, each neuron on or off with the twin's level as
 its chance; how the draw is made is a choice about his noise model, his to say. Not built.
 
+**Companions, the result: who is excited together makes no difference, only how many** (`run-20261130-0815-companions`,
+8.9 seconds, exit 0; the check 3.5e-5; scratchpad `companions_look.py`). At the MEI's own across, a union's place
+off the line above the MEI alone, medians: 2 together, DOI's company +1.2, rest's +1.1, seeing's +1.2, random +1.4;
+4 together +2.7, +2.6, +3.0, +2.8; 8 together +6.7, +5.1, +6.2, +8.1 (14 to 20 MEIs each). MEI by MEI, DOI's
+company less random -0.1 (2 together, 411 MEIs, 0.45 higher) and 0.0 (4 together, 110 MEIs); less rest's 0.0 and
++0.4; less seeing's 0.0 and 0.0. The climb with N repeats and does not depend on who the N are: volume, not
+vocabulary, again. Limits said to him: this is the pasted stand-in, which conditions nothing, and a real N-MEI of
+neurons that fire together may differ; and company is weak to begin with (a neuron with its seven companions 0.11
+under DOI and at rest, 0.22 when seeing).
+
+**The day in three lines, as said to him:** on DOI, with nothing on the screen, each neuron is as active as images
+make it at that same time, and the neurons do not move together as they do when an image arrives; an MEI through
+the twin is grey with one neuron raised where a recorded moment is black and white, and that gap is why the MEIs
+are a thin line; raising more neurons at once moves an MEI up toward DOI's spread whichever neurons they are,
+darkening and blurring move it down, and neither turns grey into black and white. **Waiting on him:** how the
+twin's grey is to be drawn into a moment (his noise model), and which seeing "like seeing" is meant against, before
+the drug or on it.
+
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
 the launch of phase `companions`. Not yet done: read the companions run; unions at weaker strengths for 6 and 8;
