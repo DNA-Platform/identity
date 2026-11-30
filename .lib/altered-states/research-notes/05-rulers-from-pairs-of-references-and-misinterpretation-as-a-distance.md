@@ -3060,5 +3060,31 @@ across image-evoked; the mean taken out, d' 10.4, the same plot as the first). S
 activity, not that mean activity does not differ. And the scale of the neuron-by-neuron number: on the scale of the
 image recording before DOI, post-DOI spontaneous with image-evoked 0.38 and with the MEIs 0.36.
 
+**What "count for" and "count against" mean, which I could not say when he asked.** Of the three-way picture: *"Okay I
+understand. I think it's too wordy. It makes the point though. Let's put a pin in whether we will show it"*. Of the
+weights' panel: *"How do we count for or against an image?"*; I went to compute and told him to wait; *"Why don't you
+know?"*; *"It's not a good figure if you can't answer what the text means"*. The answer, which was owed before the
+figure was shown (the lesson is in Doing Science):
+
+- A sample's place on the axis is a sum over the 548 neurons of weight times activity, plus a constant (+19.7 bits). A
+  neuron with a positive weight counts for an image: the more active it is in a sample, the more the sample reads
+  as image-evoked. A neuron with a negative weight counts against: the more active it is, the more the sample reads
+  as pre-DOI spontaneous.
+- **Who they are.** The 296 that count for an image are quiet at rest and come up under an image (mean activity 0.25
+  at rest, 0.50 under an image; 0.48 after DOI on the scale of the image recording after DOI; 0.45 in the twin's
+  activity for MEIs). The 252 that count against are nearly as active at rest as under an image (0.46 and 0.50;
+  0.53 after DOI; 0.50 for MEIs). By sign and by what the two ends differ by: higher under an image and counted for
+  290, higher and counted against 163, lower and counted against 89, lower and counted for 6.
+- **The count for a typical sample**, bits, medians (what the neurons counted for add; what the neurons counted
+  against take away; the total): pre-DOI spontaneous +114, -239, -104; image-evoked +294, -209, +104; post-DOI
+  spontaneous +271, -224, +67; the twin's MEIs +260, -217, +64; its images +294, -210, +103; its middle grey screen
+  +129, -234, -85. (The fit on both ends; the report's ends are held out, -103 and +105.)
+- **Why count against at all, measured.** From sample to sample the two tallies rise and fall together (r 0.83 in
+  pre-DOI spontaneous, 0.87 in image-evoked, 0.75 in post-DOI spontaneous), and their difference is steadier than
+  either (SD of the total 14.6 bits against 24.2 and 25.9 in pre-DOI spontaneous; 19.5 against 39.9 and 32.9 in
+  image-evoked). So the axis is the neurons an image drives, read against the neurons that are active anyway.
+
+Files: `axis-reading/axis-reading-tally.json` (`axis_reading_tally.py`).
+
 Not built into the module or a deck. Files of the look: scratchpad `axis-reading/` (`axis-reading.json`,
 `axis-reading-similar.json`, `the-vector.png`).
