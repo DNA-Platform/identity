@@ -65,10 +65,15 @@ Doug, 2026-11-28, in the order he said it:
   apart over all neurons every time, no nearer than image-evoked itself. Its defect: 13% of values outside 0 to
   1. **What it leaves is post-DOI spontaneous' own pattern of standing levels over the neurons**: not rest's (0.26),
   in no picture shown (best of 24,542 literals 0.37, where the grey screen has rest's at 0.97) and a quarter in the
-  picture made for it (its metamer re-evokes it at 0.49; pre-DOI spontaneous' at 0.95). **Next, named to him, not
-  started:** a swap that keeps the range; a readout that sees the pairings; the recipe with the metamer's literal
-  on David's box. The one-axis histogram look (the three recorded groups, then the twin's grey
-  screen, MEIs and images) is in the scratchpad, shown to him, not built in the module. The draw I had put to him
+  picture made for it (its metamer re-evokes it at 0.49; pre-DOI spontaneous' at 0.95). **Run since:** the swap
+  that keeps the range and the readout that sees pairings (a moment's ranks on a group's ranges). On every axis we
+  hold, the LDA of pre- against post-DOI spontaneous included, post-DOI spontaneous is its neurons' own values, so
+  anything made of DOI's observed values matches it there and the match is put in; which neurons go together under
+  DOI is its own. The recipe with an MEI, which takes nothing from after DOI, gets half way on the pre- against
+  post- axis (image-evoked itself 0.62). A match has to pass: nothing recorded after DOI goes in, and the readout
+  could have said no. **Next, named to him, not started:** the recipe with the metamer's literal on David's box;
+  the metamers on the regular axis (asked of him). The one-axis look is a four-step build in the scratchpad
+  (`one-axis-steps.png`, shown), not built in the module. The draw I had put to him
   is withdrawn: *"the animal wasn't being driven by images"*. Never launched, his word first: real N-MEIs on
   David's box.
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
@@ -2565,6 +2570,62 @@ pre- and image evoked, then the images and grey screen, then DOI then MEI (four?
 - *The metamers on this axis:* a metamer exists for every pre-DOI and post-DOI spontaneous sample and every image
   trial (`every-metamers.npz`, the pipeline's twin, phase `every`). Their neural activity through the adopted twin
   is not stored: a forward pass on David's box. Asked of him whether to run it.
+
+*The build, in the style of the look he liked* (his words, 2026-11-30, with `one-axis-build.png` on the left and
+`moved-look.png` on the right: *"This looks great (left) but could it look more like your previous ones (right). I
+love how those distributions and the outlines look. I would love to see that exactly, but extend the style you have
+for the image-evoked to the pre- (I think you already do this. Really try to capture the professionalism of the
+right, but with the linear presentation of the left. I think it might look good if the post- simply lays on top of
+the image-evoked because we see it first and we see the natural images and grey screen, so we kind of know what that
+means. Then we see the DOI then we add the MEI - use the exact same style as right. It looks so good there"*; then
+*"Then I will read your insights about converting MEI"*; *"Are my figure preferences sound?"*).
+- Drawn and shown (scratchpad `one_axis_steps.py`, `one-axis-steps.png`): the same four steps, axis and data as
+  `one-axis-build.png`. Recorded samples are a filled histogram with no outline (0.45, as `moved_look.py`); the
+  twin's neural activity is a light fill under an outline of its colour; names are stacked at the left of each step
+  with what they are beneath. Post-DOI spontaneous covers image-evoked (which is whole in steps 1 and 2). No
+  medians; the solid vertical line is the middle grey screen; each histogram to its own peak; bins 4 bits recorded,
+  6 the MEIs, 2 the images. Looked at and not shown: the MEIs at 4 bits (spikes, 548 values), and post-DOI
+  spontaneous blended with image-evoked instead of covering it (the overlap goes brown).
+- What I told him of his preferences: sound (the mark says what kind of object it is; one thing added a step; the
+  screen a line because it is one screen). Two places the figure gives up comparison, both written on it: heights
+  and areas cannot be compared between groups, and post-DOI spontaneous hides part of image-evoked in steps 3 and 4.
+
+*Does keeping the ranks help in our spaces* (his words, of my "of all the ways to give each neuron its DOI range,
+take the one that changes the pre-DOI moment least": *"this is interesting. Does it help in the 2D space? Does it
+help in the space in which pre- and post- are discriminated? That would be the holy grail of matching something"*;
+of the ranks-and-ranges table: *"I have trouble understanding the significance of this but it sounds important.
+Please help me correct myself if I am suggesting things to try that are not consistent with these insights"*).
+- *The 2D space* (in hand, the table above; 0.5 cannot tell): pre-DOI spontaneous' ranks on DOI's ranges 0.55; DOI's
+  ranges with no neurons together 0.55; its own other half 0.50; the recipe with an MEI 0.59; the MEIs alone 0.70.
+- *The space in which pre- and post- are discriminated* (scratchpad `pre_post_space.py`,
+  `recipes/pre-post-space.json`, a look): the LDA of pre-DOI spontaneous and post-DOI spontaneous (`fitted`), one
+  axis, bits. Thirds by the sample's number: the fit has one third of both groups, DOI's ranges come from the next
+  third, every row is set against the last (807 samples). Position is 0 at pre-DOI spontaneous' median and 1 at
+  post-DOI spontaneous', both from samples the fit never saw (-184.4 and +180.7 bits; 10% to 90% widths 62 and 69).
+  Median position (10% to 90%), shared area (4-bit bins), told apart by QDA on the one number: post-DOI
+  spontaneous' own other third 1.00 (0.91 to 1.10), 0.88, 0.51; DOI's ranges with no neurons together 1.00 (0.91 to
+  1.09), 0.87, 0.49; **pre-DOI spontaneous' ranks on DOI's ranges 1.00 (0.91 to 1.10), 0.86, 0.50**; image-evoked's
+  ranks on DOI's ranges 1.01 (0.86 to 1.14), 0.78, 0.59; **a pre-DOI spontaneous sample less pre-DOI spontaneous'
+  mean plus an MEI 0.51 (0.33 to 0.65), 0.00, 1.00**; the MEIs alone 0.51 (0.34 to 0.61), 0.00, 1.00; image-evoked
+  itself 0.62 (0.46 to 0.78), 0.04, 0.98; pre-DOI spontaneous 0.00 (-0.08 to 0.09).
+- The same with post-DOI spontaneous on the map of the image recording before DOI (a shorter axis: -52.7 and +53.4
+  bits): the three rows with DOI's ranges 0.99 to 1.01, told apart 0.50 to 0.51; the recipe with an MEI 0.33 (0.12
+  to 0.53), told apart 0.99; the MEIs alone 0.33; image-evoked itself 0.43.
+- *Reading, as I gave it to him:* (1) a group of samples is each neuron's own values, and which neurons are high at
+  the same moment. Every axis we hold (the regular axis, off the line, and this one) reads the first: DOI's values
+  with every neuron's rank drawn alone land on post-DOI spontaneous on all of them. (2) So a composition made of
+  DOI's observed values matches it on these axes whatever else it keeps. The match is put in (each neuron's mean is
+  DOI's, and a linear axis reads means); it could not have come out otherwise, and keeping the ranks adds nothing
+  there. (3) The composition that takes nothing recorded after DOI, the recipe with an MEI, lands on post-DOI
+  spontaneous on the regular axis (shared area 0.82, its own halves 0.90) and gets half way on the axis that
+  separates pre- from post- (a third on the before map); image-evoked itself gets further (0.62; 0.43). (4) What I
+  told him of his suggestions: composing from DOI's observed responses is an instrument (it says what an axis
+  reads, and that which neurons go together under DOI is DOI's own), not a match; "maximizing while maintaining a
+  pre-DOI moment" as a picture through the twin takes nothing from after DOI, so a match there could count; a
+  metamer of a post-DOI spontaneous sample is made from that sample, so where it lands is partly put in and what
+  it shows is how far the twin falls short; the MEIs near post-DOI spontaneous on the regular axis is not put in.
+- The test a match has to pass, as I put it to him: nothing recorded after DOI goes into the thing, and the readout
+  could have said no.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
