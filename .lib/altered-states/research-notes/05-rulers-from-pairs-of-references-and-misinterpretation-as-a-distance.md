@@ -73,8 +73,10 @@ Doug, 2026-11-28, in the order he said it:
   post- axis (image-evoked itself 0.62). A match has to pass: nothing recorded after DOI goes in, and the readout
   could have said no. **Next, named to him, not started:** the recipe with the metamer's literal on David's box;
   the metamers on the regular axis (asked of him). The one-axis look is a four-step build in the scratchpad
-  (`one-axis-equal-area-4-8.png`, shown: the twin's own neural activity, every histogram the same weight; nothing
-  "moved onto", which he doubts and which adds smoothness only), not built in the module. The draw I had put to him
+  (`one-axis-three.png`, shown: three steps at full width; the twin's activity given a pre-DOI spontaneous sample's
+  recorded variation, as interpreted realism is made, so that every histogram is the same kind of object and only
+  where it sits differs), not built in the module. His direction for explaining DOI: from pre-DOI plus image-like,
+  nothing recorded after DOI (*"the water froze"*). The draw I had put to him
   is withdrawn: *"the animal wasn't being driven by images"*. Never launched, his word first: real N-MEIs on
   David's box.
 - **Next, at his word: palatable labels for the axes, for David** (entry 26): *"We need to find palatable ways to
@@ -2664,6 +2666,81 @@ map the levels are rest's (0.73), the change of map raises 91% of neurons by an 
 spread 0.159), and what the recipe cannot make goes with the change of map at 0.56 and with the samples' own change
 at 0.40. So no picture has it: it is how DOI changed each neuron's range, and the twin holds the range before DOI.
 Not known: why one neuron loses more image drive than another (not the place of its MEI, 0.13).
+
+*The same bins, the close-up, and comparable distributions* (his words, in order, 2026-11-30, of
+`one-axis-equal-area-4-8.png`: *"Close! Sadly, you are right, It doesn need to be normalized. How about fit it so that
+the top is 5% of height over image evoked. But you see how your bins are not consistent? You know that any visual
+differences stand out. Are you trying to say that two distributions are grossly undersampled? If not, then we need
+bins that don't look like that. They need the same bin widths or close to"*; *"Maybe put a close up of just this
+part on the right side? You can draw a light box around it to show the inset?"*; *"In the inset, maybe you can
+provide the accurate image evoked histogram (at the right height) if the others can be shown nicely"*; *"Raise the
+images above the by 5 or 10% to capture the idea of being narrower. And you can't call them images. I say that. But
+it's the model's reference activation for an image right?"*; then, of the result: *"The tallness doesn't work and
+you still aren't giving similar numbers of bins. Clearly lack of samples is the problem. Do you want to have the
+aqua be the rough version, and you do a smoothed? Or do you want to model the MEI and draw samples from the fit
+distribution? We need these things looking comparable and I don't see you caring about that fact. You have to draw
+a users eye to the result and your result draws their eye to 'some has more data and some has less'"*; *"What is a
+standard way to solve this? The reason your other figure worked was the comparabilityt of the distributions. You
+lost that"*; *"Can you write a few paragraphs on the problem? I don't think you believe it needs to be solved or
+understand what it is. I look at this and my eyes are drawn to an ugly blue rough line"*; *"I would just have these
+three. And maybe label in a way that provides move room to zoom in on the result? That might save us the need for
+the inset"*; of my account of why the other figure worked: *"How did you do this?"*).
+- Drawn on the way (scratchpad): `one_axis_same_bins.py` (one bin width for all at 4, 5 and 6 bits; the images to
+  5% over image-evoked) and `one_axis_close_up.py` (`one-axis-close-up.png`: four steps and a close-up of step 4
+  with a light box; the images at their weight in the close-up and 10% over in the steps; named "the twin's
+  activity for images"). He saw the close-up and it did not work: the tall narrow images and the rough MEIs draw
+  the eye.
+- *The problem, as I wrote it to him:* the figure is about where each kind of activity sits, and it set two kinds
+  of object on one axis. A recorded sample is what a picture drives plus that moment's variation; the twin's
+  activity is one fixed answer a picture. So the twin's histograms are narrower (no variation: the spike, and the
+  grey screen a line) and fewer (one a picture: 548 MEIs against 2,423 samples, the rough line), and no bin width
+  or height rule makes them comparable; each of my fixes moved the oddity. `moved-look.png` worked because every
+  histogram in it was the same kind of object. I had talked him out of it ("smoothness, not evidence"; the
+  smoothness was the comparability) and hidden it under my own name "moved onto", where his deck has the
+  construction as interpreted realism (`discriminant.interpreted_realism`: the twin's prediction for a screen given
+  the recorded variation of each sample, a linear deviation).
+- *The standard way, as I named it to him (from memory, nothing looked up):* compare recorded samples with samples
+  made from the model, its answer plus trial-to-trial variation (a predictive check; with the variation taken from
+  recorded samples, a residual bootstrap, Freedman 1981, cited above). His two options are forms of it; a curve
+  fitted to the 548 places is not (it invents a shape and is still without variation).
+- *How it is made, as I told him:* for each of the 2,423 pre-DOI spontaneous samples, the sample less the mean
+  pre-DOI spontaneous sample, plus the twin's neural activity for one picture (the pictures in a shuffled order).
+  It assumes a moment's variation does not depend on what is on the screen, and adds. Interpreted realism differs
+  in whose variation (image-evoked samples about the twin's prediction for their image). 13% of values leave 0 to
+  1.
+- **Drawn and shown:** `one_axis_three.py`, `one-axis-three.png`. Three steps at full width, no close-up, names
+  beside what they name: (1) pre-DOI spontaneous and pre-DOI image-evoked, with the twin's activity for the middle
+  grey screen and for images; (2) post-DOI spontaneous, on top; (3) the twin's activity for MEIs. Recorded filled;
+  the twin's, with a sample's recorded variation, a light fill under an outline; 5-bit bins and area 1 for all.
+  Shared area at these bins: the twin's for images with image-evoked 0.92 (image-evoked's halves 0.94); for MEIs
+  with post-DOI spontaneous 0.82 (its halves 0.92); for the grey screen with pre-DOI spontaneous 0.54 (its halves
+  0.93: the twin's grey sits 19 bits toward image-evoked). `one_axis_comparable.py` (the same in four steps with
+  the close-up) failed on a slip of mine and was dropped when he asked for three rows.
+
+*The reference, and rain and snow* (his words, of my answer on the standing level: *"the DOI image evoked happens
+after. I don't think you can use that as a reference"*; *"I don't know why you reach for something a-causal. You
+are basically saying that a neuron can't be defined on its own. Or saying that our recording is not pairing the
+same neurons. But I think you are enforcing a false reference"*; then: *"I agree with this, and you can use the
+image-evoked information if it helps us. We can. Though I would say Pre- plus image-like is more interesting as a
+first approximation because we want to express it from something that doesn't use the DOI. Otherwise we aren't
+explaining anything. It's like saying the difference between rain and snow is that you need to use the droplet type
+from one place and the droplet type from the other. Sure, agreed. But the real explanation is to say that the water
+froze and that's what makes the other"*; and: *"it isn't the pre- image drive? It isn't Pre- spontaneous +
+image-drive shape? And that average makes the POST- spontaneous?"*).
+- What I told him: the later reference is in the stored numbers, not only in my sentence (`windows_pst` is on the
+  map of the image recording after DOI; on the map of the one before, a neuron's level under DOI goes with its
+  level at rest at 0.73 and is 0.306 against 0.347, and post-DOI spontaneous sits at -59 on the regular axis, not
+  at the MEIs' +64). His rule and mine are the same: an explanation of DOI uses nothing recorded after DOI.
+- A candidate I named for "the water froze", not run: each neuron's image drive comes down toward its spontaneous
+  level. As an operation on pre-DOI recordings alone: lower pre-DOI image-evoked activity by one amount, read
+  pre-DOI spontaneous against it, and see whether each neuron's level comes out as DOI's.
+- To his question: the average, yes (post-DOI spontaneous' level averages 0.50, image drive's level; rest 0.35);
+  neuron by neuron, no (on the scale, pre-DOI image drive is 0.5 in every neuron, so pre-DOI spontaneous plus image
+  drive is rest's pattern pulled toward 0.5: it would go with rest's at 1.0 and be narrower; measured 0.26 and as
+  wide, 0.148 against 0.164). Both on the map of the image recording after DOI. Asked of him: whether "image-drive
+  shape" means each neuron's own amount of image drive in raw activity.
+- The order of the recordings after DOI: he says the image recording comes after the spontaneous one. Not checked
+  in the files by me.
 
 **Where the box stands at the end of this stretch:** `run-20261130-0236-edited` and `run-20261130-0310-transformed`
 are home on both machines; the second's close was still in its last step; behind it, in the same chain, the sync and
