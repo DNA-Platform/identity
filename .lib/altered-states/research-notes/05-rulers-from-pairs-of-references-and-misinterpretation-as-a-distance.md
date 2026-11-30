@@ -2921,6 +2921,8 @@ by three columns and cut the rightmost one"*.
 - **In the code:** `patterned_figures.py` gains `examples_by_twin` and two ways of writing a figure it already
   drew onto a report's page (`final_state(to=)`, `sweep_examples(steps_named=False)`); the report's figures script
   cuts the paper's figure and calls them. Page 12's words are still mine and wait for his.
+- **Shown the twelve pages:** *"Beautiful! Thank you"*. The pages stand as built, and a page changes only at his
+  word. Page 12's words are mine; he has seen them in both builds and has not changed them.
 
 **David has seen the plot** (Slack, 2026-12-01; Doug showed me the thread). Doug's account to him, in his words: the
 same LDA that separates pre-DOI image-evoked from pre-DOI spontaneous (image-free); the twin generates *"reference
