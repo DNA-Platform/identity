@@ -3736,3 +3736,29 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   along the line DOI removes 99 of the bits between a no-image sample and B; off the line it adds 229 against both;
   overall its samples are further from B than ordinary no-image samples are. Held-out samples were scored by their
   own folds' fits and placed with the one gap of the fit on all, 207.1 bits, which is why image-evoked reads 1.01.
+- **No semantic justification** (2026-12-01). Of the twelve steps: *"What is the meaning of what you are trying to
+  compute> Why do you think its formally justified in the context of cause? Does it relate to other literature on
+  causality? Does it add simplfying assumptions perhaps? What are you trying to do? I said one step at a time. Why
+  don't you try to describe your derivation: Goal 1. Startw ith ... 2. Convert ..."*; *"Introduce whatever definition
+  of causality / Adapt it to this scenario"*; *"AGAIN! Don't copy because I don't know what is there so how can I
+  possibly provide that guidance"*. Of the picture: *"No I see no semantic justification: The weight of evidence for
+  / A reduction in uncertainty / What are you computing about cause and effect?"*. **He is right.** The picture and
+  Steps 1 to 8 say where samples are; they say nothing about cause and effect. Of the twelve steps only the last is
+  about cause, and I had put two different things on one page and shown them all at once. The lesson is in Doing
+  Science: a derivation is described before it is shown, goal first, steps as sentences, which definition of
+  causality and how it is adapted; and its quantity must complete a sentence of meaning before any equation.
+- **His two sentences, completed, and they are one quantity** (computed from the stored counts): *the reduction in
+  uncertainty about the effect, whether a sample is placed in B or in A, from knowing the cause*, and *the weight of
+  evidence, a sample, for a link between the cause and the effect against no link*. Both are the mutual information
+  between the cause and the class. For D, knowing no image: the class is 1.000 bit uncertain before D is known and
+  0.0026 after, a reduction of 0.997 bits, 99.7% of what there is; over the 4,846 samples, 4,833 bits for a link.
+  For C, knowing no DOI: 0.867 bits before (the groups are unequal), 0 after, all of it. Both are near their ceiling
+  because nothing overlaps; with overlap the number is informative. Established by name only: Shannon's mutual
+  information; that the expected weight of evidence for dependence is the mutual information (to be read before it
+  is cited).
+- **The definition of causality the last step used, for when he asks:** the counterfactual one. A sample has two
+  possible placements, with D and without; "D causes B" in that sample means B with D and A without. Tian and Pearl
+  (read) bound its probability from the two observable shares under one assumption, that samples with and without D
+  are otherwise alike (*"no-confounding"*, *"as if randomized"*). Simplifying assumptions it adds: the effect made
+  two-valued; that one assumption; and, only for writing the overlap as a formula, LDA's normal classes, which is
+  not needed since the overlap can be counted.
