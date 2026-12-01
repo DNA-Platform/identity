@@ -3351,3 +3351,25 @@ so"*.
   been run). The two-class question of entry 21 (nearer which class) gave 2,422 of 2,423; the published question
   (one of the image-evoked kind, or not) is the stricter one. Which of the two he means by "a similar effect" is his
   to say.
+
+**Formal first, and a note, not a textbook** (2026-12-01, later still). Of the three pages above, with the opening
+pasted back: *"You are presenting this specific to our situation. That weakens it. We want to present the formal
+version of this argument without that and fit that. The noisy channel is not necessary to entropy and mutual
+information. So let's put together something formal, that represents this situation, and is relatively succinct"*;
+then *"Also I am interested in adapting an existing technique. If we can't adapt it exactly, we will have to present
+the similar one and adapt that, and you will still have to walk me through it one equation at a time. It shouldn't be
+7 pages per equation. The goal it for you to write a little. Hve some sympathy on me having to read a lot. You need
+to help me do math, not write a textbook I can't read. You have helping me write something down in my notes"*.
+
+- **The document now, under a page:** the setting in three lines (a cause we set, C or ¬C; a hidden effect, A or ¬A;
+  an observation x), what is wanted (P(A | x, ¬C)), the existing technique by name with its two words against ours,
+  and one equation, its first assumption: P(A | C) = 1, whenever the cause is present the effect happens (their
+  equation 1, which they write from the other side). The earlier equation, Bayes' rule for one label, is out: it was
+  a step toward LDA, which belongs to the fit, and he had not agreed it.
+- **The route he set:** present the existing technique one equation at a time, formally and without our experiment;
+  fit our experiment to it; where it cannot be adapted exactly, present the similar one and adapt that.
+- **The equations I expect next, none written:** the second assumption, p(x | A, C) = p(x | A, ¬C); then the answer
+  (their equation 3; in my working it is also α p(x | C) / p(x | ¬C) with α = P(A | ¬C), which has no group size in
+  it); then the fit of our experiment; then the constant.
+- The lesson is in Doing Science (a theory document is a note in his notes; formal and general first; a few lines
+  around the one equation).
