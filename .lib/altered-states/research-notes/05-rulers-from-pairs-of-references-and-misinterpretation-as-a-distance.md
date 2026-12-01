@@ -3762,3 +3762,49 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   are otherwise alike (*"no-confounding"*, *"as if randomized"*). Simplifying assumptions it adds: the effect made
   two-valued; that one assumption; and, only for writing the overlap as a formula, LDA's normal classes, which is
   not needed since the overlap can be counted.
+- **One sentence, at his asking** (*"in one brief sentnce, preferable with a form that affords simple description in
+  terms mathematically formalized, what are you quantifying in a single number that gets at what? What relates D to
+  B or A? And what do we call it at this level of cormalization?"*). Given to him: the number is I(D; Z | ¬C), the
+  bits by which knowing whether D was given reduces the uncertainty about a no-image sample's class Z, B or A. What
+  relates D to B or A is the dependence of the class on the cause: the share placed in B with D against the share
+  without it; the number is zero exactly when the two shares are equal. Its name at this level: the mutual
+  information between a cause and its effect (Shannon); when the cause is set by the experimenter the literature
+  around integrated information theory calls it effective information (by name only, not read). Said with it: it
+  has a ceiling and no sign, so it says how surely D fixes the class, not which class nor how far. 0.997 of 1 bit.
+  **His correction of the letter:** *"Well not Z please?? Don't we use B as the canonical on the right (positive)"*.
+  No new letter: B is the class on the positive side, A is not B, and the number is written I(D; B | ¬C).
+- **Cause was not in its meaning** (2026-12-01). *"why is this what you are computing?"*; *"How does that get at the
+  thing I want? We talked about causality but its not in your meaning"*. He is right. Mutual information measures a
+  link, and reads the same in both directions; cause is nowhere in it. I had chosen it because it completed his two
+  sentence forms in one number, which is not a reason. **The number whose meaning is cause, given to him:** for a
+  no-image sample placed in B with D, the probability that it would not have been placed in B without D. In words a
+  person already has: *but for D, this sample would not be in B*. Its published name is the probability of causation,
+  Tian and Pearl's probability of necessity (read: *"the probability that event y would not have occurred in the
+  absence of event x, ... given that x and y did in fact occur"*; the epidemiologist's attributable fraction; the
+  courts' test of responsibility). Its form from what can be counted: one, less the share placed in B without D over
+  the share placed in B with D; a lower bound under the one assumption that samples with and without D are otherwise
+  alike, exact if D never undoes a B. In our data: 0 of 2,423 without D, so 100%, and at least 99.85% at the ends of
+  the intervals. With overlap it falls.
+- **His definition, which I had restated wrongly, and the event it names** (2026-12-01). I wrote "Your definition of
+  hallucination is a visual representation with a cause other than an image". Doug: *"no I am going for an
+  innovative representation in the visual cortex. And since !C means nothing to derive a representation from, if D
+  forces us to consider B's class as a better description of cause then A, we move in that description. We are
+  talking about the cause of a reclassification?"*. **Yes.** A class is a description of a sample, and the weight of
+  evidence says which description is better. With ¬C there is nothing to derive a representation from, so a no-image
+  sample better described by B is an innovation. The event that D causes is a reclassification: the sample is
+  described by A without D and by B with D. That is exactly the event the counterfactual numbers are about (Tian and
+  Pearl: *"the probability that y would respond to x both ways"*): the probability that D reclassifies a no-image
+  sample from A to B is at least the share placed in B with D less the share placed in B without it, 99.96% here;
+  and for a sample found in B with D, the probability that it is a reclassification is the "but for D" number above.
+  His words are in my lexicon memory, with the rule not to restate his definitions in my own words.
+- **A is the null** (2026-12-01). *"The naive classification would be A as a null-hypothesis that D does nothing
+  right?"*. Yes. "D does nothing" says a no-image sample with D is as a no-image sample without it, so it is placed
+  in A, except for the overlap. Two things follow, both already his. The test of that null for one sample is his 29
+  November corollary: if no-image samples are distributed as the no-image class, evidence of t bits for B has
+  probability at most 2^−t, with no model; at +67 bits that is 2^−67. And the null class is the "without D" half of
+  the reclassification: what the sample would have been without D is A. **The path described to him in his
+  meaning, goal and four sentences:** the goal, the weight of evidence that D reclassifies a no-image sample from A
+  to B; (1) the axis, the weight of evidence for B against A, in the note; (2) the null, D does nothing, so the
+  naive classification of a no-image sample is A, up to the overlap; (3) the test, under the null evidence of t bits
+  for B has probability at most 2^−t; (4) the reclassification, a sample placed in B with D that the null places in
+  A, so that but for D it would be in A. Asked whether that is the path.
