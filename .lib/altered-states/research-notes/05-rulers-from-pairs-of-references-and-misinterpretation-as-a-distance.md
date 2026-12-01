@@ -4435,7 +4435,14 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   then write the gist of what you will put in each section"*. Done: the paper is now an outline of three pages,
   the abstract written and each section stating what it will contain
   (`library/theory/a-causal-definition-of-innovation/`); the six-page text before it is in git at commit
-  97f1d89fa. **Next: his word on the abstract and the gists, then one section at a time, starting with section 2.**
+  97f1d89fa. Then: *"This note does need to be short. We can't have David reading a book"*. Returned to him, for
+  his word and not yet done: a budget of four pages with figures (introduction one paragraph; preliminaries three
+  definitions and a lemma; innovation four definitions; the Gaussian case an assumption, a proposition and a
+  corollary; the threshold a definition, a proposition and how the curve is read; the example one table and two
+  figures), and two folds, the counterfactual interpretation as a remark and the estimation as the example's first
+  paragraph, which takes the outline from eight sections to six. The headings he liked are unchanged until he
+  says. **Next: his word on the abstract, the gists and the two folds, then one section at a time, starting with
+  section 2.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
