@@ -4247,7 +4247,8 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   distributions that overlap, LDA to set zero and normalize units, a new axis that represents !C and D that is a bit
   to the right. and then an example of our plot - which shouldn't look nearly as good"*; of the example's picture
   after LDA, *"Thumbs up. Put the peak of the new one just to the right of zero"*. Written as
-  `library/theory/necessitude-and-sufficitude-for-innovation/` (main.tex; `figures.py` generates the figures and
+  `library/theory/a-causal-definition-of-innovation/` (its folder since the rename of 2026-12-01; then
+  `necessitude-and-sufficitude-for-innovation/`) (main.tex; `figures.py` generates the figures and
   every number the text quotes into `figures/`): the letters; the two quantities; a one-dimensional example in
   which LDA only moves the zero and sets the unit; a third group whose peak is just right of zero; the plot for the
   example; and mouse 33977 with the chosen figure.
@@ -4398,7 +4399,8 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   exactly, from the fitted discriminant, and by counting. Checks: `instant_check.py` 26, `threshold_check.py` 31.
   What a careful reader could still object to is in theory notes 7.9. The title is now his *A Causal Definition of
   Innovation* (*"How about "A Causal Definition of Inoovation" - what about something like that?"*); the subtitle
-  is unchanged. **Next: his read.**
+  is unchanged. The folder and the built pair are renamed to match, `library/theory/a-causal-definition-of-innovation/`
+  (*"Can you rename the file?"*). **Next: his read.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
