@@ -4502,6 +4502,14 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   were already held out (five contiguous blocks), not fitted on the same samples as I had said. A label can carry
   at most 1 bit, so 71 bits is LDA's Gaussian being confidently wrong, its scale the model's. **Next: his word on
   whether to calibrate the surprise.**
+- **Surprise warrants a new cause; the figure** (2026-12-02). *"Right its about the label, true, but isn't cause
+  state in the opposite? Doesn't surprise warrant a new cause?"*: yes; the label is the cause state (C absent), so
+  the surprise is that C was absent given the activity, and surprise beyond what "C absent, nothing new" produces
+  (the held-out half, 0 bits) warrants some new cause, not which one, and not if the baseline never sampled the
+  states the animal can be in without DOI. *"Can we compute this in terms of surprise? Can you make that figure?"*:
+  `src/analyses/discriminant-analysis/artifacts/33977-suite2p/surprise_halves.png`, three stacked panels on one
+  axis, each histogram of area 1, log share: held-out pre-DOI and image-evoked at 0.00 bits, post-DOI 71.4 bits
+  mean. **Next: his read of the figure.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
