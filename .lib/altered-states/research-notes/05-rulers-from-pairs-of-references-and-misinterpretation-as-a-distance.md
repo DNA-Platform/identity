@@ -3410,3 +3410,43 @@ not sure, and said so. Read the same night, from the papers' own text (saved PDF
   fixes the share. Not read: Lancaster and Imbens 1996 (contaminated controls), Blanchard, Lee and Scott 2010.
 - **Asked of him:** whether the note's existing technique becomes McLachlan's, with Elkan and Noto as the identity
   that reads the answer off it. The note is unchanged until he says; its one equation holds under both.
+- **His reply:** *"But you said the technique fails to solve the problem"*. He is right, and I had recommended a base
+  without repeating it. Told him: changing the base fixes the footing only (LDA's model, a likelihood, the constant).
+  Both versions assume the effect gives the same activity whatever brought it on, and entry 21's distances say
+  post-DOI spontaneous is not the same activity as image-evoked, so either, taken exactly, is expected to answer near
+  zero for it (expected from stored numbers, not run). So this is his second case: present the existing technique,
+  then adapt it, and the adaptation is to the second assumption. **Candidate put to him, mine:** the effect looks the
+  same in a readout t(x) of the activity (the discriminant), the rest of the activity left free; the published
+  results then hold unchanged with t(x) in place of x, since they never use what the observation is. Open: the rule
+  that fixes the readout. Asked whether that is what he means by "similar".
+
+**The aim in his words, and the effect as an amount** (2026-12-01, night). *"We need a solution to the problem. We
+can reference whatever formalism we like, and we want to use established ones, but if we have to build it ourselves,
+we have to derive the answer"*. Asked whether the hidden effect becomes an amount: *"Yes, we can make it a continuous
+effect, though belief and cause become entangled. How do we model it?"*; *"What do we want to solve for? Weight of
+evidence that we see an effect?"*; *"Or do we need a different formalism that gets at the same idea of hallucination
+in another related way?"*. **The standing statement of the aim, read before every step:** *"Don't take my version
+too literally. You are to understand what I am trying to accomplish (a way of concluding something like hallucination
+is at work based on something simiar to the LDA paradigm) with hallucination as a hidden visual representation that
+has an alternate cause than showing an image"*; *"Which is a pretty formally justifiable description right?"*
+
+- **The note now:** the effect comes in an amount a (0 none, 1 what the cause brings on); wanted, for an observation
+  made with the cause absent: the amount, and the weight of evidence that it is not zero; one equation, the model,
+  x | a ~ N(μ0 + a δ, Σ), which is LDA's model at the amounts 0 and 1. It rests on McLachlan and Ahfock (read) for
+  the hidden yes-or-no case; the continuous amount is ours and is derived.
+- **Told him:** his description is formally justifiable, and it is the field's definition moved from the animal's
+  report to the neural activity (entry 22: Schmack, *"high-confidence false detections"*; Powers, tones *"that were
+  not presented"*). No other formalism is needed: the model's name in that field is signal detection theory (the
+  normal case of the weight of evidence, Good 1985, read, who gives Peterson, Birdsall and Fox 1954; Green and Swets
+  not read). The conclusion takes three steps: an image brings on a representation the discriminant reads; a
+  no-image sample carries it (the weight of evidence that its amount is not zero); with no image, something else
+  caused it. The assumption that carries it: what the discriminant reads is the representation. On his
+  entanglement: one sample gives one number, its place on the line; read as a place it is the amount, read against
+  none it is the evidence; the noise, how sharply one sample fixes its place, is what relates them, and is a later
+  equation.
+- **Mine, not yet shown as equations:** the score t = δ'Σ⁻¹(x − μ0)/Δ², with Δ² = δ'Σ⁻¹δ, has t | a ~ N(a, 1/Δ²),
+  unmoved by any shift that is Σ-orthogonal to δ (so what another cause does off the line is left free by
+  definition); the weight of evidence between two amounts a1 and a2 is Δ²(a1 − a2)(t − (a1 + a2)/2) nats; and if the
+  reference group itself has mean amount ā ≥ 0, a group at fraction r of the way has amount ā + r(1 − ā) ≥ r, so a
+  place measured from a group not assumed to be zero is a lower bound. The amount and W = D²(a − 1/2) are already in
+  the discrimination-semantics notes, Part 13.2 (2026-11-17).
