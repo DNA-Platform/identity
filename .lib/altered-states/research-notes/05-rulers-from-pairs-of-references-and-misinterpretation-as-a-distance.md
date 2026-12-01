@@ -4457,6 +4457,24 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   event has an established name, a false alarm, to which his word adds that it is not the detector's mistake.
   Asked him one open question: what he most wants the word to say about that activity. The abstract and the paper
   are untouched. **Next: his answer on the word; nothing is written until then.**
+- **Innovation without knowing D: detecting a new cause; and the spontaneous as a time series** (2026-12-01,
+  night). Of the time-series sense of the word: *"kind of close, no? not C, yet now there's something new... We can
+  walk away from it but then what"*; *"I don't knbow, ibn bullets, sketch what we are trying to do. I am very
+  frustrated. How do we have nothing..."* (answered in bullets: what we are trying to do, what we have, what we do
+  not have, which is the note itself and an abstract he is proud of). Then his idea: *"You can say we adapt the
+  word innovation... what if we drop knowing D. New samples come in, !C definitely, but we aren't sure about D or
+  not D. Can we detect a new cause? That feels more like innovation"*; *"And then it's another discrimination-like
+  task."*; *"Is that maybe very related to innovation? Maybe we can use the math of it, because we can view the
+  spontaneous as a time series"*. Thought through in theory notes Part 8. Yes: one sample's surprisal with nothing
+  new (Part 6's quantity), a batch's count of class B against the baseline (his innovation rate), and the ceiling
+  on any cause's necessity all need no D; naming the cause is a second stage, where Good's degrees apply. It is a
+  discrimination with one side known, along the discriminant we have (innovation) or between baseline and batch
+  (anything new). What these notes have is the time-series innovation when the past predicts only the average;
+  the full mathematics adds a predictor from the recent past, which changes the meaning (new relative to what the
+  animal was just doing, so a sustained state stops counting) and needs a time-series model of the spontaneous
+  recording that we do not have. A reader has been sent for the published work (the innovation in estimation;
+  fault detection by innovations; sequential change detection; novelty detection). **Next: his word on which
+  "past" the innovation is measured against; the reader's report; nothing run on data yet.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
