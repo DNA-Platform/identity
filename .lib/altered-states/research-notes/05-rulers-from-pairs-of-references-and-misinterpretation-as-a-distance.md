@@ -4086,3 +4086,12 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   lecture and comes from his rule by my step; the paper with it is unread; he names the same weak point, the state
   of the universe; it is not a sample to sample expression). A reader is on his *Legal responsibility and
   causation* and the related papers; it stops at his formula quoted, or at "cannot be had".
+- **The instantaneous things** (2026-12-01): *"based on what we found with necessitude and sufficitude etc... what
+  are the instantaneous things?"*. Told him, and written into Part 5 of the working notes: each of Good's two is a
+  weight of evidence that an event gives, and at one instant the event is one sample. A sample of class B gives the
+  necessitude (bits for D; was D needed?), a sample of class A the sufficitude (bits against D; would D have been
+  enough?); only one applies at an instant. Strict sufficiency is broken by a sample with D of class A (1 of 2,423
+  on our counts), strict necessity by a sample without D of class B (none). To vary from sample to sample: the same
+  two read at the sample's own w, "at least w bits for B" in place of "B" (the application of his rule is mine); and
+  finest, the sample's own weight of evidence for D, of which the two are class averages on the ratios (exact).
+  None has "would otherwise" in it; only the shift does. Nothing run.
