@@ -4282,6 +4282,18 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
 - **Its title is his** (2026-12-01): *"How about A Cause for Innovation And leave the rest?"*. The title is now "A
   Cause for Innovation", alone; nothing else in the document changed. My reading, told to him: the whole title is
   replaced; if he meant to keep the second line, it goes back.
+- **The line under it, and what a derivation owes** (2026-12-01): *"The line under could be "a derivation with an
+  example calculation" - something like that? Does that look good? Maybe title case you decide"*. Set in title
+  case, one size smaller: "A Derivation with an Example Calculation". Then: *"Do you agree that necessitude and
+  sufficitude are just a part of the derivation if we want it to be right?"*. Yes, told him: they are one step. The
+  derivation described to him as ten steps in plain sentences, each with what it rests on: what we have; the
+  weight of evidence of a sample for C (Bayes' rule in bits, exact; LDA only as the way to compute it); the class
+  as the side of zero; the innovation as an event; its share with D and without D; Good's rule, where the two
+  enter (strict necessity and sufficiency with each implication replaced by a weight of evidence; needs D the only
+  difference); our names and the identity (algebra); bits to shares (algebra); one sample at its own value (ours,
+  not found published); a normal model (assumption). The document as built asserts steps 2 and 6 by citation,
+  leaves the identity's algebra off the page and does not mark step 9 as ours. Asked him, as one dialog, whether to
+  rebuild the document along those ten steps.
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
