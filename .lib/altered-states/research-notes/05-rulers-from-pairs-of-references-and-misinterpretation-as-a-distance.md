@@ -3596,3 +3596,17 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   probability is not fixed to one number; the ends differ by the overlap. With none they meet. Measured: 0 of 2,423
   placed in B without D, so they meet at 2,422/2,423 = 99.96%, and the condition he said no to is not needed. The
   note's one display is now these bounds.
+- **What is beautiful to solve for; recognition and innovation** (2026-12-01). Of the overlap: *"they happen to be
+  unique in our case right? And that will be in our favor, but that need not be true"*. Of D: *"we suspect it might
+  couple !C and B in a new way and we want to check"*. Then: *"In this context, what is a beautiful thing to solve
+  for? That is the key. It might be simple conceptually, but what do we want it to be? It can be a change in weight
+  of evidence. Don't we have a relationship between not A and B? We are only considering those two. Maybe B being !A
+  is an assumption we need here, but that is built into LDA. Come up with logical things to solve for"*; *"I think we
+  have two types of representation of an image, representation based on recognition and innovation? Or maybe we can
+  come up with a better negation to innovation, but wouldn't it be nice to quantify what innovative means?"*.
+  **His two words:** recognition is B brought on by C; innovation is B brought on with ¬C, by D. **Candidates put to
+  him** (working notes, Step 1d): how likely D causes B knowing ¬C (99.96%); innovation in bits, the change in
+  weight of evidence D makes knowing ¬C (169.5 bits a sample); innovation as a share of recognition, 169.5 of 207.7
+  bits, 0.82, which is the path's strength reached from the other side; and how much of the label's information
+  about the class survives D, which needs the fourth cell (C with D). Recommended: the share, with the bits as its
+  numerator. B is ¬A is built into LDA, so every quantity has its mirror. His to choose.
