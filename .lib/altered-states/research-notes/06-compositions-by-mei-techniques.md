@@ -25,14 +25,27 @@ pattern the twin makes at an image found by the MEI driver, its objective set by
 - **The pipeline.** The twin with the most cells is the pair before DOI, `pre-post`: 931 of the 3,256 matched cells
   clear FEV 0.15 in both image recordings. The seven images are the caiman-and-suite2p report's metamer slide
   (mountain, lemur's eye, moon, striped beetle, white dog, clock, sunglasses); he said six, the slide has seven.
-- **What a metamer is here** (`metamer/synthesis.py` `cobos_batch`, read): the lab's MEI gradient ascent
-  (`featurevis`), blank start, blurred gradient, 1,000 steps, its objective the mean over neurons of the squared gap
-  between the twin's prediction and the mean of an image's repeats, each neuron in its own standard deviation over the
-  training responses. Under the sinusoidal map that standard deviation is the same for every neuron (0.353, the
+- **What a metamer is here** (`metamer/synthesis.py` `cobos_batch`, read): the `featurevis` gradient ascent, blank
+  start, the gradient blurred (1 px for Suite2P) and taken at a step of 100, no clip, 1,000 steps; its objective the
+  mean over neurons of the squared gap between the twin's prediction and the mean of an image's repeats, each neuron
+  in its own standard deviation over the training responses. **It is not the MEI recipe with another objective**
+  (I said it was, 2026-12-02, and he caught it: *"You were quick to say these were the same algorithm, but they
+  don't seem to be"*): the MEI recipe (`mei` package) starts from noise, divides the Fourier-smoothed gradient by its
+  mean size, takes an annealed step summing to 0.61, and clips and blurs the image after every step. Only the kind
+  of objective is shared. Under the sinusoidal map that standard deviation is the same for every neuron (0.353, the
   map's own; (1 − cos πU)/2 has variance 1/8), so the metamers weight every neuron equally. His weighting is the first
   that does anything.
 - **The repeats and their statistics: done** (entry 1). 10 repeats an image.
-- **Next, waiting on him:** what to do where a neuron's standard deviation over the repeats is 0 or near it.
+- **Weights:** one over the spread with the lab's floor, equal weights beside it (he said *"Yes do it"* to the plan
+  that named the floor first).
+- **Intersection and union, in activity: done** (entry 2). Over all N repeats they go to nothing and everything as N
+  grows; a repeat's intersection and union with the population's mean converge, and give what it adds and lacks.
+- **The check: done** (entry 3). The held path gives back 64 stored MEIs exactly (r 1.000000).
+- **The mean held: not yet validated** (entry 3). At the recipe's own step the held image is a compact patch with
+  pieces of the image; its activity reaches the mean at 0.52 (equal) where the stimulus's reaches 0.65.
+- **Made, not yet shown:** the median, intersection and union held, and every repeat's union and intersection with
+  the mean (`held.png`, `with-the-mean.png`); they wait for the mean.
+- **Next, his:** one sample compared to the set of means and standard deviations.
 
 ## Entries
 
@@ -67,3 +80,173 @@ matching their mean: Σ_k w_i²(f_i − a_ki)² = N w_i²(f_i − ā_i)² + a co
 term Σ_k |f_i − a_ki| is least at the median, but it is not the median's own term plus a constant, so matching all N
 and matching the median are two objectives with the same best for each neuron alone. The mean is "the image that
 matches all N" exactly; the median is so only neuron by neuron.
+
+### 2. Intersection, union, and the difference between an instance and the population (2026-12-02)
+
+*Asked.* *"Then I want you to think hard about how to compute the difference between each instance and the
+population. I would express it in terms of intersection (taking the smallest) and union (taking the biggest) of the
+neural activity, and seeing what we get."*
+
+*The published form* (read 2026-12-02 on Wikipedia, "Fuzzy set" sections Definition and Fuzzy set operations,
+"Fuzzy set operations" section Standard fuzzy set operations, "Jaccard index" section Weighted Jaccard similarity).
+A fuzzy set is a membership function m: U → [0, 1]. Our levels are such a function on the neurons: the twin's map puts
+every neuron's activity on [0, 1], 0 its least in the recording and 1 its most. So an activity pattern is a fuzzy set
+of neurons, and his two operations are the standard ones:
+- intersection, μ(A∩B) = min(μA, μB); union, μ(A∪B) = max(μA, μB); the empty set, μ = 0 everywhere; A included in B
+  when μA ≤ μB everywhere;
+- the size of a pattern, its sigma-count, |A| = Σ μA (in neurons: 931 is every neuron at its most);
+- a difference, the page's "μA − t(μA, μB)" with t = min: A − (A∩B), what A has that B lacks; the symmetric
+  difference of Dubois and Prade, |μA − μB| = (A∪B) − (A∩B);
+- the weighted Jaccard (Ruzicka) similarity, Σ min / Σ max = |A∩B| / |A∪B|.
+
+*A property that follows* (mine, by arithmetic): smallest, middle and largest are the first, middle and last order
+statistics of a neuron's N levels. Each neuron's map is increasing, so the intersection and the union pick the same
+repeat whatever the map (the median of an even N averages two, so nearly); the mean does not.
+
+*Seen, in activity* (`repeats.py`; 931 neurons, 10 repeats an image; medians over the seven images unless a range):
+- **Over all N repeats, intersection and union are nearly empty and nearly full.** A neuron's intersection is 0.01
+  to 0.02, its union 0.94 to 0.99; |I| 28 to 93 of 931, the mean's 405 to 519, |U| 830 to 889. They follow N, not
+  the image: for the mountain the mean level of the intersection falls from 0.31 (2 repeats) to 0.08 (10), the
+  union's rises from 0.65 to 0.92. With more repeats they go to nothing and to everything. So the intersection and the
+  union of the whole population do not survive more data, and they are not the image's.
+- **One repeat against the population's mean** (A a repeat, B the mean): what the repeat adds, |A∪B| − |B|, 95 to
+  125; what it lacks, |B| − |A∩B|, 106 to 121; Ruzicka 0.53 to 0.63. One half-second shares about 60% of the
+  population's pattern. These converge as N grows, because the mean does.
+- **One repeat against the other nine** (what only it has, A − (A∩U₋), and what all the others have that it lacks,
+  I₋ − (I₋∩A)): 4.6 to 7.9 and 3.9 to 7.6. They shrink with N, for the reason above.
+
+*My reading of his request* (mine until he says): the population is its mean, and the difference between an instance
+and the population is the pair (A∪B) − B, what the instance adds, and B − (A∩B), what it lacks; their sum is the
+symmetric difference. Through the MEI recipe each term is a pair of images, both held to patterns the twin can make:
+the image held to A∪B beside the image held to B shows what the instance adds; B's image beside A∩B's shows what it
+lacks. The held run makes every repeat's A∪B and A∩B (run-20261202-0110-compositions-held).
+
+He confirmed the reading, 2026-12-02: *"No its the relationship between one sample and the mean"*; and set the order:
+*"did you validate the mean first? I wanted to see if we see metamer like things with my MEI recipe"*; *"Based on the
+mean, constrained intutiively by the std (lower std mean less wiggle room so more pressure to keep it) and then we
+will compare one of the population to that set of means an stds"*. His name for the images: held to the neural
+activity for a particular image.
+
+### 3. The check, and the MEI recipe held to the neural activity for a particular image (2026-12-02)
+
+*Done.* run-20261202-0110-compositions-held (`python -m analyses.compositions.held`, 541 s on the box), closed into
+main; figures by `python -m analyses.compositions.figures` (`artifacts/figures/basic-<image>.png`: the stimulus, its
+stored metamer by the same twin, the MEI recipe held to the mean with every neuron equal, and with one over the
+spread; each panel on its own window's 1st to 99th percentile, as the metamer reports draw metamers).
+
+*Seen.*
+- **The check holds.** 64 stored MEIs of the pair twin remade through the held objective's path: lowest correlation
+  1.000000, largest pixel difference 0.00004 (pixels -1.82 to 1.81). The path is the MEI recipe.
+- **The repeats are the twin's.** The twin's test loader against `repeats.py`: largest difference in a neuron's mean
+  1.3e-07. Neurons at the lab's floor: 0 to 4 an image.
+- **Held to the mean, the recipe makes a compact patch, not a filled picture.** By eye: pieces of the image in one
+  patch where the readout is densest (the beetle's oval body, the dog's white legs, the mountain's ridge as one edge,
+  the dark lenses, oblique stripes for the clock's striped ground), grey elsewhere; the metamer fills the window.
+  The lemur is a checkered patch with nothing of the eye (pixels 0.23, the metamer 0.37). Doug: *"the lemur is
+  nowhere close"*; *"Though the chekcered pattern is a very cool interpolation of him"*.
+- **It does not reach its target as the stimulus does.** The twin's activity at the held image against the mean,
+  correlation over 931 neurons, median over the seven: every neuron equal 0.52, one over the spread 0.33; the twin's
+  activity at the stimulus itself against the same mean 0.65.
+- **Pixels, inside the readout's window, against the stimulus:** the metamer 0.21 to 0.82 (median 0.59); held, every
+  neuron equal, 0.23 to 0.82 (0.42); one over the spread 0.02 to 0.77 (0.23). Equal matches the metamer on the
+  mountain (0.82, 0.82) and the beetle (0.29, 0.21).
+- **One over the spread is worse** in pixels and in activity: the few neurons with almost no spread carry the
+  objective.
+
+*Why a patch* (he asked, *"I am confused as to why yours is so localized. Are we doing special localization?"*; no:
+no mask, every neuron, the whole picture). The recipe divides each step's gradient by its mean absolute value over the
+picture and takes the annealed step, which sums to 0.613 over the 1,000 steps (1/850 falling to 1/20,400): the average
+pixel can travel about 0.6 from grey in the whole run, and travels where the gradient is above its mean, where the
+neurons' readouts crowd. Measured on the seven held to the mean: mean distance of a pixel from grey 0.22, 8% of pixels
+beyond 0.5, 0.3% beyond 1.0; the metamers 0.68, 50%, 27%; the stimuli 0.99. Cobos's recipe takes a step of 100 on the
+blurred gradient, not divided by its size, and moves the whole window. He judged it, *"Either way, I think it's
+good. The every neuron equal seems better?"*: yes, by activity (0.52 against 0.33) and pixels (0.42 against 0.23).
+
+*How close each comes to the mean, in activity* (correlation over the 931 neurons between the twin's activity at the
+image and the mean of the repeats; the metamer's is its record's `re_evoke`, the same measure; image by image, mountain,
+lemur's eye, moon, beetle, dog, clock, sunglasses): the metamer 0.80, 0.73, 0.80, 0.45, 0.77, 0.67, 0.64 (median
+0.73); held, every neuron equal, 0.56, 0.58, 0.73, 0.31, 0.52, 0.35, 0.42 (0.52); the stimulus itself 0.75, 0.65,
+0.76, 0.17, 0.72, 0.59, 0.57 (0.65). The metamer comes nearer the mean than the stimulus does: it is fitted to the
+mean, its repeats' noise and the twin's error on the image included.
+
+*The two objectives are one* (by arithmetic): the metamer's divides each neuron by its standard deviation over the
+training responses, which under the sinusoidal map is 0.353 for every neuron (0.352 to 0.355), so it is the
+every-neuron-equal hold times a constant. What differs is the search alone.
+
+*What it rules out and does not.* The recipe at its own step does not reach the image's neural activity; so the mean is
+not yet validated as a held target. Not shown: whether it is the recipe's budget. Section 16.8 of the discrimination
+notes found the recipe's step a budget for six neurons raised together (0.36 of their level at its step, 0.94 at
+eight times); that is the test to make, not a finding here.
+
+### 4. Reading: models like ours, the MEI and the metamer in the literature, and composition on such models (2026-12-02)
+
+*Asked.* *"So then what is the Metamer? How is it different?"*; *"I want to know techniques that we can use. Does
+anyone define composition on models like this? What are models like this? What are MEI and metam,er like in the
+literature? What is similar? Let's implement some well-established techniques. I want to gte at composition."*
+
+*Read* (each page opened this day; quotes as read; what could not be opened is said):
+
+- **Models like ours.** One image in, many units out, a shared core and a readout per neuron: Walker et al. 2019 (the
+  twin's architecture), and the deep networks of machine-learning interpretability, on which the techniques below were
+  made. Bashivan, Kar and DiCarlo 2019 used the same kind of image-computable model for macaque V4.
+- **The MEI is activation maximization of one unit.** Walker et al. 2019 (bioRxiv 506956, full text): MEIs for
+  "neurons in mouse V1"; "we started with a random image and performed regularized gradient ascent until
+  convergence". In feature visualization (Olah, Mordvintsev and Schubert 2017, https://distill.pub/2017/feature-visualization/,
+  "Optimization Objectives") it is the neuron objective, `layer_n[x,y,z]`; the channel objective `layer_n[:,:,z]` is
+  our tiling. Its relatives: Bashivan 2019's "stretch" (drive one site "as high as possible") and "one-hot population"
+  control (drive "only one 'target' neural site high" while "keeping the responses of all other recorded neural sites
+  low"); Burg et al. 2024's most discriminative stimulus (https://arxiv.org/abs/2401.05342, section 3: drive one
+  cluster "while suppressing the average response of all other clusters", a softmax objective with τ = 1.6).
+- **The metamer is feature inversion.** Mahendran and Vedaldi 2015 (https://arxiv.org/abs/1412.0035, section 2): x* =
+  argmin_x ℓ(Φ(x), Φ0) + λ R(x), ℓ the Euclidean distance, R "a natural image prior" (an α-norm and total variation),
+  "starting from random noise". Cobos et al. 2022 (bioRxiv 2022.12.09.519708, Methods): metamers "produce the same
+  activity in a set of units"; "we feed a blank initial image ... so that the predicted neuronal response matches the
+  recorded neuronal response", mean squared error, the gradient blurred, 1,000 steps. Not opened: Feather et al. 2019
+  (the arXiv id I gave was wrong) and Freeman and Simoncelli 2011 (PubMed refused, Nature behind a login).
+- **Composition on such models.**
+  - Olah et al. 2017, "Interaction between Neurons": *activation space* is "all possible combinations of neuron
+    activations"; random directions in it "often seem interpretable"; adding neurons ("a 'black and white' neuron to a
+    'mosaic' neuron" gives "a black and white version of the mosaic"); "By jointly optimizing two neurons we can get a
+    sense of how they interact"; interpolation, "a linear interpolation between the individual channel objectives".
+    Its diversity term (negative cosine similarity of Gram matrices) gives several images for one objective.
+  - Olah et al. 2018, The Building Blocks of Interpretability (https://distill.pub/2018/building-blocks/, "Making
+    Things Human-Scale"): activations factorized by non-negative matrix factorization into groups of neurons, "the
+    atoms of the interface", "constructed to explain the behavior of a network on a particular image"; attribution as
+    "activation times the rate at which increasing its activation increases the output".
+  - Gatys, Ecker and Bethge 2015 (https://arxiv.org/abs/1508.06576, Methods): an image whose content matches one image
+    and style another, L_total = α L_content + β L_style; content the feature maps (squared error), style their Gram
+    matrices G_ij = Σ_k F_ik F_jk; from "a white noise image".
+  - Andreas 2019 (https://arxiv.org/abs/1902.07181, section 3): tree reconstruction error, how well a representation is
+    the composition (a fixed operator, addition in section 4) of learned primitive representations, under a distance
+    (cosine in section 4).
+
+*What I take from it for his question* (mine until he says):
+- The held image and the metamer are one published object, a feature inversion of the twin against the mean; the MEI
+  is activation maximization. The difference patterns (entry 5, running) are the published direction objective.
+- An "instantaneous metamer" is the inversion against one sample instead of the mean; the pipeline makes these for
+  spontaneous activity already (the metameric moments).
+- Composition, established: (1) directions in activation space, added and interpolated; (2) a sample factorized into
+  groups of neurons (NMF), each group visualized, the sample their weighted sum, how well measured by tree
+  reconstruction error; (3) content and style composed in one inversion.
+
+### 5. The patterns of one sample's difference from the mean (2026-12-02)
+
+*Done.* run-20261202-0145-compositions-differences (`python -m analyses.compositions.differences`, 535 s; the check
+again r 1.000000). For each of the 10 repeats of each image, three directions over the 931 neurons, each made into an
+image by the MEI recipe along it (the direction objective): what the sample adds, (a ∪ B) − B; what it lacks,
+B − (a ∩ B); the difference, a − B. Figures `artifacts/figures/differences-<image>.png` (`figures.py differences`),
+five samples each, every panel on its own window's grey range.
+
+*Seen.*
+- **What it adds and what it lacks are one picture for every sample of every image.** Two samples of one image alike
+  0.85 (adds) and 0.86 (lacks); samples of two different images 0.85 and 0.87. By eye the same oblique stripes in one
+  patch. A direction that weights about half the neurons, all positively, gives the image that raises them together,
+  whichever half: the population's own joint image (16.8 of the discrimination notes found the same for every neuron
+  raised together). So, made this way, these two hold nothing of the sample.
+- **The difference is a different picture for each sample**: two samples of one image alike −0.10, of two images 0.01;
+  compact patches at different places. But the recipe moves the activity along it barely: along the normalized
+  direction, 0.006 at the pattern against −0.014 at the stimulus. Whether the picture is the sample's or the start's
+  is not shown.
+
+*What it rules out.* Positive parts of a difference as MEI directions (they collapse to the population's joint
+image). It does not rule out the signed difference, which needs a search that moves the activity along it.
