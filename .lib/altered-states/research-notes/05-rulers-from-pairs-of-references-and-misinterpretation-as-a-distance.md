@@ -4049,3 +4049,12 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   - Sample to sample, **mine until the reading is back**: the same definition applied at the sample's own level of
     evidence, necessity at w = 1 − P(W ≥ w | ¬C, ¬D) / P(W ≥ w | ¬C, D), which is the class-level number at w = 0.
     Not found written this way. Nothing computed.
+- **Necessity in the note, and the conversion from bits said in words** (2026-12-01). Asked whether to add it:
+  *"You can if you think it's useful. Try to make sure you express 2^whatever in terms of something where it's
+  clear that it is information right? That is a conversion from bit right?"*. Yes: a weight of evidence in bits is
+  the log base 2 of a ratio of probabilities, so 2 raised to it is the ratio; one bit is a factor of two. Added:
+  definition 8 now says that in words before the formula; definition 9, the necessity of D for B, 1 − 2^−Q with
+  Q(A : ¬D | ¬C) = log2 [P(B | ¬C, D) / P(B | ¬C, ¬D)], Good's definition with cause and effect both negated (no
+  new letter: what I had called N in chat); the same in probabilities under derivation 5; and a paragraph, Two
+  assumptions, under which 8 and 9 say what a sample would otherwise have been. Named necessity, Tian and Pearl's
+  word, and not "the degree to which D caused B", because Good uses that phrase for another quantity (his χ).
