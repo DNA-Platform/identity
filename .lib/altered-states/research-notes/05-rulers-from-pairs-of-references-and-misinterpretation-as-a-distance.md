@@ -4401,6 +4401,26 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   Innovation* (*"How about "A Causal Definition of Inoovation" - what about something like that?"*); the subtitle
   is unchanged. The folder and the built pair are renamed to match, `library/theory/a-causal-definition-of-innovation/`
   (*"Can you rename the file?"*). **Next: his read.**
+- **His read: it does not look like mathematics, and I was copying his words** (2026-12-01, night). Of the letter's
+  opening: *"Drop the subtitle. But what are you doing? We? First, there is one author! But what math article are
+  you holding canonical here. "What we do" "What we want"? How do I get you to hone this into a mathematics note
+  that comes up with a way of analyzing something. WE need to go back to basics. I thought we were close but I am
+  not seeing you know what we are even trying to do. Nothing there even looks like math. And I don't know why you
+  don't write me something that looks like it"*; *"I feel like you are still emulating and not formalizing my tone.
+  Can you please address this?"*; *"If I ask an AI assistant to write me a resume, presumably they don't do it
+  using the phrasing the person uses to specify it"*; *"Can you please rewrite the headings. If you don't know what
+  you are writing about, ask me. Let's plan this thing. What did we accomplish? What do you not understand?"*. The
+  failure: his chat phrases set as headings and prose, and no model of the form held (the shelf's reference,
+  `library/theory/.sample`, was not opened until now). The lesson is in Doing Science. Done at once: the subtitle
+  is dropped. **Not rewritten again.** Returned to him instead, for his word: an outline in a mathematics note's
+  own headings (abstract; introduction; preliminaries: weight of evidence, the linear discriminant, degrees of
+  necessity and sufficiency; innovation: setting and notation, the effect of a cause, the definition, a second
+  cause; the Gaussian case; dependence on the threshold; counterfactual interpretation; estimation; example;
+  references); what was accomplished (a definition, a measure for a second cause, a closed form in the
+  discriminant's two numbers, a threshold family, a checked example); and what I do not understand, as questions
+  (what the note's one claim is; whether "causal" in the title is about C or about D; whether a quantity for one
+  sample belongs in the note; what David is meant to do with it). **Next: his answers, then the note is written
+  from the agreed outline.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
