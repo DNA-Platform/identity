@@ -4206,6 +4206,24 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   because a sample's value jumps from the sufficitude to the necessitude as it crosses zero, and the samples
   nearest zero pile there. The view reads cleanly where the groups separate (the mouse) and is awkward where they
   overlap.
+- **The plot to beat, and three attempts at it** (2026-12-01). Of the one-axis figure's empty middle: *"Have them
+  meet! Just don't have one axis label. Maybe even two axis lines one slightly lower, might show that they are not
+  the same"* (drawn for the mouse: two axes that meet where each starts, at its class's own value, the left axis
+  line lower). Of the overlapping example on one axis: *"Surely you see this doesnt work. So far your curcle display
+  is the best one. Maybe you can draw a circle on there that is proportional to the number of sampels"*. Of the
+  mouse's samples along the curve (`goods-axes-mouse.png`): *"So far this is coolest. My daughter agrees that this
+  plot looks cool"*; *"This is still the one to beat. Can you beat it with some sort of histogram view?"*; *"Can you
+  do something that is only above the line on the curve into the axes? LIke a little histogram riding on it?"*.
+  **That plot is the reference and is not to be changed.** Drawn beside it (scratchpad): `circles.py`, a circle
+  for each step of the weight of evidence at its place on the curve, its area the samples of a group there; and
+  `riding.py`, the curve cut into stretches of equal length with a bar standing on each, on the side facing into
+  the plot, its height the samples on that stretch. Both show how many samples sit where, which dots on a curve
+  could not; in the example the two groups can be told apart along the bend.
+- **What the two axes say of success** (2026-12-01): *"SUfficitude is failing to be sufficient, necessitude is
+  succeeding at being necessary?"*. Told him: the failing and succeeding belong to the effect. Sufficitude is read
+  from samples where the effect did not happen ("no effect, so no DOI") and necessitude from samples where it did
+  ("the effect, so DOI"); on both a large value is DOI succeeding. DOI fails to be sufficient in a sample with DOI
+  and no effect (1 of 2,423) and fails to be necessary in a sample without DOI and with the effect (none).
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
