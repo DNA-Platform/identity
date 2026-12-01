@@ -4443,6 +4443,20 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   paragraph, which takes the outline from eight sections to six. The headings he liked are unchanged until he
   says. **Next: his word on the abstract, the gists and the two folds, then one section at a time, starting with
   section 2.**
+- **The abstract, and whether innovation is the word** (2026-12-01, night). Of the abstract: *"How can we make this
+  far far better? Any ideas? It doesn't seem to obviously express something I'm proud of writing"*. I answered
+  with three labels of my own making and a longer draft, then a dialog asking which idea should lead; *"I'm not
+  sure. Maybe innovation is the wrong word but I don't feel like you are speaking in a way that makes sense to
+  me"*. The failure is the one in memory as questions in his words: coined labels ("definition by absence",
+  "yardstick", "the curve of that exchange") where plain description was owed. Said back to him plainly, in the
+  mouse: a discriminant tells image-evoked activity from spontaneous activity; with no image, 0 of 2,423 samples
+  fall on the image-evoked side before DOI and 2,422 of 2,423 after; the note names such a sample and gives two
+  numbers for how much DOI has to do with it. On the word, mine and not read today: in time series "innovation"
+  already names the part of a new observation that the past did not predict, so a mathematical reader may take it
+  so; in plain English it says "new", while the thing named looks just like the effect of an image; and the bare
+  event has an established name, a false alarm, to which his word adds that it is not the detector's mistake.
+  Asked him one open question: what he most wants the word to say about that activity. The abstract and the paper
+  are untouched. **Next: his answer on the word; nothing is written until then.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
