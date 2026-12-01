@@ -4095,3 +4095,36 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   two read at the sample's own w, "at least w bits for B" in place of "B" (the application of his rule is mine); and
   finest, the sample's own weight of evidence for D, of which the two are class averages on the ratios (exact).
   None has "would otherwise" in it; only the shift does. Nothing run.
+- **Images of every idea, and the frame he refused** (2026-12-01). Asked whether to compute the per-sample
+  quantities: *"Make images to show me ideas, all ideas. That is great. And make sure you can write a simple
+  derivation of the measure that includes the part that reveals, derivationally, that something reduces to LDA"*;
+  *"Surely something must right?"*. Then, for David: *"We're going to want to present David with a PDF that explains
+  a sample of this calculation for overlapping samples after their LDA, so that it's clear that C and !C don't have
+  to correspond to A and B. And then show another distribution that is to the left of A (first) and to the right of
+  A (second) and show what this analysis would say for each. And then, we can use it to construct a figure for
+  David"*.
+  - What reduces to LDA, worked out and checked (`instant_check.py` beside the note, 19 claims pass, random
+    Gaussians): with each group normal and one shared covariance, the sample's own weight of evidence for D is the
+    linear discriminant of the two no-image groups; and the weight of evidence for D that W alone gives is a
+    straight line in W, t (w − middle), t the share of the gap that D moves the mean, the middle halfway between the
+    two no-image means of W. By class the pair are normal tail areas of d and t.
+  - Four looks from the stored LDA values (scratchpad, `instant_looks.py`; nothing refit). Found: the two no-image
+    groups do not overlap on W (largest without DOI −27.8 bits, smallest with DOI −4.8; one sample with DOI of class
+    A, at −4.8), so read at a sample's own value both quantities are past what 2,423 samples can count (11.2 bits);
+    W has spread 16.9 bits without DOI and 21.9 with it (the model has 17.3), so the line's slope from the samples
+    is 0.64 where the model gives 0.82; a sample's own evidence for DOI is ∓174 bits and W alone gives ∓54; the
+    shift, rank to rank, is +156 to +178 bits (mean +169.5).
+  - A worked example on simulated samples (scratchpad, `worked_example.py`): two labelled groups d = 2.5 apart
+    (about 10.6% of each on the other side of zero), a third group placed 0.6 of the gap to the left and 0.8 to the
+    right. To the right: P(B) 0.108 to 0.776, tendency +2.00 bits (power 0.75), a sample of class B gives +2.85
+    bits for D (necessity 0.86). To the left: P(B) 0.108 to 0.002, tendency of D to cause B −0.16 bits, tendency of
+    D to cause A +5.58 bits.
+  - **Refused, as a frame.** *"We don't want to just think in terms of LDA. Can we see something in this form?"*
+    (with my look of the two curves over the samples), which I misread as wanting the example in that same form;
+    then *"Do you see how all your figures assume the fancy thing is LDA. Sure. But then we have failed to capture a
+    way of visualizing our version of it"*; *"I am interested in D causing (B, !C) in some sense"*; *"That is the
+    interesting thing to us, and we want to create a view that is particular to what we are trying to say, not to
+    explain ours in LDA terms"*. Every figure had LDA's value across and ours derived on top. Stopped; the example
+    figures in that frame were not sent. Lesson written into Doing Science (a view of our own result has our own
+    objects on its axes). Asked him, as one dialog with sketches, which view of ours to draw first: the four
+    conditions with what D adds marked, one bar of what D adds, or each cause as a point on needed against enough.
