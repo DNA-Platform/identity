@@ -4171,3 +4171,29 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
     group to the right at (+2.0, +2.9), to the left at (−0.2, −5.6), the last a streak because its necessitude
     rests on 9 samples. My reading, told to him: these two axes are for a population, which is what he asked of
     them (a population statistic that expresses cause); the samples need a view of their own.
+- **One axis for both, and the name** (2026-12-01). Of the mouse's samples along the curve: *"This is cool! This is
+  the beginnings of something. I'm not sure why you want it on a curve instead of histograms with the values, if
+  it's possible to make a single axis for both. But still that 's cool"*; *"Wouldn't it be: Necessitude of DOI for
+  Uncaused(not C) Effect(Image-Evoked). Something like that, but maybe more formal. You can define C and not C, C is
+  Image-Evoked or Image Evocation, and B is then Effect[Image-Invocation] without Image-Evocation - something like
+  that"*. His words, not settled by him: image evocation for C; the effect of image evocation for B; uncaused for
+  the effect without C.
+  - The one axis (drawn, scratchpad `one_axis.py`): bits about D. A sample is read by the event "at least as far
+    from zero as this sample, on its side": on the B side "at least w", its necessitude, bits for D; on the A side
+    "at most w", minus its sufficitude, bits against D. So each sample has one value and the two recordings are two
+    histograms. At zero the two sides have the two classes' own values, so no sample falls between them.
+  - The formal name returned to him: Good's Qnec(B : D | ¬C), the necessitude of D for B given ¬C, with C image
+    evocation and B its effect. A caution given on "uncaused": it can be read as having no cause, where the claim
+    is that DOI is the cause; "without image evocation" cannot.
+  - The mouse on it, normal model: pre-DOI spontaneous at 46.5 bits against DOI (28 to 62), post-DOI spontaneous at
+    76.3 bits for DOI (40 to 122), one sample with DOI on the other side at 10.9 against; the classes' own values
+    9.8 against and 30.6 for; all of it past what 2,423 samples can count (11.2 bits). **A caveat told to him:** a
+    sample's place on this axis is its LDA value passed through one curve for each side; what is new is the unit,
+    bits about DOI.
+- **The name, settled by him** (2026-12-01), of my caution on "uncaused": *"I dropped that in my last form. We can
+  call B the Effect(C) and we can say Effect(C) without C"*. So B = Effect(C), the innovation is "Effect(C) without
+  C", and the drawings' axes now say "bits about DOI for Effect(C) without C". In the lexicon memory.
+- **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
+  left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
+  Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
+  overlapping, shown before our version.
