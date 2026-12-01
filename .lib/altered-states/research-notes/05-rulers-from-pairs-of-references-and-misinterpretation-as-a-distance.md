@@ -4269,6 +4269,19 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   the two axes say how good an explanation it is, needed and enough. So: innovation, the event, is what a sample
   is; innovative explanation, the cause, is what D does. What the innovation is an innovation of stays without
   meaning in the formalism: the hidden thing. Not decided by him: which wording goes on the axes.
+- **The writeup, delivered, and his fixes to its plot** (2026-12-01). Of the example's plot in the PDF: *"You lost
+  that little right triangle, which was important. And I am not sure the two classes is clear. Does that need to be
+  another graphical marker?"*. The dashed corner (what the samples can count) is on both plots again; in the
+  example it encloses everything (4,000 samples count to 12.0 bits), in the mouse almost nothing. Where the two
+  classes meet is a dot at W = 0 with a dotted line to each axis and its number, and an arrow each way along the
+  curve labelled class A and class B. With the third group's peak just right of zero the example's numbers are:
+  q 0.102, p 0.589, necessitude 2.52 bits, sufficitude 1.13 bits, necessity 0.83, power 0.54. Four pages, every
+  page looked at, committed. Three phrases in its section 2 wait for his word (the necessity of an alternate
+  explanation, his; the sufficiency of the alternate explanation, mine; the insufficiency of the explanation, his,
+  as formalized by me).
+- **Its title is his** (2026-12-01): *"How about A Cause for Innovation And leave the rest?"*. The title is now "A
+  Cause for Innovation", alone; nothing else in the document changed. My reading, told to him: the whole title is
+  replaced; if he meant to keep the second line, it goes back.
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
