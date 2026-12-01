@@ -4335,6 +4335,30 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   scale repeats the vertical axis; and two words are not yet strict (below W = 0 the event is "at least this much
   effect", not an innovation, and the axes as drawn are of "W ≥ w", where B is the one point W = 0; the ordinary
   sample with neither cause reads 1 bit, not 0).
+- **The quantities and their names: innovation, innovation rate, necessity in bits** (2026-12-01, night). I
+  offered three axis wordings as a choice; *"Those are not quantities. You need to work much harfer and more
+  formally"* (the lesson is in Doing Science: an axis is labelled with a quantity, and the definition is owed
+  before any label). While I worked he gave the definitions himself: *"What if an innovation is something with
+  positive necessity? You could define the innovation rate as the percent of innovative sames minus the percent of
+  samples without the innovative cause"*; *"You can say there were 2234 out of 2236 (whatever) innovations, and you
+  can define those values closer to what I was doing. Find good names for the quantities - Why can't we just
+  quantify necessity in bits? Why necessitude?"*; *"The necessity is a quantity that says how necessary something
+  is."*; *"Why necessitude"*. What came of it, all in theory notes Part 7 and on one working page,
+  `library/theory/discriminant-analysis-with-a-hidden-cause/innovation.pdf`, for him to accept or refuse:
+  an innovation is a sample recorded with D that shows the effect and would not show it without D; the innovation
+  rate is p − q (the published probability of necessary and sufficient causation, exact under the note's two
+  assumptions, a lower bound otherwise); necessity and sufficiency as shares, (p − q)/p and (p − q)/(1 − q), and
+  in bits, log2 (p/q) and log2 [(1 − q)/(1 − p)], which are Good's necessitude and sufficitude under plain names;
+  and all of them as functions of a threshold u on W, the chosen plot being necessity in bits against sufficiency
+  in bits with each sample at u = its own W. Mouse: 2,422 innovations in 2,423 samples, rate 0.9996 (with q = 0
+  only the first assumption is needed). Read that night: Hannart, Pearl, Otto, Naveau and Ghil (2015/2016), who
+  define an event by a threshold on an index and draw necessity, sufficiency and their PNS against the threshold
+  (their figure 3b); quotations in the reading log, Report 7. Why Good coined the word: the strict relation kept
+  "necessary", the degree got its own noun, *"for convenience"*. Checked: `threshold_check.py`, 30 claims.
+  Waiting on his word: definition 1 as the reading of "positive necessity" (it leaves out samples of class B with
+  neither cause, which his earlier event (B, ¬C) counted); "sufficiency" for the note's power; the axis labels
+  "necessity of DOI at threshold u (bits)" and "sufficiency of DOI at threshold u (bits)"; whether the note and
+  *A Cause for Innovation* take the names.
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
