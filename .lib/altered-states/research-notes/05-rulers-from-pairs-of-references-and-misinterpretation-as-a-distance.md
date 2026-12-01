@@ -3980,3 +3980,8 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   *"coincides with what Cheng calls 'causal power'"* (read in the extracted text, Theorem 4 and the lines after
   it). By algebra Good's Q = −log2 (1 − PS): under those two conditions, 2^−Q is the probability that a sample
   which would be of class A without D is still of class A with it.
+- **The two terms named in the note, at his word** (2026-12-01). Asked whether to name the two terms of derivation
+  2: *"Yes, I think that's accurate what to note representation as derivation versus representation as
+  innovation"*. One line was added under derivation 2 and nothing else changed: P(B, C | D), the effect together
+  with C, is the representation as derivation; P(B, ¬C | D), the effect without C, is the representation as
+  innovation.
