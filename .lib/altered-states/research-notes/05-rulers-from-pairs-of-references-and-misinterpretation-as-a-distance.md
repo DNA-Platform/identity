@@ -3826,3 +3826,34 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   the innovation caused by D is the probability that D reclassifies a sample with no image from A to B. Its zero: D
   does nothing. Not in it: how far a sample moves, which is the weight of evidence and a second number. The lesson is
   in Doing Science and in my memory.
+- **Refused: I had not done the assignment** (2026-12-01). *"No... You did not do that assigbnment at all.
+  Thing>?"*; *"Do the assignment. It involved researching matheamtical definitions / Formally / Understanding the
+  primitives. What is your formal definition of thing / I speak colloquially / You don't match my level of
+  formalization, you take my natural expression and you convert it into something more formal / I say: I want to
+  express change. You say: that is usually done with continuous functions and limits"*; *"You are failing at this
+  because you are trying to give me something in my words ... When I say causality I want to see definitions of
+  causality"*; *"I do not want to see you parroting my lingo. I don't need a buddy. I need a research assistant who
+  can look up formalisms, their constraints, provide derivations"*; *"Please help. I am getting painfully
+  frustrated"*; *"There are an infinite number of formalisms build from Bayesian reasoning including the one used in
+  LDA and you are not trying to create something that resembles the rigor and elegance of any of them. I would at
+  least appreciate hearing - I haven't found a good formalisms that fits this, can I have more time to research X,
+  Y, Z than just regurgitating anything please"*.
+- **What I did then.** Looked the definitions up instead of recalling them (Wikipedia's pages, read by readers and
+  quoted: derivative and limit, probability space, conditional probability, entropy and its characterization, Bayes
+  factor, Bayes classifier, p-value, Newton's laws, metric space; and for causality the Rubin causal model, Pearl's
+  structural causal model, probabilistic causation, Granger causality, transfer entropy; with Tian and Pearl from
+  its paper). They are in the working notes, Part 4, "Refused, and redone from the definitions themselves": his
+  natural word, the formal object it is usually done with, and the definition as written; six definitions of
+  causality and which apply to us (those built on manipulation: potential outcomes, the structural model, the
+  probabilities of causation; not the two built on prediction in time).
+- **The honest state, told to him:** I have not found a formalism that fits. What exists is LDA as Bayes' rule in
+  bits (his 29 November note) and, separately, the potential-outcomes definition of a causal effect. Nothing I read
+  joins a classifier's output to a causal contrast in one Bayesian formalism with its own derivation; everything I
+  offered was assembled on the spot. **Asked for time, and the reading is under way** (three readers, each on one
+  body of work, reporting definitions as written, assumptions and results): (X) units classed by their pair of
+  potential outcomes: principal stratification (Frangakis and Rubin 2002), compliers (Angrist, Imbens and Rubin
+  1996), their Bayesian treatment; (Y) a classifier with known error applied to a new condition: prevalence from an
+  imperfect test (Rogan and Gladen 1978), prior shift (Saerens and coauthors 2002), quantification; (Z) the Bayes
+  factor for an effect in a two-by-two table (Gunel and Dickey 1974; Good), and its relation to the weight of
+  evidence and mutual information. I come back with one formalism, its constraints and its derivation, or with the
+  statement that none fits. The lesson is in Doing Science and in a new memory, research-assistant-not-a-buddy.
