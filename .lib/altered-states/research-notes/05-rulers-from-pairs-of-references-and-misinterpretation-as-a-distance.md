@@ -3450,3 +3450,14 @@ has an alternate cause than showing an image"*; *"Which is a pretty formally jus
   reference group itself has mean amount ā ≥ 0, a group at fraction r of the way has amount ā + r(1 − ā) ≥ r, so a
   place measured from a group not assumed to be zero is a lower bound. The amount and W = D²(a − 1/2) are already in
   the discrimination-semantics notes, Part 13.2 (2026-11-17).
+- **His correction of the model equation** (with it pasted back): *"You skip a Bayesian form and go straight to
+  linear expression. The linearity should be a simplifying assumption and not the expression of the technique and I
+  doubt any formalization foes this"*. He is right, and he had said it on 2026-11-16 (*"I don't believe the linear
+  model at all"*). **The note now:** the one equation is Bayes' rule for the amount,
+  p(a | x, ¬C) = p(x | a, ¬C) p(a | ¬C) / p(x | ¬C), exact, assuming nothing, its four parts named; what is wanted
+  is what the observation lets us believe about the amount, and from that the weight of evidence that it is not
+  zero. The posterior is the belief and its place is the amount, which is how the two he called entangled are kept
+  apart. **The order I expect after it, none written:** the one assumption (the observation depends on the cause
+  only through the amount, p(x | a, ¬C) = p(x | a, C)); the cause fixes the amount at 1; the weight of evidence
+  between two amounts; only then the simplifying assumption (normal, one covariance, the Gaussian as the
+  maximum-entropy law with given moments), under which it becomes linear. The lesson is in Doing Science.
