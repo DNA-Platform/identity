@@ -3461,3 +3461,24 @@ has an alternate cause than showing an image"*; *"Which is a pretty formally jus
   only through the amount, p(x | a, ¬C) = p(x | a, C)); the cause fixes the amount at 1; the weight of evidence
   between two amounts; only then the simplifying assumption (normal, one covariance, the Gaussian as the
   maximum-entropy law with given moments), under which it becomes linear. The lesson is in Doing Science.
+- **Asked for the justification** (*"Tell me the justification for the model. I will read it but you justify your
+  derivation please"*), I gave it piece by piece and listed what was not justified: the amount being one number (a
+  choice, not derived), what "none" looks like, every image bringing amount 1, and the link to observations with the
+  cause present. His reply: ***"It needs to be correct"***. So no choice stands at the foundation. **The note now:**
+  the effect is hidden and has a state h, one of whose states is none; nothing says a state is one number; the one
+  equation is Bayes' rule for the state, p(h | x, ¬C) = p(x | h, ¬C) p(h | ¬C) / p(x | ¬C), exact. An amount, if it
+  comes back, comes as a definition (a feature of the state: what it does to the expected readout) or as a named
+  assumption, never as what the effect is.
+- **His proposition:** *"Why can't the proposition be greater than zero? (Not saying that is right but giving it as an
+  example to think of similar formalisms that people do use)"*. It can: none against more than none is a one-sided
+  test. Read the same night, through a reading of Wikipedia's pages *Uniformly most powerful test* and *Monotone
+  likelihood ratio* (their source: Casella and Berger 2008, Theorem 8.3.17; the original paper not read): the
+  **Karlin-Rubin theorem**, *"H0: θ ≤ θ0 vs. H1: θ > θ0"*, for a family whose likelihood ratio is non-decreasing in a
+  statistic for any pair θ1 ≥ θ0, the test that rejects above a threshold is uniformly most powerful, the threshold
+  set by the null alone; one-parameter exponential families have the property; and the page's example is ours:
+  normal vectors with mean θ m and covariance R, statistic m'R⁻¹ Σ x, which is LDA's discriminant. What it buys:
+  the test needs only what none looks like and which way the cause pushes; it does not need the effect without the
+  cause to look as it does with it (the assumption that failed); and it does not depend on the amount, which answers
+  his entanglement. What it needs, named: what none looks like, and that more effect moves the evidence one way.
+  The note's "what we want" now names the proposition: the effect is more than none. His own weight-of-evidence note
+  already holds the Neyman-Pearson lemma and the tail bound 2^−t, which is this test without a model.
