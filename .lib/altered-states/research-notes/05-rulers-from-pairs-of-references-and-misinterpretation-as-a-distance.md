@@ -3808,3 +3808,21 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   naive classification of a no-image sample is A, up to the overlap; (3) the test, under the null evidence of t bits
   for B has probability at most 2^−t; (4) the reclassification, a sample placed in B with D that the null places in
   A, so that but for D it would be in A. Asked whether that is the path.
+- **"It is a definition, not a path"** (2026-12-01). *"You still can't tell me what you are computing. It is a
+  definition, not a path. You need to use semantics. Choose 10 formalisms across math and physics and whatever, and
+  try to describe in one sentence the thing that is formalized and then describe the formalization from more
+  primitives. Work hard on this assignment, and then try to do it here. What are the primitives that we are trying to
+  use in our definition? We need other worths that have already been defined before we can write one"*. **Done, in
+  the working notes, Part 4.** Ten formalisms, each as the thing in one sentence and what it is built from
+  (probability, conditional probability, entropy, mutual information, weight of evidence, a statistical test,
+  classification, the derivative, force, a causal effect). What they share: the thing is said first; each is built
+  only from what is defined before it; each has a zero that means nothing is happening; and cause appears only where
+  there is a "would otherwise" (force's first law, a causal effect's "without it"), which is why neither the weight
+  of evidence nor the mutual information had cause in its meaning. **Our primitives, in order:** a sample; a cause
+  (C, D); a class (A, B, a description of samples); the weight of evidence for B against A; the classification; a
+  derivation (classified B with C present); an innovation (classified B with C absent); the null (D does nothing);
+  a reclassification by D (classified A without D and B with D, C absent). The first five are LDA and already in his
+  29 November note; the next two are his words; the last two are where cause enters. **The definition put to him:**
+  the innovation caused by D is the probability that D reclassifies a sample with no image from A to B. Its zero: D
+  does nothing. Not in it: how far a sample moves, which is the weight of evidence and a second number. The lesson is
+  in Doing Science and in my memory.
