@@ -4224,6 +4224,51 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   from samples where the effect did not happen ("no effect, so no DOI") and necessitude from samples where it did
   ("the effect, so DOI"); on both a large value is DOI succeeding. DOI fails to be sufficient in a sample with DOI
   and no effect (1 of 2,423) and fails to be necessary in a sample without DOI and with the effect (none).
+- **The winner, its axes in our notation, and the PDF that goes with it** (2026-12-01). Of the samples along the
+  curve and the one-axis figure with the axes meeting: *"Okay this one still wins, though the second is a close
+  runner up. But I am not sure it's different enough from the regular LDA view, which we will likely show. I have to
+  think about it but we will include both."* Then: *"can you go back to your exact version on the left and let's
+  clean up those axes to modernize them based on our notation. But what do we call the necessity of DOI to explain
+  Innovation? And the insufficiency of... how would you describe the axis in blue beause you are pretending that
+  pre- has DOI to show that it would be insufficient. But at least for the first, can we get innovation in there?
+  How can we wrap necessitude into a formal definition that expresses innovation"*; *"we want the graph to include
+  the full calculation of necessity and sufficiency and power or cause or whatever else we have as something more
+  like a summary statistic"*; of my first summary block, *"We'll have to get this in the sides"*.
+  - Told him. Innovation I = Effect(C) without C. The orange axis is the necessitude of DOI for innovation, the
+    weight of evidence for D that an innovation gives. The blue axis is the sufficitude of DOI for innovation, and
+    it is sufficiency, not insufficiency: it asks how rarely a sample with no innovation turns up with DOI, and
+    rarely means DOI is enough; the pre-DOI samples are what sufficiency predicts, nothing pretends they had DOI.
+  - Made: the chosen figure is unchanged, byte for byte (checked by hash); a copy has the two axis labels in our
+    notation and a block with the two classes' numbers (sufficitude 11.2 bits counted, 9.8 by the model; power
+    0.9996, 0.9989; necessitude not finite from counts, 30.6 by the model; necessity 1).
+- **The writeup's shape, in his words** (2026-12-01): *"then we need a nice simple writeup of the calculation of
+  necessitude and sufficidtue"*; *"But we need to write up the accompanying PDF for this one"*; *"It needs to be
+  simple, give out A, B , C, D expression, walks through an example (it can skip the left one) but with two gaussian
+  distributions that overlap, LDA to set zero and normalize units, a new axis that represents !C and D that is a bit
+  to the right. and then an example of our plot - which shouldn't look nearly as good"*; of the example's picture
+  after LDA, *"Thumbs up. Put the peak of the new one just to the right of zero"*. Written as
+  `library/theory/necessitude-and-sufficitude-for-innovation/` (main.tex; `figures.py` generates the figures and
+  every number the text quotes into `figures/`): the letters; the two quantities; a one-dimensional example in
+  which LDA only moves the zero and sets the unit; a third group whose peak is just right of zero; the plot for the
+  example; and mouse 33977 with the chosen figure.
+- **His names in our general analysis** (2026-12-01): *"It's like the "necessarity of alternate explanation:
+  Effect[C]", versus the "insufficiency of explanation: Effect[C]" - something like that. That can be defined in
+  terms of necessitude and sufficitude right? Something like that. Clean it up. Make it more formal? Does it or
+  something like it work?"*. What I returned (my formalization, in the writeup for him to accept or strike): the
+  necessity of an alternate explanation is Qnec(Effect(C) : D | ¬C); the insufficiency of the explanation is the
+  necessitude C loses for its own effect when D is present, Qnec(B : C | ¬D) − Qnec(B : C | D); and exactly,
+  Qnec(B : C | ¬D) − Qnec(B : C | D) = Qnec(B : D | ¬C) − Qnec(B : D | C), so the two are one number when D makes
+  no difference to the effect where C is present (in the mouse that last term needs the images after DOI). Two
+  cautions given: "insufficient" there means "not necessary" in Good's vocabulary; and neither phrase is the blue
+  axis, which stays the sufficitude of D, the sufficiency of the alternate explanation (that phrase is mine).
+- **What "innovation" means, and does not** (2026-12-01), of the example's plot with "for an innovation" on its
+  axes: *"I hope you understand that innovation has not meaning... or does it. Is this an innovative explanation for
+  B = Effect(C)?"*. Told him: it has exactly one meaning in the formalism, the event Effect(C) without C, defined by
+  what is absent, with no content and no cause in it; and his sentence moves the word to where it does work: D is
+  an explanation of Effect(C) that is not C, an innovative explanation (his earlier "alternate explanation"), and
+  the two axes say how good an explanation it is, needed and enough. So: innovation, the event, is what a sample
+  is; innovative explanation, the cause, is what D does. What the innovation is an innovation of stays without
+  meaning in the formalism: the hidden thing. Not decided by him: which wording goes on the axes.
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
