@@ -3298,3 +3298,56 @@ cseweb.ucsd.edu/~elkan/posonly.pdf):
   labelled); linear discriminant analysis and bits; and asking it of a recording made under a drug. Mixture
   discriminant analysis (Hastie and Tibshirani 1996: each class a mixture of Gaussians with one covariance) is a
   second relative, known to me from abstracts only.
+
+**The effect defined by the image; the published technique written down** (2026-12-01, later). Doug: *"Well, can we
+write down that technique, get really clear about what we are solving for? And let's use the existing one if it fits.
+I want to be clear that we need to provide formally robust changes with clear assumptions if needed, and prefer to
+adapt an interpretation of an existing thing"*; *"What if the effect that we want to check is whatever it the type of
+representation thta happens when an image is shown. We know that for one group, images were shown. For the others,
+both pre-DOI and post-DOI, I don't think we can consider them special, but we know that no image was shown, but we
+want to know if a similar effect might have been observed?"*; and, while I worked: *"Does this structure make sense
+and is it the right way to look at it? Is there a similar related way? Di you understand what I am trying to
+accomplish with this. Please come up with your theory for why I am inventing this perspective in 5 paragraphs or
+so"*.
+
+- **His standard for this work, in his words above:** changes are formally robust, with their assumptions stated; an
+  existing technique is used if it fits; an interpretation of an existing thing is preferred to a new thing.
+- **The fit, as told to him.** His framing is Elkan and Noto's problem as stated: the effect is defined by the image,
+  so image-evoked samples are the known positives; pre-DOI and post-DOI spontaneous together are the unlabelled ones.
+  The LDA is unchanged and only its output is read differently (their equation 3). Two things his definition settles:
+  "similar" has to mean the same distribution of activity (their equation 2, the one real assumption), and the mirror
+  question (image shown, effect absent) has no room, because every image-evoked sample carries the effect by
+  definition.
+- **The word.** A is now "the effect" (his word today); it was "the action". "Membership" is out of the document's
+  opening.
+- **The document's opening, rewritten in words only, no equation added:** *What we are solving for* (for one sample
+  recorded with no image, how probable the effect is; for all of them, the share with the effect); *The published
+  technique* (their letters beside ours; statement 1 marked true by our definition, statement 2 marked assumed; what
+  their equation 3 gives; the share as the average, their equation 4's sum). Left for their own steps: how the
+  constant is estimated (the paper's proof for its estimator takes p(y = 1 | x) = 1 at a labelled example, read in
+  its section 2); that the result is about correct probabilities (the paper's caution on calibration); and that their
+  examples are drawn together from one population while ours are two groups of recordings of set lengths. The one
+  equation, Bayes' rule for one label, is unchanged and still waits for his green light.
+- **My working on the lengths, not in the document, not checked by him:** with α the share of no-image samples that
+  carry the effect, their equation 3 is P(A | r, ¬C) = α p(r | C) / p(r | ¬C), which has no group size in it; and α is
+  the smallest value of p(r | ¬C) / p(r | C), reached where no effect-free sample is. Two lines of algebra from their
+  equations; owed as its own steps.
+- **Related ways, as told to him:** the same model fitted as a mixture (discriminant analysis where one group's class
+  is known and the other's hidden), and models where both groups are mixed (for the mirror question), both known to me
+  by name only, neither read; and the place on the axis, which reads degree.
+- **My theory of why he is building this, given to him, his to confirm:** (1) the plot sent to David has classes
+  named by the screen, and a label is a fact about the experiment, not the animal; (2) he splits the cause we control
+  from the effect it brings on, so that "the representation happened and no image was shown" is true or false of a
+  sample, his sentence of 2026-11-17 on hallucination as a probability; (3) pre-DOI spontaneous stops being the end
+  where nothing happens, and DOI enters afterwards as how the answers differ; (4) the cause-and-effect form is what
+  carries what image-evoked samples teach to samples with no image, and names another cause when the effect is found
+  there; (5) an existing technique with named assumptions is what David can accept or refuse, and it can say no.
+- **What I had not connected and told him second:** this is his **hidden image model** of 2026-11-29 (entry 21) with
+  one change. There pre-DOI spontaneous was the no-image class by assumption; today neither spontaneous recording is
+  assumed to be anything. And entry 21 already measured what bears on statement 2: post-DOI spontaneous is 246 bits
+  against image-evoked at the median, and 99.8% of its samples are further from image-evoked than image-evoked's own
+  most distant sample. So in the 548-neuron space, with "similar" read as "the same", the published technique is
+  expected to give a share near zero for post-DOI spontaneous (expected from stored numbers; his LDA design has not
+  been run). The two-class question of entry 21 (nearer which class) gave 2,422 of 2,423; the published question
+  (one of the image-evoked kind, or not) is the stricter one. Which of the two he means by "a similar effect" is his
+  to say.
