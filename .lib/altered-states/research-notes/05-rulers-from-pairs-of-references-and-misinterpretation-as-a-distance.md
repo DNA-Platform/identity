@@ -3610,3 +3610,24 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   bits, 0.82, which is the path's strength reached from the other side; and how much of the label's information
   about the class survives D, which needs the fourth cell (C with D). Recommended: the share, with the bits as its
   numerator. B is ¬A is built into LDA, so every quantity has its mirror. His to choose.
+- **The word opposite innovation, his candidates, none chosen yet:** *"Instantiation versus innovation? Annotation
+  (or similar denotation) versus innovation? Synthesis, Genesis?"*. My reading given to him: instantiation versus
+  innovation is the pair one question separates (is there a thing shown that the representation is an instance of),
+  with one care, that "instance" is also what a sample is of a class, so instantiation is said of the image and
+  never of the class; denotation needs a referent that is present and is the word of a language, but its usual
+  opposite is connotation; annotation adds to a thing and is weaker; synthesis and genesis are words for the
+  innovation side, and their established pairs are analysis and synthesis (vision science's "analysis by synthesis",
+  by name only) and exogenous and endogenous. Synthesis has one thing in its favour from our data: post-DOI
+  spontaneous sits where the twin's activity for synthesized images, the MEIs, sits.
+- **Bespoke, and his pair** (2026-12-01). Of my recommended share: *"I want it to be bespoke and not obvious. Because
+  we do want to ask - does D place in A or B and we might need to compare those two numbers. It is not technichally
+  different - we can ask it about any !C too because maybe a !C would be put in B. We don't have to get our level of
+  separation"*. Of the word: *"integration versus innovation (people like integrated information theory!)"*.
+  **Put to him, working notes Step 1e:** every sample's weight of evidence split in two, integration (the mean W of
+  its label with no other cause: what the cause we set accounts for) and innovation (W less that: what the label
+  does not account for). Placement is the comparison of the two: a sample with ¬C is placed in B exactly when its
+  innovation outweighs its integration. Defined for any sample, any label, any overlap. Measured, in bits: ¬C, ¬D
+  integration −102.4, innovation 0 ± 16.9, 0 of 2,423 in B; C, ¬D +105.3, 0 ± 21.1, all 5,965; ¬C, D −102.4,
+  innovation +169.5 ± 21.9, 2,422 of 2,423. The words have a formal home by name only (the innovation of estimation
+  and time-series theory: the part of an observation not predicted from what is given; an integrated series is the
+  sum of its innovations); integrated information theory means something else by integration.
