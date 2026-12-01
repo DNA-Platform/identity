@@ -4005,3 +4005,28 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
 - **Two changes to the note at his word** (*"Both changes"*): definition 7's sentence now reads "the weight of
   evidence against D that a sample of class A gives"; and one line under derivation 4: with C absent, the effect and
   the innovation are the same event, so Q(B : D | ¬C) is the tendency of D to cause an innovation.
+- **A version that caps at 1, and instance by instance** (2026-12-01). *"And we have weight of evidence, but there
+  would be a normalized version that expresses the proportion of evidence available to explain - something that
+  would cap off at 1?"*; *"We also want an instance by instance expression. I hope we can find that"*; *"That might
+  break what we are doing. But maybe one can be derived from the other"*; and of the work, *"This is going well. We
+  have a working notion of causality and how to express it, a good sense of the thing we are trying to cause as a
+  formalization that will be the innovation"*.
+  - What I told him of the first: it is Cheng's causal power, [P(B | ¬C, D) − P(B | ¬C, ¬D)] / [1 − P(B | ¬C, ¬D)]
+    = 1 − 2^−Q (Fitelson and Hitchcock: 1 − 1/Good *"is identical to Cheng measure"*); the bottom is what is
+    available (everything but the overlap), the top what D adds; Tian and Pearl's probability of sufficiency under
+    exogeneity and monotonicity; a proportion of samples, not of bits; allowed by Good, whose axioms fix the
+    tendency only up to an increasing transformation; 0.9996 on our counts. Not in the note.
+  - Of the second: from instances to the condition the derivation is exact (P(B | condition) is the proportion of
+    its samples with W(r) > 0); from the condition to one instance there is Tian and Pearl's probability of
+    necessity, the same number for every sample of a condition; a number that differs from sample to sample, using
+    how far W(r) is from zero, with cause in its meaning, is **not found yet**. A reader is on five named bodies of
+    work: the shift function and quantile treatment effects, bounds on individual effects, individual probabilities
+    of causation, information for one instance, and same-rank counterfactuals.
+- **Causal power in the note, written from Good** (2026-12-01). Shown the formula: *"this is interesting"*; *"But we
+  want it consistent with Good right?"*; asked whether to add it: *"Add something, and be accurate. Is it formally
+  justified? How do you think it should be phrased elegantly and accurately"*. Consistent two ways, both read in
+  Good: his axioms fix the tendency up to an increasing transformation and 1 − 2^−Q is one; and T17 has the factor
+  (p − q)/(1 − q) inside, so the powers of a chain's links multiply. Added: definition 8, the power as 1 − 2^−Q,
+  and derivation 5, the same in probabilities (Cheng's form), with what the top and the bottom are. Left out, and
+  said to him: the reading with "would otherwise", which needs Tian and Pearl's two assumptions (exogeneity,
+  monotonicity; their Theorem 4, read by me today). The quotes are in the reading log.
