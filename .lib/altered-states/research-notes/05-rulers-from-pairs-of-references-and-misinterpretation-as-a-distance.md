@@ -3651,3 +3651,70 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   odds ratio, read on Wikipedia's page (symmetric in the two events; independent of the sampling fraction). Nothing
   overlaps in our data, so it is only bounded: innovation by D at least 18.1 bits, derivation by C at least 20.0.
 - **The note now:** his setting and one equation, the axis as Bayes' rule in bits. Lines 2 to 4 follow at his word.
+- **He wants a new kind of analysis** (2026-12-01): *"Well if we consider the classes to be effects, it is the
+  association between a cause and an effect. Does that have a form? I want something novel. Not something you just
+  read off the LDA axis. Something new you compute. A different type of analysis"*. **Checked what exists before
+  proposing** (entries 4 and 7 of this chapter): the second axis, the LDA of the two spontaneous recordings, is
+  already built; post-DOI spontaneous reads 0.82 on the image axis and image-evoked reads 0.62 on the DOI axis; the
+  angle between the axes is 55.0 degrees; from pre-DOI to post-DOI spontaneous, +169.5 bits for an image and +347.9
+  for DOI, 0.49 bits of image per bit of DOI. So "two causes, two axes, one against the other" is not new, and I did
+  not propose it as new. Also seen there: the two cross-readings are not equal in bits (169.5 against about 216),
+  which they would be if one covariance held for all three recordings. **Put to him, not computed:** the cause as a
+  map on samples. On the evidence axis, the one increasing map that carries the distribution of W without D onto the
+  distribution with D, T(w) = F_D⁻¹(F_¬D(w)); the effect of the cause on a sample is T(w) − w, a change in weight of
+  evidence, a curve over the samples' ranks instead of one number; it flips sign for A against B and inverts for ¬D
+  against D; it is one number only if D acts alike on every sample; under the assumption that D does not reorder
+  samples by their evidence, the samples it carries across zero are exactly the lower end of the probability of
+  causation. Established parts by name only: the quantile treatment effect, rank invariance, the monotone
+  rearrangement (transport in one dimension). It is sorting, as his normalization is. (Not sent to him: his next
+  two messages came first.)
+- **Not being A is not being B** (2026-12-01). *"I am wondering if it should be understood in terms of not being A
+  versus being B - clearly not being A means its some form of new thing, but if it's not quite B, what are we saying
+  was caused? A Bish thing? I need you to grasp the complexity of the formalism. Don't stick to what you can see on
+  LDA. Like... I am not asking for a way to read a graph. Pretend LDA was just an assistant in this formalism for the
+  formalism but we are computing a separating thing - related, but it's own measure"*; *"No cosine... ask it in terms
+  or evidence, probabilities, statistical tests?"*. **What I told him.** LDA has B as ¬A built in, and that is the
+  assumption to drop: A and B become two claims, each with its own test, and a sample can fail both. Three nested
+  claims about what D causes, each a test with its own evidence in bits: (1) not A, something was caused; (2) B-ish,
+  a B of some strength, on the line from A to B; (3) exactly B, full strength. The evidence against A then splits in
+  two, the part for a B of some strength and the part for something that is neither. From entry 21's stored numbers
+  (the shift of the mean, squared distance 219 nats, 97 along the line and 121 off it; halved and in bits): 158 bits a
+  sample that D's samples are not A, of which 70 are for a B at strength 0.82 and 87 are for something off the way
+  to B; and 3.5 bits that the B is not at full strength. LDA only supplies the line. Its established home, by name
+  only and to be read: tests of nested hypotheses by the likelihood ratio, and the classical test of whether an
+  assigned discriminant function accounts for the difference between two groups. Asked whether this is the
+  complexity he means, and whether to compute it properly (held out, a sample at a time). (Not sent as written: his
+  next messages came first, and the 158, 70 and 87 above are my arithmetic on stored medians, not computed.)
+- **"Write a derivation of your measure. Don't guess."** (2026-12-01.) *"I want you to write a derivation of your
+  measure"*; *"DOn't guess"*; *"You aren't going to produce something I agree to unless I see the derivation from the
+  LDA quantities and say - yes you have captured something about D that we want to use"*; *"D and it's relationship
+  to B versus A, maybe relative to !C and !D's relationship to B"*; *"We are talking about !C and !D versus !C and D
+  right?"* (yes: both have ¬C and differ only in D); *"We could calculate (you need to express it) the probability
+  that !C and !D cause B (that's like the overlap), and then !C causes B (thinking about both?) and how much, and
+  then compute something about D and B?"*; *"Yes derive"*.
+- **The derivation, written:** `library/theory/discriminant-analysis-with-a-hidden-cause/derivation.tex` and its
+  PDF, compiled directly with Tectonic and not by the note's build; `derivation_check.py` beside it checks every
+  step on random Gaussians. No number from the recordings is in it. Twelve steps from the LDA quantities (the two
+  centres, the shared covariance, each sample's distance from each class):
+  1. the evidence against a class, a(r) and b(r), the sample's squared distance from the class over 2 ln 2;
+  2. the axis is their difference, W = a − b;
+  3. the sample's departure from A split into a part along the line to B, t(r), and a rest with no part along it;
+  4. a = (𝒟/2) t² + c and b = (𝒟/2)(1 − t)² + c, with c the evidence against the line itself, shared by both;
+  5. W = 𝒟 (t − 1/2): the axis reads t and nothing of c;
+  6. under LDA's assumption, in each class t is normal about 0 or 1 with spread 1/d, and 2 ln 2 · c is chi-square
+     with n − 1 degrees of freedom, independent of t;
+  7. is A, is B, is neither, as regions of t and c;
+  8. the measure for a cause: Δa and Δb, the changes from (¬C, ¬D) to (¬C, D) of the mean evidence against each
+     class, with ΔW = Δa − Δb = 𝒟 Δt hiding Δc; a cause can raise W and leave samples further from B;
+  9. placement in B is t > 1/2;
+  10. the overlap, his "probability that ¬C and ¬D cause B": Φ(−d/2), and the same on the other side;
+  11. with D the share is measured; over all ¬C it is the mix of the two;
+  12. the probability that D causes B, knowing ¬C: the share placed in B with D less the overlap, to within the
+      overlap (Tian and Pearl's Theorem 1 with Step 10's term).
+  Algebra: 1 to 5, 8, 9, 11. LDA's assumption, for the two classes without D only: 6 and 10. Published theorem: 12.
+  Nothing is assumed about the samples with D.
+- **What the stored numbers already say, as measured on 2026-11-29 (entry 21, medians, bits):** against A and
+  against B are that entry's "for and against". Pre-DOI spontaneous: 13 against A, 120 against B. Post-DOI
+  spontaneous: 313 against A, 246 against B. So from (¬C, ¬D) to (¬C, D) the evidence against A rises by 300 and the
+  evidence against B rises by 126: on those medians D's samples are further from B than samples with neither cause
+  are, while W rises. The split of each into its part along the line and its part off it has not been computed.
