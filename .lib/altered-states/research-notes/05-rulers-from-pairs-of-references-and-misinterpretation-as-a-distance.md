@@ -3631,3 +3631,23 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   innovation +169.5 ± 21.9, 2,422 of 2,423. The words have a formal home by name only (the innovation of estimation
   and time-series theory: the part of an observation not predicted from what is given; an integrated series is the
   sum of its innovations); integrated information theory means something else by integration.
+- **The words settled, and the formalism found** (2026-12-01). *"Derivation versus Innovation as the ontological type
+  of the representation. A derivation of a visual stimulus. An innovation in the absence of one. That's great"*.
+  **Derivation and innovation are his words now**; recognition, instantiation and integration are out. Of my split:
+  *"Not really"*; *"I am not seeing an elegant definition of something using equations. We aren't formalizing
+  innovation in the general case. Start with what the general case is. What is something we want to say about D's
+  relation to B versis A (and vice versa?)"*; *"Should it be symmetric in some way? Either plus minus (for
+  information based) or 1- for probabilistic. But I don't think you are working within a formalism"*; *"you can see
+  weight of evidence for B versus A as what LDA means, and if you multiply by -1, you get A versus B right. What is
+  this? It;'s not a discrimination? What is it? What form would it have?"*; *"Write out what the equation that
+  expresses the axis in Bayesian terms (but expressed as a weight of evidence). You are deriving something from that
+  right?"*.
+- **The answer, working notes Step 1f.** The formalism is Bayes' rule in bits, where every quantity is a change in
+  the log-odds of B against A. (1) The axis: log-odds after the sample = log-odds before + W(r). (2) Knowing a
+  cause, the cause moves the first term and leaves W(r) whole. (3) The weight of evidence of a cause is how far the
+  first term moves between ¬D and D: W_{B:A}(D) = log2[P(B|D)/P(A|D)] − log2[P(B|¬D)/P(A|¬D)]. (4) The two add. It
+  is not a discrimination (one pair, one sign) but an association between a cause and a class (two pairs, two
+  signs: it flips with A for B, flips with D for ¬D, and reads the same from the class's side): the logarithm of the
+  odds ratio, read on Wikipedia's page (symmetric in the two events; independent of the sampling fraction). Nothing
+  overlaps in our data, so it is only bounded: innovation by D at least 18.1 bits, derivation by C at least 20.0.
+- **The note now:** his setting and one equation, the axis as Bayes' rule in bits. Lines 2 to 4 follow at his word.
