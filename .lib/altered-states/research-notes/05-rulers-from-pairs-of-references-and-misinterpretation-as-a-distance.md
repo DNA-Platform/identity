@@ -3568,5 +3568,15 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   intervals treat consecutive samples as independent; the count is on the scale of the image recording after DOI
   (on the before-DOI scale the same samples average −58.8 bits, not counted above zero); and it compares two
   recordings of one animal.
-- **Not done, his to say:** the note still has its one equation from before the path. His proposal is to open it
-  with the LDA derivation and modify it.
+- **The expression, and his letters** (*"can't we case how likely it is that D causes B as a classification knowing
+  !C? Can we express that in some way? Do you see? And see how my beautioful labels give Cause and Doi to C and D,
+  but we can set it up as A, B, C and D in the general case? That's art. And it is the art of formality. Don't think
+  that my invocation of art means we aren't being formal"*). Read from the paper (Tian and Pearl, *Probabilities of
+  causation: bounds and identification*, UAI 2000, arXiv 1301.3898; a scan): "D causes B" of one sample is their
+  probability of necessity and sufficiency, and their Theorem 4 gives it, under exogeneity and monotonicity, as the
+  difference of the two shares, the epidemiologist's risk difference; without monotonicity it is a lower bound. In
+  his letters, knowing ¬C: P(D causes B | ¬C) = P(B | D, ¬C) − P(B | ¬D, ¬C) = 2,422/2,423 − 0/2,423 = 99.96%.
+- **The note now:** his setting in his letters (two classes A and B placed by the sign of the evidence; the cause C
+  the discriminant is fitted to; the second cause D), what is wanted, and that one equation with its two conditions.
+  Bayes' rule for a hidden state is out. After it, in the path's order and at his word: the LDA derivation behind
+  the classes, then strength.
