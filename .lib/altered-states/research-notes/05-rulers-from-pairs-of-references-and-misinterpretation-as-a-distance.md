@@ -4070,3 +4070,19 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   event F is necessary or sufficient for another event E ... defined by taking strict necessity and sufficiency and
   replacing strict implication by weight of evidence"*; the sufficitude is the Q of definition 7, and by his rule
   the necessitude is the quantity under definition 9 (his formula for it is in a paper not read).
+- **Both, side by side, in the working notes** (2026-12-01). Asked which to work out first, how strongly a sample
+  speaks for D or what D did to it: *"Both, side by side"*. Written as Part 5 of
+  `library/theory/discriminant-analysis-with-a-hidden-cause/notes.md`, each with its sentence, what it is built
+  from, its zero, its symbols, what it assumes, what it means and does not, and its relation to the note. A: the
+  weight of evidence for D that one sample gives, at three finenesses (its class, its value of W, the whole
+  sample); no assumption about cause; at the coarsest it is definitions 7 and 9 read for one sample. B: the shift,
+  w − F0^−1(F1(w)), the sample's W less the value at its rank without D; needs D to be the only difference and a
+  sample to keep its rank; under those, the samples whose rank lies between P(A | ¬C, D) and P(A | ¬C, ¬D) are the
+  ones D caused to be B, and counting them gives back the necessity and the power exactly. Nothing run; nothing in
+  the note.
+- **Of Good's naming the pair** (2026-12-01): *"This is great news right?"*. Yes, for three reasons told to him (one
+  author and one rule for both quantities; the rule replaces each strict implication by a weight of evidence; it
+  says the claim in his two words), with what it does not give (the necessitude's formula is not printed in the
+  lecture and comes from his rule by my step; the paper with it is unread; he names the same weak point, the state
+  of the universe; it is not a sample to sample expression). A reader is on his *Legal responsibility and
+  causation* and the related papers; it stops at his formula quoted, or at "cannot be had".
