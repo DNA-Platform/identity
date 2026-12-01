@@ -3985,3 +3985,23 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   innovation"*. One line was added under derivation 2 and nothing else changed: P(B, C | D), the effect together
   with C, is the representation as derivation; P(B, ¬C | D), the effect without C, is the representation as
   innovation.
+- **Definition 7's sentence for LDA: his three questions** (2026-12-01). Offered three wordings, he asked: *"What do
+  you recommend? What is formally justified? What is your justification?"*. What I answered. Recommended: "the
+  weight of evidence against D that a sample of class A gives". Justified by an identity already in the note (a
+  sample is of one class or the other, so "not of class B" is "of class A"; the boundary W = 0 is taken to have
+  probability zero) and by Good's own remark (p. 309): *"When we take E v E′ for granted we may write Ē instead of
+  E′"*. Not justified as I had offered it: "the tendency of D to cause an innovation" without "with C absent",
+  because the tendency of D to cause the event "B and ¬C" over all samples depends on how often we show an image,
+  and equals definition 7 only with C absent. What stands behind the definition itself: Good's axioms fix the form
+  up to an increasing transformation and two conventions choose the scale; he calls A21 the weakest part; the
+  causal reading needs the two conditions without C to differ only in D (his words: *"It is the only thing
+  different"*); Salmon's criticism and Good's replies are read only in part.
+- **Can one cause a joint proposition** (2026-12-01): *"So are we interested in D causing (B,!C)? Can one cause a
+  joint proposition?"*. In Good's calculus yes: events are propositions joined by and, or, not (p. 306, *"Propositions
+  and events will be understood in a very general sense"*). But D does not set C, so in
+  P(B, ¬C | D) = P(B | ¬C, D) P(¬C | D) it moves only the first factor; over all samples the tendency of D to cause
+  "B and ¬C" changes with how often we show an image; with C absent "B" and "B and ¬C" are one event, so the
+  tendency there is definition 7 exactly. Good's form for a condition is Q(E : F | G) (p. 309).
+- **Two changes to the note at his word** (*"Both changes"*): definition 7's sentence now reads "the weight of
+  evidence against D that a sample of class A gives"; and one line under derivation 4: with C absent, the effect and
+  the innovation are the same event, so Q(B : D | ¬C) is the tendency of D to cause an innovation.
