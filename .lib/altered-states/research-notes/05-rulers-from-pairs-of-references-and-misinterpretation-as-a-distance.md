@@ -3894,3 +3894,28 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   D). On his *"Have we even tried to do this?"*: with the classifier as fitted, P(B | ¬C) over all no-image samples
   is 2,422 of 4,846; the fourth cell, P(B | C, D), is not computed; refitting with the DOI samples among the no-image
   ones has not been run. My questions go to him one at a time as question dialogs.
+- **His answer to my first question, and the last two readings** (2026-12-01). I asked whether to compute the fourth
+  cell, images after DOI, saying P(B | D) needed it. Doug: *"I don't think you are right. We have things in binary
+  opposition. Wy isn't P(B|D) not related to P(B|!C,D) and P(B|!C,!D). Do we need to focus on P(B|!C) versus
+  P(B|!C,D)? We should be able to get at something here no?"*. **He is right.** In the three recordings every sample
+  with D has no image, so P(B | D) is P(B | ¬C, D); the fourth cell is not needed to relate D to B. And the reading
+  on causal strength, which arrived as he answered, says the same: every published measure of how strongly a cause
+  produces an effect is a function of the two cells he names, the effect with the cause and without it, the rest
+  held fixed (Fitelson and Hitchcock's table: Eells the difference, Lewis the ratio, Cheng the difference over the
+  room left, Good the logarithm of the ratio of the probabilities of the effect not occurring). P(B | ¬C) against
+  P(B | ¬C, D) is Suppes's version; it also depends on how many samples were given D.
+- **The formalism found: Good's causal calculus** (read in the reprint in *Good Thinking*, chapter 21, theorem T15,
+  and in Fitelson and Hitchcock; his axioms not read). Q(E:F|G) = log [P(not E | not F.G) / P(not E | F.G)] =
+  W(not F : not E | G), *"the weight of evidence against F if E does not happen"*. It is a weight of evidence, the
+  family LDA's W belongs to; it is written on the effect not occurring, the side Doug went to (*"Is there something
+  that we can say with: P(!B|D)"*); it is unique up to its unit given his two theorems; and tendencies add,
+  *"so that the tendency to cause can be split into components"*. In our letters, the tendency of D to cause B with
+  C absent: Q = log2 [P(A | ¬C, ¬D) / P(A | ¬C, D)]. On our counts log2 2,423 = 11.2 bits, set by the one sample of
+  2,423 with D that is not in B. In probability it is Cheng's causal power, 0.9996, since Q = −log(1 − power).
+- **Where the hidden cause sits in that literature:** the leak of the noisy-OR model, *"the event that the effect
+  will occur apparently spontaneously in the absence of any of the causes modelled explicitly"* (Henrion), Cheng's
+  *"composite of (known and unknown) causes alternative to"* the one studied. Defined by exclusion, measured in
+  strength, open in nature: the residual form of the physics reading.
+- **And the hallucination literature has not formalized it:** in the models read (Berkes, Fiser, Powers, Corlett,
+  Carhart-Harris and Friston), activity without a stimulus is the prior, so nothing separates ordinary spontaneous
+  activity from a hallucination, and the drug is in no equation. All six reports are in the reading log.
