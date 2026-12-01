@@ -4421,6 +4421,21 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   (what the note's one claim is; whether "causal" in the title is about C or about D; whether a quantity for one
   sample belongs in the note; what David is meant to do with it). **Next: his answers, then the note is written
   from the agreed outline.**
+- **The outline agreed, the four answers, and how it is built from here** (2026-12-01, night). *"Do you know what
+  you are writing? I have lost track of it"*; then, of the outline, *"I like this! Do you?"* (yes; my one
+  reservation is that "Estimation" has only how to compute the numbers, not how sure they are). *"Ask me these as
+  Claude questions"*: asked one at a time, each showing what it changes. His answers: (1) the note's one claim is
+  **a definition**; (2) of "causal" in the title, *"It's an adjective that modifies the definition. Doesn't that say
+  that the definition itself is ohrased in the language of cause and effect?"* (so: an innovation is the effect of
+  a cause, found where that cause is absent; a sample in the class with neither cause is then an innovation, kept
+  so unless he says otherwise); (3) **the threshold is in, single samples as a remark**; (4) David should be able
+  to *"Understand the analysis using the curve"*, so the section on the threshold carries the note's weight after
+  the definition and says how the curve is read, and the section on estimation is short. The process, his words:
+  *"Let's build it slowly with me giving feedback"*; *"Okay but maybe write a little bit. Put that in a paper. And
+  then write the gist of what you will put in each section"*. Done: the paper is now an outline of three pages,
+  the abstract written and each section stating what it will contain
+  (`library/theory/a-causal-definition-of-innovation/`); the six-page text before it is in git at commit
+  97f1d89fa. **Next: his word on the abstract and the gists, then one section at a time, starting with section 2.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
