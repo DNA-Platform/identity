@@ -3933,3 +3933,50 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
 - **In the note now:** definition 7, the tendency of D to cause B with C absent, with Good's sentence, and
   derivation 4, the same written for B. On our counts 11.2 bits from the counts and about 9.8 with a normal model for
   the samples with D; both say the same thing, and the first is set by one sample.
+- **His answer on whether D is the hidden cause** (2026-12-01), asked as a dialog (D itself, or D switching on
+  something between D and B): *"Well, D can be a cause, it hsa to. It is the only thing different. It doesn't have
+  to be the only cause. But it is still a cause in the context of !C"*. So nothing is placed between D and B at his
+  word; D is a cause of B with C absent, and it need not be the only one.
+- **Good's original 1961 pages, read by me** (the same hour). A reader found open scans of both journal issues; I
+  read part I pages 305 to 314 and part II page 50 as page images. What they add to the reprint's three pages: the
+  tendency is conditional on *"the 'essential physical circumstances' just before F started"* (his U) and the laws
+  of nature; the complete statement is a contrast on both sides, *"F, as against F̄_D, caused E rather than E′"*;
+  axioms A1 to A21 and theorems T1 to T12 as printed; the form is fixed only up to an increasing transformation,
+  and two conventions (resistances add along a chain, strengths of independent chains add) choose the scale; he
+  calls A21 *"the weakest part of my argument"*; and the degree to which F caused E, for one case, is a limit he
+  has *"not proved"* to exist. All of it is in the reading log. One sentence of the note said the form was unique
+  *"for causes that act in a chain"*; it now says what the pages say.
+- **His next question** (2026-12-01), quoting my gloss of Good's sentence (the weight of evidence against D that a
+  sample gives when it is not of class B): *"how do we feel about this? I feel like we can simplify this in the LDA
+  case"*. What I told him: with two classes, not B has a name, A, so both negations go and nothing is assumed: the
+  tendency of D to cause B is the weight of evidence against D that a sample of class A gives; and by the same
+  identity the tendency of D to cause A is the weight of evidence against D that a sample of class B gives. What
+  the quantity reads is how completely D empties class A, not how far into B the samples go. Asked him, as one
+  dialog, which simplification he means.
+- **His restatement, and the two directions** (2026-12-01): *"It sounds like we are asking, in the case of !C,
+  weight of evidence against B if D doesn't happen?"*. Good's sentence in our letters is against D if B does not
+  happen; his has the two letters exchanged, and the two are different quantities (computed here from the counts).
+  Good's takes the class as the evidence and judges the cause: log2 [P(A | ¬C, ¬D) / P(A | ¬C, D)], 11.2 bits,
+  the same however many samples we record with D. His takes the cause as the evidence and judges the class:
+  log2 [P(¬D | A, ¬C) / P(¬D | B, ¬C)], which is LDA's own direction (LDA weighs the class) and the one he has
+  spoken in all along (knowing D moves us from the naive class A); it changes with how many samples we record with
+  D, and on our counts it is not finite, because no sample without D is of class B. One exact identity joins them:
+  the log odds ratio of the two-by-two table is the tendency of D to cause B plus the tendency of not D to cause A,
+  and it is the same in both directions. Not in the note; told to him in words.
+- **His own answer: the joint event** (2026-12-01). *"Or can we do better than that? Because B can happen from C"*;
+  *"Please think through that and advise"*; then, before I had advised: *"Oh, is it P(B,!C|D)? That might be the
+  hallucination (innovation) case right?"*; *"P(B,!C|!D) = 0 right? - in our data, not in general"*. **Yes to
+  both.** By his definitions (B stands for the representation; an innovation is one in the absence of a stimulus)
+  the event "B and ¬C" is the innovation and "B and C" the derivation, and derivation 2 of the note already splits
+  P(B | D) into exactly these two. P(B, ¬C | ¬D) is 0 of 2,423 in our data; in general it is the overlap of the two
+  classes times how often we record without an image. To watch: P(B, ¬C | D) = P(B | ¬C, D) P(¬C | D), and the
+  second factor is our schedule (1 in our recordings with D, so both are 0.9996). With C absent B is the
+  innovation, so definition 7 is the tendency of D to cause an innovation.
+- **What I had thought through for him, kept here** (mine). His sentence, against B if D does not happen, says B
+  needs D (necessity); Good's says D is enough for B (sufficiency). B can happen from C, so the first holds only
+  without C and the second holds either way. Tian and Pearl (2000) define both with "would otherwise" in them:
+  the probability of necessity, PN = P(Y would be false without X | X and Y true), and of sufficiency; under
+  exogeneity and monotonicity (their Theorem 4) PS = [P(y|x) − P(y|x′)] / [1 − P(y|x′)], which they note
+  *"coincides with what Cheng calls 'causal power'"* (read in the extracted text, Theorem 4 and the lines after
+  it). By algebra Good's Q = −log2 (1 − PS): under those two conditions, 2^−Q is the probability that a sample
+  which would be of class A without D is still of class A with it.
