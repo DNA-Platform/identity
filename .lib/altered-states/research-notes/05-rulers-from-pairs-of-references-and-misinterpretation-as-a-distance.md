@@ -3580,3 +3580,19 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   the discriminant is fitted to; the second cause D), what is wanted, and that one equation with its two conditions.
   Bayes' rule for a hidden state is out. After it, in the path's order and at his word: the LDA derivation behind
   the classes, then strength.
+- **Two errors of mine in a row, and his correction.** Of the note's condition "D never moves a sample from B to A":
+  *"no... A and B represent the thing caused. In the absence of D, C and !C correspond to two distributions and they
+  are not uniquely put in A and B. They can overlap right?"*. I had written our measured case (0 and 5,965) as the
+  general one. Then I "fixed" it by making A and B hidden, behind the placement, and told him so. His reply: *"I
+  don't think you are seeing this"*; *"I don't think you are reading LDA right. C and !C are the labels. A and B are
+  how each sample is put into two classes. The two classes are on either side of 0, where zero is equal evidence.
+  Technically three samples, where if one is on the line truly exactly then it couldn't be classified but in the
+  continuous case this is vanishing"*; *"" A and B the discriminant's placements " - they are!!!"*; *"Am I missing
+  something?"*. He was missing nothing. **His structure, to hold:** C and ¬C are labels (the cause we set); A and B
+  are the discriminant's placements, either side of zero evidence; the label does not fix the class because the two
+  labels' distributions can overlap; D is a second cause.
+- **The general expression, with overlap** (read in the same paper, Theorem 1, equation 20, which asks exogeneity
+  only): P(B | D, ¬C) − P(B | ¬D, ¬C) ≤ P(D causes B | ¬C) ≤ min{ P(B | D, ¬C), P(A | ¬D, ¬C) }. With overlap the
+  probability is not fixed to one number; the ends differ by the overlap. With none they meet. Measured: 0 of 2,423
+  placed in B without D, so they meet at 2,422/2,423 = 99.96%, and the condition he said no to is not needed. The
+  note's one display is now these bounds.
