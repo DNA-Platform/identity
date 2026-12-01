@@ -4383,6 +4383,22 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   *"Ask yourself if a matheamtician would find it impressive when you are done. And then list why he might not.
   And we'll start improving from there after I read it"*. My answer is no, with nine reasons, in theory notes 7.8.
   **Next: he reads it; improvement starts from that list.**
+- **The letter as a technique composed of techniques, with LDA on the page** (2026-12-01, night). *"Okay well if a
+  matheamtician wouldn't like it, let's fix that. Are you handling the idea that ours has the specific A, B, C, D
+  structure, with C and not C being the presence and absence of one cause and we are thinking in terms of D?
+  Matheamticians don't like proof. If you are expressing a data analysis technique, it should be composed of other
+  techniques, but you do have to justify what you are doing. Do you connect LDA to this? Do you compute that at
+  all?"*; and *"Do we need to prove that a positive weight of evidence in LDA for the D condition is equivalent to
+  an innovation?"* (no: it is the definition; the step is justified by two reasons, that D has no part in the rule
+  that reads its samples, and that W compares two descriptions). The letter is rebuilt, six pages: the structure
+  first; three established techniques (Good's weight of evidence, the linear discriminant with its formula and
+  separation d, Good's necessity and sufficiency); six steps, each with what it uses, gives and why; every quantity
+  in the discriminant's two numbers, d and the share t of the way D moves the mean along the discriminant
+  (q = Φ(−d/2), p = Φ(d(t − 1/2)), and Good's pair from them; at t = 1 the pair is C's own); the example computed
+  exactly, from the fitted discriminant, and by counting. Checks: `instant_check.py` 26, `threshold_check.py` 31.
+  What a careful reader could still object to is in theory notes 7.9. The title is now his *A Causal Definition of
+  Innovation* (*"How about "A Causal Definition of Inoovation" - what about something like that?"*); the subtitle
+  is unchanged. **Next: his read.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
