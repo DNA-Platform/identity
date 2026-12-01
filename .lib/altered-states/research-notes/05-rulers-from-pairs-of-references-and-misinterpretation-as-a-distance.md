@@ -4193,6 +4193,19 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
 - **The name, settled by him** (2026-12-01), of my caution on "uncaused": *"I dropped that in my last form. We can
   call B the Effect(C) and we can say Effect(C) without C"*. So B = Effect(C), the innovation is "Effect(C) without
   C", and the drawings' axes now say "bits about DOI for Effect(C) without C". In the lexicon memory.
+- **His changes to the one-axis figure, and the example that did not work** (2026-12-01). Of the mouse's figure:
+  *"We want to have those axis labels sifferent, not in one sentence, we probably want more binds, maybe a darker
+  colored line to give the thing some form. And we would show one-axis too cause it is cool"*. Done, those three
+  and nothing else: a label under each side of zero in place of the sentence; bins of 2 bits where they were 4; a
+  line of the next shade down along the top of each histogram (#2C5282, #9A3412). Of the simulated example drawn
+  from counts: *"That isn't wporking. \Please see that"*. It failed, and I had shown it knowing it was ragged. What
+  was wrong: values read from counts move in steps, so many samples shared a value and the bars were blocky; I had
+  stopped placing samples where a share counted under 20, which dropped 2,228 of 8,000, the farthest, and piled
+  the rest against a wall at 6 bits; and it was not the computation the mouse's figure uses. Redrawn by the same
+  normal model, every sample placed. What remains is the construction's own: a wall at each edge of the gap,
+  because a sample's value jumps from the sufficitude to the necessitude as it crosses zero, and the samples
+  nearest zero pile there. The view reads cleanly where the groups separate (the mouse) and is awkward where they
+  overlap.
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
