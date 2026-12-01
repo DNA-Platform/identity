@@ -3493,3 +3493,80 @@ has an alternate cause than showing an image"*; *"Which is a pretty formally jus
   that no group need be known to be none because a reference with some effect in it only makes the test harder to
   pass. **No solution that I know of:** what the state is (the whole left side), and the proposition with nothing
   standing for none.
+
+**The whole path, written before another equation** (2026-12-01, late). His words, in order: *"Why lowercase p, h
+yet uppercase C? So I don't see where you are going with this. It doesn't sound like you are. Just because you are
+putting thingsi n one equation at a time doesn't mean you shouldn't be keeping notes of a completed path"*; *"A
+techer writes one equation on the board at a time but presumably they read a whole textbook"*; *"Are there other
+paradigms? Revealing of inbformation? Is there something established in the hallucination literature that is an
+analysis like thi?"*; *"Do you want to write down the LDA derivation and we modify it? Perhaps we can find a nice
+simplyying assumption. Like the 0 determines the existence of cause. Strength of cause and weight of evidence are
+related. We could even say that ALL the way from the other side. Can you use your formal skills?"*; *"Triangulate
+between what we want to say about hallucination - write an essay in your notes about that, what techniques exist to
+draw formalisms from, and how can we modify LDA to express what we want? Maybe it;s a computation based on LDA"*;
+*"And the derivation just ends up being - oh this is all equivalent to LDA with .... as an assumption"*.
+
+- **He was right that I had no path.** I had been writing the next equation each time he corrected the last. The
+  lesson is in Doing Science: the whole path is worked out in notes beside the document, and checked, before the
+  first equation is shown.
+- **The path now exists:** `library/theory/discriminant-analysis-with-a-hidden-cause/notes.md`, three parts as he
+  asked. Part 1, an essay on what we want to say about hallucination (three claims kept separate: existence,
+  strength, cause; the one assumption that the readout reads the representation). Part 2, the techniques to draw
+  on, each with what was read. Part 3, LDA modified, ten steps, each marked established, exact, assumed or
+  measured, checked by `path_check.py` beside it (run on demand).
+- **The modification, in one line:** behind every sample is a strength of cause s (1 with the cause, 0 none);
+  assumed, a sample of strength s is normal with the same covariance and its mean is the fraction s of the way from
+  the reference's centre to the cause's. Then everything about strength is a function of LDA's W: the estimate
+  ŝ = 1/2 + W/D with error 1/d; the weight of evidence for a strength against none, D s (ŝ − s/2); belief about the
+  strength, centred on ŝ with width 1/d; the most powerful test of none (Karlin-Rubin). **"All of it is equivalent
+  to LDA, with the assumption that the hidden strength moves the sample's mean along the line between the two
+  classes and leaves its covariance alone."**
+- **His phrases, placed:** "strength of cause and weight of evidence are related": a straight line, mean W =
+  D (s − 1/2). "All the way from the other side": zero strength is the reference's centre. "The 0 determines the
+  existence of cause": W > 0 is the best decision between none and full at even odds, and W = 0 is strength 1/2.
+- **Two results that are mine** (exact, checked): a shift off the line (Σ-orthogonal to it) leaves the strength
+  estimate alone, so what another cause does besides is left free; and a reference that is not none makes every
+  strength a lower bound and the test conservative, so pre-DOI spontaneous need not be assumed to be none.
+- **Measured:** D 207.6 bits, d 12.0, one sample fixes its strength to ±0.083; pre-DOI spontaneous 0.00, image-evoked
+  1.00, post-DOI spontaneous 0.82 on the scale of the image recording after DOI (0.21 on the before-DOI scale, the
+  deck's record), 9.8 standard errors above none, 69.1 bits for its best strength against none, 3.5 against full.
+- **The literature, read tonight:** Pajani and coauthors 2015 (in full, by a reader): hallucination as a false
+  alarm; a readout fixed by shown gratings (voxels chosen by a localizer), applied to activity before trials with no
+  grating, biased toward the expected grating before false alarms; signal detection's d′ and c for the behaviour;
+  no decoder, no likelihood ratio. Corlett and coauthors 2019 (first third): the definition and the strong-priors
+  account, verbal. Haarsma and coauthors 2023: blocked, not read. No decoder trained on evoked activity and applied
+  to spontaneous activity under a psychedelic was found (a third search).
+- **Notation, his question:** capital for a thing that is true or false (the cause present, C), lowercase for a
+  value, and p for a density. I had not said so, and had mixed an event with a value. The path uses the 29 November
+  note's notation throughout.
+- **His scenario, added to the path as Step 1b:** *"Here let's be creative. Imagine this - you do LDA right?
+  Formalize that. And you get weight of evidence and it turns out that the two can't be seprated well. You would
+  still place samples from one into the other class right? You MUST Be in a scenario where group membership is
+  decoupled from the label"*; *"This is FUNDAMENTAL to LDA that it can express this right?"*. Yes: discriminant
+  analysis is a rule of allocation and the label is not an input to it (McLachlan and Ahfock, read). A sample has a
+  label we set and a hidden membership; an image fixes the membership, no image leaves it open; with his 29 November
+  proviso (density depends on the label only through membership), the log-odds of membership A for a no-image
+  sample are the prior log-odds plus W. Its established name: classification with imperfect training labels
+  (McLachlan 1972; Cannings and Samworth 2019; named, not read). It is the two-valued case of the strength path:
+  placing is the decision W > 0, strength the estimate behind it. Placed in A: 0 of 2,423 pre-DOI spontaneous, all
+  5,965 image-evoked, 2,422 of 2,423 post-DOI spontaneous.
+- **His formulation, added as Step 1c, and the cleanest yet:** *"So here's the fun thing: We have two labels A and
+  B. We have a cause C or !C which is showing the image. And we have D (for DOI!) a new cause that we don't
+  understand. Clearly C does not imply B in the general case and !C does not imply A. We tried out best to interpret
+  it like that, but it can't be uniquely specified. positive evidence and negative evidence does"*. My reading, put
+  to him: the class is fixed by the sign of the evidence (a definition, so the class is computed, not hidden); two
+  causes, both set by us, C the image and D the DOI; without D the screen fixes the class in every sample (5,965 of
+  5,965 and 2,423 of 2,423, held out); with D it does not (no image, the image class in 2,422 of 2,423). So the
+  image class has two sufficient causes, and with no image D moves its share from 0 to 2,422 of 2,423. Because the
+  class by evidence is observed, this needs no hidden variable and no identification argument; what is hidden is
+  what the class stands for, which rests on the discriminant being fitted without D where both ends are known and
+  reading the same thing with D. Names by name only: the sufficient-cause model, the noisy-OR, measurement
+  invariance. His letters A and B in this message may be the reverse of the 29 November note's; asked.
+- **"How likely it is that D causes B as a classification"** (his next line; his B is the image class). A count:
+  with no image, 0 of 2,423 in the image class without D and 2,422 of 2,423 with D; exact binomial 95% intervals, at
+  most 0.15% and 99.77% to 99.999%; the difference 99.96%, at least 99.6% at the interval ends. Said with it: the
+  intervals treat consecutive samples as independent; the count is on the scale of the image recording after DOI
+  (on the before-DOI scale the same samples average −58.8 bits, not counted above zero); and it compares two
+  recordings of one animal.
+- **Not done, his to say:** the note still has its one equation from before the path. His proposal is to open it
+  with the LDA derivation and modify it.
