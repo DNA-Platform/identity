@@ -4128,3 +4128,26 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
     figures in that frame were not sent. Lesson written into Doing Science (a view of our own result has our own
     objects on its axes). Asked him, as one dialog with sketches, which view of ours to draw first: the four
     conditions with what D adds marked, one bar of what D adds, or each cause as a point on needed against enough.
+- **Four drawings in our own terms** (2026-12-01). His corrections of my reading: *"I think you are missing the
+  point. It is to formalize something new. If all of your images show it reduces to LDA, then your formalization
+  isn't innovative, it is derivative, and thus useless"*; *"That we can use LDA as part of our computation should be
+  secondary to showing the conclusion of our analysis - so I love the figures for me! But do you understand that we
+  want a rubust way to visualize our formalizaiton, so that the notion of "derivation versus innovation" in
+  representation has something mathematically to stand on"*. And of which to draw: *"I don't know. Draw them all. I
+  need to see the drawings and then we can judge. Ultimately classification reduces to LDA and knowing C or !C. That
+  D causes it is besides the point I think? But I would love to see axes that make sense based on our definitions
+  that use LDA but are not it, and say something unique"*. Drawn on the simulated example, no axis LDA's value
+  (scratchpad, `our_views.py`; the example now has the fourth condition, both causes): (1) the four conditions,
+  each box a condition's samples, a representation with C a derivation and without C an innovation (shares of
+  class B: 89.7% with C alone, 10.8% with neither, 77.6% with D alone, 100% with both); (2) every sample of a
+  condition as one bar, B even without the cause, what it added, class A (C: enough 0.88, needed 0.88; D to the
+  right: 0.75, 0.86; D to the left adds no B and is enough for A, 0.98); (3) each cause a point on needed against
+  enough; (4) **derivation across, innovation up**, one point for each state of D (without D at 0.897, 0.108; with
+  D to the right 1.000, 0.776; to the left 0.406, 0.002). Told him of the fourth: with its axes swapped it is the
+  ROC plane of signal detection, where an innovation is called a false alarm; and it needs the fourth condition,
+  so our mouse with DOI is only a line (innovation 0.9996; images after DOI are not placed). He has them to judge.
+- **Good's own formula for the necessitude** (the reader, back the same day; pages 293 and 294 of his 1994 review
+  read by me, the rest search-inside text only): Qnec(E : F | U) = W(F : E | U) = log(p/q), *"the weight of evidence
+  in favor of F provided by the occurrence of E"*; Qsuf is the Q of 1961; the two are dual (*"probabilistic
+  contraposition"*), add in the same way, and are not to be merged into one number. So the step I took for
+  definition 9 is his. His two names are not in the note yet; that waits for Doug's word.
