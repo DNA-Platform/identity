@@ -3373,3 +3373,40 @@ to help me do math, not write a textbook I can't read. You have helping me write
   it); then the fit of our experiment; then the constant.
 - The lesson is in Doing Science (a theory document is a note in his notes; formal and general first; a few lines
   around the one equation).
+
+**Is the footing sound?** (2026-12-01, night.) Of the short note: *"This is good so far"*; then *"Now you cite that
+paper. That doesn't mean it's an established technique. Are you sure that is the most relevant most well known version
+of this? Are you sure that that paper represents something formally justified? Does it build off LDA?"*; *"But I want
+to make sure we are on sound formal footing. David is a mathematician and he will want to see robust theory"*. I was
+not sure, and said so. Read the same night, from the papers' own text (saved PDFs, text extracted):
+
+- **Bekker and Davis, *Learning from positive and unlabeled data: a survey*, Machine Learning 109 (2020), arXiv
+  1811.04820**, sections 2.4, 2.5, 3.1.1, 3.3 and parts of 6. The assumption *"lies at the basis of most PU learning
+  methods"* and is cited to Elkan and Noto (its reference 25); *"Under the SCAR assumption, the probability for an
+  example to be labeled is directly proportional to the probability for an example to be positive"*. Two scenarios:
+  single-training-set (one sample, some positives labelled; Elkan and Noto's) and **case-control** (*"two independent
+  datasets"*, one all positive, one unlabelled), which is ours; there *"the class prior is defined in the unlabeled
+  data: α = Pr(y = 1|s = 0)"* and its equation 7 is α = ((1 − c)/c) Pr(s = 1)/(1 − Pr(s = 1)), the same as my working
+  above. The share is *"not identifiable"* from such data without one more assumption; listed strongest to weakest:
+  separable classes, positive subdomain or anchor set, positive function, irreducibility (*"The negative distribution
+  cannot be a mixture that contains the positive distribution"*). Of Elkan and Noto's estimate of the constant: it
+  *"requires well-calibrated probabilistic classifiers"*, and it is among those that assume *"the positive and
+  negative example are separable. It is unlikely that this assumption will hold in practice"*.
+- **McLachlan and Ahfock, *Estimation of Classification Rules from Partially Classified Data*, arXiv 2004.06237
+  (2020)**, pages 1 to 6, and the model and history sections of **Ahfock and McLachlan's review, arXiv 2104.04046
+  (2021)**. This is the version that builds on LDA: two classes, Y ~ N(μ_i, Σ), the Bayes rule d(y) = β0 + β'y with
+  β = Σ⁻¹(μ1 − μ2); a sample in which some observations have a known class and the rest are unclassified; maximum
+  likelihood by the EM algorithm, the likelihood being the classified part plus the unclassified part as a mixture
+  (their equations 3 to 5). *"This problem goes back at least to the mid-seventies (McLachlan, 1975)"*; O'Neill
+  (1978) for many features. Their likelihood holds when the labels are missing completely at random or at random
+  (Rubin 1976).
+- **What that leaves, as told to him.** Elkan and Noto's identity is exact from its two assumptions and is the
+  field's standard statement; its estimate of the constant is not sound for us; it is not about LDA at all (any
+  classifier that gives probabilities). The LDA version is McLachlan's, and it is statistics with a likelihood. Ours
+  differs from it in one place: our known labels are all of one class and were gathered separately, so the classified
+  term of the likelihood has no mixing proportion. I have not read that variant in print (I expect it under separate
+  sampling in McLachlan's 1992 book; unread). Under the Gaussian model the mixture's posterior for an unclassified
+  observation is Elkan and Noto's equation 3 (my algebra, not read anywhere), and the model itself supplies what
+  fixes the share. Not read: Lancaster and Imbens 1996 (contaminated controls), Blanchard, Lee and Scott 2010.
+- **Asked of him:** whether the note's existing technique becomes McLachlan's, with Elkan and Noto as the identity
+  that reads the answer off it. The note is unchanged until he says; its one equation holds under both.
