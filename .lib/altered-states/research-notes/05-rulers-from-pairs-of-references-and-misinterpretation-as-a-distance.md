@@ -3718,3 +3718,21 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   spontaneous: 313 against A, 246 against B. So from (¬C, ¬D) to (¬C, D) the evidence against A rises by 300 and the
   evidence against B rises by 126: on those medians D's samples are further from B than samples with neither cause
   are, while W rises. The split of each into its part along the line and its part off it has not been computed.
+- **Letters** (2026-12-01). Of Step 11: *"Are you using pi to represent not circular things??"*. Yes, for a share,
+  copied from the mixture literature. Changed to "a fraction f". By the same rule I renamed three more before he met
+  them: the leftover vector e(r) is u(r); the squared distance D_A²(r), which collided with the cause D, is q_A(r);
+  the gap between the classes in bits, which was a calligraphic D, is G. The rule is in my memory: a letter keeps
+  its one familiar meaning. Of Φ: *"Not sure if captial phi is standard. I need your help understanding what you are
+  trying to calculate"*. Φ is standard for the normal distribution function, and McLachlan and Ahfock (read) write
+  the rule's best error rate as Φ(−Δ/2) with Δ the distance between the classes, which is Step 10's overlap.
+- **The look that shows what is being calculated** (2026-12-01; a scratch script on stored results only, the
+  per-sample squared distances that `similar_pairs.py for-and-against` saved; not in the module, not in any report).
+  Each sample placed by two numbers from the derivation's Steps 3 to 5: how far along the line from pre-DOI
+  spontaneous (0) to image-evoked (1), and how many bits off the line beyond a typical sample of either class. One
+  scatter, shown to him from the scratchpad. Means: pre-DOI spontaneous 0.01 along, 13 bits off; image-evoked 1.01,
+  43; **post-DOI spontaneous 0.82 along and 242 bits off**. From no DOI to DOI, both with no image (the measure, Step
+  8, in bits a sample): evidence against A +300.2 = +70.8 along the line + 229.4 off it; evidence against B +130.7 =
+  −98.7 along + 229.4 off; W +169.5, their difference. The stored W is recovered exactly from the two distances. So:
+  along the line DOI removes 99 of the bits between a no-image sample and B; off the line it adds 229 against both;
+  overall its samples are further from B than ordinary no-image samples are. Held-out samples were scored by their
+  own folds' fits and placed with the one gap of the fit on all, 207.1 bits, which is why image-evoked reads 1.01.
