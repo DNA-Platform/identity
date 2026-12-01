@@ -3857,3 +3857,40 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   factor for an effect in a two-by-two table (Gunel and Dickey 1974; Good), and its relation to the weight of
   evidence and mutual information. I come back with one formalism, its constraints and its derivation, or with the
   statement that none fits. The lesson is in Doing Science and in a new memory, research-assistant-not-a-buddy.
+- **The goal, as he then gave it, and the reading log** (2026-12-01, late). *"write a long expression of the elegant
+  thing we want to compute that will help us express what hallucination is like - a hidden cause that puts us in a
+  classification about image-evoked representation without an image to evoke anything"*; *"The nuance is that we
+  don't have a work for hallucination, so it needs to be wrapped in what I am trying to express as something like a
+  hidden cause of a classification ... We are trying to formalize a hidden thing that is not available for us to
+  speak"*; *"look for similarly difficult subtleties in science (QM might hvae some strange hidden variables that are
+  not easily expressible directly from an experiment). I need you to grapple with the goal. Ask me lots and lots of
+  questions"*; *"Do TONS of research. Take TONS of notes"*; *"Creating a formalism isn't like solving a proof. It is
+  a piece of art. Someone needs to read it and say - oh hmm, I see that there mist be a hidden variable that
+  describes visual representation in the absence of a stimulus. What would that thing be?!? THAT is hallucination"*.
+  **The log is `library/theory/discriminant-analysis-with-a-hidden-cause/reading.md`**: his goal in his words, the
+  pieces he set down, and each reader's report with every source marked by how much was read. Six bodies of work
+  were set to be read; four are in.
+  - *Units classed by their pair of potential outcomes* (Frangakis and Rubin 2002; Angrist, Imbens and Rubin 1996;
+    Imbens and Rubin 1997, all in full): "moved by the treatment" is a principal stratum; membership is never
+    observed; its share needs monotonicity; no source covers a classifier's output as the outcome.
+  - *A classifier with known error under a new condition* (Saerens and coauthors 2002 and Joseph and coauthors 1995
+    in full; Rogan and Gladen by abstract and a secondary source): classifying knowing the condition is a shift of
+    the class prior that moves every unit's log-odds by one constant; all of it assumes the samples within a class
+    are distributed the same under the new condition, which ours are not.
+  - *The Bayes factor for an effect* (Jamil and coauthors 2017 in full; Good 1985 and 1979): Good's weight of
+    evidence for dependence; on our counts 4,818 bits, 0.994 a sample; evidence of dependence, not of cause; Good
+    kept a separate quantity for cause.
+  - *Hidden causes in physics and statistics* (Bell 1964; the Stanford Encyclopedia on Bell and on Reichenbach;
+    Pauli's letter; a history of dark matter): a hidden cause enters as a variable summed over, as a screening-off
+    condition, or as a residual against a law held exact; the residual states an amount and leaves the nature open;
+    no formalism says what the hidden thing is. He said of this: *"interesting, good"*.
+  - Still running: measures of causal strength (Good's causal calculus, causal power, the noisy-OR and its leak);
+    formal models of perception and hallucination.
+- **B is the effect; the note is definitions and derivations only.** I had put a separate hidden variable h for the
+  representation. Doug: *"aren't we considering B to be the effect? Isn't that our formalism for the representation?
+  Do you need to write down more conrete definitions? Use the PDF, delete everything not relebvant and collect formal
+  defintions and derivations?"*. Done: six definitions and three derivations (the two classes; P(B | D) split over
+  C, his *"Let's write that down. You can probably formalize it in terms of P(B|D) right?"*; P(B | ¬C) split over
+  D). On his *"Have we even tried to do this?"*: with the classifier as fitted, P(B | ¬C) over all no-image samples
+  is 2,422 of 4,846; the fourth cell, P(B | C, D), is not computed; refitting with the DOI samples among the no-image
+  ones has not been run. My questions go to him one at a time as question dialogs.
