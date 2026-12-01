@@ -4359,6 +4359,30 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   neither cause, which his earlier event (B, ¬C) counted); "sufficiency" for the note's power; the axis labels
   "necessity of DOI at threshold u (bits)" and "sufficiency of DOI at threshold u (bits)"; whether the note and
   *A Cause for Innovation* take the names.
+- **The word's type, and the letter rebuilt as mathematics** (2026-12-01, late). I asked him by dialog whether a
+  sample that shows the effect with neither cause is an innovation; *"I can't check with that little information.
+  Do you think you are referring to an innovation or are we not formal yet?"*. Then: *"You can express the
+  definition of innovation. What does that work mean to you subjectively (like a sibject) objectively (like an
+  innotation as a particular object) and adjectivally (innovative). It's not much of a relation. How do those
+  things lend themselves to formalization"*. My answer (theory notes 7.7): the subject is a cause, the object a
+  class of samples, the adjective an order and then a scale; an innovation has the place of a source empty, so it
+  is not a relation, and defining it by the necessity of D (my working page's definition 1) gave it the wrong
+  type. So an innovation is Effect(C) without C, and the sample with neither cause that shows the effect is one
+  that D is not needed for. On the names: *"Is it an innovative explanation for a cause? Are we measuing
+  explanatory necessity, the amount of necessity in a sample (its necessitude I assume is something like that)"*;
+  *"I like the necessity and sufficiency framing. Why is sufficitude a value that goes up as something becomes
+  less sufficient? Isn't that insufficitude? Or do I not get it?"* (it goes up as the cause is more sufficient;
+  why it reads backwards is in 7.7). On the write-up: *"This isn't in this write-up. We are writing up the math,
+  not the usage of it"* (the mouse's section, removed; the mouse's figure was drawn by the write-up's `figures.py`
+  up to commit 2b1c0fa10 and is to be drawn again where the experiment is written up); *"This looks a lot closer
+  to what the letter to David needs to look like. Some explanation with formal definitionsetc..."*; *"You can say
+  "We build on the formalism of Good" etc... to define the terms. Introduce the basic material"*; *"I saw you had a
+  bunch of pages that look good. They still need to give the explanatuon that we want, but let's make it look
+  like math"*; *"Make it crisp"*. *A Cause for Innovation* is rebuilt on those words, five pages: what we want;
+  what we build on; innovation in numbered definitions, an assumption and propositions; the example. Last:
+  *"Ask yourself if a matheamtician would find it impressive when you are done. And then list why he might not.
+  And we'll start improving from there after I read it"*. My answer is no, with nine reasons, in theory notes 7.8.
+  **Next: he reads it; improvement starts from that list.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
