@@ -4058,3 +4058,15 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   new letter: what I had called N in chat); the same in probabilities under derivation 5; and a paragraph, Two
   assumptions, under which 8 and 9 say what a sample would otherwise have been. Named necessity, Tian and Pearl's
   word, and not "the degree to which D caused B", because Good uses that phrase for another quantity (his χ).
+- **The reading on one instance, back** (2026-12-01; Report 7 of the reading log, key passages checked by me). Two
+  unpaired groups identify the two distributions and nothing about how one unit's two outcomes pair up. A causal
+  number for one unit needs the unit to keep its rank (rank invariance); with it the published expression is
+  Doksum's shift function, Δ(x) = G^{-1}(F(x)) − x; its authors call the assumption strong and the two groups
+  cannot test it. Without it there are only bounds for the group (Makarov; Fan and Park). Probabilities of
+  causation vary with covariates of the individual, not with its outcome, so the necessity at the sample's own
+  level of evidence was not found and stays mine. Evidence for one instance needs no assumption: a weight of
+  evidence for D given by the sample, whose average is an established quantity. **And Good's own names for the
+  pair** (his 2003 lecture, read by me): *"necessitude and sufficitude ... measures of the degrees to which one
+  event F is necessary or sufficient for another event E ... defined by taking strict necessity and sufficiency and
+  replacing strict implication by weight of evidence"*; the sufficitude is the Q of definition 7, and by his rule
+  the necessitude is the quantity under definition 9 (his formula for it is in a paper not read).
