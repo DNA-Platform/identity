@@ -3919,3 +3919,17 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
 - **And the hallucination literature has not formalized it:** in the models read (Berkes, Fiser, Powers, Corlett,
   Carhart-Harris and Friston), activity without a stimulus is the prior, so nothing separates ordinary spontaneous
   activity from a hallucination, and the drug is in no equation. All six reports are in the reading log.
+- **His word on Good's quantity, and what I then read myself** (2026-12-01). Asked whether Good's tendency is the
+  quantity: *"I want to say that I don't know the formalism, but "the tendancy of a cause to produce an effect" is a
+  good one. Is the effect the classification? Does it reduce to LDA > 0 for a sample?"*. Yes to both: the effect is
+  the event "the sample is of class B", which for one sample is W(r) > 0; the tendency is about a condition. I read
+  Good's own pages 206 to 208 as page images: theorem T15 as printed; how the logarithm of the probability of the
+  effect not occurring comes out of an additivity requirement by a functional equation; two of his axioms (A23,
+  A24); his remark that the form *"was by no means obvious in advance"*; the strength of a chain (T17), whose factor
+  (p − q)/(1 − q) is what Cheng later called causal power; and, through Salmon, that Good keeps the tendency of F to
+  cause E apart from the degree to which F caused E in one case. **Not read:** his axioms A1 to A22 and theorems T1
+  to T12; the file holds only pages 204 to 209 of the chapter. A critic to answer: Salmon (1980) holds Good's,
+  Reichenbach's and Suppes's theories each seriously flawed (read in part).
+- **In the note now:** definition 7, the tendency of D to cause B with C absent, with Good's sentence, and
+  derivation 4, the same written for B. On our counts 11.2 bits from the counts and about 9.8 with a normal model for
+  the samples with D; both say the same thing, and the first is set by one sample.
