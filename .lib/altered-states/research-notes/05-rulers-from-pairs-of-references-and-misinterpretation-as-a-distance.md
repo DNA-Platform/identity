@@ -4488,6 +4488,20 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   the way). Plain and imperative, no formal apparatus, no "we". The time-series version is not in it; it stays in
   theory notes Part 8 with the one choice it needs. The outline of the mathematics note is untouched.
   **Next: his read of the simple description.**
+- **Surprise at the label, from a discriminant fitted on half** (2026-12-02). *"That note is pretty good. Can we
+  phrase this as an entropy? Imagine a sample comes in and its classified based on LDA. How surprised am I once the
+  label is revealed? That is entropy"*; *"Yes assume maximum entropy"*; *"Classifyu based on half the samples and
+  then compare hald pre-, half image-evoked and all of DOI, and look at the surprise?"*; *"I'm not sure you can
+  rescue the halves can you? I think you will just have distributions with half as much data... Try that first
+  before we optimize"*; and *"write short notes to help me understand the meaning of surprise here. The surpise of
+  what? What does it mean for each kind of data"*. Surprise = −log2 P(true label | sample) at equal priors: about 0
+  where LDA is right, about W where it is confidently wrong. Run (`src/analyses/discriminant-analysis/
+  surprise_halves.py`, LDA on the first half in time of pre-DOI and image-evoked): held-out second halves 0.00
+  bits, none on the wrong side (1,212 and 2,983 samples); post-DOI 71.4 bits mean, all 2,423 on the wrong side.
+  Half the data cost nothing; no drift showed in the held-out halves. Correction made to him: the stored values
+  were already held out (five contiguous blocks), not fitted on the same samples as I had said. A label can carry
+  at most 1 bit, so 71 bits is LDA's Gaussian being confidently wrong, its scale the model's. **Next: his word on
+  whether to calibrate the surprise.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
