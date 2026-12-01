@@ -3482,3 +3482,14 @@ has an alternate cause than showing an image"*; *"Which is a pretty formally jus
   his entanglement. What it needs, named: what none looks like, and that more effect moves the evidence one way.
   The note's "what we want" now names the proposition: the effect is more than none. His own weight-of-evidence note
   already holds the Neyman-Pearson lemma and the tail bound 2^−t, which is this test without a model.
+- **What am I drawing on?** (*"Now what are you drawing on to decide that this form of the formalism has a
+  solution"*.) Told him plainly, in three strengths. **The general form has no solution by itself:** Bayes' rule for
+  a state is an identity with two unknowns (how each state makes observations, and the belief before looking).
+  **Established, and already used:** his note of 2026-11-29: the Neyman-Pearson lemma and the bound 2^−t give the
+  test of "none" as soon as there is something that stands for none and something for what the cause brings on;
+  that is the +67 bits. **Established, with a condition I had just removed:** Karlin-Rubin gives "more than none, by
+  any amount" only when the states are ordered by one number, which the foundation no longer says; so "more than
+  none" in the note presupposed an order, and the note now says "not none". **Mine, unproven, no theorem read:**
+  that no group need be known to be none because a reference with some effect in it only makes the test harder to
+  pass. **No solution that I know of:** what the state is (the whole left side), and the proposition with nothing
+  standing for none.
