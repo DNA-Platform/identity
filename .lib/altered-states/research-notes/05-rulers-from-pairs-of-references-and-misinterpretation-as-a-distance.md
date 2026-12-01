@@ -4475,6 +4475,19 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   recording that we do not have. A reader has been sent for the published work (the innovation in estimation;
   fault detection by innovations; sequential change detection; novelty detection). **Next: his word on which
   "past" the innovation is measured against; the reader's report; nothing run on data yet.**
+- **The technique in one example** (2026-12-01, night). *"Write me a document that is a very simple description of
+  the technique using the mock data as an example. Let's walk forward"*. Written:
+  `library/theory/a-causal-definition-of-innovation/the-technique-in-one-example.pdf`, three pages, every page
+  looked at. Six steps on the mock data (one number a sample, 4,000 a group), each with its picture and number:
+  two known groups; a linear discriminant gives every sample W in bits, and W > 0 shows the effect; new samples
+  recorded without C, read by the same discriminant, and an innovation defined (the word adapted from time
+  series); the count, 2,354 of 4,000 against the 409 that nothing new predicts, innovation rate 0.486, a step that
+  does not need to know the cause; the part of a second cause, necessity 2.52 bits (5.8 times as probable) and
+  sufficiency 1.13 bits (2.2 times); the curve along the boundary, with the samples on it. A last paragraph says
+  two numbers are behind all of it (the groups are 2.47 times their spread apart; the new samples moved 0.59 of
+  the way). Plain and imperative, no formal apparatus, no "we". The time-series version is not in it; it stays in
+  theory notes Part 8 with the one choice it needs. The outline of the mathematics note is untouched.
+  **Next: his read of the simple description.**
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
