@@ -4151,3 +4151,23 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   in favor of F provided by the occurrence of E"*; Qsuf is the Q of 1961; the two are dual (*"probabilistic
   contraposition"*), add in the same way, and are not to be merged into one number. So the step I took for
   definition 9 is his. His two names are not in the note yet; that waits for Doug's word.
+- **What we want to show comes first** (2026-12-01). *"Well too soon for David. Don't we need to decide what we want
+  to show?"*. I had drawn eight pictures before any sentence they were to show. Put to him as four sentences (the
+  types; the result in our mouse; the cause; the hidden thing a reader infers), asking which one a reader should
+  end with: *"We need to explore all and see how they look. It is a balance of semantics and presentation, and we
+  should try to have a view of the visual result and a semantic view of the defintion and a population statustic
+  that expresses cause"*. So three things are wanted, and exploring is how they are found: **a view of the visual
+  result, a semantic view of the definition, and a population statistic that expresses cause.** Then: *"You had
+  necessitude and sufficitude axes"*; *"Can't you show the data on them in some way"*. Drawn (scratchpad,
+  `on_goods_axes.py`): each sample placed by Good's two quantities read at its own value ("at least this much" for
+  the necessitude, "less than this much" for the sufficitude), the simulated example from counts and mouse 33977 by
+  a normal model. Both readings come from one number a sample, so the samples lie along a curve.
+  - What the drawings showed. In the example the two groups of a pair lie on top of each other along one curve, so
+    the samples cannot be seen as data; what differs between cases is where the curve sits (a cause of B in the
+    upper right, a cause that makes B less probable in the lower left). In the mouse the curve hugs both axes: a
+    sample with DOI has necessitude and almost no sufficitude, a sample without DOI the reverse, and all but a
+    corner of the plane is past what 2,423 samples can count (11.2 bits). A third drawing puts a population as one
+    point, with the same samples drawn again 600 times around it: the labelled groups at (+3.1, +3.1), the third
+    group to the right at (+2.0, +2.9), to the left at (−0.2, −5.6), the last a streak because its necessitude
+    rests on 9 samples. My reading, told to him: these two axes are for a population, which is what he asked of
+    them (a population statistic that expresses cause); the samples need a view of their own.
