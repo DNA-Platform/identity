@@ -4294,6 +4294,47 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   not found published); a normal model (assumption). The document as built asserts steps 2 and 6 by citation,
   leaves the identity's algebra off the page and does not mark step 9 as ours. Asked him, as one dialog, whether to
   rebuild the document along those ten steps.
+- **Why Good's names, and the plain words on the scale that ends at one** (2026-12-01): *"I'm not sure why he didn't
+  name them necessity and insufficiency as measures - can you speak to that?"*. From his page 294 (read):
+  "necessary" and "sufficient" name the strict relations and his are degrees, coined for want of *"convenient
+  terminology"*, with the strict relation as the limit; both are tendencies to cause, built to rise together and
+  dual by contraposition. His own note on the choice of words is on a page I could not get. Returned to him: on the
+  scale that ends at one the plain words are free: necessity = 1 − 2^−necessitude, sufficiency = 1 −
+  2^−sufficitude (our "power"), insufficiency = 2^−sufficitude, in the mouse 1 in 2,423.
+- **The document is to explain, goal first; and what "innovation" names** (2026-12-01). Asked whether to rebuild it
+  as ten steps: *"I thought i saw pages that look more like an explanation. You need to explain to Daviod what you
+  are doing. We have a goal in this right? We don't express the goal in terms of neuroscience. We can discriminate
+  the presence and absence of an effect, and we have a knowm cause. We define innovation as the necessity of a
+  alternate explanation for an effect in the absence of the standard cause - something like that? Is that fairly
+  formal?"*. Told him yes, each phrase has an exact object, and that it would move the word from the event to the
+  measure. Asked which: *"Think hard about this. is that how innovative a sample is? We want the axes to have both in
+  terms of necessitude and innovation, but check your semantics to make sure they are very very very precise"*.
+  **Thought through, in Part 6 of the working notes.** No: three objects. How much effect a sample has is w. How
+  innovative it is, is how improbable at least that much effect is with neither cause, I(w) = −log2 P(W ≥ w | ¬C,
+  ¬D), with no D in it. The necessitude of D is the part of that which D accounts for: I(w) = Qnec at w + R(w),
+  R(w) how improbable it still is with D (exact; mouse at a typical sample with DOI 77.5 = 76.5 + 1.0; the example
+  at zero 3.3 = 2.5 + 0.8). The sufficitude is how improbable so little effect would be with D, beyond what it is
+  without; his "pretending pre- has DOI" was right about how it is computed, and I had told him otherwise.
+  Recommended words: an innovation, the event; how innovative, I(w); necessitude and sufficitude of D, Good's, for
+  an innovation at least as strong as the sample's. Not read: the published name I know for I(w), the S-value.
+- **The formal sentences, and innovation as the place along the curve** (2026-12-01): *"The word formally:
+  "Formally, we defined ..." "One sample is more innovative than another is" I'm not sure because then sufficitude
+  doesn't map well but I already have trouble with that. Still we want the axes to have sufficitude and
+  necessitude"*. Returned to him: formally, an innovation is a sample in which an effect is present and its
+  standard cause is absent (W > 0, C absent); one sample is more innovative than another if, with the standard
+  cause absent in both, it carries more evidence for the effect (w1 > w2); how innovative, in bits, is how
+  improbable at least that much effect is with neither cause. How the sufficitude maps: each sample is asked two
+  things about D at its own level, "at least this innovative: does it call for D?" (necessitude) and "less
+  innovative than this: does that speak against D?" (sufficitude); the first rises and the second falls as a sample
+  is more innovative, and that trade is the curve. So the axes stay sufficitude and necessitude and innovation is
+  the place along the curve. Drawn as a look (scratchpad, `curve_as_innovation_scale.py`): his chosen plot with
+  marks along the curve at 1, 5, 10, 20, 40, 60, 80, 100 and 120 bits of how innovative; the pre-DOI samples sit
+  near 1 bit, the classes meet at 30.6, the samples with DOI run from about 40 to 120. Seen on drawing it, and
+  written into notes Part 6: in this mouse the marks sit almost where the necessitude axis already reads (40 at
+  39.98, 80 at 78.85, 120 at 114.62), so nearly all of each sample's innovation is accounted for by DOI and the
+  scale repeats the vertical axis; and two words are not yet strict (below W = 0 the event is "at least this much
+  effect", not an innovation, and the axes as drawn are of "W ≥ w", where B is the one point W = 0; the ordinary
+  sample with neither cause reads 1 bit, not 0).
 - **For later, his plan for the presentation** (2026-12-01): *"We will have to show the version with LDA first -
   left and right overlap. Make it one dimensional so LDA just zeros and scales. But we can work on that after"*.
   Not started: a one-dimensional example in which LDA only moves the zero and sets the scale, the two groups
