@@ -4030,3 +4030,22 @@ draw formalisms from, and how can we modify LDA to express what we want? Maybe i
   and derivation 5, the same in probabilities (Cheng's form), with what the top and the bottom are. Left out, and
   said to him: the reading with "would otherwise", which needs Tian and Pearl's two assumptions (exogeneity,
   monotonicity; their Theorem 4, read by me today). The quotes are in the reading log.
+- **The degree to which D caused B, for a sample** (2026-12-01). *"Okay we will think about something that varies
+  sample to sample. We can say something like the weight of evidence that a sample causes B - but is that just the
+  LDA value? Or is there something more we can do instantaneously"*; of the two things I had left out of the note,
+  *"I don't understand this so pleae conisder and explain"*; and *"We are making progress. I just want to say
+  something about the sample. Can we say something like the degree that we believe D caused B? And that factos our
+  !C causing it (which in principle could be high)"*. What I told him:
+  - Not the LDA value: W(r) says how surely the sample is of class B and D is not in it.
+  - The published form of his words is Tian and Pearl's probability of necessity (*"the probability that event y
+    would not have occurred in the absence of event x, given that x and y did in fact occur"*): necessity =
+    [P(B | ¬C, D) − P(B | ¬C, ¬D)] / P(B | ¬C, D) = 1 − 2^−N, N = log2 [P(B | ¬C, D) / P(B | ¬C, ¬D)], the weight
+    of evidence for D that a sample of class B gives. P(B | ¬C, ¬D) is what he wants factored out. Exact under
+    exogeneity and monotonicity (Theorem 4); a lower bound under exogeneity alone (Theorem 1, equation 23:
+    PN ≥ 1 − 1/RR). It mirrors the power, 1 − 2^−Q: power says D is enough for B and reads class A, necessity says
+    B needed D and reads class B; his sentence "against B if D doesn't happen" was the second. 1 on our counts.
+  - The two assumptions explained with an example (20% B without D, 60% with: power 0.5; the same two numbers arise
+    if D turns those 20% into A and 75% of the rest into B).
+  - Sample to sample, **mine until the reading is back**: the same definition applied at the sample's own level of
+    evidence, necessity at w = 1 − P(W ≥ w | ¬C, ¬D) / P(W ≥ w | ¬C, D), which is the class-level number at w = 0.
+    Not found written this way. Nothing computed.
