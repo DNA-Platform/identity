@@ -45,6 +45,10 @@ pattern the twin makes at an image found by the MEI driver, its objective set by
   pieces of the image; its activity reaches the mean at 0.52 (equal) where the stimulus's reaches 0.65.
 - **Made, not yet shown:** the median, intersection and union held, and every repeat's union and intersection with
   the mean (`held.png`, `with-the-mean.png`); they wait for the mean.
+- **Composition by union, his definition (entry 6):** f ∘ g = h when h's activity is the larger of f's and g's,
+  neuron by neuron; the least g is the co-Heyting subtraction h \ f. The stored joint MEIs are a union over their
+  two neurons, not over the whole pattern. Proposed: the two-MEI case composed and inverted, then a sample and the
+  mean.
 - **Next, his:** one sample compared to the set of means and standard deviations.
 
 ## Entries
@@ -250,3 +254,40 @@ five samples each, every panel on its own window's grey range.
 
 *What it rules out.* Positive parts of a difference as MEI directions (they collapse to the population's joint
 image). It does not rule out the signed difference, which needs a search that moves the activity along it.
+
+### 6. Composition by union: his definition, and the joint MEIs read by it (2026-12-02)
+
+Doug, 2026-12-02, after entry 5: *"No I don't think I have specified this correctly. We have don't join MEI right? We
+constraint both to be high and to try and keep them equal. That is a union. The intersection of those particular ones
+would be the empty image. Now how much you use set theory concepts to express the image that has to be composed - in a
+union sense - to get the other? That would be the definition! An image unioned with another to return a third is
+f o g = h and reflects composition. It likely isn't unique. But the composition should be in terms of this concept of
+union meaning the max of the two images. If that doesn't wpork we can do a more graded version"*.
+
+*My reading (mine until he says).* An image is a set of neurons by its activity: neuron n is in image x as much as
+r_n(x). Union is the larger, intersection the smaller, neuron by neuron. f ∘ g = h when r_n(h) = max(r_n(f), r_n(g))
+for every n. Given h and f, g must reach r_n(h) wherever r_n(f) < r_n(h), and is free below r_n(h) wherever f already
+reaches h (not unique, as he says); no g exists if f is above h in any neuron, since a max only raises. The least g is
+published: the subtraction of a co-Heyting (Brouwerian) algebra, x \ y ≤ z iff x ≤ y ∨ z (nLab, "co-Heyting
+algebra", read 2026-12-02; "a\b = 0 iff a ≤ b"). It asks f ∪ g to cover h, not equal it, so it always exists; on one
+neuron, r_n(h) where r_n(h) > r_n(f), the bottom elsewhere.
+
+*Seen, from the stored joint MEIs* (no new run: emptiness/joint.py's run-20261109, 8 pairs, the 548 four-way cells of
+33977-suite2p, objective f_i/s_i + f_j/s_j; computed from its joint.npz):
+- **The two neurons asked for**: each at 0.65 to 0.96 of its activity at its own MEI. The union holds there.
+- **The population**: the joint's activity against the union of the two MEIs' activities, r 0.84 to 0.94 (close
+  0.905, 0.838, 0.860, 0.944; far 0.887, 0.887, 0.937, 0.865); against their sum 0.89 to 0.96; against one MEI alone
+  higher than against the union in 7 of 8 pairs (0.81 to 0.99).
+- **Not equal**: the more different MEI drives a cell more than the joint does, by over 0.01, in 21% to 55% of cells.
+  So MEI_i ∘ g = joint has no exact solution.
+- **The intersection** of the two MEIs' activities: median distance from grey's activity 0.025 to 0.045 (each MEI's
+  0.027 to 0.079); 56% to 79% of cells still above grey. Nearer the empty image than either MEI, not the empty image.
+- **A sample and the mean**: the sample is below the mean in about half the neurons (entry 2), so mean ∘ g = sample
+  has no exact solution there.
+
+So the joint MEI is a union over the two neurons it asks for, not over the whole pattern. A union of whole patterns is
+a new held target.
+
+*Proposed* (asked 2026-12-02): compose, f ∘ g = the MEI recipe held to max(r(f), r(g)) over every neuron; invert, g =
+the MEI recipe held to h \ f, the free neurons left out. The elegant case first: two neurons' MEIs composed, then MEI_j
+recovered from the composed image and MEI_i. Then a sample and the mean, where the exact union fails.
