@@ -332,3 +332,12 @@ picture alone", *"this is good"*; then *"I am looking for a complex structure th
 the trial inside the twin first (its own metamer, Cobos's recipe on one trial, so the target is an activity an image
 gives), then search g with the union's own error by a recipe that can build complex structure. The energy sweep is held:
 the failure is not about size.
+
+*Before against after DOI* (2026-12-02, his *"So can you make images that compare the results of the individual
+pre-DOI with post-DOI"*): `figures.py compare`, the minimal images of each picture on one grey range, each
+recording's mean, and after less before; its size inside the window against the same with the trials' labels shuffled
+(10,000 shuffles, a permutation test). Six pictures: no difference beyond shuffled trials (share of shuffles as large
+0.20 to 0.68; the means alike 0.97 to 0.98). The white dog: 0.002 of shuffles as large (0.014 over seven pictures),
+the means alike 0.62; its trials' images vary more in both recordings. Figures `compare-minimal.png`,
+`compare-minimal-<image>.png`. These are images whose union failed (above): what moved is the recipe's answer to
+each trial's target.
