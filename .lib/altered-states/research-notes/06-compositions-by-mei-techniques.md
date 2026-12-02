@@ -291,3 +291,44 @@ a new held target.
 *Proposed* (asked 2026-12-02): compose, f ∘ g = the MEI recipe held to max(r(f), r(g)) over every neuron; invert, g =
 the MEI recipe held to h \ f, the free neurons left out. The elegant case first: two neurons' MEIs composed, then MEI_j
 recovered from the composed image and MEI_i. Then a sample and the mean, where the exact union fails.
+
+### 7. The minimal image whose union with the picture makes one trial (2026-12-02)
+
+Doug, 2026-12-02: *"I want to know what minimal image, in some sense, composes to make each of the individual images.
+... use the image as a reference and run it through ... go to each instance, compute the minimal whose union would make
+the specific instance, and then use the MEI algorithm to produce the minimal image whose union is the individual
+activity ... (do all 10 for each). And then go to post-DOI, use the same pre-DOI twin, and do the same things"*; then
+*"You start from the image, run through the twin, get neural activity signature, take a single trial where that image
+was shown, compute the minimal neural activity vector that would union, and the nrun the MEI algorithm on that with
+the constraint that it preserve the union property and is minimal in some energetic sense"*.
+
+*Done, the union part (lambda 0).* run-20261202-1411-compositions-minimal (`python -m analyses.compositions.minimal`,
+the check r 1.000000). L = the pre-DOI twin's activity for the stimulus; a = one trial, on its own recording's map
+(after DOI: the same 931 matched cells, `pre-post` rows); the minimal vector a \ L (co-Heyting subtraction: the trial
+where above the picture, nothing elsewhere); the image by the MEI recipe, objective: needed neurons pulled to the trial,
+the rest not raised past L. 70 trials before DOI, 69 after (sunglasses has 9 after). Figures
+`artifacts/figures/example-minimal-<image>.png` (each step for trial 1), `minimal-<image>.png` (all trials).
+
+*Seen.*
+- **The minimal vector is about half the neurons** (0.40 to 0.57 of 931 per picture, medians); the other half are
+  out of reach of any union (the picture's activity is above the trial there): 40% to 73% of the picture-to-trial
+  squared gap.
+- **The trial reaches levels the twin predicts for no picture.** Needed neurons sit at a median level 0.84 of the
+  trial (57% above 0.8); the twin's activity for the seven pictures spans 0.25 to 0.89 (1st to 99th percentile), a trial
+  0.00 to 1.00. The image's activity on the needed neurons: median 0.53, reaching the trial in 9%.
+- **The union came out further from the trial than the picture alone**, every picture, before and after: share of the
+  reachable gap closed −0.03 to −0.42 (medians). The image raised 46% to 86% of the other neurons past the picture.
+  The objective stood in for the union's error, which is right only where an exact union exists (Doing Science).
+- **One image per picture, whatever the trial or the recording**: trials of one picture alike 0.83, of different
+  pictures 0.60, the same picture before against after DOI 0.83; against entry 5's "what it adds" images 0.73, the
+  population's joint image again. Energy (mean squared departure from the grey screen): 0.30, the stimuli's 1.05.
+
+*What it rules out.* A single trial's excess over the picture, on the sinusoidal map, as a target an image can make:
+it lies mostly beyond what the twin predicts. Not yet ruled out: the minimal energy version (the lambda sweep, next),
+and a graded union (his *"If that doesn't work we can do a more graded version"*).
+
+*His reading of it* (2026-12-02): of "the union property fails ... The union ends further from the trial than the
+picture alone", *"this is good"*; then *"I am looking for a complex structure that satisfies the union"*. Asked: put
+the trial inside the twin first (its own metamer, Cobos's recipe on one trial, so the target is an activity an image
+gives), then search g with the union's own error by a recipe that can build complex structure. The energy sweep is held:
+the failure is not about size.
