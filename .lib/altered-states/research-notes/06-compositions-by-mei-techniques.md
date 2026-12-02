@@ -47,8 +47,9 @@ pattern the twin makes at an image found by the MEI driver, its objective set by
   the mean (`held.png`, `with-the-mean.png`); they wait for the mean.
 - **Composition by union, his definition (entry 6):** f ∘ g = h when h's activity is the larger of f's and g's,
   neuron by neuron; the least g is the co-Heyting subtraction h \ f. The stored joint MEIs are a union over their
-  two neurons, not over the whole pattern. Proposed: the two-MEI case composed and inverted, then a sample and the
-  mean.
+  two neurons, not over the whole pattern. On each trial's instantaneous metamer h (entry 8) the g found so far is
+  h again, not marks: nothing held it absent where the picture covers. Asked: hold g at the empty image's activity
+  there.
 - **Next, his:** one sample compared to the set of means and standard deviations.
 
 ## Entries
@@ -395,3 +396,14 @@ those not needed):
 - **At four times the step: 0.70 to 0.96, every picture in both recordings**; other neurons raised past the picture
   6% to 40%. The union is nearly satisfied: a solution, close.
 - The share of neurons needed, before against after: about the same for most pictures; the clock 0.68 against 0.33.
+
+*His reading* (2026-12-02): *"Hey the per-trial metamer is pretty good!"*
+
+*g is h again* (2026-12-02, his catch: *"Are you showing the union? That is h. We want g"*). The panel is g, the
+image found, but g is a second metamer of h: its own activity is within 0.05 of h's on 77 to 96% of all 931 neurons
+(medians by picture and recording, step x4), where the picture's is within 0.05 on 27 to 61%. The objective asked g
+to reach h where h is above f and to stay under f elsewhere; nothing asked it to be absent where f covers, and the
+twin's neurons rise together, so g took all of h. The union check passed for that reason, not because g is marks.
+How much g has to carry: h is above f on 22% to 76% of neurons, by more than 0.05 on 10% to 46%. The least g is
+h \ f: h where h is above f, the bottom elsewhere; the empty image (the grey screen) is the candidate bottom,
+asked.
