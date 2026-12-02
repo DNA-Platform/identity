@@ -60,13 +60,16 @@ overfitting and it might be lying."*
 The case (2026-11-03): the twin is trained on single 0.5-s responses. I fed its comparison five-second averages of
 spontaneous activity, and no slide said so. The window changed the result. Start at the model's own unit and data.
 
-## An example is not a result
+## An example and its population
 
 *"You can show examples but you can't cherry pick from the data. Basically, are you displaying an existential? That is
 called an outlier. You can show an example but you also have to quantify the result across the population."*
-(2026-11-03)
+(2026-11-03). And *"NO! An example can be a result"* (2026-12-02), when I had summarized this section as "an example
+is not a result".
 
-An example sits beside the population result, and says how it was chosen and where it falls in its recording.
+An example can be the result. It sits beside the population's number, and says how it was chosen and where it falls
+in its recording. Examples set beside each other are aligned only where their order means something to the analysis
+(the cover's lesson on alignment).
 
 ## Look first
 
