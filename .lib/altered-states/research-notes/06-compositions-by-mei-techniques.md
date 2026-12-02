@@ -347,3 +347,51 @@ subtraction and a test on a difference of means. Doug: *"You misunderstand. No l
 compositional thing if not to avoid linear anything"*. Figures and code removed (git keeps them). A comparison here is
 made by the formalism's own operations, individual against individual: union (max), intersection (min), and the least
 vector whose union covers another (a \ b). Entry 5's third column, "the difference a − B", was linear in the same way.
+
+### 8. The image whose union with the picture makes a trial's instantaneous metamer (2026-12-02, running)
+
+*Whose:* the instantaneous metamer is my proposal (Doug, 2026-12-02: *"Try yours"*; *"I think that's yours"*); the
+composition by union and the minimal image are his. Anchored on the picture alone: *"So you might as well look from the
+image that was known to be presented in both cases"* (a pairing of trial k before with trial k after was *"meaningless
+pairing"*). He also named texture metamers as a possible object (*"If you research it, it's a thing"*; *"We might need
+something like texture metamers"*), being read.
+
+*What "works" means, written before the result:* (1) the metamer's activity is nearer its trial than the picture's
+activity is (re-evoke r, Cobos's criterion); (2) it is nearer its own trial than the other trials of the same picture,
+or it is the picture's metamer and not instantaneous; (3) its activity is inside what the twin predicts. Failing (1) or
+(2), the composed images are built on nothing.
+
+*Texture metamers, read 2026-12-02* (sources read: Portilla and Simoncelli 2000, https://www.cns.nyu.edu/pub/eero/portilla99-reprint.pdf;
+Freeman and Simoncelli 2011, https://www.cns.nyu.edu/pub/eero/freeman10-reprint.pdf; Gatys, Ecker and Bethge 2015,
+https://arxiv.org/pdf/1505.07376; Wallis et al. 2019, eLife, Europe PMC PMC6491040; Broderick et al. 2023, eLife;
+Feather et al. 2019 and 2023, https://mcdermottlab.mit.edu/papers/Feather_etal_2023_deep_metamers.pdf).
+- A texture metamer is a member of a Julesz ensemble, T = {x : φ_k(x) = c_k for all k}, every φ_k a statistic averaged
+  over positions (Portilla–Simoncelli: 710 joint wavelet statistics, synthesis by projection from noise; Freeman–
+  Simoncelli: the same pooled in windows that grow with eccentricity; Gatys: Gram matrices of CNN features, spatial
+  arrangement left free; Wallis: only window means of features). Success is judged by eye or by discrimination tests.
+- Feather's model metamers match every activation at a stage, neuron by neuron: Cobos's form, not a texture.
+- **No published texture metamer of measured neural activity.** A single trial has one value per neuron, so any
+  statistic matched must pool over neurons; that would be novel. The nearest published form: Freeman–Wallis pooling
+  with neurons as the samples (windows by readout position on the core's map, matching each window's moments), or the
+  Portilla–Simoncelli marginals of the 931 values. Both pool, so both sit against his "no linear anything, no mean";
+  ask before building either.
+
+*Done.* run-20261202-1545-compositions-instantaneous (`python -m analyses.compositions.instantaneous`; the check r
+1.000000). 139 trials (70 before, 69 after), each trial's metamer by Cobos's recipe (blur 1 px), then g by the MEI
+recipe with `Minimal`'s objective, at its own step and at four times it. Figures
+`artifacts/figures/instantaneous-x<step>-<image>.png`.
+
+*The three tests, all passed* (medians over each picture's trials, Pearson r over the 931 neurons):
+1. The metamer is nearer its trial than the picture's activity is, every picture in both recordings: 0.34 to 0.52
+   against 0.03 to 0.44.
+2. Every trial's metamer is nearer its own trial than the other trials of its picture: 139 of 139 (own 0.34 to 0.52;
+   other trials 0.00 to 0.44). It is instantaneous, not the picture's metamer.
+3. Its activity is inside the twin's: 0.24 to 0.89 (1st to 99th percentile), the pictures' 0.25 to 0.89; a trial's
+   0.00 to 1.00.
+
+*The union, against the metamer's activity* (share of the reachable gap closed; neurons raised past the picture, of
+those not needed):
+- At the recipe's own step: −0.75 to +0.69, mixed.
+- **At four times the step: 0.70 to 0.96, every picture in both recordings**; other neurons raised past the picture
+  6% to 40%. The union is nearly satisfied: a solution, close.
+- The share of neurons needed, before against after: about the same for most pictures; the clock 0.68 against 0.33.
