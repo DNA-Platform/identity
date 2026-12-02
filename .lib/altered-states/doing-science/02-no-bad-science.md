@@ -67,8 +67,9 @@ called an outlier. You can show an example but you also have to quantify the res
 (2026-11-03). And *"NO! An example can be a result"* (2026-12-02), when I had summarized this section as "an example
 is not a result".
 
-An example can be the result when it is a good one (*"yeah it has to be a good example..."*, 2026-12-02): typical of
-its population, never an outlier or a pick. It sits beside the population's number, and says how it was chosen and
+An example can be the result if it is exemplary (2026-12-02: *"yeah it has to be a good example..."*; *"An
+exemplar"*; *"If it is exemplary"*): an exemplar of its population, showing what the population shows, never an
+outlier or a pick. It sits beside the population's number, and says how it was chosen and
 where it falls in its recording. Examples set beside each other are aligned only where their order means something to the analysis
 (the cover's lesson on alignment).
 
