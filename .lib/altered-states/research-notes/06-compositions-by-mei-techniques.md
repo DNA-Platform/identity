@@ -341,3 +341,9 @@ recording's mean, and after less before; its size inside the window against the 
 the means alike 0.62; its trials' images vary more in both recordings. Figures `compare-minimal.png`,
 `compare-minimal-<image>.png`. These are images whose union failed (above): what moved is the recipe's answer to
 each trial's target.
+
+*Withdrawn, the same day.* The before-against-after comparison above used mean images, an after-less-before
+subtraction and a test on a difference of means. Doug: *"You misunderstand. No linear anything, no mean. What is this
+compositional thing if not to avoid linear anything"*. Figures and code removed (git keeps them). A comparison here is
+made by the formalism's own operations, individual against individual: union (max), intersection (min), and the least
+vector whose union covers another (a \ b). Entry 5's third column, "the difference a − B", was linear in the same way.
