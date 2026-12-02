@@ -405,5 +405,14 @@ image found, but g is a second metamer of h: its own activity is within 0.05 of 
 to reach h where h is above f and to stay under f elsewhere; nothing asked it to be absent where f covers, and the
 twin's neurons rise together, so g took all of h. The union check passed for that reason, not because g is marks.
 How much g has to carry: h is above f on 22% to 76% of neurons, by more than 0.05 on 10% to 46%. The least g is
-h \ f: h where h is above f, the bottom elsewhere; the empty image (the grey screen) is the candidate bottom,
-asked.
+h \ f: h where h is above f, the bottom elsewhere; the empty image (the grey screen) is the bottom.
+
+*The least g* (2026-12-02, running: run `compositions-least`, `instantaneous least`; his *"I let you do your
+analysis. I want you to have that freedom. But not if you give me something to see with false alignment"*). One
+change, the objective (`minimal.Least`): needed neurons to h, covered neurons to the grey screen's activity; the
+recipe and step (x4) as before. What works means, written before the result: (1) the grey screen's activity is
+under the picture's on the covered neurons, or the bottom is not a bottom; (2) g is no longer h: its activity within
+0.05 of h's on far fewer neurons than the 77 to 96% before; (3) the union still holds on the needed neurons (86 to
+98% within 0.05 before); (4) g sits at the grey screen on the covered neurons. Figures: one per picture and
+recording, the columns in order of the share of neurons g carries, never aligned across recordings. Every figure
+that aligned trial N before with trial N after is withdrawn.
