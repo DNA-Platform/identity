@@ -33,6 +33,11 @@ as `nnvision`'s composed regularizers stand to Walker 2019 in the MEI pipeline, 
   trials' instantaneous metamers, or both).
 - **Not published, found by search:** a texture metamer of recorded activity, or one made through a model fitted to
   neurons (entry 1).
+- **Running** (entry 4, 2026-12-03; his choices: *"Trials' texture metamers"*, and of the version, *"go on the
+  published model"*): texture metamers of the 7 pictures and the 139 trials' instantaneous metamers, the published
+  model on the frame resampled ×4, here on the CPU (`src/analyses/textures/`, [its cover](../../../src/analyses/textures/.cover.md)).
+  The pictures' own metamers, the reference for what the recipe puts into a texture, wait for the box: it is offline
+  (Tailscale: last seen 20 hours before), and the twin refuses to run without a GPU (his rule, 2026-09-26).
 - **A first look** (entry 3): our install remakes plenoptic's reptile-skin texture metamer; texture metamers of the
   seven pictures both ways lose the objects, as published for non-textures, with losses 3 to 16 times the check's.
   Nothing about neural activity yet; his aim, *"I want to find hallucinations in this"*.
@@ -177,3 +182,27 @@ targets ring past [0, 1] (−0.06 to 1.14), which plenoptic warns about.
 
 *Not yet:* convergence (the losses are above the check's; more iterations or seeds would say whether they fall);
 anything about neural activity.
+
+*His reading:* *"Woah those are awesome!!"*; *"These are very very cool"*.
+
+### 4. Texture metamers of every trial's instantaneous metamer (2026-12-03, running)
+
+*Asked:* his choice of my proposal, texture metamers of the 139 trials' instantaneous metamers (70 before DOI, 69
+after), the pictures' own metamers as the reference, before and after compared as two populations of texture
+statistics, never trial against trial; the published model on the frame resampled ×4.
+
+*Built* (`src/analyses/textures/metamers.py`): plenoptic's recipe unchanged, float32, one seed an image from its label;
+each image's 710 statistics and its texture metamer's, the loss; resumable. The distance between two images' texture
+statistics is the synthesis' own loss. The reference (`metamers references`): each picture's metamer by the trials'
+recipe (Cobos's, the metamer pipeline's blur and fast path) aimed at the twin's activity for the picture, after checking
+that the twin gives back the stored metamers' and pictures' activity. The spectrum round trip ×4 and back moves a pixel
+by at most 0.012 of the clip range.
+
+*Where it stops:* the figures, before and after as two unaligned rows per picture, each ordered by its distance from
+the reference (until the reference exists, from the picture's own texture statistics); then the statistic comparing
+the two populations, proposed after he has seen them.
+
+*Written before the result.* What would make the trials' texture metamers worth reading: (1) the check remade (the
+reptile skin's loss near 0.005); (2) the trials' losses no higher than the pictures' (the synthesis reaches them as
+well); (3) the trials' textures differ from the reference's by more than the reference's own synthesis loss, or they
+say nothing beyond what the recipe puts in.
