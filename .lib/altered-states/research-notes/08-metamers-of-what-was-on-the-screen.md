@@ -35,13 +35,19 @@ Doug's words.
 - **The request is Erin's, for her grant, and the figures are found, not made** (entry 2). Each is the picture its own
   analysis made, with the twin that analysis used: *"Use the twin used in each version of the analysis. You can even
   use existing photos!"*; *"Your goal is to find. Erin already saw these things"*.
-- **Built: [src/reports/erins-grant](../../../src/reports/erins-grant/.cover.md), `figures.pdf`, four figures with
-  paper legends** and grey details under each, every number read from its record. Not yet seen by Doug.
-  1. **The grant's Figure 4, ours:** his seven standard test images over their metamers before and after DOI, a row
-     each. This is the pair's pre-DOI twin's stored metamers, drawn by demonstrated.png's functions.
-  2. **The metamers of spontaneous activity before and after DOI:** feature-spaces-lda page 7, as it is.
-  3. **Every sample on two LDA axes:** page 4, as it is.
-  4. **The second plot:** page 11, as it is.
+- **Built: [src/reports/erins-grant](../../../src/reports/erins-grant/.cover.md), `figures.pdf`, four figures in the
+  paper's order, each a figure of its own** (entries 3 to 5). The report's cover holds the table and the numbers.
+  1. **Figure 4:** the standard images but the moon, over their metamers before and after DOI by the pair's pre-DOI
+     twin. 2.4 in, no boxes.
+  2. **Figure 5:** the figure Jake asked for, page 7, as it is.
+  3. **Figure 6:** every sample on two LDA axes, with pictures on a semicircle round each cluster, touching, each tied
+     by a hairline to a ringed sample:
+     - nine images round the right of image-evoked;
+     - five grey screens above pre-DOI spontaneous;
+     - five white dotted blocks with a hollow "?" left of post-DOI spontaneous.
+
+     Under it, the same plot with no pictures.
+  4. **Figure 7:** the second plot, with pictures on stems at the values the twin gives them.
 - **Read by me, waiting for his yes:**
   - His "6 standard metamers" are the seven images of the CaImAn and Suite2P slide.
   - His two slides are pages 4 and 11.
@@ -214,3 +220,150 @@ grant's Figure 2 did).
 
 *Leads to:* his reading of `figures.pdf`; then, at his word, the subspace picture with reference images for the
 grant's Figure 5.
+
+### 3. The grant's form, and what was on the screen beside each cluster (2026-12-04)
+
+*Asked:* *"Good start. But I gave you figure sizes from the grant and caption sizes. You need to format these like
+that"*; *"You also want to show example images for the subspaces. Put the blank screen by blue, put a few example
+images by black and maybe a subtle question mark by red to emphasize"*; *"You want to make the images evocative in the
+cluster but you alos don't want it tacky"*.
+
+*Read:*
+
+- **The grant's form**, measured on the three pasted figures at about 105 pixels an inch (from the captions' type):
+  - narrow figures 2.75 in, the wide one 4.9 in;
+  - figure type 5 to 7 pt;
+  - captions as wide as the figure, in a sans-serif of about 10 pt: "Figure N – title." in bold, then panels in italic
+    brackets.
+- **"The subspaces"** as the LDA scatter's clusters. They are the only clusters coloured blue, black and red. The
+  subspace analysis's figures are curves.
+
+*Done.*
+
+- **`similar_pairs.two_dimensional` gained `pictures`** (`_pictures`): tiles in a row in data coordinates, each edged
+  by a hairline of its cluster's colour, or one pale character. There are no arrows, frames or shadows. Without it,
+  the analysis figure and the deck's page-4 figure come out byte for byte as committed.
+- **The report draws Figure 4 and Figure 5 [top] at the grant's widths** and places Figure 5 [bottom] and Figure 2
+  as the deck draws them, scaled to the wide width. Their type then falls to the grant's 5 to 6 pt.
+- **The pictures:**
+  - the middle grey screen above the blue cluster;
+  - the mountain, the lemur's eye and the white dog under the black cluster;
+  - a question mark at 40 pt and alpha 0.5, left of the red cluster and clear of the zero line.
+- **Looked at, and changed:**
+  - the first row of images ran into the blue cluster's label;
+  - the first question mark sat on the dashed zero line;
+  - Figure 5's top was white over the scatter's off-white;
+  - a white seam split Figure 5's two panels.
+
+*Leads to:* his reading; Doing Science has the lesson on form.
+
+### 4. Each figure its own, the metamer figure cut down, and pictures that stand for dots (2026-12-04)
+
+*Asked*, in order:
+
+1. *"You want the top figure last please. That is the one erin might not want"*.
+2. *"You can have something a little bigger ... it can't be much larger"*.
+3. *"These images should be clusered around the top right of tje image evoked cluster. Maybe move the label. You want
+   more images there to show what it means. That question mark is so sad. It would go in an image..."*.
+4. *"like each image replaced with a grey screen? So that there are like 4-4 image squares near each cluster"*.
+5. *"Who do you think this is one figure? Jake asked for the one you found. Use that one"*; *"Don't change that
+   figure"*.
+6. *"The only figure to make smaller is maybe the metmer figure. CHoose the best ones (deffinitely the lemur), did Jake
+   ask for pre- and post- DOI? run them both through the same twin"*.
+7. *"This looks like a windows logo. You aren't communicating that tjose images represent the dots. Do you want to
+   draw a line? You want the images around"*.
+8. Of the gold boxes: *"Those little boxes aren't serving you"*; *"Does she have those in hers?"*; *"Take out the
+   moon as a row too"*.
+
+*Answered him:* Jake asked for presented images over their metamers with no before or after. Before and after was
+his own direction of 2026-12-03, and both columns are read by one twin, the pair's pre-DOI twin.
+
+*Done.*
+
+- **Figure 5's two panels are two figures.** The grey-screen metamers are now page 7's figure as it is, last. My
+  redrawn version of it is deleted.
+- **Figure 4** has four rows, chosen by the pipeline's own ranking with the moon out. It has no boxes and is set at
+  2.75 in.
+- **`similar_pairs._pictures` now places a picture where it is told** (`places`) and can tie it by a hairline to a
+  ringed sample (`to`). `two_dimensional` gained `names_at`. Without them, both committed figures are byte for byte.
+- **The pictures:**
+  - four by each cluster on an arc along its free side;
+  - each tied to the sample nearest the cluster's edge in the picture's direction: 1.8 of the cluster's own
+    standard deviations out, then the nearest sample of those it stands for;
+  - each image tied to one of its own trials. An image's ten trials spread over the whole cluster: SD 17.5 bits
+    across within an image, 19.3 with the images shuffled. A tie to its median would only point at the centre.
+- **Looked at, render after render:**
+  1. the lines' far ends were set in page coordinates and missed after the tight crop, so both ends are now in bits;
+  2. the grey squares crowded each other;
+  3. the red lines met at one corner of the cluster;
+  4. one red square floated at the top right, so the red name moved there and its pictures sit on the left.
+
+*Leads to:* his reading of the four pages.
+
+### 5. The paper's order, the open question drawn open, and pictures for the one-axis plot (2026-12-04)
+
+*Asked*, in order:
+
+1. *"I asked you to remove one row and you removed lots. Can you put back everything but the moon, but with now
+   smaller boxes"*.
+2. *"Clister the images together to that they are touching, get more of them (five? six?) and your dark grey on the
+   question mark is literally biasing the answer!! Seruously? The data is close to the image data but you tell the
+   reader is is the grey screen? White screen? Dotted block qiestion mark"*.
+3. *"Choose images with white and black patches so that they can easily be seen as images from far away"*; *"the
+   mountain is good"*; *"No the lemur is bad, the dog is good"*.
+4. *"have those touch or have a timy tiny margin"*; *"So you can fit an extra in each spot"*; *"You can have the
+   boxes white for the orange but keep the orange question mark"*.
+5. *"2,4,3,1 sould be the order in the paper. And for the last one (what is your one) you need to find a way to put
+   images on it. It needs its own solution to that problem"*.
+
+*Done.*
+
+- **Figure 4:** six rows, every standard image but the moon, in smaller squares (2.4 in), no boxes.
+- **Figure 6:** seven pictures touching, two, three, two, by each cluster:
+  - by image-evoked, test images ranked by how much large black and white area survives a 2-pixel blur, the smaller
+    of the shares below 0.2 and above 0.8; the mountain and the white dog kept, four chosen by eye among the first
+    sixteen, and a seventh;
+  - by pre-DOI spontaneous, the grey screen;
+  - by post-DOI spontaneous, white dotted blocks with an orange "?".
+- **Figure 7's own solution:** on one axis a picture can stand at its own value, so each stands, on a stem, where the
+  twin puts its activity (`twin_pairs._gallery`). The axis is linear in the twin's activity: the offset read from the
+  4,873 training images is the same to 1e-9 bits, so a test image's value is exact.
+  - The seven chosen test images sit at +98 to +106.
+  - The MEIs run from -6 to +94 (5th to 95th percentiles).
+  - Pictures kept in one row are nudged apart only as far as they would overlap; stacking had pushed one MEI into the
+    row above.
+- **The order and numbers:** 4 the metamers, 5 the figure Jake asked for, 6 the scatter, 7 the one-axis plot.
+
+*Then:*
+
+- **What he asked:**
+  - *"You lost the circle and the lines pointing. All you had to do was squish the imahes closer and ass another. Can
+    you put it back to the semicircle again"*;
+  - of the question marks, *"not outlines so that it looks insubstantial"*;
+  - drawn in yellow below the fifth image, *"Here in yellow"*;
+  - *"give a version of the scatter figure below it that has no images"*.
+- **The semicircles and lines are back** (`arc` in `_pictures`): each picture set where it just clears the last, each
+  tied to a ringed sample. The images' arc carries on round the right side with nine images, each tied to its own
+  trial nearest it (`tie: "nearest"`).
+- **The question mark is an outline.** The first try drew it filled black: the opacity I passed replaced the empty
+  fill's zero alpha. Fixed.
+- **The plain plot sits under it** on its page.
+- **My wrong turn**, which Doing Science already covers: asked to make the pictures touch and add one, I replaced the
+  arcs and lines with blocks.
+
+*And then* (*"Blank can't go off the edge and question makrs can't hit the top and teh circle for the cluster should
+follow the shape of the dots, it can't hit the post-doi text. It's time for you to really spent time looking at this
+and making the layout look flawless, the count of the images has to be good, the caption has to be there for the no
+images because erin needs to copy any paste! One figure per slide. Please don't get lazy"*; *"Go back to four for
+blank"*; of Figure 7, *"Remember to remove these images from thso ne"*):
+
+- **Each arc follows its cluster's shape** (`contour` in `_pictures`). The cluster's spread is drawn on the page as
+  an ellipse, and each picture's inner edge sits on it.
+- **A check prints what each picture would cover** (`_collisions`): the frame's edges, any words, the other clusters'
+  samples, and the other pictures. Set by it and by eye, render after render (`LAYOUT` in the report): seven images,
+  four grey screens, five question blocks, all sixteen clear.
+- **The images are tied** to their own trial nearest them. The grey and question blocks are tied to the sample at
+  the cluster's edge in their direction.
+- **One figure a page.** The plain versions of Figures 6 and 7 each have their own page and their own whole caption.
+
+*Leads to:* his reading of the six pages.

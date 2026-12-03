@@ -1,0 +1,111 @@
+# Pictures from activity by a decoder, and what it reads in spontaneous activity
+
+- **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
+
+---
+
+Doug, 2026-12-04: *"IF you can find SOME combindation rule that gives something like a metamer for the image evoked -
+anything recognizable at all, that would be amazing"*. Then, of the first pictures: *"Great!! Describe that algorhtim.
+Use the six images that we have been using canonically, and you can check for other great examples but examples have
+to be checked by eye not by correlation. You SEE the similarity. And then show some examples of the DOI ones and what
+you can reconstruct and compute sum summary statistics of what one might look for if trying to find something like the
+textures of a hallucination"*; *"You have to show lots of examples for spontaneous but pre- and post- by eye and to see
+if you can make out any patterns. And then use statistical tools"*; *"Remember optimized code that runs on the box if
+long running"*.
+
+**My reading (mine until he says).** A rule that turns one sample of the 548 neurons' activity into a picture of the
+screen, judged on held-out images; the seven reference images and other examples chosen by eye; the same rule on
+pre-DOI and post-DOI spontaneous activity, many samples of each, looked at; then statistics of the pictures that a
+hallucination's texture would move. **The instrument is a linear decoder fitted to data, not the twin** (the lesson of
+[Solutions 1](../solutions/01-the-decoder-that-replaced-the-twin.md)); the twin's own way from activity to a picture
+is the metamer.
+
+## Where it stands
+
+*(edited, never appended; last edited 2026-12-04)*
+
+- **Code:** [`src/analyses/naive-bayes/reconstruction.py`](../../../src/analyses/naive-bayes/reconstruction.py), every
+  figure in its `artifacts/33977-suite2p/`. One fit takes 10 s on a CPU (one eigendecomposition for all 25 penalties;
+  it was 70 s and gave the same numbers).
+- **The MEI decoder gives recognizable pictures of image-evoked activity:** the coarse layout of light and dark, not
+  objects. 32 of 100 held-out test images identified (chance 1), median r 0.56 (entry 1). Of the seven reference
+  images, mountain, moon, white dog and clock read by eye; lemur's eye and sunglasses in part; the striped beetle not
+  (entry 2).
+- **Spontaneous activity, before and after DOI, gives cloudy pictures with no geometric or periodic pattern** by my eye
+  and by two blind viewers, who could not tell either recording from Gaussian samples of its own mean and covariance
+  (entry 3).
+- **Statistics:** pre-DOI and post-DOI differ in amount (median root mean square 13.0 against 14.8 grey levels), not in
+  spatial scale or spectral concentration; every group matches its rotation surrogate, image-evoked included, so these
+  statistics through this decoder cannot see anything beyond the covariance (entry 4).
+- **Not done:** the published names of the rules are being read; Portilla and Simoncelli's statistics of these pictures
+  (the box is offline since 2026-12-02 19:45 UTC).
+
+## Entries
+
+### 1. Three combination rules (2026-12-04)
+
+*Done.* Fitted on the 4,873 training trials of the pre-DOI image recording (screens.npz `trials`, each neuron in
+standard units over them), a setting chosen on the 100 validation images, judged on the 100 test images (about 10
+repeats each). The MEIs: exciting.npz, each less its own median pixel (its departure).
+
+- weighted MEIs: picture = mean image + s Σᵢ zᵢ (MEIᵢ − its median), one scale s by least squares;
+- decoder: ridge regression from the 548 standardized neurons to the 2,304 pixels, penalty by the validation images'
+  mean r among 25 from 10^0 to 10^6 (chosen 10^3.75; the MEI decoder's 10^3.5);
+- MEI decoder: the same with the targets projected onto the span of the 548 departures first, so every picture is a
+  sum of MEI departures, picture = mean image + Σⱼ cⱼ(z) (MEIⱼ − its median), with c = A z learned. The weighted MEIs
+  are the special case A = s I: each neuron weights only its own MEI.
+
+*Seen* (repeat means): identified 16, 29 and 32 of 100; median r 0.36, 0.55 and 0.56; r with the other 99 images about
+0. Single samples: median r 0.28, 0.44 and 0.44. `reconstruction.json`, `reconstruction.png`.
+
+*What it shows:* the MEIs are enough building blocks (the MEI decoder equals the unrestricted one); the weighted MEIs
+lack the mixing, and paint only where the receptive fields are.
+
+### 2. The reference images, and examples by eye (2026-12-04)
+
+*Done.* `reconstruction.py reference` draws the seven in his order; `sheets FOLDER` draws all 100 test images beside
+their three pictures (scratch, for looking). I looked at all 100.
+
+*Seen,* `reconstruction-reference.png`: mountain (r 0.94, rank 1 of 100) sky over dark ground; moon (0.75, 10) light
+left, dark edge; white dog (0.65, 28) bright body in the middle; clock (0.70, 18) the bright face right of centre;
+sunglasses (0.50, 65) the dark lens and the light chin; lemur's eye (0.38, 88) the lit head only; striped beetle (0.39,
+83) nothing. `reconstruction-examples.png`, chosen by eye: a lit face in the dark (rank 7), a camera (11), a person in a
+black balaclava against a light wall (15), a lighthouse (22), a dark dog lying on a light floor (29), a black bird (46),
+two ducks (55), a lit camera screen in the dark (58). Recognizable pictures run down to rank 58 of 100: the eye and the
+correlation do not rank alike.
+
+### 3. Spontaneous activity, by eye, and two blind viewers (2026-12-04)
+
+*Done.* `reconstruction.py spontaneous`: the MEI decoder on every sample of windows_pre and windows_pst (each on its own
+map, the canonical processing), 60 of each drawn every 40th in recording order on one grey scale (black 42, white 190,
+the image-evoked pictures' 1st and 99th percentiles): `spontaneous-pre.png`, `spontaneous-post.png`; 30 single
+image-evoked test samples under their images, `spontaneous-evoked.png`; random activity (standard normal, each neuron
+independent) through the same decoder, `spontaneous-random.png`.
+
+*Seen, by me:* both recordings give cloudy pictures with fine mottle, a dark band along the top over a lighter middle;
+post-DOI darker and of more contrast; single image-evoked samples smoother, with a coarse layout. No stripes, lattices,
+checkerboards, spirals or rings.
+
+*Blind:* `reconstruction.py blind FOLDER KEY`, five sets lettered at random: pre-DOI, post-DOI, each one's rotation
+surrogate (mean + Q (X − mean), Q random orthogonal over samples: the same mean and covariance, each sample Gaussian;
+The Altered Cortex, chapter 7), and random activity. Two viewers, each alone, grouped {post-DOI, its surrogate},
+{pre-DOI, its surrogate}, {random}, at medium to high confidence; neither saw geometric or periodic structure. So by eye
+pre-DOI and post-DOI differ, and each is the same as Gaussian samples with its mean and covariance.
+
+### 4. Statistics, against the surrogates (2026-12-04)
+
+*Done.* On each picture's own part (the picture less its group's mean picture): root mean square (grey levels); spatial
+scale and spectral entropy by the metameric moments' `describe.pattern` on the whole frame; pixel kurtosis.
+`spontaneous.json`, `spontaneous.npz`; `reconstruction.py statistics` draws `spontaneous-statistics.png` from them.
+
+*Seen* (medians): root mean square pre 13.0, post 14.8, image-evoked 19.3, random 14.4; scale (log2 cycles across the
+width) 1.26, 1.25, 1.02, 1.28; spectral entropy (bits) 9.32, 9.31, 8.97, 9.34; kurtosis 2.80, 2.83, 2.73, 2.81. Each
+group against its surrogate: within 0.2 grey levels, 0.003 log2 cycles, 0.011 bits, 0.04 kurtosis. The group's mean
+picture departs from the decoder's mean image by 17.1 (pre) and 19.8 (post) grey levels.
+
+*What it rules out, and what not.* The image-evoked pictures, which hold their images, also match their surrogate: these
+statistics of a linear decoder's pictures do not see structure beyond the covariance even where it is there, so they
+cannot test for event-like texture (clause 3 of chapter 7). What they can say is second order: after DOI the pictures
+carry more of the same picture, not a finer, coarser or more periodic one, and spontaneous pictures are finer and less
+concentrated than image-evoked ones. The amount is read on each recording's own map; the gain between recordings is
+Doug's.

@@ -467,3 +467,17 @@ before DOI trial 5    0.046                                    0.032    (run 0.0
 One map for all squeezes each picture into a quarter of the range (the mountain 0.41 to 0.67), and its losses run
 higher. A third way keeps what the twin was shown and the full range: each image mapped by its own range and mapped
 back after, under which every statistic but the spectral ones is unchanged, and the spectral ones are matched anyway.
+
+### 11. The map chosen, and his layout running (2026-12-04)
+
+*Asked which map:* *"I don't know. You were handling this one."* So mine, by the tests of entry 10: **each image by
+its own range**, mapped back after (`metamers.into_unit`). Nothing is clipped, every image has the full range, and
+the map changes no statistic but contrast, which the synthesis matches anyway. The run of every image's texture
+metamer starts again under it (`python -m analyses.textures.metamers`; the clip-range run's 28 images are superseded).
+
+*His layout* (entry 5): `python -m analyses.textures.metamers mixtures`. For each picture and recording, the trials in
+repeat order, one left out by a draw seeded by the picture and recording when there are ten, the nine targets (×4)
+pasted into a 3 × 3 grid, 432 × 768, and Portilla and Simoncelli's mixture synthesized at that size, the recipe
+unchanged (the four scales hold: 27 × 48 at the coarsest). The figure (`python -m analyses.textures.figures
+mixtures`): before at the left and after at the right, each the grid of instantaneous metamers beside its population
+texture metamer, on the screen's range. Fourteen syntheses, nine times the pixels of one.
