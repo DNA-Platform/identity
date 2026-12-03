@@ -37,8 +37,11 @@ is the metamer.
 - **Statistics:** pre-DOI and post-DOI differ in amount (median root mean square 13.0 against 14.8 grey levels), not in
   spatial scale or spectral concentration; every group matches its rotation surrogate, image-evoked included, so these
   statistics through this decoder cannot see anything beyond the covariance (entry 4).
-- **Not done:** the published names of the rules are being read; Portilla and Simoncelli's statistics of these pictures
-  (the box is offline since 2026-12-02 19:45 UTC).
+- **Published names** (entry 5): the decoder is Garasto, Bharath and Schultz 2018's linear reconstruction of mouse V1
+  exactly; the MEI decoder has Miyawaki et al. 2008's form with the MEIs as the bases (ours); the weighted MEIs have a
+  population vector's form (ours in detail). A hallucination's published signature is a periodic pattern at one
+  characteristic wavelength; no one has computed spectra of hallucination images.
+- **Not done:** Portilla and Simoncelli's statistics of these pictures (the box is offline since 2026-12-02 19:45 UTC).
 
 ## Entries
 
@@ -95,7 +98,8 @@ pre-DOI and post-DOI differ, and each is the same as Gaussian samples with its m
 ### 4. Statistics, against the surrogates (2026-12-04)
 
 *Done.* On each picture's own part (the picture less its group's mean picture): root mean square (grey levels); spatial
-scale and spectral entropy by the metameric moments' `describe.pattern` on the whole frame; pixel kurtosis.
+scale and the entropy of the amplitude spectrum by the metameric moments' `describe.pattern` on the whole frame (the
+amplitude normalized to sum 1, not the power, so not the published spectral entropy of entry 5); pixel kurtosis.
 `spontaneous.json`, `spontaneous.npz`; `reconstruction.py statistics` draws `spontaneous-statistics.png` from them.
 
 *Seen* (medians): root mean square pre 13.0, post 14.8, image-evoked 19.3, random 14.4; scale (log2 cycles across the
@@ -109,3 +113,45 @@ cannot test for event-like texture (clause 3 of chapter 7). What they can say is
 carry more of the same picture, not a finer, coarser or more periodic one, and spontaneous pictures are finer and less
 concentrated than image-evoked ones. The amount is read on each recording's own map; the gain between recordings is
 Doug's.
+
+### 5. The reading (2026-12-04)
+
+*Read for this work by a research agent on my questions; what each read is marked; the extracted texts were in the
+session's scratchpad.*
+
+**The rules.**
+- Garasto, Bharath and Schultz 2018, bioRxiv 10.1101/300392 (Methods, from the PDF): *"We use a multi-input,
+  multi-output linear estimator to decode the stimulus from the neural responses"*, Ŝ = RK, responses *"normalised so
+  that each column ... has 0 mean and unit variance"*, K̂ = (RᵀR + λI)⁻¹RᵀS, *"A 5-fold cross validation was used to
+  find the optimal value of λ"*; 103 neurons, 31 × 31 images, median ρ 0.283. Our decoder is this, with λ by held-out
+  validation images.
+- Yoshida and Ohki 2020, Nat Commun 11:872 (Methods): Gabor features regressed on single-trial activity, F_j = H_j R +
+  c_j, λ by Bayesian linear regression with EM; mouse V1 but not pixels.
+- Stanley, Li and Dan 1999, J Neurosci 19:8036 (Methods): linear reverse filters minimizing mean-square error, cat LGN,
+  no regularization.
+- Miyawaki et al. 2008, Neuron 60:915 (Results, Discussion): *"we modeled a reconstruction image Î(x|r) by a linear
+  combination of local image bases (elements) φm(x)"*, Î(x|r) = Σ_m λ_m C_m(r) φ_m(x); fixed rectangular bases, weights
+  by sparse logistic regression. The MEI decoder has this form with the MEI departures as φ and C linear; no published
+  decoder into a basis of MEIs or receptive fields was found.
+- Georgopoulos, Schwartz and Kettner 1986, Science 233:1416 (abstract): the population vector; Wikipedia's page gives
+  F = Σ_j m_j F_j / Σ_j m_j, F_j the preferred input. The weighted MEIs have this form with MEIs as preferred inputs;
+  z-scores and one fitted scale in place of the normalization are ours.
+- Thirion et al. 2006, NeuroImage 33:1104 (abstract only): inverse retinotopy, the formula not reached.
+- Kay, Naselaris, Prenger and Gallant 2008, Nature 452:352: identification, the image whose prediction correlates most
+  with the measurement; *"chance performance is just 0.8% (1/120)"*.
+
+**What a hallucination looks like, published.**
+- Bressloff et al. 2001, Phil Trans R Soc B 356:299 (abstract): form constants are *"combinations of plane waves, the
+  wavelengths of which are integral multiples of the width of a human Hubel-Wiesel hypercolumn"*. The companion,
+  Bressloff et al. 2002, Neural Comput 14:473 (full): planforms of *"rhombic, square, or hexagonal symmetry"*, square
+  ones giving way to rolls; *"about 30 to 36 stripes ... corresponding to a wavelength of about 2.4 to 3.2 mm in human
+  V1"*.
+- Billock and Tsou 2012, Psychol Bull 138:744 (abstract and searched passages): *"a characteristic spatial scale
+  (roughly 2 mm on cortex) for drug hallucinations, estimated by comparing the visual cortex's dimensions to the number
+  of illusory periodic features"*: a count, not a spectrum.
+- Rule, Stoffregen and Ermentrout 2011, PLoS Comput Biol (80%): the wavenumber from stability analysis, pattern type by
+  eye. Pearson et al. 2016, eLife (full): flicker hallucinations' strength and speed, not geometry.
+- So what one would look for: one characteristic spatial frequency (a peak in the spectrum) and few orientations (one
+  for stripes, two for squares, three for hexagons). Spectral flatness (Wikipedia) and spectral entropy (MathWorks
+  `pentropy`, the power spectrum as a distribution, Shannon entropy) measure that concentration; no study computed them
+  on hallucination images.
