@@ -96,4 +96,11 @@ the same seconds.
 - Two things are compared only if they are the same kind of thing. A twin trained on spontaneous activity, tested on
   spontaneous activity, is not comparable to a twin that never saw it.
 - A convergence curve describes the estimator, not the neuron.
+- Every estimate in one comparison is made on the same number of samples. Things converge differently, so a reference
+  drawn from halves is compared only with a pair drawn from halves of the same size. On 2026-12-03 I set each space's
+  two halves (1,211 samples) beside the pair at every sample (2,423 against 5,965); *"If you are sampling parts of two
+  of them, you probably have to sample parts of post- and image-evoked"*.
+- A number has a meaning only beside a related pair. Something always converges more slowly to another thing than to
+  itself (*"like asking if two Beatles songs are similar and comparing them against each song ... against itself"*,
+  2026-12-03), so "the pair stops falling while each self keeps falling" does not say the pair is different.
 - Add a control only if it could change the decision.
