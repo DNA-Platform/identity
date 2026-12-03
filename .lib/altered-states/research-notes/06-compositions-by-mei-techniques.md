@@ -416,3 +416,41 @@ under the picture's on the covered neurons, or the bottom is not a bottom; (2) g
 98% within 0.05 before); (4) g sits at the grey screen on the covered neurons. Figures: one per picture and
 recording, the columns in order of the share of neurons g carries, never aligned across recordings. Every figure
 that aligned trial N before with trial N after is withdrawn.
+
+*Done* (run-20261202-2107-compositions-least, 427 s; the check r 1.000000; medians by picture and recording):
+1. The grey screen is mostly a bottom: its activity is above the picture's on 8% of covered neurons at the median
+   trial, 39% at the worst.
+2. g is less like h: within 0.05 of h on 45% to 76% of all neurons, against 77% to 96% before (the picture: 27% to
+   61%). Not a clean test, since g should equal h on the 22% to 76% it carries.
+3. The union holds less well: needed neurons within 0.05 on 66% to 82%, against 86% to 98% before.
+4. g sits at the grey screen on 33% to 79% of covered neurons.
+So no image both raises the needed neurons and leaves the covered ones at grey: the twin couples them. The exact least
+g does not exist in the twin; the strict rule (union only adds) asks for it. Doug, the same hour, of "it only adds":
+*"that is a composition rule that says a joint MEI is empty"*; my reading (the joint MEI holds two neurons below their
+own MEIs, so no image is their union, so a graded composition is needed) is asked. Figures held until he answers.
+
+### 9. A composition model: images drawn on each other (2026-12-02, proposed)
+
+*His:* *"I'm not sure. I think we just don't have a composition model. I would think we would need a way of them to be
+drawn on each other"*.
+
+*Read* (Porter and Duff 1984, "Compositing digital images", SIGGRAPH '84, pp. 253–259, doi:10.1145/800031.808606,
+http://keithp.com/~keithp/porterduff/p253-porter.pdf, the PDF read here). Each picture has a matte, its coverage α of
+each pixel. Two mattes divide a pixel into four subpixel areas, neither, only A, only B, both, of areas (1−αA)(1−αB),
+αA(1−αB), (1−αA)αB, αAαB (their assumption: B divides the areas inside and outside A in the same ratio). An
+operator is a quadruple naming which picture survives in each area: A over B (0, A, B, A), *"the placement of
+foreground A in front of background B"*; A in B (0, 0, 0, A), *"only that part of A inside picture B"*; A out B
+(0, A, 0, 0), *"only that part of A outside picture B"*; A atop B (0, 0, B, A), *"the union of A in B and B out A"*;
+A xor B (0, A, B, 0). With opaque marks (α 0 or 1) each pixel is one picture's or the other's: selection, no mixing.
+
+*Read* (Fong and Vedaldi 2017, arXiv 1704.03296, the HTML; Fong, Patrick and Vedaldi 2019, arXiv 1910.08485, the
+HTML): the smallest region of an image that sets a network's output. 2017: Φ(x0; m) = m x0 + (1 − m) μ0 (or noise,
+or blur), the mask's area as λ‖m‖1. 2019, the extremal perturbation: the mask of fixed area a that does most,
+m_a = argmax over ‖m‖1 = a|Ω| of Φ(m ⊗ x), enforced by R_a(m) = ‖vecsort(m) − r_a‖², then the least area that
+reaches the output, a* = min{a : Φ(m_a ⊗ x) ≥ Φ0}.
+
+*Proposed (mine):* composition is drawing, h ≈ g over f, with the twin deciding the activity, so nothing is assumed
+about how activity composes. g is marks (values) and a matte (where drawn). The least g is the extremal one: the
+smallest area a* whose marks, drawn over the picture, give the trial's metamer's activity. The change to the
+published method: their reference behind the mask is fixed (a grey, noise, a blur); here the marks' values are found
+with the mask. Per trial a*, a number of the composition; before and after compared as two populations of a*.
