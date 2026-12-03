@@ -33,7 +33,9 @@ as `nnvision`'s composed regularizers stand to Walker 2019 in the MEI pipeline, 
   trials' instantaneous metamers, or both).
 - **Not published, found by search:** a texture metamer of recorded activity, or one made through a model fitted to
   neurons (entry 1).
-- **Nothing computed yet** beyond the scale measurement.
+- **A first look** (entry 3): our install remakes plenoptic's reptile-skin texture metamer; texture metamers of the
+  seven pictures both ways lose the objects, as published for non-textures, with losses 3 to 16 times the check's.
+  Nothing about neural activity yet; his aim, *"I want to find hallucinations in this"*.
 
 ## Entries
 
@@ -133,3 +135,45 @@ x4 to 144 x 256,  4 scales    0.0%   0.1%   1.2%   7.5%      lowpass 91.2%
   the new scale holds about 11%. Cropped to 32 × 64: 3 scales only with width 3 (209 statistics).
 
 *Leads to* the choice asked in *Where it stands*.
+
+### 3. A first look: texture metamers of the seven pictures, both ways (2026-12-03)
+
+*Asked:* *"What's stopping you from generating some as a test and showing me pictures. What do we expect to see in a
+texture metamer"*; then *"Let's see what we get. I want to find hallucinations in this"*. Also checked on GitHub:
+plenoptic 2.1.1 and 2.1.2 change neither the Portilla–Simoncelli model nor metamer synthesis (multi-channel pyramid
+reconstruction, penalty bookkeeping under L-BFGS, pyrtools compatibility, documentation), so 2.1.0 makes the same
+metamers.
+
+*Expected, from the published work, before the run:* of a texture, *"a natural image that belongs to the same texture
+class as the target, which is not identical to the original image"*; of a non-texture, the object is lost (*"there is
+no recognizable face or clothes in the synthesized metamer"*, of a portrait), and *"it is difficult to predict what a
+Portilla-Simoncelli metamer will look like for a non-texture target image"*, so the loss must be low before reading
+anything into one (plenoptic, `ps_limitations`). The same page lists cropping, padding and upsampling as the remedies
+for the size rule.
+
+*Done* (scratch, to move into `src/analyses/` when a version is chosen: `texture_test.py`, `texture_figures.py`; 2,372
+s on this machine's CPU, 4 threads). The docs' recipe unchanged (`portilla_simoncelli_loss_factory`, L-BFGS max_iter
+10, max_eval 10, history 100, strong Wolfe, lr 1, 100 iterations), one seed a picture. Pixels mapped from the twin's
+clip range (−1.819, 2.222) to [0, 1] so plenoptic's noise start and range penalty hold, and back after.
+1. The check, plenoptic's reptile skin at 256 × 256 with the published settings: loss 0.0054; by eye the same scales,
+   their size and contrast, rearranged. Our install makes the published texture metamer.
+2. The seven pictures, (a) the published model on the frame resampled ×4 by its spectrum, brought back by cropping the
+   spectrum; (b) 3 scales, padded to 40 rows with the screen's grey, width 5, cropped back. Losses:
+
+```
+                 mountain  lemur's eye  moon   striped beetle  white dog  clock  sunglasses
+x4, published    0.057     0.038        0.065  0.026           0.043      0.041  0.032
+40 rows          0.020     0.062        0.085  0.024           0.049      0.021  0.014
+```
+
+   (the reptile check 0.0054). Every picture's loss is 3 to 16 times the check's.
+
+*Seen* (`scratchpad/texture_test/pictures-texture-metamers.png`). The objects are gone in both versions, as published
+for non-textures; each picture's range of grey and its dominant orientations remain (the mountain's horizontal bands,
+the clock's diagonals). Two marks of the instrument, not of the pictures: the padded version carries the padding's
+horizontal edges into some metamers (a dark band along the moon's top); the ×4 version shows a grid of straight lines
+in the moon. The ×4 round trip (up and back by the spectrum) is not exact: 0.023 of the range at most; the upsampled
+targets ring past [0, 1] (−0.06 to 1.14), which plenoptic warns about.
+
+*Not yet:* convergence (the losses are above the check's; more iterations or seeds would say whether they fall);
+anything about neural activity.
