@@ -1,0 +1,135 @@
+# Texture metamers
+
+- **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
+
+---
+
+Doug, 2026-12-03: *"Have you researchjed texture metamers. These sound important. Do literary research and let's try
+to compute them"*. Then: *"We want something like the standard texture metamer solution, preverably using something
+inm a package we have or can get, using the same closeness to established methods as we have in the current MEI and
+metamer code in the pipeline. We should be using existing codebases"*. Earlier, of the per-trial metamer (2026-12-02,
+[chapter 6, entry 8](06-compositions-by-mei-techniques.md)): *"If you research it, it's a thing"*; *"We might need
+something like texture metamers"*.
+
+**My reading (mine until he says).** The standard texture metamer is an image with the same Portilla–Simoncelli
+statistics as a source image, synthesized from noise. The existing codebase is plenoptic, the Simoncelli lab's
+released code, already in our root `.venv` and already used by the project. It stands to Portilla and Simoncelli 2000
+as `nnvision`'s composed regularizers stand to Walker 2019 in the MEI pipeline, and `sinzlab/reconstruction` to Cobos
+2022 in the metamer pipeline. Which images we take texture metamers of is not set.
+
+## Where it stands
+
+*(edited, never appended; last edited 2026-12-03)*
+
+- **The method.** plenoptic 2.1.0 (current 2.1.2, which needs pyrtools 1.1.1 or later; we have 1.0.10).
+  `po.models.PortillaSimoncelli` and `po.Metamer`, with the package's own recipe for this model: the loss
+  `po.loss.portilla_simoncelli_loss_factory`, L-BFGS, 100 outer iterations. It reproduces Portilla and Simoncelli's
+  figures 12 to 16 (the package's `ps_examples`), so remaking one of them on our install is the first check, as the MEI
+  pipeline first remakes stored MEIs.
+- **The frame.** The twin's frame, 36 × 64, takes 2 of the published 4 scales. Resampling makes 3 or 4 legal and adds
+  no detail; a third scale with content needs 40 rows (padded) and a correlation width of 5 (entry 2).
+- **Asked, not answered:** the published model unchanged on the frame resampled ×4, or a real third scale by padding to
+  40 rows with the correlation width at 5. Also not set: texture metamers of which images (the seven pictures, the
+  trials' instantaneous metamers, or both).
+- **Not published, found by search:** a texture metamer of recorded activity, or one made through a model fitted to
+  neurons (entry 1).
+- **Nothing computed yet** beyond the scale measurement.
+
+## Entries
+
+### 1. The reading (2026-12-02 and 2026-12-03)
+
+*Read 2026-12-02* (chapter 6, entry 8): Portilla and Simoncelli 2000; Freeman and Simoncelli 2011; Gatys, Ecker and
+Bethge 2015; Wallis et al. 2019; Broderick et al. 2023; Feather et al. 2019 and 2023. A texture metamer is a member of
+a Julesz ensemble, T = {x : φ_k(x) = c_k for all k}, every φ_k a statistic averaged over positions. Feather's model
+metamers match every activation of a stage, neuron by neuron, which is Cobos's form, not a texture.
+
+*Read 2026-12-03 by research agents on my questions; what each read is marked.*
+
+**Neural data and twins.** No published texture metamer of recorded activity; no summary-statistic synthesis through
+a model fitted to neurons; no synthesis matching statistics pooled over a recorded population. The nearest:
+- Ding, Tran, …, Tolias, *Nat Neurosci* 2026, https://doi.org/10.1038/s41593-026-02213-3 (bioRxiv v2 read to about
+  73%): texture-like images for a mouse V1 twin by maximizing activation, *"We generated the texture T following
+  Cadena et al. (2018) by maximizing the average activation of randomly sampled crops from T"*; no Julesz ensemble.
+- Cadena, Weis, Gatys, Bethge and Ecker, ECCV 2018, https://arxiv.org/abs/1807.10589 (full): the same, on VGG-19 and
+  ResNet-50 units.
+- Bian, Wang, Tang and Lee 2025, arXiv 2511.22050 (about 84%): Portilla–Simoncelli scrambles of photographs fed
+  forward through a macaque V4 twin, *"we generated “scrambled” images using a refined Portilla–Simoncelli (P–S)
+  texture synthesis framework"*, the twin's responses compared by MI = (R_obj − R_T)/(R_obj + R_T).
+- Cobos et al. 2022 (full) and Bashivan, Kar and DiCarlo 2019 (main text): neuron-by-neuron matching and population
+  control; no texture statistics.
+
+**Mouse V1 and texture statistics.**
+- Bolaños et al., *Nat Commun* 15:2466 (2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC10951403/ (to the Methods):
+  textures made with VGG16 against phase-randomized scrambles; *"LM is the area with the most significant selectivity
+  to higher-order texture statistics"*; single-cell d′ 0.24 in V1, 0.54 in LM; V1 prefers textures significantly.
+- Yu, Stirman, Dorsett and Smith, *Curr Biol* 32 (2022), https://pmc.ncbi.nlm.nih.gov/articles/PMC9283294/ (most):
+  drifting Portilla–Simoncelli textures, no spectrally matched noise; which texture was shown, not sensitivity to
+  higher-order statistics.
+- Macaque, for contrast: Freeman et al., *Nat Neurosci* 16 (2013) (full), the V1 modulation index *"near zero for most
+  of the response time course"*; Ziemba et al., *PNAS* 113 (2016) (full), V1 better at telling samples apart, V2 at
+  telling families apart; Okazawa, Tajima and Komatsu, *PNAS* 112 (2015) (full), V4 weights beyond the spectral
+  statistics in 72 of 83 neurons.
+- The mouse and macaque stimuli were made differently (VGG against Portilla–Simoncelli), so they are not compared
+  like for like.
+
+**Texture and psychedelics.** No published link found. Bressloff et al. 2001 (abstract only): Klüver's form
+constants, *"gratings, lattices, fretworks, filigrees, honeycombs and chequer-boards"*, as patterns of V1 dynamics
+*"unstable under the presumed action of hallucinogens or flickering lights"*: periodic patterns, not summary
+statistics. Suzuki, Roseboom, Schwartzman and Seth, *Sci Rep* 7 (2017) (full), the Hallucination Machine:
+*"Deep Dream works by clamping the activity of nodes at a user-defined layer in the DCNN and then inverting the
+information flow"*; the word "texture" does not occur.
+
+**A different network as the feature space.** Ustyuzhaninov, Brendel, Gatys and Bethge, arXiv 1606.00021 (full; the
+ICLR 2017 version unread): one random convolutional layer gives textures, *"completely random filters perform on par
+or better then filters that have been trained"*, with G_ij = (1/M) Σ_m F_im F_jm over rectified features. So the
+twin's core could in principle serve as a texture feature space; no one has done it, and *"only the reference image
+can exactly reproduce all the summary statistics"*.
+
+**Methods, to computing.**
+- plenoptic (docs source in the 2.1.2 package; site https://docs.plenoptic.org/docs/tags/2.1.2/):
+  `PortillaSimoncelli(image_shape, n_scales=4, n_orientations=4, spatial_corr_width=7)`, 710 statistics at the
+  defaults; each side divisible by 2^n_scales, and the coarsest band at least `spatial_corr_width` (at the defaults
+  128 px works, 112 fails); one channel for grayscale. `Metamer(image, model, loss_function, penalty_function=
+  penalize_range, penalty_lambda=0.1)`, the range penalty quadratic outside (0, 1), so our pixel units need mapping or
+  the range set. The recipe for this model: `portilla_simoncelli_loss_factory` (min and max statistics zeroed, the
+  highpass variance weighted ×100, then L2), `torch.optim.LBFGS` with max_iter 10, max_eval 10, history_size 100,
+  strong Wolfe, lr 1, then `synthesize(max_iter=100)`; about 4 minutes on a laptop CPU at 256 × 256. Where it departs
+  from the MATLAB original is listed in `ps_matlab_differences` (correlations for covariances, no redundant
+  statistics, joint optimization).
+- Gatys, Ecker and Bethge 2015 (full): G^l_ij = Σ_k F^l_ik F^l_jk; E_l = 1/(4 N_l² M_l²) Σ_ij (G^l_ij − Ĝ^l_ij)²;
+  L = Σ_l w_l E_l, w_l = 1 up to the top layer; VGG-19 with average pooling; L-BFGS from white noise. Reference code
+  `github.com/leongatys/DeepTextures` (Caffe); no PyTorch code from the lab.
+- Freeman and Simoncelli 2011 pooling windows (online methods): separable in polar angle and log eccentricity, raised
+  cosine profile, t = 1/2. Implementation `github.com/plenoptic-org/fenestration` (not on PyPI; Gaussian windows by
+  default, `"cosine"` for the paper's), usable as a plenoptic model.
+
+### 2. The frame and the scales (2026-12-03)
+
+*Asked:* why not 4 scales on the twin's frame; *"You can't use resampling to achieve that?"*; *"The constraint is in
+the dimensions in the twin? If so, can we do a three scale version?"*
+
+*Done.* The seven pictures (`compositions/artifacts/instantaneous.npz`, `stimuli`, 36 × 64, mean removed) through
+plenoptic's pyramid as its Portilla–Simoncelli model builds it (`po.process.SteerablePyramidFreq`, order 3, complex),
+each band's share of the summed energy; upsampling by zero-padding the spectrum (nothing added above the frame's own
+Nyquist) and by bicubic interpolation, which agreed to 0.001. Then `PortillaSimoncelli` built at each size.
+
+```
+native 36 x 64,   2 scales    1.2%   7.5%                    lowpass 91.1%
+x2 to 72 x 128,   3 scales    0.1%   1.2%   7.5%             lowpass 91.2%
+x4 to 144 x 256,  4 scales    0.0%   0.1%   1.2%   7.5%      lowpass 91.2%
+```
+
+(each row finest scale to coarsest; the highpass residual 0.3% native, 0.0% resampled)
+
+*Seen.*
+- The constraint is the frame's 36 rows: they halve to 18 and 9, and 9 does not halve. plenoptic refuses 4 and 3
+  scales at 36 × 64 and takes 2 (348 statistics).
+- Resampling moves every band together: the scales it adds sit above the frame's finest detail and are nearly empty,
+  and the lowpass cutoff stays put. On the ×4 frame the published model runs unchanged (4 scales, width 7) and all 710
+  statistics are finite, measuring the same detail as 2 scales native.
+- A third scale with content is coarser, below the cutoff that holds 91% of the energy, and needs rows divisible by 8.
+  Padded to 40 × 64 (2 grey rows top and bottom): 3 scales with correlation width 5 (337 statistics; width 7 refused);
+  the new scale holds about 11%. Cropped to 32 × 64: 3 scales only with width 3 (209 statistics).
+
+*Leads to* the choice asked in *Where it stands*.
