@@ -25,17 +25,25 @@ as `nnvision`'s composed regularizers stand to Walker 2019 in the MEI pipeline, 
   model on the twin's 36 × 64 frame resampled ×4 by its spectrum (his choice, *"go on the published model"*). Our
   install remakes plenoptic's reptile-skin check (loss 0.0063). **plenoptic 2.1.0 mixes the images of a batch** in its
   pyramid reconstruction (fixed in 2.1.1): everything is computed one image at a time (entry 10).
-- **The trials' instantaneous metamers are not clipped** (−8.2 to 7.6 against the screen's −1.82 to 2.22), which broke
-  8 of the mountain's 20 syntheses under the clip-range map (entry 5). The run is stopped. One map for all, or clipping
-  to the screen, both converge every test image (entry 10); each image by its own range is the third way. Not chosen.
+- **The trials' instantaneous metamers are not clipped** (−8.2 to 7.6 against the screen's −1.82 to 2.22). Each image
+  goes into plenoptic's range by its own range and back after (entry 11, his *"You were handling this one"*).
 - **Made with the pre-DOI twin**, checked: before and after trials alike (entry 5).
-- **Population statistics** (entries 6 to 10): Bolaños et al. 2024's set geometry on plenoptic's statistics, permutation
-  tests. Before DOI the trials' textures carry their picture in every group. **After DOI the pictures' trial textures
-  sit closer together in the linear cross-correlation statistics** (distance × 0.57, p 0.0049, Šidák over four groups
-  0.019); not tighter within a picture once contrast is equalized; the edge statistics (energy group) null. Which way
-  they gathered is not yet read.
-- **Asked, not built:** his layout, a population texture metamer (Portilla and Simoncelli's mixture: the trials pasted
-  into one 3 × 3 grid) beside the grid, before at the left and after at the right, the images close (entry 5).
+- **Population statistics** (entries 6 to 10, 14, 15): Bolaños et al. 2024's set geometry, permutation tests. Before
+  DOI the trials' textures carry their picture in every group. **After DOI the seven pictures' trial textures draw in
+  toward the texture they share, and that shared centre does not move** (2-D linear group: distance × 0.57, p 0.0049,
+  Šidák 0.019; all 216 linear statistics, trial noise removed: squared gap 180 to 93, p 0.016; 19 of 21 pairs). No
+  common DOI texture; trials within a picture not more alike. Untested doubt: they may gather toward the texture the
+  metamer recipe gives when activity carries little of the picture (entry 15).
+- **The population texture metamer is made with spaces** (entry 12): each trial's statistics measured on its own image
+  and averaged (plenoptic's mixture before 1.4), not the paper's pasted image, which he ruled out (*"This isn't one
+  image. You need spaces"*). His layout: the population beside the nine trials' own texture metamers with spaces,
+  before at the left, after at the right.
+- **Nothing computes on his machine** (entry 13, *"You can't break my computer. I need this on the box."*). The box
+  has been offline since 2026-12-02 19:45 UTC. The code is ready for one GPU run there (references, textures,
+  populations, figures, all made fresh on one machine); the first command and the stop rule are in the folder's cover.
+- **Next, his:** a deformation analysis, forwards and backwards, across the two twins, and from the population to each
+  trial; for textures, in Fourier and wavelet terms (entry 16). Running on stored images for the pre-DOI twin's half.
+  **Generalize** to the 100 test images shown in both recordings, the space fitted on half the pictures (entry 14).
 - **Not published, found by search:** a texture metamer of recorded activity or through a twin (entry 1); texture
   statistics of hallucinated or psychedelic images (entry 6). His word: *"Welcome to this research."*
 
@@ -481,3 +489,134 @@ pasted into a 3 × 3 grid, 432 × 768, and Portilla and Simoncelli's mixture syn
 unchanged (the four scales hold: 27 × 48 at the coarsest). The figure (`python -m analyses.textures.figures
 mixtures`): before at the left and after at the right, each the grid of instantaneous metamers beside its population
 texture metamer, on the screen's range. Fourteen syntheses, nine times the pixels of one.
+
+### 12. His layout corrected, and the population texture metamer with spaces (2026-12-04)
+
+*Shown:* the mountain in his layout, the 3 × 3 grid of nine trials' instantaneous metamers beside the pasted mixture's
+texture. *His words:* *"I didn't ask for the regular metamer and can you please put some spaces between the metamers
+so that they aren't one image"*. So the grid holds the nine trials' **texture** metamers, three frame pixels of page
+between them (`figures.tiled`), beside the population's texture metamer, before DOI at the left and after at the
+right, both at the twin's frame.
+
+*Then, of the population texture metamers:* *"This isn't one image. You need spaces. Surely you can see that"*. The
+pasted mixture (Portilla and Simoncelli's figure 20, plenoptic 1.4 and later) measures one collage of the nine, and
+plenoptic's own text says its result *"appeared to have patches from each image"* (an *"oil and water"* look). The
+version with spaces is plenoptic's mixture before 1.4 (1.3.1, `docs/tutorials/models/Portilla_Simoncelli.md`, section
+5.2): *"we compute the texture statistics on two texture images separately and then average the resulting statistics,
+which appears to perform better"*. Built (`metamers.PortillaSimoncelliMixture`, `population_texture`): over all of a
+picture's trials in one recording (10, or 9), each trial's statistics measured alone, their mean the target; one
+texture the size of one trial, by 2.1.0's recipe unchanged (Metamer, loss factory, LBFGS, 100 iterations), stored at
+the frame; each population mapped into plenoptic's range by the mean of its trials' own minima and maxima, so the
+range penalty holds the averaged range as it holds each image's own in `textures()`. The seven pasted populations made
+on his machine are superseded. The form's provenance is honest in the docstrings: the target as 1.3.1 formed it, the
+synthesis 2.1.0's, and plenoptic 1.4 went back to the pasted image, which he ruled out.
+
+*A correction of mine:* the faint vertical streaks remain when the population is drawn at the twin's frame, so they
+are not only the ×4 synthesis' near-empty fine scales, as I told him on 2026-12-03 without checking. Their source is
+not found.
+
+### 13. The machine: runs stopped, the box offline (2026-12-04)
+
+*His words:* *"You know we compute on a remote box right and don't do blocking runs when computing"*; *"Try the box,.
+You're stuck on 'run in background'"*; *"You can't break my computer. I need this on the box., See whats uup"*.
+
+- Both syntheses on his machine (12 of 14 threads) stopped; their saved state loads (textures 22 of 146, mixtures 7 of
+  14) and is superseded anyway (made on a CPU, and the mixture's method changed).
+- **The box is down at its end**: Tailscale last saw lipshutzlab-01 at 2026-12-02 19:45 UTC (13:45 Houston), 2.5 hours
+  after its last run came home (17:14 UTC); its key is valid to 2027-03-25; our end is up; not Proton's symptom.
+  Someone at the lab has to look (power, network, `tailscaled`).
+- **Prepared for one run on its GPU** (it has plenoptic 2.1.0, a CUDA build of torch 2.12.1, an RTX 5080 of 16 GB, 24
+  CPUs; nothing to install). Device code with the CPU path bit-identical (16 of 16 comparisons); one entry point,
+  `all`: the references first, then every trial's texture metamer, the populations and the figures; resume only on the
+  same machine and recipe; a CPU synthesis refused unless asked; everything made fresh on the box, so before and after
+  DOI come from one machine. Two review rounds; the first command and the stop rule (the reptile check is the card's
+  time for what this CPU did in 269 s) are in `src/analyses/textures/.cover.md`.
+
+### 14. The owed result shown; what it means; generalizing (2026-12-04)
+
+The figure promised on 2026-12-03 (*"I'm drawing it now"*) was never shown until today:
+`src/analyses/textures/artifacts/figures/population-linear-cross-correlation.png`. His ask, *"Can you also please do
+graths that have some sort of statistics between them, so that you can compute these trials and then compare
+nbewteen pre and post DOI"*: `population-before-after.png`, a row a statistic group and a column a picture, each
+picture's trials before against after with the distance in radii and its permutation p (2,000, uncorrected over 28
+panels). Not equalized (the contrast DOI took is part of what it did): spectral, mean over pictures 1.09 radii, p
+0.0004, Šidák 0.002, mostly contrast (equalized 0.86, p 0.020); linear 0.84, p 0.036 (the striped beetle 1.85, p
+0.002; the white dog 1.34, p 0.032); energy 0.55, p 0.58.
+
+*"After DOI, the picture that was shown decides less of the texture. The seven pictures' centres moved toward each
+other." - I need to see this*: the centres as arrows (scratch `population-centres.png`): the mean gap between picture
+centres in the plane falls 1.80 to 1.22 while the radii grow 0.59 to 0.68, so the radius-normalized distance mixes the
+two; 19 of 21 pairs closer.
+
+*"Interesting but what does it mean?> We'd need it to generalize"*: 100 test images were shown 8 to 10 times in both
+recordings (992 trials before DOI, 971 after). The test, before anything runs: a metamer for every one of those trials
+on the box, the same twin and recipe; the statistic space fitted on half the pictures and measured on the other half,
+then swapped; after DOI, are the pictures' textures closer, p from shuffling the recording within each picture.
+
+Then: *"We need better stastics right?"*; *"Or maybe not but we need to see how DOI affects the population"*;
+*"That's not telling me anything. I need to see something more visual"*; *"You haven't gound it yet"*.
+
+### 15. How DOI acts on the trial textures, from stored statistics (2026-12-04)
+
+A workflow on `populations.npz` alone (scratch `how-doi/`), with an adversarial check whose corrections are taken here.
+
+- **All 216 linear statistics**, z-scored, trial noise removed (the unbiased estimate of the squared distance between
+  two independent means, each centre's sampling variance subtracted; the identity-covariance relative of Walther et
+  al. 2016's cross-validated distance, used without pairing trials across recordings): mean squared gap between the
+  seven centres 180 to 93 (root × 0.72), p 0.016 (10,000 shuffles within picture); 19 of 21 pairs closer; every block
+  falls. It holds without the finest cross-scale pair (× 0.58, p 0.0075) and without autocorrelation scales 0 and 1
+  (× 0.63, p 0.049).
+- **A contraction about a fixed centre.** The population's centre moves no more than noise (squared common move 4.38
+  against 4.55 expected), so there is no common DOI texture; the pictures' own moves point inward (6 of 7 nearer the
+  others' centre, the sunglasses the exception, a count that alone is chance); the trial sets do not tighten (summed
+  variance 155 to 162).
+- *Description, not evidence:* most of the fall is the vertical smoothness of the metamers at the finest lags (the same
+  quantity repeated about nine times among the statistics, so shares are not where DOI acted); at the coarsest scale
+  the horizontal banding shrinks (negative lobes above and below the centre: the striped beetle 28 to 12 negative
+  entries, the clock 30 to 20; figure `how-doi/maps-and-energy/autocorrelation-per-picture.png`). Two readings
+  survive a shuffle: the coarsest maps rounder at the trial level, 1.63 to 1.48 times longer than wide, p 0.007 (my
+  moment measure, to be replaced by the published texture aspect ratio of ISO 25178-2 before it counts); contrast-free
+  energy at scale 2 × 0.90, p 0.010 (scale 3 unchanged).
+- **The doubt:** the pictures may gather toward the texture the metamer recipe gives whenever the activity carries
+  little of the picture (after DOI, image-driven activity falls toward spontaneous). The references (each picture's own
+  metamer) and the textures of spontaneous metamers would tell; spontaneous metamers by the trials' recipe exist here
+  through the moments' twin (`spontaneity-and-emptiness/artifacts/33977-suite2p/every-metamers.npz`), their statistics
+  to be computed on the box.
+
+*The population by eye* (scratch `population-sheet-large.png`, every trial, a row a picture): some after-DOI trials are
+nearly featureless, smooth grey (the white dog's 8th and 9th, the lemur's eye's 1st and 2nd); the beetle's stripes
+and the clock's planks are rarer after; outlines (rings, ovals, frames, some with two dots inside) stand out in the
+clock (6 of 10 after) and the beetle (3 of 10); the mountain is unchanged. By eye only. Of the sunglasses' trials
+around the gap: *"I think that looks amazing."*
+
+### 16. Deformation: what he specified (2026-12-04)
+
+*His words:* *"We need to do some sort of deformation analysis, and we need to do it forwards and backwards - meaning
+pre-twin and post-twin used, and some sort of cross-product analysis of how to stretch one into the other (and the
+same for the full metamer to the other metamer). And maybe from the metamer to each of the instances - all different
+tests. Write 10 paragraphs on what analysis I am trying to specify and why am I trying to specify it?"*; *"But we also
+want to do simialr analysis on the texture metamers. Let's find something cool with that"*; *"You kno how one image
+can be deformed into another. Let's see if we can use that. FOr the texture metamers, I would thing fourier and
+waveklet or more specific texture variants would be more valuabel"*.
+
+*My reading, given to him in ten paragraphs (his to confirm):* registration finds the smooth warp that carries one
+image onto another and leaves what no warp can produce; a warp moves content but cannot create it, so the residual is
+what DOI added beyond bending what was there, and the two directions differ (forward residual: added; backward:
+lost; inverse-consistent registration, Christensen and Johnson 2001; SyN, *"symmetric diffeomorphic image
+registration with cross-correlation"*, Avants et al. 2008). Both twins exist on the same 931 cells
+(`33977-suite2p-pre/B/pre-post`, `33977-suite2p-pst/B/pre-post`): activity (before, after) crossed with twin (pre,
+post) gives four metamers a trial, and separates a change in the activity from a change in the code that reads it;
+one trial read by two twins is the only real pairing, never a trial before against a trial after. From the
+population to each trial: Grenander's deformable template (Allassonnière, Amit and Trouvé 2007), wobble against new
+content. Textures have no layout to warp: their deformation is a zoom, a rotation or a redistribution of the spectrum
+(Fourier–Mellin, Reddy and Chatterji 1996; log-polar wavelet energy signatures, Pun and Lee 2003), or a path through
+Portilla–Simoncelli statistics synthesized as a morph (extending it past the after-DOI end is mine). The stiffness
+of any registration decides warp against residual and must be justified; the baseline is sameness, two halves of one
+recording.
+
+*Asked, not answered:* by "cross-product", every pair across the twins and recordings, or cross-correlating small
+windows to measure each region's movement?
+
+*Running, stored images only (the pre-DOI twin's half):* templates per picture and recording, the warp forwards and
+backwards with its area change and residuals, template to each trial, the sameness baseline (scratch
+`deformation/`); the textures by Fourier–Mellin and the pyramid's energies.

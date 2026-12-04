@@ -96,7 +96,11 @@ image-evoked samples'.
   departure is −367 bits, as pre-DOI's. The check on the seven reference images is weak: each image's own picture
   differs, recognizable only in parts. **The blobs are the construction** (Doug: *"Blight clustery blobs"*): where an
   own picture has its marks follows the MEIs' footprint at r 0.95 (image-evoked, post-DOI) and 0.98 (random votes), and
-  random votes draw the same blobs; so the picture shows how much, not what.
+  random votes draw the same blobs; so the picture shows how much, not what. **Shared and remainder** (entry 8): each
+  own picture = a × the shared picture + a remainder. Pre-DOI's own pictures are 98% the shared picture (a −2.03 at
+  the median; −2 for its mean is exact, the midpoint's arithmetic), and their remainder is the faintest of all (220);
+  post-DOI on its own map a −0.33, remainder 354; image-evoked a 0, 400; random votes 296; post-DOI on the pre-DOI map
+  a −2.09, remainder 257. Every remainder, recorded or random, is the same kind of blob on one colour axis.
 - **Code:** [`src/analyses/naive-bayes/reconstruction.py`](../../../src/analyses/naive-bayes/reconstruction.py), every
   figure in its `artifacts/33977-suite2p/`. One fit takes 10 s on a CPU (one eigendecomposition for all 25 penalties;
   it was 70 s and gave the same numbers).
@@ -301,3 +305,42 @@ because independent votes cancel where the recorded ones move together). So the 
 nothing of its form: pre-DOI's blob is strong because every neuron votes below the image level at once. The picture of
 the model shows how much, never what; criterion 4 of the essay fails. I showed the pages without drawing the
 construction with random input first, though chapter 7 of The Altered Cortex says the instrument goes in the null.
+
+### 8. Shared and remainder, on one colour axis (2026-12-04)
+
+*Asked:* *"Then you need to show contrast in your galaxies by being on the same color axis it sunds"*; then *"Or
+decompose into shared and remainer"*. (The samples page was on one axis already; the check I drew for the
+construction was not, a scale per tile.)
+
+*Done.* `naive_bayes.py remainder` (`by-neuron-remainder.json`, `.npz`; `by-neuron-remainder-samples.png`,
+`-sizes.png`). Each own picture o, less the grey screen, against the shared picture s:
+
+```
+o = a s + e,    a = <o, s> / <s, s>,    <e, s> = 0,    |o|^2 = a^2 |s|^2 + |e|^2
+```
+
+least squares on one regressor, so a is how much of the shared picture, in units of it, and the remainder e is what is
+left. The samples drawn are the samples page's (deciles of each group's departure), every tile and the shared picture
+on one colour axis (± 1,462 bit × grey levels); random votes are construction's.
+
+*Seen.* Medians [5th, 95th percentile]:
+
+| group | a | share of the squares along s | remainder, root mean square |
+|---|---|---|---|
+| pre-DOI image-evoked | −0.01 [−1.10, 1.10] | 0.40 | 400 |
+| pre-DOI spontaneous | −2.03 [−2.48, −1.45] | 0.98 | 220 |
+| post-DOI spontaneous | −0.33 [−0.93, 0.54] | 0.37 | 354 |
+| post-DOI spontaneous on the pre-DOI map | −2.09 [−2.52, −1.20] | 0.97 | 257 |
+| random votes | −0.01 [−0.33, 0.33] | 0.09 | 296 |
+
+By eye, every remainder, recorded or random, is the same kind of blob in the MEIs' footprint; the rows differ in
+strength, image-evoked and post-DOI the strongest, pre-DOI the faintest.
+
+*What it says, and does not.* Pre-DOI's 1,407 was the shared picture: the midpoint puts the blank mean's votes at
+exactly minus the image mean's, so pre-DOI's mean own picture is −2 s and its whole picture −s, exact arithmetic, not a
+finding. Taken out, pre-DOI draws the least of its own. Post-DOI on its own map sits a sixth of the way from the
+average image towards the blank mean (a −0.33 of −2) and draws a remainder near an image-evoked sample's; on the pre-DOI map it sits as pre-DOI
+does (a −2.09 against −2.03) with a slightly larger remainder (257 against 220). Recorded remainders are larger than
+random votes' (400 and 354 against 296), as votes that move together add where independent ones cancel. The
+remainder's form is still the construction's blob, so the decomposition separates how much into two numbers, a and the
+remainder's size, and finds no what.
