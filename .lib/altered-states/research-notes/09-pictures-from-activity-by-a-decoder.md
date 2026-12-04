@@ -41,6 +41,12 @@ is the metamer.
   exactly; the MEI decoder has Miyawaki et al. 2008's form with the MEIs as the bases (ours); the weighted MEIs have a
   population vector's form (ours in detail). A hallucination's published signature is a periodic pattern at one
   characteristic wavelength; no one has computed spectra of hallucination images.
+- **Five probes, a null** (entry 6): through this decoder DOI is a level and a variance on spontaneous pictures, both
+  mostly the session map's (on the pre-DOI map the mean picture moves 2.9 grey levels, the variance ×1.10, against
+  21.5 and ×1.31 on its own map); the variance rises alike along every picture pattern; no events (every pattern's
+  amplitude Gaussian across samples), no change in persistence, no more like any shown image than the surrogates, no
+  periodic pictures among the most concentrated. The wall: a linear decoder's pictures carry the mean and covariance
+  of the activity, and those are where the session map acts.
 - **Not done:** Portilla and Simoncelli's statistics of these pictures (the box is offline since 2026-12-02 19:45 UTC).
 
 ## Entries
@@ -155,3 +161,37 @@ session's scratchpad.*
   for stripes, two for squares, three for hexagons). Spectral flatness (Wikipedia) and spectral entropy (MathWorks
   `pentropy`, the power spectrum as a distribution, Shannon entropy) measure that concentration; no study computed them
   on hallucination images.
+
+### 6. Five probes for something DOI does to the pictures (2026-12-04)
+
+*Asked:* *"You can use more intellgence to keep probing until you find something interesting"*; *"Create figures with
+the stastics"*.
+
+*Done.* `reconstruction.py probes` (2.5 min on his CPU with the box down, most of it a rotation of 5,965 samples it no
+longer draws) and `probe-checks` (seconds), into `probes.json` and `probes.npz`; `probe-figures` draws them.
+
+*Seen.*
+1. Mean pictures (`probe-mean-pictures.png`): pre-DOI's mean luminance 124.2 grey levels (the screen was 127.5; the
+   decoder never saw a grey screen, its mean image is 115.5); post-DOI's 102.7 on its own map, 21.5 darker than pre
+   all over (root mean square 23.0); on the pre-DOI map 127.0, within 2.9 of pre (root mean square 5.0).
+2. Variance after over before along the first 60 principal components of the pooled own parts
+   (`probe-variance-by-pattern.png`): 1.11 to 1.42, median 1.28, against 1.31 for all; most bands cross the 1.31 line.
+   On the pre-DOI map, all: 1.10. So the rise is spread over every pattern, as a gain is, and mostly the map.
+3. Persistence (`probe-persistence.png`): r between pictures 0.5 s apart −0.12 (pre) and −0.15 (post), then 0.09 and
+   0.08 at 1 s, falling to about 0.03 at 20 s, the same before and after; random activity 0. The anticorrelation of
+   neighbours is in the activity itself (−0.18 and −0.22 over neurons), not made by the decoder; not chased.
+4. The nearest of the 5,073 shown images (`probe-nearest-image.png`, `probe-nearest-examples.png`): median r 0.67
+   (pre), 0.68 (post), 0.67 and 0.68 their surrogates, 0.66 random; single image-evoked test trials 0.72, the nearest
+   the image shown in 24 of 992 (chance about 0.2). Pre-DOI's nearest images run to bright lower halves (one airplane
+   over clouds three times in ten), post-DOI's to dark scenes with a lit middle: the mean pictures' layouts.
+5. The 20 most concentrated own parts of each group (`probe-concentrated.png`): like the rest; no stripes, lattices or
+   rings.
+6. Events: across samples, the kurtosis of PC 1 to 20's amplitudes is within a Gaussian's 95% range at 2,423 samples
+   (2.82 to 3.21) for both recordings and image-evoked, but PC 1 (the whole picture lighter or darker) before DOI 3.65,
+   after 3.24, on the pre-DOI map 3.90.
+
+*What it rules out, and what not.* Through this decoder nothing pattern-specific, event-like or image-like is added by
+DOI to spontaneous activity; what changes is the level and the variance, which the session map largely sets, and the
+gain between recordings is Doug's. It does not rule out structure the decoder cannot express (anything beyond the
+activity's mean and covariance in its 548 directions); the twin's metamers of spontaneous activity are the instrument
+for that.
