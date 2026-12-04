@@ -94,7 +94,9 @@ image-evoked samples'.
   turned over (1,407). So in the model post-DOI reads as image because its neurons sit, all together, where they sit for
   an average image, and draw about as much of their own as an image's sample does. On the pre-DOI map post-DOI's
   departure is −367 bits, as pre-DOI's. The check on the seven reference images is weak: each image's own picture
-  differs, recognizable only in parts.
+  differs, recognizable only in parts. **The blobs are the construction** (Doug: *"Blight clustery blobs"*): where an
+  own picture has its marks follows the MEIs' footprint at r 0.95 (image-evoked, post-DOI) and 0.98 (random votes), and
+  random votes draw the same blobs; so the picture shows how much, not what.
 - **Code:** [`src/analyses/naive-bayes/reconstruction.py`](../../../src/analyses/naive-bayes/reconstruction.py), every
   figure in its `artifacts/33977-suite2p/`. One fit takes 10 s on a CPU (one eigendecomposition for all 25 penalties;
   it was 70 s and gave the same numbers).
@@ -289,3 +291,13 @@ the shared picture turned over (it reads blank because its neurons sit below the
 sits at the average image, all its neurons together, and its own departures are about as large as a single image-evoked
 sample's. Whether those departures are content or the trial-to-trial variation every sample has is not told by size;
 an image-evoked sample's own picture holds both too. The reading turns on the map, whose gain is Doug's.
+
+*Then, Doug of the samples page:* *"You invented galaxies"*; *"Galaxy was a joke. Blight clustery blobs"*; and of the
+sizes, *"How is this? I don't see that in your galaxies"*. `naive_bayes.py construction`: the MEIs' footprint (mean
+|MEI part| over the 453 image-predicting neurons) sits in the middle of the screen; each group's own pictures' mean
+|value| follows it at r 0.955 (image-evoked), 0.949 (post-DOI), 0.980 (random votes, each neuron independent with its
+image-evoked departures' spread), and random votes draw the same clustery blobs (size 323 against 474 and 563, smaller
+because independent votes cancel where the recorded ones move together). So the size is the blob's strength and
+nothing of its form: pre-DOI's blob is strong because every neuron votes below the image level at once. The picture of
+the model shows how much, never what; criterion 4 of the essay fails. I showed the pages without drawing the
+construction with random input first, though chapter 7 of The Altered Cortex says the instrument goes in the null.
