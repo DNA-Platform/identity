@@ -13,12 +13,75 @@ textures of a hallucination"*; *"You have to show lots of examples for spontaneo
 if you can make out any patterns. And then use statistical tools"*; *"Remember optimized code that runs on the box if
 long running"*.
 
-**My reading (mine until he says).** A rule that turns one sample of the 548 neurons' activity into a picture of the
-screen, judged on held-out images; the seven reference images and other examples chosen by eye; the same rule on
-pre-DOI and post-DOI spontaneous activity, many samples of each, looked at; then statistics of the pictures that a
-hallucination's texture would move. **The instrument is a linear decoder fitted to data, not the twin** (the lesson of
-[Solutions 1](../solutions/01-the-decoder-that-replaced-the-twin.md)); the twin's own way from activity to a picture
-is the metamer.
+Doug, later the same day: *"You have lost what you were doing. The goal was to tie an image to our simple model. No
+one cares if it is optimal"*; *"Is it even a Bayes model? It's even more simply than that, with an independence
+assumption everywhere. We were trying to give David a very simple interpretation of that"*; *"But do you even know what
+you are looking for? Write an essay and don't think the essay is optional. You have to specify what you are trying to
+achieve before you can achieve it"*.
+
+## What the picture is for (the essay, written before anything more is built)
+
+**Where it comes from.** The LDA of the feature-spaces-lda deck is trained on pre-DOI spontaneous activity (the grey
+screen, blank) against image-evoked activity, and reads post-DOI spontaneous activity, on its own map, as image. David
+needs a simple interpretation of that result. The simple model is the same discriminant with every correlation between
+neurons set to zero: each neuron alone votes blank or image, by how far its activity is from the midpoint of its two
+means, weighted by how well it separates the two by itself, and the votes add,
+
+    evidence (bits) = sum_i w_i (r_i - m_i) / ln 2,   w_i = (image mean_i - blank mean_i) / spread_i^2.
+
+Bayes' rule is only its name: with every neuron independent and Gaussian with one spread, Bayes' rule is this sum and
+nothing more. It places the samples where the LDA does (r = 0.90 over 10,811 samples; post-DOI spontaneous read as image
+in 2,409 of 2,423). For David it is one sentence: each neuron decides alone, and the population's answer is the sum of
+their decisions, each weighted by how well that neuron decides alone.
+
+**What the picture is for.** The evidence is a sum over neurons, and each neuron has an image of its own, its MEI. So
+the evidence can be drawn: each neuron's MEI weighted by its vote. That picture is what the model counts as image, in
+the screen's terms, and it is what lets a reader look at a sample read as image and see why. The sentence it should let
+us say to David: post-DOI spontaneous activity reads as image because its neurons vote as they do for this, and this
+looks like that.
+
+**What the picture must be.**
+1. Independent everywhere, as the model is: a neuron's contribution is its own MEI times a number made only from its
+   own activity and its own weight; no neuron's contribution depends on another's; nothing is fitted for the picture.
+   (The decoders of entries 1 to 6 break this: every neuron weights every MEI. They are not the model.)
+2. The model's own numbers: the votes, so that the picture is the evidence drawn, term by term.
+3. Defined for every sample the model reads: image-evoked, pre-DOI and post-DOI spontaneous, the MEIs' own activity.
+4. Checked where the answer is known: for image-evoked samples it should look like something of the image shown, by eye,
+   on the seven reference images. It does not have to be the best picture; it has to mean something.
+
+**What the model can show, by its arithmetic.** Each vote splits into two terms,
+
+    w_i (r_i - m_i) = w_i (r_i - image mean_i) + w_i (image mean_i - blank mean_i) / 2.
+
+The second is the same for every sample: summed, it is the evidence of the average image-evoked sample, and drawn, it is
+one picture, the MEIs of the 453 neurons that fire more for images than for the blank, each weighted by how much more:
+the model's picture of an image in general. The first is a sample's departure from the average image-evoked sample, and
+only it can say which image. The model was built to tell blank from image, not one image from another, so its picture of
+any image is mostly the shared one; that is the model, not a fault of the drawing. Seen so far (`by-neuron-reference.png`):
+his rule as said, and the signed votes, give the same picture for all seven images (2 and 3 of 100 identified); the
+departure term alone gives pictures that differ by image, recognizable only in parts (the white dog's bright middle, the
+moon's dark edge; 23 of 100).
+
+**What follows for the result.** For a post-DOI spontaneous sample read as image the picture separates two answers. Its
+evidence may be the shared term: its neurons sit where they sit for an average image, all together, and its departure
+from the average image draws little or nothing; it reads as image in general, with no particular content. Or its
+departure draws something, as an image-evoked sample's does: particular neurons carry it, and their MEIs show what. The
+two numbers are the departure's size against image-evoked samples' departures, and its picture. On its own map
+post-DOI spontaneous activity sits at the level of image-evoked activity (the level effect, entry 6), which bears on the
+first; that is a reason to measure it, not the answer.
+
+**What I lost.** I replaced the model with decoders fitted to images, judged them by identification, and then probed
+the decoder on spontaneous activity. None of that answers the question above, because none of it is the model.
+
+**What I do not know, to ask.** Whether the picture he wants for a sample is its whole evidence (mostly the shared
+picture) or its departure only, or both side by side; whether the neurons that predict blank (95 of 548) draw the grey
+screen, as in his rule, or nothing, as in the split; whether for David the picture is the explanation or its check.
+
+**The specification, if the answers are the simplest.** For every sample: the shared picture (once, the same for all),
+and the sample's own picture, grey + sum over the image-predicting neurons of w_i (r_i - image mean_i) / ln 2 times the
+neuron's MEI less its median pixel, with the two parts of its evidence in bits. Checked on the seven reference images
+by eye; then drawn for post-DOI and pre-DOI spontaneous samples, and the size of their departures set against the
+image-evoked samples'.
 
 ## Where it stands
 
