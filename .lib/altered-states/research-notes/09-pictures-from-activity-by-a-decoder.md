@@ -87,6 +87,14 @@ image-evoked samples'.
 
 *(edited, never appended; last edited 2026-12-04)*
 
+- **The picture of our model, built to the essay** (entry 7, `naive_bayes.py both`): every sample's evidence is the
+  shared +184 bits (the average image-evoked sample's) plus its own departure. Post-DOI spontaneous, on its own map:
+  departure median −51 bits, its own picture about as large as an image-evoked sample's (root mean square 474 against
+  563 bit × grey levels) and of the same kind by eye; pre-DOI spontaneous: −374 bits, its own picture the shared one
+  turned over (1,407). So in the model post-DOI reads as image because its neurons sit, all together, where they sit for
+  an average image, and draw about as much of their own as an image's sample does. On the pre-DOI map post-DOI's
+  departure is −367 bits, as pre-DOI's. The check on the seven reference images is weak: each image's own picture
+  differs, recognizable only in parts.
 - **Code:** [`src/analyses/naive-bayes/reconstruction.py`](../../../src/analyses/naive-bayes/reconstruction.py), every
   figure in its `artifacts/33977-suite2p/`. One fit takes 10 s on a CPU (one eigendecomposition for all 25 penalties;
   it was 70 s and gave the same numbers).
@@ -258,3 +266,26 @@ DOI to spontaneous activity; what changes is the level and the variance, which t
 gain between recordings is Doug's. It does not rule out structure the decoder cannot express (anything beyond the
 activity's mean and covariance in its 548 directions); the twin's metamers of spontaneous activity are the instrument
 for that.
+
+### 7. The picture of our model: the shared part and each sample's own (2026-12-04)
+
+*Asked:* the essay above; then, choosing between the whole evidence, its departure, or both: *"Both, side by side"*.
+
+*Done.* `naive_bayes.py reference` (his rule as said, the signed votes, and the votes less the average image's, on
+the seven: `by-neuron-reference.png`; 2, 3 and 23 of 100 identified); `naive_bayes.py both` (`by-neuron-split.json`,
+`.npz`; `by-neuron-split-reference.png`, `-samples.png`, `-sizes.png`). The model fitted on all of pre-DOI spontaneous
+against all image-evoked; pictures from the 453 image-predicting neurons, each adding its MEI less its median pixel
+times its term, so a picture is in bit × grey levels about the grey screen; bits from all 548.
+
+*Seen.* The shared part: +184 bits, its picture a dark centre with the MEIs' marks around it. The seven images' own
+parts (repeat means): −81 to +50 bits, pictures fainter than the shared one on one scale and each different; on its own
+scale, the white dog's bright middle, the moon's dark band, the clock's ring, the rest hard to read. Single samples at
+the deciles of their departure: image-evoked −167 to +159 bits, faint varied pictures; pre-DOI −446 to −277, every one
+the shared picture turned over (it reads blank because its neurons sit below the image level all together); post-DOI
+−144 to +72, faint varied pictures like the image-evoked ones. Own picture's root mean square, medians: image-evoked
+563, post-DOI 474, pre-DOI 1,407. Post-DOI on the pre-DOI map: departure median −367 bits, size 1,455, as pre-DOI.
+
+*What it says, and does not.* In the model, on each recording's own map, post-DOI spontaneous reads as image because it
+sits at the average image, all its neurons together, and its own departures are about as large as a single image-evoked
+sample's. Whether those departures are content or the trial-to-trial variation every sample has is not told by size;
+an image-evoked sample's own picture holds both too. The reading turns on the map, whose gain is Doug's.
