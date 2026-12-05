@@ -620,3 +620,31 @@ windows to measure each region's movement?
 *Running, stored images only (the pre-DOI twin's half):* templates per picture and recording, the warp forwards and
 backwards with its area change and residuals, template to each trial, the sameness baseline (scratch
 `deformation/`); the textures by Fourier–Mellin and the pyramid's energies.
+
+### 17. The metamers over the cross-product: the plan, written before running (2026-12-04)
+
+*His words:* *"Why aren't we using the metamers? Your summary statistics are not good. It shouldn't look like cutesy
+infographics. I would say we want difference s and histograpms and things shifted or comparisons between two computed
+over the cross-product"*; of the template-to-trial strips, *"Maybe this is meaningful but that graph will never show
+it"*. The template figures of the cut-off run replaced each recording's metamers by their mean; the cross-product
+keeps every metamer.
+
+1. *Objects:* each trial's instantaneous metamer (pre-DOI twin), z-scored (the contrast drop after DOI is known and
+   reported apart; this asks about form).
+2. *Every ordered pair of one picture's metamers* (about 20 a picture: 380 ordered pairs): the first stretched onto
+   the second by TV-L1 optical flow (Zach, Pock and Bischof 2007; scikit-image's `optical_flow_tvl1` at its
+   defaults). Three numbers a pair: how far the stretch moves (mean displacement, frame pixels), what it leaves (the
+   residual's energy over the second's), and the plain difference with no stretch (the same ratio unwarped). An
+   ordered pair and its reverse are the two directions.
+3. *The sets:* before with before, after with after, before onto after, after onto before; per picture and pooled.
+   Reference for nothing shared: pairs of metamers of different pictures, before DOI.
+4. *Drawn:* superimposed histograms, each of area 1 on one height scale, per measure; the shift of the before-to-after
+   pairs against the within-recording pairs is the result. *Number:* that shift (the mean between-recording value
+   minus the mean of the two within-recording means: the energy-distance form, Székely and Rizzo, with a registration
+   dissimilarity that is not a metric), p by shuffling the recording within picture (the pair values are computed
+   once; shuffling regroups them).
+5. *Guess, stated before:* if DOI only adds trial-to-trial wobble, after-with-after pairs sit right of
+   before-with-before and the between pairs fall between them (shift near 0); if DOI changes the form itself, the
+   between pairs sit right of both.
+
+*Stops at* one figure, shown to him. About 3 minutes on two threads here (the box is down).

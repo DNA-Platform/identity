@@ -84,7 +84,10 @@ invariant to a session's scale, so the same activity can be handed to either twi
 assumed values were zscore normalized across the session."* A per-cell difference in scale between
 sessions may be the drug or the imaging; it is not ours to correct. And the two twins of a pair agree
 on everything but the condition - cells, row order, arm, seeds, resolution - which `digital_twin.run.
-parity` enforces as an error, because a pre/post difference must be the drug and not the cells.
+parity` enforces as an error, because a pre/post difference must be the drug and not the cells. That
+includes what training adds: since 2026-12-05 each twin of the pair on the cells of all four recordings
+is trained with 100 samples of its own condition's spontaneous recording (Doug: *"pre for pre, post for
+post"*), one protocol on both sides, which parity holds them to.
 
 ## 9. Performance is part of correctness
 

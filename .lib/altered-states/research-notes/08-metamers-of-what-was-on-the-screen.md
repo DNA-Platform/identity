@@ -30,7 +30,11 @@ Doug's words.
 
 ## Where it stands
 
-*(edited, never appended; last edited 2026-12-04)*
+*(edited, never appended; last edited 2026-12-05)*
+
+- **The deck's state is now kept in [Sprint 22](../projection/22-sprint-22--figures-for-erins-grant.md)** (Doug,
+  2026-12-05: *"Put the whole figure deck in one sprint. Backfill"*): eight pages, Erin's version of Figure 6 among
+  them. The "Built" list below is as it stood on 2026-12-04; this chapter keeps the exploring.
 
 - **The request is Erin's, for her grant, and the figures are found, not made** (entry 2). Each is the picture its own
   analysis made, with the twin that analysis used: *"Use the twin used in each version of the analysis. You can even

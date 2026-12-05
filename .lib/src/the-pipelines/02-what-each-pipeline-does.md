@@ -79,7 +79,15 @@ pre-post; Post - matched cells pre-post; Pre - matched pre-spontaneous-spontaneo
 sees **Doug's sinusoidal normalisation** of the activity (a map per neuron per recording) and the
 lab's images as delivered, as the paper's twins did - *"Sine norm and FEV cutoff used for all twins
 and for both caiman and suite2p"*. A sine map on the images too (2026-10-20 to 23) made the MEIs
-heavier than the paper's and was dropped. The one pair a dataset on the cells of every recording that this
+heavier than the paper's and was dropped. **Since 2026-12-05 every twin whose cells were matched into
+its own condition's spontaneous recording** - the moments' twin, and both twins of the pair on the
+cells of all four recordings - is also trained with 100 half-second samples of that recording as its
+responses to the middle grey screen (`data/spontaneous.py`). Doug: *"if the match includes pre-DOI
+spontaneous, then we use the 100 sample protocol to train the twin with it. Do that for all"*; *"pre for
+pre, post for post"*. The protocol is the one adopted for the analysis's grey-screen twin on 2026-11-29,
+and the module links its justification. A twin trained otherwise is refused, and
+`python -m pipelines.digital_twin.supersede` sets it aside with everything made from it before it is
+trained again. The one pair a dataset on the cells of every recording that this
 replaced is at the tag `four-way-twins`. The twins use the published Sensorium
 configuration, verbatim, on the frame it was published for. When every phase has run, the pipeline
 writes the **canonical build** (`build.json`): the exact checkpoints with their hashes, the settings,
