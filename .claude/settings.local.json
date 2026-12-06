@@ -1,6 +1,5 @@
 {
   "permissions": {
-    "defaultMode": "bypassPermissions",
     "allow": [
       "Bash",
       "Read",
@@ -29,8 +28,10 @@
       "EnterPlanMode",
       "ExitPlanMode",
       "EnterWorktree",
-      "ExitWorktree"
-    ]
+      "ExitWorktree",
+      "ClaudeInChromeDomain(localhost:5173)"
+    ],
+    "defaultMode": "bypassPermissions"
   },
   "skipDangerousModePermissionPrompt": true
 }

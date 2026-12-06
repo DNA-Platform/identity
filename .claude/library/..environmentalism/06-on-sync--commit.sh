@@ -227,12 +227,36 @@ fi
 # and is set false if the .claude/ sync produces no diff.
 has_identity_changes=true
 
-# Branch libraries are discovered generically (any .lib under library/), not hardcoded —
+# Branch libraries are discovered generically (any .lib under a library root), not hardcoded —
 # this finds a project-root library/.lib as well as per-area library/<area>/.lib.
+#
+# THE GLOB IS library*, NOT library, SO A SUCCESSOR LIBRARY IS FOUND TOO. (Doug, 2026-12-03:
+# "I want to start from scratch on library with something like library++", and of the branch
+# library carried into it, "That thing can remain as is and we use it from now on.") A library
+# is published at an address, so it keeps its name for as long as it is the published one and
+# the successor is built beside it as library++; until the mark comes off there are two library
+# roots, and the record we write into is the one in the successor. Without the glob the new
+# .lib is committed and pushed nowhere, which is silent — the push reports only what it found.
+#
+# lib_name_for keeps the two apart with no change, and it was MEASURED rather than reasoned about
+# on 2026-12-04, because reasoning about it got it wrong once: the published library/.public/.lib
+# maps to ".public", NOT to the project name, since its area's parent IS $PROJECT_ROOT/library so
+# the .public collapse is skipped and the $PROJECT_NAME branch below is never reached. The new
+# library++/.public/.lib maps to "library++". They do not collide, which is all this glob needed,
+# but the reason is not the one first written here. At the rename the successor inherits ".public"
+# the same way, so nothing moves then either.
+#
+# RAISED FOR DOUG AND NOT FIXED: /push says a branch library goes "to the branch named after this
+# repo", and the project-root one goes to ".public" instead. Removing the second half of the
+# collapse guard would give it $PROJECT_NAME, but that moves a live branch, so it is his call.
+# A SECOND HAZARD, measured the same day: a chemistry copied under library++ would map to
+# "chemistry" exactly as library/chemistry/.public/.lib does, and the second found would overwrite
+# the first. The successor carries chemistry's package and NOT its .lib for that reason; the .lib
+# migrates at the rename, when the predecessor is gone and the collision cannot occur.
 lib_dirs=()
 while IFS= read -r lib_dir; do
     [ -n "$lib_dir" ] && lib_dirs+=("$lib_dir")
-done < <(find "$PROJECT_ROOT/library" -type d -name .lib 2>/dev/null | sort)
+done < <(find "$PROJECT_ROOT"/library* -type d -name .lib 2>/dev/null | sort)
 
 echo "Checking for changes..."
 echo "  Project code:           $has_project_changes"
