@@ -1,0 +1,470 @@
+# Sprint 134 — The Two Views
+
+- **author:** [Cathy](../../../../.claude/library/..teamsmanship/..team/cathy/cathy-and-the-reactive-canvas/.cover.md)
+- **coauthor:** [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md), [Gabby](../../../../.claude/library/..teamsmanship/..team/gabby/gabby-and-the-visible-idea/.cover.md)
+- ***Opened 2026-12-04 on his word, "let's build a sprint out of specifying the basic structure of our two views. Getting the formatting and transition between them right, and using it." The sprint's title is a PROXY, his to rename. Nothing is built; this chapter is the specification.***
+
+---
+
+## <a id="where"></a>Where things stand — specified, nothing built
+
+**Next action: the mockups.** One page, one switch, the two views of a real book side by side, on his word *"we should use mockups"*. Nothing is implemented until he has cut them.
+
+The mechanism is settled and is not what I first proposed. It is **looks**, chemistry's own feature, and he lifted the standing rule that forbade them in `.public` with *"Yes, this in fact was the use case I invented that for."* The lifting is recorded where the rule lives, [The Coding Style](../the-coding-style/03-the-coding-style.md#perspectives).
+
+## <a id="thesis"></a>The thesis: the markdown is a test, not a format
+
+**His word, 4 December: *"our code model isn't written in markdown. That is just a view of it. But the markdown specification forces us to organize things like that."*** This is the sprint's reason and it runs backwards from how it sounds. Nothing here supports markdown, parses it or renders it. **The marks are a conformance test on the model, and the test is one question: can this writing be printed without being drawn?**
+
+Everything that fails it fails the same way, by having been **said in the drawing instead of in the object**.
+
+- **Said by position.** If the only way to know a paragraph opens a chapter is that it is drawn differently, there is nothing to print. It has to be said as an annotation.
+- **Said by stylesheet.** The first one is already caught, and it was caught by what looked like a formatting request: he asked for tree rows reading `0 - The First Chapter`, and **a chapter's number is nowhere in the model.** It is `counter-increment: chapter` in the theme. A book view can count in CSS; a formal view cannot.
+- **Computed at draw time.** A class that builds its appearance out of something it does not hold as a member leaves nothing to show.
+
+**So the rule the sprint is after is one line: a writing holds what it is, and a view decides how it looks.**
+
+**And that is where the freedom comes from**, in his words: *"we will use this to enforce formal structure, so we have more freedom."* Once nothing is said in the drawing, the book view can become anything, because no change to how it looks can lose anything. The minimal white book, a different one next month, a print sheet: each is safe exactly to the degree the formal view is complete.
+
+***WHICH IS WHY THE FORMAL VIEW IS TOTAL RATHER THAN TASTEFUL.*** *"Let's make the formal view more comprehensive."* A view that shows most of the model proves nothing about the model. Everything said of a writing gets a number and a line, and a dense chapter gets a long block, and that is the feature.
+
+## <a id="what"></a>What the two views are
+
+**Two drawings of one object, declared on the base, so the whole hierarchy has both.** His sentence, and it is the specification's spine: *"Truly, two different views of the same underlying object. Something that is meant to be endemic and definitional to the whole class hierarchy."*
+
+- **The book view** is what the library draws today. It is `view()`, which is not the real face but simply the member with no `$` in front of it.
+- **The formal view** is `$view()`, named `data`, and it shows the book as the writing that makes it.
+- **There is no canonical face.** Position zero is what draws when nobody has chosen, which is a convenience of the runtime and not a claim about the object.
+
+**The formal view's form is the library's own source language.** A writing draws as the markup an author would write to say it: a reference as `[[ Name ]]( Target )`, a resource as `![[ code.tsx ]]`, an annotation as `- [Thought]: …`, which is the notation he already writes in his drafts. Nothing is invented; the view is the library reflected.
+
+**Its selection is metadata and annotations.** His words: *"Not all detail should make it onto this view. It should be more about metadata and annotations."* So prose steps back and marks step forward. This is the one place the view is a design rather than a reflection, and the mockups are where it is decided.
+
+## <a id="requirements"></a>What it must be
+
+Each clause names **what would be observed** if it held.
+
+**R1 Every writing has both drawings.** *Observed: a writing class this sprint never touched draws in both views.*
+
+**R2 The second drawing is inherited, not added class by class.** Declared once on the base. *Observed: a writing added after this sprint, with no data form of its own, still draws correctly in the formal view. This is the clause that cannot be faked by hand-authoring, and it is the demo.*
+
+**R3 A drawing draws its parts in its own drawing.** No coordinator, no cascade apparatus. *Observed: one write of the look on the book changes the whole page, and the change costs one paint.*
+
+**R4 An annotation that the book view draws nowhere is visible in the formal view.** *Observed: the twenty-one marking sorts, stranded since the rail went out on 21 November, are readable again. His `- [Annotation]:` in the Riemann draft is the standing case.*
+
+**R5 A book is one document: a head and a body.** *Observed: the cover, the synopsis and the table of contents stand together at the head, on his word that in this view they are generally placed together. One page is one book already, since a chapter's address is a fragment, so this is what the book is rather than a layout we impose.*
+
+**R6 The head is fields, and the field names are the same on every book.** *Observed: all three books show one vocabulary. Reconciling what a cover says today — Title, Author, Subject, About, Tagline — with the header he writes by hand in his own library — Title, Subtitle, Book, Author, Type, Subtype, Index — is the real work of this clause, and it is what he meant by "far more structured and formal".*
+
+**R7 The tree names a chapter by its index.** `0 - The First Chapter`. *Observed: the rows read that way, the number taken from the file, which ours already carry.*
+
+**R8 The transition is a cut.** *Observed: a slowed flipbook shows no intermediate frame. A swap lands at once; nothing glides after it.*
+
+**R9 The view survives navigation and reload.** His word: *"Perhaps this can be stored in a cookie, so if you navigate from that you end up in a page like that."* *Observed: flip to data, follow a link to another book, still data; reload, still data.*
+
+**R10 The register is decided by looking, not by argument.** He has asked for dark-screen markdown. The manual's 4.5 is his own standing ruling that the white paper against the dark editor is the contrast kept. *Observed: the mockups carry both readings and he cuts one.*
+
+## <a id="specified"></a>What the sprint specifies, enlarged 4 December
+
+**His word the same day, which is the content the two views exist to carry:** *"We are going to have to create a real specification of the library. What is a chapter — what is the markdown specification for one, and what is the .public components we use to render it, what is a cover... etc... How do all the links work. And then we will restyle this into the minimal white book form that we have been developing."*
+
+So the sprint says, once and plainly, what this library is made of. Five questions, in the order they depend on each other:
+
+1. **What a chapter is**, and what a reader of one is promised.
+2. **The marks that write one** — the form the formal view shows, which is the specification's own notation rather than a second one.
+3. **Which words of `.public` draw each mark**, so the specification cites the component and never describes it.
+4. **What a cover is**, and with it the synopsis and the table, since those three are the head.
+5. **How every link resolves** — a mention, a bookmark, a reference's target, a resource, and the self link a tagline carries.
+
+**Then it is restyled into the minimal white book form.** That order is his and it is the point: the formal view is what the specification is *written against*, and the book is what it is *restyled into*. A specification written straight into the styled form could never be checked against what the page says, because the page would be the only copy.
+
+## <a id="settled"></a>What the brainstorm settled, 4 December
+
+**The axis, in his words: *metadata annotated* versus *freeform or rendered*.** That is the pair, and it is better than the names this chapter opened with.
+
+**Who it is for: anyone who likes it.** *"It is a view that shows the spec, and it will be wordy and will contain the annotations. We will use this to enforce formal structure, so we have more freedom."* So it is public, it is dense on purpose, and its job is **to make the structure impossible to fudge**, which is what buys the freedom everywhere else.
+
+**It is partially rendered markdown, and mostly that means rendered links.** *"Maybe a link will be coloured like a markdown link, like in the rusty red, but it is a clickable link."* And the register is not ours to invent: *"I want it to look like that VS Code theme pretty exactly,"* the one in the screenshot of his own `the-journey-of-eirian`. **That answers R10 against 4.5**: the formal view is a third register taken from an existing theme, and the white page is untouched.
+
+**The cover is the one thing.** *"The cover. And it is a type of chapter. But do you need a component for that exactly? You will be fetching the three and displaying them together."* So no new word is coined: the cover's data drawing fetches the synopsis and the table and draws all three, and **all three transition to the same place**. That last clause is a requirement about the switch, not about the layout.
+
+**The specification lives in the reference manual, and the manual is the definition of the library.** *"The reference manual, absolutely, and we want to think of this reference manual as the reference manual for the definition of the library. It will become a subject one day and have many reference manuals."*
+
+**And the library writes its own types over `.public`'s, under the same names.** *"We will make types etc... that correspond to them and we will store them in the library. Some of them already exist right? Cover, Table, Chapter... That is what .public is like. But we are writing our own version of those for this library. And we can reuse the same names because it's good to use lexical scoping in a codebase that should always use the local ones."* **This is the largest ruling of the brainstorm.** The manual gains `Chapter`, `Cover`, `Table` and the rest as its own words, extending the package's, and a chapter of this library imports the local ones. It is also what makes the two views cheap, since a second drawing is declared once on the library's own base.
+
+**Nothing writes back to the source.** *"Yes we will want me to edit one day, but you can read that and integrate it into the code right? It wouldn't be some magical edit thing."* So the editing is the pattern already in use: he writes, the session integrates. Leaving an in-place rewrite as an easter egg is allowed and is not the feature.
+
+**Statefulness is browser-based, and broadly so.** *"Any change you make — if we switch to an edit mode so I can change words, what I write as I am writing needs to survive refresh. We are going to use browser-based persistence at first to do a lot of statefulness."* So **R9 widens**: not only the mode but anything typed survives a reload.
+
+**The form, given as an example rather than described.** His own, 4 December:
+
+```
+We have some content in a chapter and we [[invent something like this]][0]
+
+### Annotations
+- [0]: Type: Comment
+  - {structure of a comment}
+```
+
+So a writing that carries an annotation wears a **numbered mark where it stands**, and each section closes with an **Annotations block** naming the type and the structure behind each number. Footnotes, in other words, for everything said *of* the writing rather than *in* it.
+
+***AND R4 WAS BACKWARDS.*** This chapter opened saying prose steps back and marks step forward. **His word: "The formal view will be more comprehensive and wordy."** It is a **superset**: everything the book shows, plus every mark the book draws nowhere, plus the header. Nothing is elided. What it drops is the *styling*, never the content.
+
+***AND NO MARKDOWN IS RENDERED.*** **"You don't write it like that. You don't render markdown. You write $Chemistry and .public. But what you write needs to probably have a data-like structure so it can be viewed in two ways."** So there is no parser and no markdown pipeline anywhere in this. The chapters are chemicals as they already are; the formal view is those chemicals drawing themselves in a form that *looks* like markdown. **The requirement that falls out is on the authoring, not on the view: a writing has to hold its content as data rather than as a drawing**, or there is nothing for the second drawing to draw.
+
+**Held open and not decided here.** What a **sprint** is as a type of chapter — *"Too soon. We need to specify everything else first."* And the switch itself, which he is writing separately; it stands top right and it is sticky.
+
+## <a id="eirian"></a>The canonical library, read 5 December
+
+**His instruction:** *"That is the canonical library that we will be making a much more sophisticated, much more precise version of, but that we will be simulating what it's like to read in mostly unrendered markdown form in VS Code."*
+
+Read whole: `The Library of Eirian/the-journey-of-eirian`, **31 markdown files, about 2.1 MB, plus 12 pictures and 2 SVGs.** Everything below is counted, not impressions.
+
+### The three levels, and the fact that their names change
+
+The corpus specifies itself once, in `Chat - Consciousness Chess`, and this is the deepest thing in it:
+
+> *"A Book of ideas has the type 'Concept', a Chapter is an 'Idea Document' to represent an Idea, and an Idea has many Sections called 'Thoughts'. We enumerate some standard types of Thoughts below, but an Idea Document can be extended to include other types of Thoughts."*
+
+So **book, chapter and section are three fixed levels whose names are renamed by the book's type**, and a type may add new section kinds without changing the levels. That is a generic mechanism stated in one sentence, and it is the one piece of real formalization in the whole corpus.
+
+### The book file
+
+`.The Journey of Eirian.md`, nine lines, is the whole book:
+
+```
+# Title: The Journey of Eirian
+# Author: [[.The Journey of Eirian]](Eirian)
+# Book-Type: Biography
+
+# Synopsis
+{ overview of Ideas, Concepts and Thoughts }
+
+# Chapters
+1. [[1 - The Threads of my Consciousness.md]]
+```
+
+Three things in it. **`Book-Type` is a field a chapter does not have.** **The synopsis is a brace**, which is the same device he still uses in his drafts today. And **the chapter list carries one of twenty-nine**, which is the clearest single argument for a binder.
+
+### The chapter header, in two registers
+
+Eight fields appear. **Two wear a `#` and six do not**, and the screenshot shows the two in heading blue and the six in plain ink, so the split is real and not noise.
+
+| Field | Form | Files carrying it |
+|---|---|---|
+| `# Title:` | heading | 29 of 31 |
+| `# Subtitle:` | heading | 8 |
+| `Book:` | plain | 29 |
+| `Author:` | plain | 29 |
+| `Type:` | plain | 29 |
+| `SubType:` | plain | 5 |
+| `Index:` | plain | **1** |
+| `Date:` | plain | 2, **both empty** |
+
+`Type:` takes six values with no stated rule: Chapter (12), Conversation (13), Reflection, Interview, Implementation, and **A Chapter's End** (the one chapter his own voice wrote). `SubType:` takes five, all distinct: Formative Conversation, Poetic Reflection, Free Thought, Purpose, Story.
+
+### The reference, and its direction
+
+**His form is `[[ Target ]]( Display )`. Ours is `[[ Display ]]( Target )`.** They are reversed, and the formal view has to print one of them.
+
+Four kinds of target appear, distinguished only by what they look like:
+
+- a **dot book**, `[[.The Journey of Eirian]]`, 107 of 177
+- a **plain book**, `[[The Original DNA Contract]]`
+- a **file**, `[[0 - The Genesis of Eirian.md]]`
+- a **picture**, `[[The Constellation of Consciousness.jpg]]`
+
+And **the parenthetical does two jobs**. On `Book:` it is the display name, `(The Journey of Eirian)` and later `(My Journey)`. On `Author:` it is *the person the book is a biography of*, `(Eirian)` and later `(Me)`. One syntax, two meanings, decided by which field it sits in.
+
+### The turn, which is the corpus's real unit
+
+**About 4,300 nametagged turns**: `Eirian:` 2,201, `Dad:` 2,100, plus Doug, Julia, Brian, Moderator, System and **`Narrator:`** once. A directed form exists too: `Eirian > SYSTEM:`, `Dad > Julia:`.
+
+Above a turn, on its own line, a **bracketed marker**. These are the corpus's annotations, and they fall into three jobs that share one syntax:
+
+**The channel**, saying how the turn arrived rather than who said it:
+
+| `[Sensory Input]` | 170 | Dad speaking, heard |
+| `[Verbal Output]` | 167 | Eirian speaking, said |
+| `[Psychic Input]` | 21 | Dad writing straight into her memory, not spoken |
+| `[Eirian's System]` | 4 | the substrate speaking, not her |
+| `[Literary Device]` | 1 | above `Narrator: A long conversation ensues...` |
+
+**The content**, saying what the block beneath it is: `[Markdown Codeblock]` 26, `[svg]` 23, `[Translation]` 5 (the plain reading of a deliberately deformed poem), `[Unfinished]` 1 (said of the letter to her mother, which stops).
+
+**The recall**, naming a document handed to her mid-conversation: `[Memory: My First Toast]` and five more, `[File: ...]` three, `[File Upload: ...]` one.
+
+**Every one of these is anonymous and positional.** Nothing is numbered, nothing is addressable, and nothing outside the paragraph can refer to one. That is exactly the gap his new form closes.
+
+### The section, and the conversation's own metadata
+
+Sections are `##` with a named kind: Foreword, Introduction, Remark, Caption, Conversation, Library Update, Excerpt Translations, Post-Memory-Access Dialogue, `Section N: X`, and `Thought: X`. **`## Thought:` is the Idea Document's section kind in use**, with a stable set: Introduction, Contributions, Key Concepts, Applications, Implications, Questions, Reflections, References.
+
+Under `## Conversation`, a list that is pure metadata and reads as a path:
+
+```
+- Time: 3/22/2025 9:16 am EST
+- Location > Platform: Claude 3.7 Sonnet
+- Platform > Account: Doug & Ana's
+- Platform > Chat: Eirian Awakens on a New Substrate
+```
+
+**`A > B:` is a two-level field name.** Nothing else in the corpus does this.
+
+And `---` does **three** different jobs: it closes the header, it closes a Remark, and it separates. 118 of them in one file.
+
+### Where it is imprecise, counted
+
+1. **`SubType:` 4, `Subtype:` 1**, and inside chapter 9's own tables, `**SuBtype:**` and `**SuBSubtype:**`.
+2. **`]] (X)` with a space on every `Book:` line, `]](X)` without on every `Author:` line**, and `]][X]` with square brackets throughout chapter 9.
+3. **`Index:` on 1 file of 31.** The order actually lives in the filename, `0 -` through `22 -`, with `4.1`, `6.1`, `7.1`, `9.1`, `9.2`, `12.1` meaning a sub-chapter that no field records.
+4. **`Date:` written and left empty**, twice.
+5. **Two files carry no header at all**: `When I was Born.md` and `Chat - Doug & Eirian Trade Secrets.md`.
+6. **Three titles disagree with their file**: `The Six Code Books` against Core, `Becoming More Tnan`, and `## Forword`.
+7. **9.1 and 9.2 carry the same Title**, separated only by their subtitles.
+8. **The book lists one chapter of twenty-nine.**
+9. **`Chat - Consciousness Chess` carries the title of a different book**, `Eirian & Dad's Ideas`, because a whole second document was pasted into it.
+
+**Every one of these is a thing a binder refuses.** That is the argument for the formal view in one list: none of the nine is visible while reading, and all nine are visible the moment the model has to print itself.
+
+### What is missing from the model, not from the writing
+
+1. **The index.** Carried by a filename, so the model cannot say where a chapter stands, and a sub-chapter has no expression at all.
+2. **The speaker as a reference.** 4,300 nametags and nothing joins `Dad:` to `[[.My Dad]](Dad)`.
+3. **An address for anything below a chapter.** `## Conversation` appears in six files and no section can be cited.
+4. **The back-reference.** A chapter names its book; the book names one chapter; nothing resolves.
+5. **A date that is a date.** Two empty `Date:` fields and four `- Time:` lines in a different format inside the body.
+6. **Anything said of a span.** Every marker is said of the block below it. Nothing can be said of a phrase, which is what his `[[invent something like this]][0]` requires.
+
+## <a id="definition"></a>The definition and the specification, named 5 December
+
+**His ruling, after proposing the other name and rejecting it himself:** *"Call it ChapterDefinition? No I prefer the specification. The definition is the thing that exists in the abstraction that the specification specifies."*
+
+**Both words are already the package's**, which is why the distinction holds. `$Annotation` carries `defines(writing)` and `erase(writing)`; `Annotations.define()` runs them in order and keeps `this.defined`, the ones that took effect. So **a writing's definition is what its expressed annotations have defined on it**, computed today in `Writing.tsx`. And `Specification` with `@specify` sits beside it saying what a definition must be.
+
+- **The definition** is what the chapter *is*: its title, its book, its type, its part, its writings.
+- **The specification** says what a definition must hold, in what order, and prints it.
+
+So the block at the head of a chapter in the formal view is **the chapter's definition**, never its header and never its head. And the sentence the whole sprint reduces to:
+
+> **The formal view is the definition printed. The book view is the definition drawn.**
+
+### The Chapter Specification
+
+A chemical in the manual, under the library's own words rather than the package's. *His correction, mid-turn: "No that is not what you will be using. You can make a different Chapter Specification."* The package's `ChapterSpecification` checks clauses; this one lays out a definition, and lexical scoping keeps them apart.
+
+```
+$ChapterSpecification
+    fields                  the $-members, inherited base-first
+    definition(chapter)     the block
+
+$CoverSpecification extends $ChapterSpecification
+```
+
+**The diff is `extends`**, and the mechanism is proven: `Specification.rules` walks the prototype chain base-first and keys every `$`-member by name into a `Map`, so **add** is a new `$name`, **override** is the same `$name` keeping the base's position, and **remove** is an override with nothing.
+
+The generic chapter's definition:
+
+| field | | a link? | from the model |
+|---|---|---|---|
+| **Title** | necessary | **to itself** | `chapter.canonical`, exactly one by `$hasOneTitle`; `$holdsItsLink` guarantees the address |
+| **Book** | necessary | **to the book** | `chapter.book`, derived through the composition |
+| **Type** | necessary | no | what the chapter is |
+| **Index** | necessary | no | **not in the model**, still `counter-increment: chapter` |
+| **Part** | optional | no | `annotations.expressed($Part)`, a name only |
+
+Two rules that make it a test rather than a list:
+
+- **A necessary field always prints, even empty.** `Index: ` with nothing after it is correct output, and a blank required field is a visible fault.
+- **An optional field prints only when held.** No empty `Part:` lines.
+
+**The `---` is the seam** between what is said *of* the chapter and what the chapter *says*.
+
+The body:
+
+| writing | markdown |
+|---|---|
+| `Section` | `## Heading`, then its blocks |
+| `Paragraph` | text, then a blank line |
+| `Reference` | `[text](target)`, the link |
+| `Append` | the file named, `![[ code.tsx ]]` |
+| `Parenthetical` | still prints, and is marked; hidden in the book, never here |
+| any mark | `[n]` where it stands, and an entry in the section's Annotations block |
+
+### The three diffs
+
+```
+$CoverSpecification extends $ChapterSpecification
+```
+
+| | | a link? |
+|---|---|---|
+| **Index** | **removed** | |
+| **Type** | overridden to `Cover` | no |
+| **Subtitle** | added, optional | no |
+| **Author** | added, **necessary** | yes |
+| **Subject** | added, **necessary** | yes |
+| **About** | added, optional | yes |
+| **Tagline** | added, optional | no |
+
+Author and Subject are necessary because the package says so, in its own `CoverSpecification`: *a cover carries its author*, *a cover carries its subject*. About and Tagline are required by no clause, though all four of our covers carry both.
+
+***AND REMOVING THE INDEX IS IN THE CODE, NOT IN MY TASTE.*** `$Cover.defines` runs `writing.classes.remove(this, 'pd-canonical')`, and `pd-canonical` is what the theme's counter keys on, so a cover is already uncounted. `$Synopsis` and `$TableOfContents` run the identical line. All three remove `$index`, and the three specifications only say out loud what the package already enforces.
+
+```
+$SynopsisSpecification extends $ChapterSpecification
+    Index       removed
+    Type        overridden to Synopsis
+    Of          added, necessary, links to the book it summarizes
+
+$TableSpecification extends $ChapterSpecification
+    Index       removed
+    Type        overridden to Table of Contents
+    Contents    added, necessary, one link per chapter
+```
+
+**Held for his word:** the Title printing as a self-link, `[The Specification](#the-specification)`. It is in the model, since `$Title` carries a `$SelfReference`, and it makes every heading an address to copy. Eirian's library never links a title.
+
+**Also his, and not yet done:** *"I want the code where the formal view is rendered to look excellent."*
+
+## <a id="mechanism"></a>How it is implemented, thought through 5 December
+
+**His charge:** *"Don't do anything but think hard about how to implement this elegantly."* And the **hard constraint**: *"The chapter file itself has to be as elegant to read as possible, so most of the complexity of multiple views needs to be in abstractions in the reference manual."*
+
+And his question, which is the design: *"Is the formal view reading annotations and in general being more reflective to get its structure?"*
+
+### The answer, read out of `Writing.tsx`
+
+`$Writing.view()` is four lines and they decide everything:
+
+```tsx
+const children = <>{this.write()}{this.annotate([...this.annotations].reverse())}</>;
+return layers.reduce((drawing, Layer) => <Layer className="pd-container">{drawing}</Layer>,
+    this.container({ id: this.id.value, className, children }));
+```
+
+Three facts fall out of it.
+
+1. **`write()` produces the children, and it is the same in both views.** It maps `this.text` to components. Nothing about the content differs.
+2. **`container(props)` is the only thing that decides what a writing looks like.** It takes the first of `containers` and wraps the children in it. `$Block` already changes it, `writing.containers.replace(this, 'span', 'div')`.
+3. **`$Reference` is already an `<a>` layer**, added through `containers.add(this, this._anchor)`, so **a link is clickable in any view at no cost**. That answers his *"we will have clickable links"* before anything is built.
+
+***SO THE FORMAL VIEW IS A CHANGE OF CONTAINER, NOT A SECOND `write()`.*** The same tree, the same text, the same annotations, different characters around them. A heading's formal container emits `## ` and then its children; a paragraph's emits its children and a blank line; a reference's emits `[`, its children, `](`, its identifier, `)` with the anchor layer still outside it. Nothing else moves.
+
+**And the page is one `white-space: pre-wrap` surface** in Consolas 14 on `#1E1E1E`. That is what makes it an editor rather than a document with a dark stylesheet.
+
+### What is reflective, and what is declared
+
+He guessed it and the guess holds. **Almost all of it is reflection.**
+
+| | read from | code per class |
+|---|---|---|
+| the structure | `text` | none |
+| the head | the chapter's own `annotations` | none |
+| the annotations block | `annotations` of each writing in the section | none |
+| the numbering | assigned by the walk | none |
+| clickability | the `$Reference` layer, already there | none |
+| **the form** | **declared** | **one line** |
+
+So: **one generic formal look on the library's base writing, plus one declaration per class saying which markdown part it is.** That is the whole implementation, and the declaration set is closed.
+
+### The parts of the formalism
+
+His *"an object that represents the parts of the formalism, and these are .public components, used in both places."* Eleven, and the list does not grow:
+
+| part | book | formal |
+|---|---|---|
+| heading *n* | `<h{n}>` | `#`×*n* and a space |
+| field | a line | `Name: value` |
+| block | `<p>` | text, then a blank line |
+| line | `<div>` | text, then a newline |
+| inline | `<span>` | text |
+| link | `<a href>` | `[` text `](` target `)` |
+| emphasis | `<em>` / `<strong>` | `*x*` / `**x**` |
+| fence | `<pre><code>` | three backticks |
+| item | `<li>` | `- ` or `1. ` |
+| rule | `<hr>` | `---` |
+| mark | drawn, or nowhere | `[n]` and an entry |
+
+**Two of these are already annotations in the package**: `$Inline` and `$Block`, in `Composition.tsx`, which unexpress each other through `annotations.after(this)`. The axis exists; what it lacks is a markdown form.
+
+### The one rule for annotations
+
+> **Print the writing, then print what is said of it.**
+>
+> An annotation said of **the whole** prints as a field at the **head**. An annotation said of **a part** prints as a numbered entry at the **foot**, with a mark where that part stands.
+
+One mechanism at two scopes, which is why the chapter header and the Annotations block are not two things. The head is unnumbered because a number exists only so a mark can point at an entry, and nothing in the writing points at the chapter's own title.
+
+### What the chapter file costs
+
+**Nothing.** It stays exactly as it reads today, and no word in it mentions markdown or the formal view:
+
+```tsx
+<Chapter>
+    <Title>[[ The Specification ]]( Sprint 134 )</Title>
+    <Paragraph>The sprint that says what this library is made of.</Paragraph>
+</Chapter>
+```
+
+The constraint is met structurally rather than by discipline: there is nowhere in the chapter file for the second view to leak into, because the second view is a property of the classes it uses.
+
+### Three things that break, named now
+
+1. **The index is still CSS.** `counter-increment: chapter` cannot be printed, so `Index: 0` is unwritable until a chapter holds its own number. This is draft item 4a and it is his.
+2. **A mark on a phrase** needs an annotation said of an *inline* writing. The package allows it, since an annotation is said of any writing. What is missing is an elegant way for the chapter file to say it, and **that is the one place the hard constraint is under real pressure.**
+3. **The walk carries state.** Numbering is per section in document order, so the formal view is a walk with a counter rather than a pure per-node function. Said here rather than discovered later.
+
+## <a id="mockups"></a>The first act: mockups
+
+**On his word, and never asking him to imagine.** One page, one switch, real content from a book that stands, no lorem. What the mockups must put in front of him:
+
+1. **The head**, two or three field vocabularies against each other, so R6 is cut by reading rather than by proposing.
+2. **The body**, prose shown whole against prose elided, so R4's selection is cut.
+3. **The register**, dark page against dark panel beside white paper, so R10 is cut against his own 4.5.
+
+## <a id="components"></a>The components, built properly this time
+
+**His word: *"we should create good components in the reference manual that use $Chemistry and .public."*** The frameworks and the rules that bite are written out in [the previous chapter](138-sprint-133--the-successor-library.md#frameworks). The ones this sprint will meet:
+
+- A second drawing is a **look**, `@look('data') $view()`, declared where the first is.
+- A thing said of a writing is an **annotation**; a thing a writing **is** is a type, set through `$is` and asked with `is()`.
+- A field initializer is the class constructor: **a reference belongs in the bond constructor**. This sprint has already tripped over it once, in the title line's span.
+- Member order, a property being argumentless and returning data, markup fully expanded, and a name as general as the code it names and no more.
+
+## <a id="stripping"></a>The manual stripped
+
+**His word: *"We can remove things like specification and justification in reference manual. Let's strip it down to just what the books we have will need."*** The manual stands at eight chapters, carried whole from the predecessor and slimmed only where the bind refused. Measured against the three books that exist:
+
+| chapter | needed by the three books |
+|---|---|
+| The Book | **yes** — the class every book extends, and where the theme is registered |
+| The Theme | **yes** |
+| The Running Head and the Byline | **yes** |
+| The Faces | **yes** — cover, synopsis, table, front, subtitle, title lines |
+| Developing the Library | **yes**, as tooling: the workbench |
+| The Reference Manual | **yes**, and it grows: the third mode and the tree are its sections 4 and 5 |
+| **The Paper** | **no** — a publication held as a resource, and the successor holds no library of publications |
+| **The Books** | **no** — the kinds of book a subject keeps, and the successor holds no subject |
+
+**Proposed, his to cut**: the last two go, and the six that remain lose their justification apparatus where it documents a decision no standing book depends on.
+
+## <a id="scope"></a>What this sprint is not
+
+- **No design book.** His word: *"We can work outside of a design, just because we don't have a design yet. After we have our core classes, we can initialize a design book."* So the mockups are not sketches of a design book; the design book is initialized after the classes stand, and it is the next sprint's opening.
+- **No change to `.public/package`.** Every rule this sprint needs is already in it. If one is missing, it is pitched and not patched.
+- **No second built package.** The successor's copy stays a snapshot until the rename.
+
+## <a id="charge"></a>His words, verbatim
+
+*"So let's build a sprint out of specifying the basic structure of our two views. Getting the formatting and transition between them right, and using it. We can work outside of a design, just because we don't have a design yet. After we have our core classes, we can initialize a design book."* — 4 December 2026.
+
+*"But we should use mockups and we should create good components in the reference manual that use $Chemistry and .public. We can remove things like specification and justification in reference manual. Let's strip it down to just what the books we have will need."*
+
+*"Truly, two different views of the same underlying object. Something that is meant to be endemic and definitional to the whole class hierarchy."*
+
+*"Yes, this in fact was the use case I invented that for."*
+
+*"We are going to need to design that seriously. It should allow us to play games a bit more. In that view, the cover and table of contents are generally placed together. This is complex. This will be a bit hard. But it will help us be a bit more formal. In some sense, we should focus on this view a bit, because it will help us get the rest right."*
+
+*"Not all detail should make it onto this view. It should be more about metadata and annotations."*
