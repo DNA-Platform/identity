@@ -2,7 +2,7 @@ import { Bold, Chapter, Emphasis, Heading, Line, List, Paragraph, Title, Word } 
 import { Message, Quoted, Speaker } from '../../../.manual/29-the-conversation~code.tsx';
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Conversation ]]</Title>
         <Message

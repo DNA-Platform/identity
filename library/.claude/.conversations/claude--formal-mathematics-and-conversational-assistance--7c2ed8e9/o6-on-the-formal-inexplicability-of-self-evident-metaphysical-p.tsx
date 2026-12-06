@@ -3,7 +3,7 @@ import { Opaque } from '../../../.manual/32-the-address~code.tsx';
 import { Quoted } from '../../../.manual/29-the-conversation~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ On the Formal Inexplicability of Self-Evident Metaphysical Phenomena and Related Systems ❨Introduction❩ v1-3 ]]</Title>

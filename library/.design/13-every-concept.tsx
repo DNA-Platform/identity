@@ -5,7 +5,7 @@ import { Caption } from '../.manual/20-the-bookshelf~code.tsx';
 import { Concept, Decided, Designed, Desk, Phone, Precedent, Source, Thumbnail, Where } from '../.manual/22-the-concept~code.tsx';
 import { Gallery } from '../.manual/23-the-gallery~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The sketches</Part>
         <Gallery />

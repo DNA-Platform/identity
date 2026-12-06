@@ -1,10 +1,10 @@
 import { Chapter, Means, Paragraph, Synopsis, Title } from '@dna-platform/public';
 import { Caption } from '../.manual/20-the-bookshelf~code.tsx';
 import { Volume } from '../.manual/19-the-cover~code.tsx';
-import ManualCover from '../.manual/.cover';
-import ManualSynopsis from '../.manual/.synopsis';
+import { chapter as ManualCover } from '../.manual/.cover';
+import { chapter as ManualSynopsis } from '../.manual/.synopsis';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Volume>{ManualCover()}</Volume>
         <Title>[[ Dougs Reference Manual ]]</Title>

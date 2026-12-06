@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--ach-transfers-on-interactive-brokers--a6c0f987/1-conversation';
 
 const Book = $($Book);
 

@@ -4,7 +4,7 @@ import { Action } from '../../.manual/1-the-action-and-the-result~code.tsx';
 import { Artifact, Attachment } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Conversation ]]</Title>
         <Message

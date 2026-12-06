@@ -3,7 +3,7 @@ import { CodeBox } from '../../../.manual/33-the-code-box~code.tsx';
 import { Message, Speaker } from '../../../.manual/29-the-conversation~code.tsx';
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Conversation ]]</Title>
         <Message

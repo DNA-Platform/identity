@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--illustrator-scripting--6cabbdec/1-conversation';
 
 const Book = $($Book);
 

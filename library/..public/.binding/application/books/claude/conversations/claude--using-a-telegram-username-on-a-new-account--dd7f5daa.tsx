@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--using-a-telegram-username-on-a-new-account--dd7f5daa/1-conversation';
 
 const Book = $($Book);
 

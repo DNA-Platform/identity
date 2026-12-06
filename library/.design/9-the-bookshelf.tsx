@@ -2,9 +2,9 @@ import { Append, Chapter, Heading, Image, Means, Paragraph, Part, Section, Title
 import { Design, Exhibit } from '../.manual/24-the-room~code.tsx';
 import { Desk, Phone, Thumbnail } from '../.manual/22-the-concept~code.tsx';
 import { Volume } from '../.manual/19-the-cover~code.tsx';
-import LibraryCover from '../..reference/.cover.tsx';
+import { chapter as LibraryCover } from '../..reference/.cover.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The designs</Part>
         <Design>$[[ Dougs Library ]]</Design>

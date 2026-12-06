@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--subject-object-directionality-and-semantic-agency--1b2ae35e/1-conversation';
 
 const Book = $($Book);
 

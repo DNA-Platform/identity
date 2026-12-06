@@ -2,7 +2,7 @@ import { Chapter, Heading, Paragraph, Section, Title } from '@dna-platform/publi
 import { Opaque } from '../../../.manual/32-the-address~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ Semantic Reference Frames: A Rigorous Foundation for Perspectival Reasoning v5 ]]</Title>

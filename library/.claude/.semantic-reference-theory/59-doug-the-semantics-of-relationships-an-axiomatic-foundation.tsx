@@ -2,7 +2,7 @@ import { Append, Chapter, Paragraph, Title } from '@dna-platform/public';
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Title>[[ Doug: The Semantics of Relationships: An Axiomatic Foundation for Inheritance ]]</Title>

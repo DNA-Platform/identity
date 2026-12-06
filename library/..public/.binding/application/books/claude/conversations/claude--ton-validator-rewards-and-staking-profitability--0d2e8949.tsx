@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--ton-validator-rewards-and-staking-profitability--0d2e8949/1-conversation';
 
 const Book = $($Book);
 

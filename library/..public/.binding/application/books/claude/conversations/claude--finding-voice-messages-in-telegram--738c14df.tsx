@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--finding-voice-messages-in-telegram--738c14df/1-conversation';
 
 const Book = $($Book);
 

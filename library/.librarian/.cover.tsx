@@ -1,9 +1,9 @@
 import { About, Author, Autobiography, Chapter, Paragraph, Subject, Svg, Title } from '@dna-platform/public';
 import { Illustration, Scheme, Volume, Window } from '../.manual/19-the-cover~code.tsx';
 import { JournalCover as Cover } from '../.manual/28-the-journal~faces.tsx';
-import LibraryCover from '../..reference/.cover.tsx';
+import { chapter as LibraryCover } from '../..reference/.cover.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Cover />
         <Autobiography />

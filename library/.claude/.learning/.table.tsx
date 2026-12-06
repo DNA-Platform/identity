@@ -2,7 +2,7 @@ import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, TableOfCo
 import { Arrow } from '../../.manual/20-the-bookshelf~code.tsx';
 import { Index } from '../../.manual/14-the-entry~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Index />

@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--coworking-in-tbilisi--1d63b14d/1-conversation';
 
 const Book = $($Book);
 

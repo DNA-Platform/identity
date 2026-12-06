@@ -4,7 +4,7 @@ import { Message, Quoted, Speaker } from '../../../.manual/29-the-conversation~c
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 import { Dated } from '../../../.manual/4-the-date~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Dated>
             <Date>[12 October 2025](2025-10-12)</Date>

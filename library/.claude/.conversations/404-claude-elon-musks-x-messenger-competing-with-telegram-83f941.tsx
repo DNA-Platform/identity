@@ -2,10 +2,10 @@ import { Chapter, Date, Means, Paragraph, Part, Synopsis, Title } from '@dna-pla
 import { Caption } from '../../.manual/20-the-bookshelf~code.tsx';
 import { Dated } from '../../.manual/4-the-date~code.tsx';
 import { Volume } from '../../.manual/19-the-cover~code.tsx';
-import TheCover from './claude--elon-musks-x-messenger-competing-with-telegram--83f9413b/.cover.tsx';
-import TheSynopsis from './claude--elon-musks-x-messenger-competing-with-telegram--83f9413b/.synopsis.tsx';
+import { chapter as TheCover } from './claude--elon-musks-x-messenger-competing-with-telegram--83f9413b/.cover.tsx';
+import { chapter as TheSynopsis } from './claude--elon-musks-x-messenger-competing-with-telegram--83f9413b/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>April 2026</Part>
         <Dated>

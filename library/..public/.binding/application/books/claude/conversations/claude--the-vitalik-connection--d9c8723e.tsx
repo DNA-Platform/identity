@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--the-vitalik-connection--d9c8723e/1-conversation';
 
 const Book = $($Book);
 

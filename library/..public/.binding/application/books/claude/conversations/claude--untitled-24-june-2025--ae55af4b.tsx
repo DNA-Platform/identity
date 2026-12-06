@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--untitled-24-june-2025--ae55af4b/1-conversation';
 
 const Book = $($Book);
 

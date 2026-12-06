@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--finding-apartments-in-tbilisi-near-a-school--74f6f1ee/1-conversation';
 
 const Book = $($Book);
 

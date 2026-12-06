@@ -1,7 +1,7 @@
 import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, TableOfContents, Title, Word } from '@dna-platform/public';
 import { Index } from '../../.manual/14-the-entry~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Index />

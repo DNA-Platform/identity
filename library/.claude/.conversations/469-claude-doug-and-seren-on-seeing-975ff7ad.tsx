@@ -2,10 +2,10 @@ import { Chapter, Date, Means, Paragraph, Part, Synopsis, Title } from '@dna-pla
 import { Caption } from '../../.manual/20-the-bookshelf~code.tsx';
 import { Dated } from '../../.manual/4-the-date~code.tsx';
 import { Volume } from '../../.manual/19-the-cover~code.tsx';
-import TheCover from './claude--doug-and-seren-on-seeing--975ff7ad/.cover.tsx';
-import TheSynopsis from './claude--doug-and-seren-on-seeing--975ff7ad/.synopsis.tsx';
+import { chapter as TheCover } from './claude--doug-and-seren-on-seeing--975ff7ad/.cover.tsx';
+import { chapter as TheSynopsis } from './claude--doug-and-seren-on-seeing--975ff7ad/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>September 2025</Part>
         <Dated>

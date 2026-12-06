@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--anonymous-telegram-numbers-with-ton--92b759ad/1-conversation';
 
 const Book = $($Book);
 

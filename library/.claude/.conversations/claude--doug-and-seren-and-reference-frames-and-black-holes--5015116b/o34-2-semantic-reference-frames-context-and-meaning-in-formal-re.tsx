@@ -3,7 +3,7 @@ import { CodeBox } from '../../../.manual/33-the-code-box~code.tsx';
 import { Opaque } from '../../../.manual/32-the-address~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ ⁅2⁆ Semantic Reference Frames: Context and Meaning in Formal Representation v8 ]]</Title>

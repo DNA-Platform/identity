@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--ton-blockchain-upgrade-and-fee-implications--8eb3976a/1-conversation';
 
 const Book = $($Book);
 

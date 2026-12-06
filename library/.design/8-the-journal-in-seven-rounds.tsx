@@ -1,7 +1,7 @@
 import { Chapter, Heading, Means, Paragraph, Part, Section, Title } from '@dna-platform/public';
 import { Answer, Decision, Pain, Question, Solution } from '../.manual/21-the-paragraphs~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The story</Part>
         <Title>[[ The journal, in seven rounds ]]</Title>

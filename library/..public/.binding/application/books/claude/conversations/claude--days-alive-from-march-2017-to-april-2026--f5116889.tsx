@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--days-alive-from-march-2017-to-april-2026--f5116889/1-conversation';
 
 const Book = $($Book);
 

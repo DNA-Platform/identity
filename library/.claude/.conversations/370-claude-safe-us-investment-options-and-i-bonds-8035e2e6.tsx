@@ -2,10 +2,10 @@ import { Chapter, Date, Means, Paragraph, Part, Synopsis, Title } from '@dna-pla
 import { Caption } from '../../.manual/20-the-bookshelf~code.tsx';
 import { Dated } from '../../.manual/4-the-date~code.tsx';
 import { Volume } from '../../.manual/19-the-cover~code.tsx';
-import TheCover from './claude--safe-us-investment-options-and-i-bonds--8035e2e6/.cover.tsx';
-import TheSynopsis from './claude--safe-us-investment-options-and-i-bonds--8035e2e6/.synopsis.tsx';
+import { chapter as TheCover } from './claude--safe-us-investment-options-and-i-bonds--8035e2e6/.cover.tsx';
+import { chapter as TheSynopsis } from './claude--safe-us-investment-options-and-i-bonds--8035e2e6/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>February 2026</Part>
         <Dated>

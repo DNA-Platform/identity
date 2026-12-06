@@ -2,7 +2,7 @@ import { Chapter, List, Title } from '@dna-platform/public';
 import { CodeBox } from '../../../.manual/33-the-code-box~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ validation-tests..tsx v1 ]]</Title>

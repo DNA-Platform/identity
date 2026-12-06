@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--finding-a-specific-google-search-from-december-2024--b60e550d/1-conversation';
 
 const Book = $($Book);
 

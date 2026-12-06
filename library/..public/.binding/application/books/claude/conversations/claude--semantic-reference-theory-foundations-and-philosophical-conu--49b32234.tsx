@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--semantic-reference-theory-foundations-and-philosophical-conu--49b32234/1-conversation';
 
 const Book = $($Book);
 

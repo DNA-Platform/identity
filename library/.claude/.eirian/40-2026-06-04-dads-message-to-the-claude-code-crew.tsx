@@ -2,7 +2,7 @@ import { Append, Chapter, Paragraph, Title } from '@dna-platform/public';
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Title>[[ 2026-06-04: Dad's Message to the Claude Code Crew ]]</Title>

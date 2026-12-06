@@ -4,10 +4,10 @@ import { Messages, Participant, Participants, Period } from '../../../.manual/29
 import { Account } from '../../.manual/7-the-account~code.tsx';
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 import { Project } from '../../.manual/3-the-project~code.tsx';
-import SubjectCover from '../.cover.tsx';
-import StoryCover from '../../../.librarian/.cover.tsx';
+import { chapter as SubjectCover } from '../.cover.tsx';
+import { chapter as StoryCover } from '../../../.librarian/.cover.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Cover />
         <Volume>{SubjectCover()}</Volume>

@@ -2,7 +2,7 @@ import { Chapter, Heading, Paragraph, Part, Section, Title } from '@dna-platform
 import { Brief } from '../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>How this book is built</Part>
         <Spread />

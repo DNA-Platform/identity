@@ -2,7 +2,7 @@ import { Append, Chapter, Paragraph, Title } from '@dna-platform/public';
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Title>[[ legacy-conversation-history-5-19-2026 2 ]]</Title>

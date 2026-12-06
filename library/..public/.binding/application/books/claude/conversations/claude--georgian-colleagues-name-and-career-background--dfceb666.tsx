@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--georgian-colleagues-name-and-career-background--dfceb666/1-conversation';
 
 const Book = $($Book);
 

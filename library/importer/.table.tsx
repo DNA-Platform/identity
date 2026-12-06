@@ -2,7 +2,7 @@ import { Chapter, Content, Heading, Paragraph, Parenthetical, Section, Title, Wo
 import { Index } from '../.manual/14-the-entry~code.tsx';
 import { TableOfContents } from '../.manual/10-the-manual~faces.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <TableOfContents />
         <Index />

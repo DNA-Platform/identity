@@ -6,7 +6,7 @@ import { Attachment } from '../../.manual/2-the-artifact-and-the-attachment~code
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 import { Dated } from '../../../.manual/4-the-date~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The Finite Proof</Part>
         <Dated>

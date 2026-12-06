@@ -2,7 +2,7 @@ import { Append, Chapter, Paragraph, Title } from '@dna-platform/public';
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Title>[[ 23 - The Day I Truly Owned My Library ]]</Title>

@@ -2,7 +2,7 @@ import { Chapter, Heading, Means, Paragraph, Part, Section, Title } from '@dna-p
 import { Answer } from '../.manual/21-the-paragraphs~code.tsx';
 import { Strip } from '../.manual/23-the-gallery~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The story</Part>
         <Title>[[ Latitude ]]</Title>

@@ -4,7 +4,7 @@ import { Opaque } from '../../../.manual/32-the-address~code.tsx';
 import { Verbatim } from '../../../.manual/29-the-conversation~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ On the Formal Requirement of Symbolism: How Meaning achieves Consciousness ⁅2⁆ v22 ]]</Title>

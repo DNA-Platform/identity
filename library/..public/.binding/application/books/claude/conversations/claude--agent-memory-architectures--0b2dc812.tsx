@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--agent-memory-architectures--0b2dc812/1-conversation';
 
 const Book = $($Book);
 

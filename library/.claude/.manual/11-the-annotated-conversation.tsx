@@ -2,7 +2,7 @@ import { Chapter, Heading, Means, Paragraph, Section, Title } from '@dna-platfor
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Title>[[ The Annotated Conversation ]]</Title>

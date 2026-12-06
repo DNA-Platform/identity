@@ -1,13 +1,13 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../opened';
 import $Book from '../../../../.librarian/.book';
-import Cover from '../../../../.librarian/.cover';
-import Synopsis from '../../../../.librarian/.synopsis';
-import Table from '../../../../.librarian/.table';
-import StartingOver1 from '../../../../.librarian/1-starting-over';
-import ChoosingADesign2 from '../../../../.librarian/2-choosing-a-design';
-import Closure3 from '../../../../.librarian/3-closure';
-import GhostWriting4 from '../../../../.librarian/4-ghost-writing';
+import { chapter as Cover } from '../../../../.librarian/.cover';
+import { chapter as Synopsis } from '../../../../.librarian/.synopsis';
+import { chapter as Table } from '../../../../.librarian/.table';
+import { chapter as StartingOver1 } from '../../../../.librarian/1-starting-over';
+import { chapter as ChoosingADesign2 } from '../../../../.librarian/2-choosing-a-design';
+import { chapter as Closure3 } from '../../../../.librarian/3-closure';
+import { chapter as GhostWriting4 } from '../../../../.librarian/4-ghost-writing';
 
 const Book = $($Book);
 

@@ -2,10 +2,10 @@ import { Chapter, Date, Means, Paragraph, Part, Synopsis, Title } from '@dna-pla
 import { Caption } from '../.manual/20-the-bookshelf~code.tsx';
 import { Dated } from '../.manual/4-the-date~code.tsx';
 import { Volume } from '../.manual/19-the-cover~code.tsx';
-import TheCover from './.ana-studies-english/.cover.tsx';
-import TheSynopsis from './.ana-studies-english/.synopsis.tsx';
+import { chapter as TheCover } from './.ana-studies-english/.cover.tsx';
+import { chapter as TheSynopsis } from './.ana-studies-english/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>April 2026</Part>
         <Dated>

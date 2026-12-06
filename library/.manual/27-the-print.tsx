@@ -3,7 +3,7 @@ import { Brief } from './10-the-manual~annotations.tsx';
 import { Spread } from './10-the-manual~code.tsx';
 import { Keyed } from './o1-the-key~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Keyed>$[[ ./A Tool ]]</Keyed>

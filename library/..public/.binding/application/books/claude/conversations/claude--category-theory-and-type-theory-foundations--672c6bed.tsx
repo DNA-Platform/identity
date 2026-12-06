@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--category-theory-and-type-theory-foundations--672c6bed/1-conversation';
 
 const Book = $($Book);
 

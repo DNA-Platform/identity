@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--day-trips-from-batumi-for-kids--9273e02a/1-conversation';
 
 const Book = $($Book);
 

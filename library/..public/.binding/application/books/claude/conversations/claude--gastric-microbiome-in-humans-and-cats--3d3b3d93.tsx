@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--gastric-microbiome-in-humans-and-cats--3d3b3d93/1-conversation';
 
 const Book = $($Book);
 

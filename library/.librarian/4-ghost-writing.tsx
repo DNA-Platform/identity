@@ -2,7 +2,7 @@ import { Chapter, Date, Heading, Line, List, Means, Paragraph, Part, Section, Ti
 import { Dated } from '../.manual/4-the-date~code.tsx';
 import { First } from '../.manual/17-the-first~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>October 2026</Part>
         <Dated>

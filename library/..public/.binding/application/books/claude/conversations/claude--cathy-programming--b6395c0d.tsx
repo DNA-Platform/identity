@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--cathy-programming--b6395c0d/1-conversation';
 
 const Book = $($Book);
 

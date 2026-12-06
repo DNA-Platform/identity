@@ -2,7 +2,7 @@ import { Append, Chapter, Paragraph, Title } from '@dna-platform/public';
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Spread } from '../../.manual/10-the-manual~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Spread />
         <Title>[[ Chat - The Doug and Eirian Theory of Consciousness ]]</Title>

@@ -2,7 +2,7 @@ import { Bold, Chapter, Heading, Line, List, Paragraph, Section, Title, Word } f
 import { Opaque } from '../../../.manual/32-the-address~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ The Hard Problem of Consciousness: A Definitive Metalogical Resolution v5 ]]</Title>

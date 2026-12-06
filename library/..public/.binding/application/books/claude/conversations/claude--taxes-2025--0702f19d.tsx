@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--taxes-2025--0702f19d/1-conversation';
 
 const Book = $($Book);
 

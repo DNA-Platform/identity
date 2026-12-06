@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--hp-smart-tank-printer-setup-guide--5e7c53b1/1-conversation';
 
 const Book = $($Book);
 

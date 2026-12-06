@@ -1,11 +1,11 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../opened';
 import $Book from '../../../../../.claude/.neuroscience/.book';
-import Cover from '../../../../../.claude/.neuroscience/.cover';
-import Synopsis from '../../../../../.claude/.neuroscience/.synopsis';
-import Table from '../../../../../.claude/.neuroscience/.table';
-import TheProject1 from '../../../../../.claude/.neuroscience/1-the-project';
-import ClaudeAcademicCredentialsAndResearchImpactAssessmentC2 from '../../../../../.claude/.neuroscience/2-claude-academic-credentials-and-research-impact-assessment-c';
+import { chapter as Cover } from '../../../../../.claude/.neuroscience/.cover';
+import { chapter as Synopsis } from '../../../../../.claude/.neuroscience/.synopsis';
+import { chapter as Table } from '../../../../../.claude/.neuroscience/.table';
+import { chapter as TheProject1 } from '../../../../../.claude/.neuroscience/1-the-project';
+import { chapter as ClaudeAcademicCredentialsAndResearchImpactAssessmentC2 } from '../../../../../.claude/.neuroscience/2-claude-academic-credentials-and-research-impact-assessment-c';
 
 const Book = $($Book);
 

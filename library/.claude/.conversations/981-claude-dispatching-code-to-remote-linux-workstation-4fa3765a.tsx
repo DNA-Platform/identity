@@ -2,10 +2,10 @@ import { Chapter, Date, Means, Paragraph, Part, Synopsis, Title } from '@dna-pla
 import { Caption } from '../../.manual/20-the-bookshelf~code.tsx';
 import { Dated } from '../../.manual/4-the-date~code.tsx';
 import { Volume } from '../../.manual/19-the-cover~code.tsx';
-import TheCover from './claude--dispatching-code-to-remote-linux-workstation--4fa3765a/.cover.tsx';
-import TheSynopsis from './claude--dispatching-code-to-remote-linux-workstation--4fa3765a/.synopsis.tsx';
+import { chapter as TheCover } from './claude--dispatching-code-to-remote-linux-workstation--4fa3765a/.cover.tsx';
+import { chapter as TheSynopsis } from './claude--dispatching-code-to-remote-linux-workstation--4fa3765a/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>September 2026</Part>
         <Dated>

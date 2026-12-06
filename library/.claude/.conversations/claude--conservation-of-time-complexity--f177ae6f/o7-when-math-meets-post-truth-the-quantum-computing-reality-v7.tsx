@@ -2,7 +2,7 @@ import { Bold, Chapter, Heading, Paragraph, Section, Title, Word } from '@dna-pl
 import { Opaque } from '../../../.manual/32-the-address~code.tsx';
 import { Version } from '../../.manual/2-the-artifact-and-the-attachment~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Version />
         <Title>[[ When Math Meets Post-Truth: The Quantum Computing Reality v7 ]]</Title>

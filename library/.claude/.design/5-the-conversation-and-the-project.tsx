@@ -2,7 +2,7 @@ import { Append, Chapter, Heading, Image, Means, Paragraph, Part, Section, Title
 import { Desk, Phone, Thumbnail } from '../../.manual/22-the-concept~code.tsx';
 import { Question } from '../../.manual/21-the-paragraphs~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>The designs</Part>
         <Title>[[ The Conversation and the Project ]]</Title>

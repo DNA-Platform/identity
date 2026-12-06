@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--synthesizing-a-career-across-neuroscience-engineering-and-fi--f8a944f7/1-conversation';
 
 const Book = $($Book);
 

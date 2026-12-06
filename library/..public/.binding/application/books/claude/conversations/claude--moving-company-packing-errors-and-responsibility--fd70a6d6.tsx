@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--moving-company-packing-errors-and-responsibility--fd70a6d6/1-conversation';
 
 const Book = $($Book);
 

@@ -2,10 +2,10 @@ import { Chapter, Means, Paragraph, Synopsis, Title, Date, Part } from '@dna-pla
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Dated } from '../../.manual/4-the-date~code.tsx';
 import { Volume } from '../../.manual/19-the-cover~code.tsx';
-import TheCover from '../.conversations/claude--ton-price-adoption-metrics-and-network-effects--3d4d9b62/.cover.tsx';
-import TheSynopsis from '../.conversations/claude--ton-price-adoption-metrics-and-network-effects--3d4d9b62/.synopsis.tsx';
+import { chapter as TheCover } from '../.conversations/claude--ton-price-adoption-metrics-and-network-effects--3d4d9b62/.cover.tsx';
+import { chapter as TheSynopsis } from '../.conversations/claude--ton-price-adoption-metrics-and-network-effects--3d4d9b62/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>Its conversations</Part>
         <Dated>

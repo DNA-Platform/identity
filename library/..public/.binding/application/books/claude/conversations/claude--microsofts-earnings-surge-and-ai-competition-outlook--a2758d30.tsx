@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--microsofts-earnings-surge-and-ai-competition-outlook--a2758d30/1-conversation';
 
 const Book = $($Book);
 

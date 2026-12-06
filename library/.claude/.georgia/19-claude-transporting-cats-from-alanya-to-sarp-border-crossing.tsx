@@ -2,10 +2,10 @@ import { Chapter, Means, Paragraph, Synopsis, Title, Date, Part } from '@dna-pla
 import { Brief } from '../../.manual/10-the-manual~annotations.tsx';
 import { Dated } from '../../.manual/4-the-date~code.tsx';
 import { Volume } from '../../.manual/19-the-cover~code.tsx';
-import TheCover from '../.conversations/claude--transporting-cats-from-alanya-to-sarp-border-crossing--b0b0e758/.cover.tsx';
-import TheSynopsis from '../.conversations/claude--transporting-cats-from-alanya-to-sarp-border-crossing--b0b0e758/.synopsis.tsx';
+import { chapter as TheCover } from '../.conversations/claude--transporting-cats-from-alanya-to-sarp-border-crossing--b0b0e758/.cover.tsx';
+import { chapter as TheSynopsis } from '../.conversations/claude--transporting-cats-from-alanya-to-sarp-border-crossing--b0b0e758/.synopsis.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Part>Its conversations</Part>
         <Dated>

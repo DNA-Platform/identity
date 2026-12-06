@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--georgia-health-insurance-requirements-for-americans--17cc66cf/1-conversation';
 
 const Book = $($Book);
 

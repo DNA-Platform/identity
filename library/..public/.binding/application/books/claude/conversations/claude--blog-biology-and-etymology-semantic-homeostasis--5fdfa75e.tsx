@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--blog-biology-and-etymology-semantic-homeostasis--5fdfa75e/1-conversation';
 
 const Book = $($Book);
 

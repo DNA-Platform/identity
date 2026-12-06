@@ -1,10 +1,10 @@
 import { $ } from '@dna-platform/chemistry';
 import { opened } from '../../../opened';
 import $Book from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.book';
-import Cover from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.cover';
-import Synopsis from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.synopsis';
-import Table from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.table';
-import Conversation1 from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/1-conversation';
+import { chapter as Cover } from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.cover';
+import { chapter as Synopsis } from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.synopsis';
+import { chapter as Table } from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/.table';
+import { chapter as Conversation1 } from '../../../../../../.claude/.conversations/claude--telegrams-cryptocurrency-infrastructure-play--d7da5541/1-conversation';
 
 const Book = $($Book);
 

@@ -3,7 +3,7 @@ import { Message, Quoted, Speaker } from '../../../.manual/29-the-conversation~c
 import { Action } from '../../.manual/1-the-action-and-the-result~code.tsx';
 import { Origin } from '../../.manual/8-the-origin~code.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Title>[[ Conversation ]]</Title>
         <Message

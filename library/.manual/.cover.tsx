@@ -1,10 +1,10 @@
 import { Author, Chapter, Paragraph, Subject, Svg, Title } from '@dna-platform/public';
 import { Illustration, Scheme, Volume, Window } from './19-the-cover~code.tsx';
 import { Cover } from './10-the-manual~faces.tsx';
-import LibraryCover from '../..reference/.cover.tsx';
-import StoryCover from '../.librarian/.cover.tsx';
+import { chapter as LibraryCover } from '../..reference/.cover.tsx';
+import { chapter as StoryCover } from '../.librarian/.cover.tsx';
 
-export default () => (
+export const chapter = () => (
     <Chapter>
         <Cover />
         <Volume>{LibraryCover()}</Volume>
