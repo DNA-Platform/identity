@@ -949,6 +949,17 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - Proposed, not yet his: one instrument check before reading any MEI, the twin's FEVE on each recording's test trials
   beside the pair's recorded FEVE (test 1).
 
+> *"Hmm?? Wouldn't you hold a cell at 1, and DOI at 0 or 1 (or this misinterpretation constraint)? I am not seeing the
+> degree of freedom?"* (2026-12-07)
+
+- There is none; my question made one up. An MEI is fixed by its cell and its DOI value (0, 1, or the value his
+  constraint sets), and it is placed by its converged activity, the twin's activity at the value it was made at. So a
+  cell's middle is the v at which d(f(MEI_v; v) || f(MEI_0; 0)) = d(f(MEI_v; v) || f(MEI_1; 1)). Reading the end MEIs
+  at v is ruled out by that rule.
+- Open, mine: for metamers the same rule gives no answer. A metamer reproduces one target activity at any DOI value, so
+  its converged activity is the same at every v, and it is equally mistakable for the metamers at 0 and at 1
+  everywhere. Their middle needs another reading (or the MEIs' middle), to be put to him with the map.
+
 ## Where it stands
 
 *(edited, never appended; last edited 2026-12-07)*
@@ -981,8 +992,9 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - **Next, his score:** MEIs for the 931 cells and metamers of the seven standard images at DOI 0, at 1 and at his
   middle (the value where the MEI at v is as likely misinterpreted for the MEI at 0 as for the one at 1), by the
   pipeline's recipes with DOI held, judged at the ends against the pair's. Being mapped, reading only. Built while seed 0
-  trains, with nothing heavy beside the run; run when seed 0 lands, after he sees the hours. **Open for him:** whether
-  one twin held at v reads all three pictures (my reading).
+  trains, with nothing heavy beside the run; run when seed 0 lands, after he sees the hours. Each MEI is read by its
+  converged activity at its own value (his, 2026-12-07); a cell's middle is found by halving from 0.5. **Open:** the
+  metamers' middle, where his rule gives no answer.
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
   but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
   wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
