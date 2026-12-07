@@ -60,8 +60,9 @@ was activated, with password and MFA set, on 2026-10-07. Veronica's email of 202
   admits only assigned users, and a new guest account is not assigned. BCM IT assigns it, usually at
   the sponsor's request (Help Desk it-support@bcm.edu, 713-798-8737). Whether ERC routes to the lab's
   10.x servers is not yet known; 10NET may be the group that does. Doug asked Ming and Cameron.
-  BCM-Default refused it the same way, on 2026-10-07 and again on 2026-12-07, when ERC did too.
-  10NET has never been tried. The lab's wiki names no group, only "the BCM VPN" or BCM's wifi.
+  BCM-Default refused it the same way, on 2026-10-07 and again on 2026-12-07, when ERC, 10NET and
+  10NETVENDOR did too: the account is on no VPN group's list. The lab's wiki names no group, only
+  "the BCM VPN" or BCM's wifi.
 - **ProtonVPN** on this machine has a kill switch that blocked Tailscale before. Expect it to fight the
   BCM VPN too, and turn it off first.
 

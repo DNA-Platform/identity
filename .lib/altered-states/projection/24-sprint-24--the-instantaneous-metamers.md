@@ -302,12 +302,16 @@ working on it now):** the readout-position mapping in `metamer/synthesis.readout
 samples the core's map, 4 px in from every edge. Fixed at his word through one function,
 `digital_twin/twin/geometry.py` (research notes chapter 10, entry "The readout-position bug, verified and fixed"); it
 moves the metamer crop by up to 4 px at the frame's edges. Committed as `8eb73d868` and pushed 2026-12-07 at his word
-(*"Have github up to date, but you may not be first to run on the box"*): main is GitHub's and the tree clean, so the
-scheduled launch below goes when the box answers. It looks only for its own run's name, so it starts beside another
-session's run if one is there first.
+(*"Have github up to date, but you may not be first to run on the box"*). The scheduled launch below was disabled the
+same day, so nothing launches by itself. If it is brought back, it looks only for its own run's name, so it would start
+beside another session's run if one is there first.
 
 **Built, tested and rehearsed here; halted until David's box is back** - offline on Tailscale since 2026-12-02 19:45 UTC, and Doug, 2026-12-05: *"David neds to restart and that won;t be til next week"*; *"Okay so rehearse as much as you can. And if the box isn't there, halt"*. Doug, 2026-12-05:
-*"Can you try to do everything you can? David says that it might have to wait until the machine can be rebooted"*. **A Windows scheduled task launches it the moment the box answers**, whether or not a Claude session is open (Doug,
+*"Can you try to do everything you can? David says that it might have to wait until the machine can be rebooted"*. **A Windows scheduled task was set to launch it the moment the box answered; disabled 2026-12-07** at his word:
+*"Does it loop forever? I hope it doesn't. David's box wont be ready for a long time"*. It repeated every 5 minutes
+with no end date. Disabled, not deleted: `schtasks /Change /TN "altered-states - launch the metamer run when the box
+answers" /ENABLE` brings it back, at his word only, after its `command.txt` is checked against the command below. As
+it was set up, it ran whether or not a Claude session was open (Doug
 offered it: *"Try it"*): task "altered-states - launch the metamer run when the box answers", every 5 minutes, hidden,
 under his login, running `C:\Users\dougl\altered-states-tasks\launch-when-the-box-answers.sh` (outside the repository,
 so the tree stays clean). Each check: the box answers Tailscale; no `*-instantaneous-metamers` run is on the box

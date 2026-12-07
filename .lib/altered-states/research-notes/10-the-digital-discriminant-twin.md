@@ -803,9 +803,9 @@ represented, as I gave it:
   each twin; two maps per neuron, separate then concatenated and together then concatenated; Suite2P.
 - Nothing built. The lab box has been offline since 2026-12-02, and training is on the box.
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
-  but you may not be first to run on the box"*. Main is GitHub's and the tree clean, so the scheduled launcher starts
-  Sprint 24's long metamer run when David's box answers, and another session's run may be there first. Before
-  launching any twin here, `status` on the box: a run already on the card halves the speed of both.
+  but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
+  wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
+  before launching any twin, `status` on the box, since a run already on the card halves the speed of both.
 
 ## Entries
 
