@@ -851,6 +851,28 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   best predicts the neurons; nothing in the twin says what DOI does. My answers above described where the value first
   meets the image, and made that sound like a limit on what the network can learn. It is not one. The limit is the
   data: the twin sees only 0 and 1, so what it does at 0.5 is its own generalization, which is what we read.
+
+> *"Okay well then copy the behavioral data, configuring this in a very similar way. Do they have a general
+> abstraction for building things like that in our framework? Let's use it. Then we don't have so many things to
+> check. Is there value to the color way or another way of interfacing with the network"* (2026-12-07)
+
+- **Set: the main twin takes DOI as the published twins took pupil and running**, through the framework's general path
+  for per-trial values: the value in each trial's behaviour field, `static_loaders(include_behavior=True)`,
+  NeuroNormalizer (divided by its standard deviation, not centred), AddBehaviorAsChannels (a constant plane after the
+  image), the model sizing its first layer from the data. v is 0 before DOI and 1 after. Its standard deviation is
+  pooled over both recordings' training tiers, the one deviation: within one recording v never varies, so its own is 0
+  and the framework would divide by it. DOI alone in the behaviour field, no pupil or running (33977's are suspect, per
+  Erin, and they would absorb part of what DOI does).
+- The color way stays an option, off: one transform of ours (b x), its coding still awaiting his yes. Its value: the
+  only interface that lets DOI reshape the first layer's filters directly, and the one in which painting DOI over part
+  of a picture reads learned filters. Worth running second, as a comparison: if the two agree, the answer does not
+  depend on how DOI meets the network.
+- The framework's other interfaces each assume what the value does: the shifter moves every readout position (gaze),
+  and the modulator multiplies each neuron's output by a positive gain (`neuralpredictors/layers/modulators/mlp.py`
+  L40-46). Both are limiting models.
+- Time on this computer, from the code map: one CPU epoch of the established twin on one recording took 5.5 minutes;
+  joined, about 11 minutes by arithmetic. The pair trained 50 to 74 epochs a seed, so about 9 to 14 hours a seed and 2
+  to 3 days for five. The build times two real epochs before any run starts.
 - **To run first, at his word:** B on the single map (each neuron's one map over both recordings), on this computer,
   which has no card: the CPU. The build and its CPU tests run as a workflow that stops after one timed epoch, so the
   hours are known before the run starts.
@@ -866,9 +888,9 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - Settled by him: one network, both recordings intermingled, every weight shared; DOI an input the network integrates,
   trained at 0 and 1, our value passed in; no mixture of states and no two twins averaged; the one-neuron control for
   each twin; two maps per neuron, separate then concatenated and together then concatenated; Suite2P.
-- 2026-12-07, his choice: **B on the single map, run first, here on the CPU** (this machine has no card). Being built
-  with its CPU tests; it stops after one timed epoch, then the hours go to him and the run starts at his yes. Awaiting
-  his yes on the coding c = 2v - 1 (the color's sign, no "off").
+- 2026-12-07, his choice: **DOI through the framework's behaviour path, on the single map, run first, here on the CPU**
+  (this machine has no card); the color way an option, off. Being built with its CPU tests; it stops after two timed
+  epochs, then the hours go to him (about 9 to 14 a seed by arithmetic, five seeds) and the run starts at his yes.
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
   but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
   wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
