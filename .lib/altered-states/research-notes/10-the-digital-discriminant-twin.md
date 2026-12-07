@@ -773,8 +773,9 @@ a property of the existing instrument, recorded, not corrected. Script: session 
 
 > *"DOI is the light color. How is color represented"* (2026-12-07)
 
-**Set: DOI is the color of the light, seen by a one-cone eye** (his model; its assumptions are his). How color is
-represented, as I gave it:
+**Read, never set: DOI as the color of the light, seen by a one-cone eye.** I first wrote "Set" here; he had not
+answered, and on 2026-12-07 he asked whether color is general at all (next entry). How color is represented, as I
+gave it:
 
 - In the eye, through the photon catch only: a cone's response depends on q = integral of S(lambda) E(lambda) d lambda,
   E the light's spectrum and S the pigment's spectral sensitivity, a unimodal curve (the standard template:
@@ -790,6 +791,34 @@ represented, as I gave it:
   on one side of its peak; more sensitive at 0.5 than at either end if the peak lies between them.
 - What it lets us ask: whether V1 under DOI is V1 under brighter or dimmer light, as the twin reads it.
 
+### 2026-12-07 — Color is general only with two cones; the color twin to run here
+
+> *"Can you start running a twin on my computer? I would choose the color one with the single sine norm map as the one
+> I am most excited about"*; then, of the one-cone reading above: *"I didn't respond o this. So color isn't a sort of
+> general thing? How is it repreesented differently than a neuron"* (2026-12-07)
+
+- **One cone: color is not general.** The cone reports only its photon catch (univariance), so a change of color is a
+  change of brightness, and DOI could only scale the image: a gain, the limiting model he ruled out.
+- **Two or more cones: it is.** Each cone type is an input channel with its own first-layer filters (Franke 2022's
+  green and UV). A light that changes only its color gives a two-cone eye the image plus a copy whose sign follows the
+  color: B as designed, with c = 2v - 1 (-1 before, +1 after, 0 at v = 0.5), the reading of his *"there is NO color off
+  ... Color opponency"*, awaiting his yes.
+- How each enters the first layer, for feature f (x the image, W_f and U_f its 9 x 9 filters, a_f one number, s the
+  one cone's catch, * filtering):
+
+```
+his DOI neuron:   W_f * x  +  c a_f          adds one number, the same at every pixel
+one cone:         s(v) (W_f * x)              scales the image's contrast
+two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
+```
+
+- The neuron changes how strongly each feature fires; through the nonlinearities it can turn whole features up, down
+  or off by state, but it never reshapes one. The second cone reshapes every feature, center and surround alike: W - U
+  before, W + U after, W at 0.5. A is nested in B, so B against A is what the image-dependent part adds.
+- **To run first, at his word:** B on the single map (each neuron's one map over both recordings), on this computer,
+  which has no card: the CPU. The build and its CPU tests run as a workflow that stops after one timed epoch, so the
+  hours are known before the run starts.
+
 ## Where it stands
 
 *(edited, never appended; last edited 2026-12-07)*
@@ -801,7 +830,9 @@ represented, as I gave it:
 - Settled by him: one network, both recordings intermingled, every weight shared; DOI an input the network integrates,
   trained at 0 and 1, our value passed in; no mixture of states and no two twins averaged; the one-neuron control for
   each twin; two maps per neuron, separate then concatenated and together then concatenated; Suite2P.
-- Nothing built. The lab box has been offline since 2026-12-02, and training is on the box.
+- 2026-12-07, his choice: **B on the single map, run first, here on the CPU** (this machine has no card). Being built
+  with its CPU tests; it stops after one timed epoch, then the hours go to him and the run starts at his yes. Awaiting
+  his yes on the coding c = 2v - 1 (the color's sign, no "off").
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
   but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
   wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:

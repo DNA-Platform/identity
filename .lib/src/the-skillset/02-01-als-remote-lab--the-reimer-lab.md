@@ -62,7 +62,11 @@ was activated, with password and MFA set, on 2026-10-07. Veronica's email of 202
   10.x servers is not yet known; 10NET may be the group that does. Doug asked Ming and Cameron.
   BCM-Default refused it the same way, on 2026-10-07 and again on 2026-12-07, when ERC, 10NET and
   10NETVENDOR did too: the account is on no VPN group's list. The lab's wiki names no group, only
-  "the BCM VPN" or BCM's wifi.
+  "the BCM VPN" or BCM's wifi. No sign-in to the VPN has ever got through, and this PC has never had
+  Cisco's client (its driver logs, from 2025-01-01, never install Cisco's adapter). What worked before
+  was the box, from 2026-09-24 (RustDesk, then Tailscale from 09-26), which Jake called *"a back door
+  into the BCM network through another BCM lab"*. BCM's training names one other remote route, for
+  confidential data: the Citrix MyApps portal, never tried.
 - **ProtonVPN** on this machine has a kill switch that blocked Tailscale before. Expect it to fight the
   BCM VPN too, and turn it off first.
 

@@ -310,7 +310,10 @@ beside another session's run if one is there first.
 *"Can you try to do everything you can? David says that it might have to wait until the machine can be rebooted"*. **A Windows scheduled task was set to launch it the moment the box answered; disabled 2026-12-07** at his word:
 *"Does it loop forever? I hope it doesn't. David's box wont be ready for a long time"*. It repeated every 5 minutes
 with no end date. Disabled, not deleted: `schtasks /Change /TN "altered-states - launch the metamer run when the box
-answers" /ENABLE` brings it back, at his word only, after its `command.txt` is checked against the command below. As
+answers" /ENABLE` brings it back, at his word only, after its `command.txt` is checked against the command below. Then
+he said: *"We shouldn't have autorun. Or at least, if you like it, have less of a loop. What about when we want it to
+run on BCM"*. Our view is to remove it: the lab's GPU cluster holds a submitted job in its own queue until a card is
+free, so nothing of ours needs to loop there. Removing it waits for his word, since my first attempt was declined. As
 it was set up, it ran whether or not a Claude session was open (Doug
 offered it: *"Try it"*): task "altered-states - launch the metamer run when the box answers", every 5 minutes, hidden,
 under his login, running `C:\Users\dougl\altered-states-tasks\launch-when-the-box-answers.sh` (outside the repository,
