@@ -912,6 +912,16 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   the color way second, off until its coding is confirmed. The build and its CPU tests run as a workflow that stops
   after two timed epochs, so the hours are known before the run starts.
 
+> *"Oh okay. Well we were working on a digital twin. Can you build the one we discussed on this computer, even if it
+> takes a while?"*; *"Shame that we missed running that last night"* (2026-12-07)
+
+- Nothing ran overnight, a night lost. The build and its three reviews finished about two hours after he signed off
+  (four tests, each failing when its piece is broken; two epochs timed), and the turn that was to start the run was
+  stopped by an automatic safety check before it launched anything.
+- **Set: the run, at his word**, with the hours given: about 6 to 9 a seed if it stops where the pair's seeds stopped,
+  31 to 45 for the five. Started 2026-12-07 15:04:47 on this computer's CPU, 12 of its 14 threads, at below-normal
+  priority so his own work comes first.
+
 ## Where it stands
 
 *(edited, never appended; last edited 2026-12-07)*
@@ -925,10 +935,24 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   trained at 0 and 1, our value passed in; no mixture of states and no two twins averaged; the one-neuron control for
   each twin; two maps per neuron, separate then concatenated and together then concatenated; Suite2P.
 - 2026-12-07, his choice: **one analysis, one twin: DOI a raw 0 or 1 as one input channel, the single map, here on the
-  CPU** (this machine has no card), and nothing else. Being cut down and rebuilt with its CPU tests in
-  [`src/analyses/digital-discriminant-twin/`](../../../src/analyses/digital-discriminant-twin/.cover.md) (an earlier
-  build added views, a pooled statistic and a color option: removed). It stops after two timed epochs, then the hours
-  go to him (about 9 to 14 a seed by arithmetic, five seeds) and the run starts at his yes.
+  CPU** (this machine has no card), and nothing else:
+  [`src/analyses/digital-discriminant-twin/`](../../../src/analyses/digital-discriminant-twin/.cover.md), one module
+  (`discriminant_twin.py`, sha256 `126ef4f6...`) and four tests. Timed on two epochs: 10.5 min for the first (it reads
+  every trial from disk), 7.3 min for each after.
+- **Training since 2026-12-07 15:04:47**, at his word (*"even if it takes a while"*): the five seeds one after another,
+  each kept as it finishes in `artifacts/33977-suite2p/twin/seed<k>.pt`, then `ensemble.json`. About 6 to 9 hours a
+  seed and 31 to 45 for the five, if it stops where the pair's seeds stopped (50 to 74 epochs).
+  - Process 42788, started by the venv's launcher (28288), in its own minimized window; closing that window stops it.
+  - Progress: `train.log` beside the checkpoints, one line an epoch and one a seed. Errors: `train.err.log`.
+  - Before launching anything, check python.exe is not already running: two runs would both train the same seed.
+  - Resume after any stop: rerun the launcher
+    (`C:\Users\dougl\AppData\Local\Temp\claude\7a1c0ca9729bca3f\0eb2d0ca-d917-495e-aea5-4551477db4bc\scratchpad\ddt\run\launch.py`,
+    temporary), or from `src/` the module's own command. A seed on disk is not retrained.
+- Seed 0's validation number is not comparable with the pair's: early stopping reads both recordings' validation
+  trials together, so it includes the level change between the states (the published trainer on our joined data).
+  The comparison is on each recording's test trials. **Open for him:** which responses both twins are scored against
+  there, each recording's own sine map (the pair's) or the single one (this twin's); the two agree at a median r of
+  0.975 per neuron.
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
   but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
   wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
