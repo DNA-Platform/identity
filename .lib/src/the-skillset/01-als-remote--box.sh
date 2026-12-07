@@ -11,6 +11,8 @@
 #   bash $T launch <name> '<command>'    the run protocol: pull, branch, run detached, commit, push
 #   bash $T status [<branch>]            the runs on the box, or one run's state and log
 #   bash $T watch <branch> [minutes]     poll a run until it has pushed (run it in the background)
+#   bash $T resume <branch>              start again, in its own worktree, a run that stopped without finishing (the
+#                                        box rebooted, the process was killed): its log kept as log-<n>.txt
 #   bash $T harvest <branch>             pull a finished run's branch here, into main (rebased if main moved)
 #   bash $T close <branch>               bring a finished run home: harvest, push, the files GitHub could
 #                                        not take to both mains, the box's main pulled - rerun until CLOSED
@@ -244,6 +246,25 @@ echo \"\$state | \$(grep -h '^exit:' runs/$branch/meta.txt 2>/dev/null) | gpu \$
         case $line in finished*|"no such run"*) return 0 ;; esac
         sleep $((every * 60))
     done
+}
+
+# A RUN STARTED AGAIN WHERE IT STOPPED (2026-12-05). Doug: *"We need to be able to ping for status updates and need to
+# recover from a session or machine crash easily"*. A run that died without finishing - the box rebooted, the process
+# was killed - leaves its worktree as it was: the command runs again there, in the same branch, so a pipeline that
+# skips what is made (the twins' seeds, the MEIs, the metamer pipeline's blocks) goes on from where it stopped. The
+# earlier log and meta are kept beside the new ones, numbered; the run's command is its own, unchanged.
+resume() {
+    local branch=${1:-}
+    [ -n "$branch" ] || { echo "usage: resume <branch>"; return 2; }
+    box_script "cd ../$branch 2>/dev/null || { echo 'no such run: $branch'; exit 1; }
+pgrep -f 'run.sh $branch' >/dev/null && { echo '$branch is still running'; exit 1; }
+grep -q '^exit:' runs/$branch/meta.txt 2>/dev/null && { echo \"$branch finished (\$(grep '^exit:' runs/$branch/meta.txt)) - close it, or launch again\"; exit 1; }
+n=1; while [ -e runs/$branch/log-\$n.txt ]; do n=\$((n + 1)); done
+[ -e runs/$branch/log.txt ] && mv runs/$branch/log.txt runs/$branch/log-\$n.txt
+[ -e runs/$branch/meta.txt ] && mv runs/$branch/meta.txt runs/$branch/meta-\$n.txt
+[ -e ../$branch.out ] && mv ../$branch.out ../$branch.out-\$n
+setsid nohup bash ../.tools/run.sh $branch > ../$branch.out 2>&1 < /dev/null &
+echo \"resumed $branch in ~/$ROOT/$branch; its earlier log is runs/$branch/log-\$n.txt\""
 }
 
 # A probe: test code run in a run's worktree and RECORDED there - the script and what it printed, in
@@ -570,6 +591,7 @@ uv pip install -q --python .venv/bin/python --no-deps -r ../.tools/no-deps-$vari
         launch)    launch "${1:-}" "${2:-}" ;;
         status)    status "${1:-}" ;;
         watch)     watch "${1:-}" "${2:-10}" ;;
+        resume)    resume "${1:-}" ;;
         harvest)   harvest "${1:-}" ;;
         close)     close "${1:-}" ;;
         sync)      sync ;;

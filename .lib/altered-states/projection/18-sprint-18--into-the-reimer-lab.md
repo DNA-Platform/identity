@@ -141,10 +141,11 @@ every grant, answer and measured fact. This chapter is the arc, the rulings, and
 
 **When a route opens, in order:**
 
-1. **The route.** On the VPN, give the lab tool a direct mode, with no `-J` jump, a direct database,
-   and kubectl to `10.28.0.136` with no tunnel. Test each service. If the box returns first, nothing
-   changes.
-2. **The tool's output and fetch.** `container` gains a writable folder in doug's home on
+1. **The route.** *Built 2026-12-06:* the lab tool's direct route, with no `-J` jump, the database at
+   its own address, and kubectl to `10.28.0.136` with no tunnel. On the VPN, test each service:
+   `LAB_ROUTE=direct bash $L check`, then `tunnel up`, `kube auth can-i --list`, and one `probe` whose
+   record reaches GitHub's main without the box. If the box returns first, nothing changes.
+2. *Done 2026-10-07.* **The tool's output and fetch.** `container` gains a writable folder in doug's home on
    jr-compute003 (`~/doug-out/<name>`, mounted as `/out`, run as uid/gid 1031, workdir `/out`; 66 GB
    free). A `fetch` streams it here as tar and checks a SHA-256 manifest the export writes.
 3. **The export phase**, in `export`, built from the stage-2 record. It writes nexport's format with no

@@ -35,23 +35,24 @@ The value goes as the first line of stdin and is read into an *unexported* varia
 
 | resource | reached | what is there |
 |---|---|---|
-| **jr-database** (MySQL 5.7.33) | from the box, with DataJoint (already in the box's environment); **from this machine through the box**, by `tunnel up` (`127.0.0.1:13306` here), because Tailscale SSH forwards ports | `doug@%` reads `common_mice`, `common_lab` and every `pipeline_*` schema (61), and has all privileges on `doug_*`, our own schemas |
-| **jr-compute001/003/005** | SSH from the box with the password (the box has no `sshpass`, so a probe drives the prompt through a pseudo-terminal); from here by `ssh -J lipshutzlab-01@lipshutzlab-01 doug@jr-compute001.ad.bcm.edu` | jr-compute001: 80 CPUs, 376 GB, no GPU; the lab's storage over CIFS (`/mnt/lab`, `jr-stor01`, the scratch volumes, the DataJoint stores `jrdj_stor01` and `dj-stor01`); `docker`, with doug in the docker group; `kubectl` |
-| **GPU cluster** (Kubernetes v1.30.1) | `kube`: kubectl on this machine, the API server forwarded through the box | the namespace `doug`, ours alone ([The GPU cluster](#the-gpu-cluster)) |
+| **jr-database** (MySQL 5.7.33) | from the box, with DataJoint (already in the box's environment); **from this machine** by `tunnel up` (`127.0.0.1:13306` here): forwarded through the box (Tailscale SSH forwards ports), or on BCM's VPN through a compute server by key | `doug@%` reads `common_mice`, `common_lab` and every `pipeline_*` schema (61), and has all privileges on `doug_*`, our own schemas |
+| **jr-compute001/003/005** | SSH from the box with the password (the box has no `sshpass`, so a probe drives the prompt through a pseudo-terminal); from here by `ssh -J lipshutzlab-01@lipshutzlab-01 doug@jr-compute001.ad.bcm.edu`; on BCM's VPN, the same login with no jump | jr-compute001: 80 CPUs, 376 GB, no GPU; the lab's storage over CIFS (`/mnt/lab`, `jr-stor01`, the scratch volumes, the DataJoint stores `jrdj_stor01` and `dj-stor01`); `docker`, with doug in the docker group; `kubectl` |
+| **GPU cluster** (Kubernetes v1.30.1) | `kube`: kubectl on this machine, the API server forwarded through the box, or reached at its own address on BCM's VPN | the namespace `doug`, ours alone ([The GPU cluster](#the-gpu-cluster)) |
 | **The lab's code** | GitHub, publicly: [reimerlab](https://github.com/reimerlab) (28 repositories, among them `datajoint-djp-python`, `jedi3-paper`, `nnfabrik`, `scanreader`, `microns-nda-access`, `odor_meso`), and the pipeline, `cajal/pipeline` | private repositories need membership of the organisation |
 
 Known hosts for the lab's machines live in `.tools/known_hosts_reimer` inside [the folder](01-02-als-remote--the-folder.md), never in the shared home's `~/.ssh`. Every `ssh` is run with `-F /dev/null`, so the shared account's own SSH configuration is never read.
 
 ## The route in: the box, or BCM's VPN
 
-Every command in the tool jumps through the box, so **when the box is down, the lab is out of reach**.
+Through the box, every command jumps through it, so **when the box is down, that route is shut**.
 That happened on 2026-10-06, around 23:00: Tailscale lists `lipshutzlab-01` as offline, and the box
 tool's `check` fails at the tailnet ping. Nothing on this side can bring it back; someone at BCM has
 to look at the machine. Doug messaged David.
 
 The second route is BCM's own VPN, through **Doug's Sponsored Guest Account**. Its Enterprise Computing
 Account is `u267393` (sign-in `u267393@bcm.edu`), sponsored by Veronica Monge at Jake's request. It
-was activated, with password and MFA set, on 2026-10-07.
+was activated, with password and MFA set, on 2026-10-07. Veronica's email of 2026-10-05 approved its
+"remote access" (account type `sga_guestaccess`); the account ends on 2027-02-01.
 - **The gateway** is `vpn.bcm.edu`, a Cisco gateway ("BCM VPN Service") whose client is Cisco Secure
   Client (formerly AnyConnect). Its groups are 10NET (the default), 10NETVENDOR, BCM-Default, DLDCC,
   ERC, HNL and MEYER. BCM's orientation material: *"Only the ERC Option works for BCM resources."*
@@ -59,18 +60,26 @@ was activated, with password and MFA set, on 2026-10-07.
   admits only assigned users, and a new guest account is not assigned. BCM IT assigns it, usually at
   the sponsor's request (Help Desk it-support@bcm.edu, 713-798-8737). Whether ERC routes to the lab's
   10.x servers is not yet known; 10NET may be the group that does. Doug asked Ming and Cameron.
+  BCM-Default refused it the same way, on 2026-10-07 and again on 2026-12-07, when ERC did too.
+  10NET has never been tried. The lab's wiki names no group, only "the BCM VPN" or BCM's wifi.
 - **ProtonVPN** on this machine has a kill switch that blocked Tailscale before. Expect it to fight the
   BCM VPN too, and turn it off first.
 
-**On the VPN the tool needs a direct mode**, not yet built. The key is already in doug's
-`authorized_keys` on all three compute servers, the database answers on BCM's network, and the
-cluster's config names the API server's own address (`10.28.0.136`, which its pinned certificate
-names), so kubectl can connect without a tunnel. The change is to make the `-J` jump and the forwards
-optional.
+**The direct route** (built 2026-12-06, untested until this machine is on the VPN): `LAB_ROUTE=direct`,
+or, unset, whenever a compute server's sshd greets this machine itself (all three are asked at once, for
+at most 4 s, and a server counts only if it answers as sshd does). Logins go straight to the servers,
+by the key already in doug's `authorized_keys` on all three, checked against the host keys this machine
+accepted through the box (stored by name, so the same entries serve), and only those: a missing key
+fails closed rather than being learned over a network the tool judged to be BCM's. `check` reads the
+database's greeting at its own address and opens the cluster's API port directly. `kube` runs kubectl
+against the config's own server, `10.28.0.136:6443`, which its pinned certificate names, so there is no
+tunnel and no name override. `tunnel up` keeps `127.0.0.1:13306` by forwarding through the compute
+server that greeted this machine, with the key. A record is committed and pushed to GitHub's main
+without the box, which takes it at its next sync.
 
 ## The GPU cluster
 
-Ming sent the config on 2026-10-05. It holds a client certificate and its private key for the user `doug`, so it is kept like the SSH key: `~/.kube/jr-k8s.yaml` on this machine only, outside the repo, and never on the box or in git, the library or memory. The API server, `10.28.0.136:6443`, is on BCM's network. So `kube` forwards it through the box to `127.0.0.1:16443` and runs kubectl here. That kubectl is v1.30.1, the server's version, installed in `~/.local/bin` and checked against its published SHA-256.
+Ming sent the config on 2026-10-05. It holds a client certificate and its private key for the user `doug`, so it is kept like the SSH key: `~/.kube/jr-k8s.yaml` on this machine only, outside the repo, and never on the box or in git, the library or memory. The API server, `10.28.0.136:6443`, is on BCM's network. Through the box, `kube` forwards it to `127.0.0.1:16443` and runs kubectl here; on the direct route kubectl reaches it at that address. That kubectl is v1.30.1, the server's version, installed in `~/.local/bin` and checked against its published SHA-256.
 
 The config pins the API server's own certificate rather than a certificate authority. That certificate names `kubernetes`, `jr-kubemaster01` and `10.28.0.136`, so kubectl verifies the tunnelled server under the name `kubernetes`. The pinned certificate expires on 2027-07-24 and the client certificate on 2029-07-01. After the first date the config needs replacing from Ming.
 
@@ -132,8 +141,9 @@ home on the compute server, readable only by him. That is his account, not a sha
 
 **The key lives on this machine only.** `~/.ssh/reimer_ed25519` is here. Its public half is in
 doug's `authorized_keys` on jr-compute001, 003 and 005; their homes are local disks, so each needed
-its own copy. Every login goes from here, by key, through the box:
-`ssh -i ~/.ssh/reimer_ed25519 -J lipshutzlab-01@lipshutzlab-01 doug@jr-compute00N.ad.bcm.edu`. The box
+its own copy. Every login goes from here, by key: through the box,
+`ssh -i ~/.ssh/reimer_ed25519 -J lipshutzlab-01@lipshutzlab-01 doug@jr-compute00N.ad.bcm.edu`, or on
+BCM's VPN the same with no jump ([The route in](#the-route-in-the-box-or-bcms-vpn)). The box
 only forwards the connection and holds nothing, because its account is shared and a key stored there
 would let anyone on it into doug's lab account.
 

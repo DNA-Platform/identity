@@ -104,18 +104,20 @@ cells a batch on the fast path), `quality`, `organize`, `figures` - which are th
 June result the MEIs must replicate). The checks - the fast path against the lab's step, the twin
 against the fixed 1x benchmark at three MEI blurs, the filter against June's - write to `verification/`.
 
-## `metamer` - the image that evokes a measured response
+## `metamer` - every image that evokes a measured response
 
-[`src/pipelines/metamer/`](../../pipelines/metamer/.cover.md). Cobos 2022's inversion of the twin
-against a response the animal actually gave. The surface: one metamer per test stimulus from the pair
-`mei` uses - each twin its own, and the pre twin reading the post responses - the same from the
-moments' twin, as a check, and the **spontaneous metameric moments**, every half-second bin, the
-moments' twin reading the pre recording (pre-pre) and the post one (pre-post), each cell on its own
-sinusoidal map in its own recording. The null and unconditioned metamers were retired on 2026-10-09 (*"we don't need the
-null and unconditioned at all"*). One fast path for all of it, 0.51 s a metamer on the 45-px twin, held
-against the single-image recipe by `check.py`; an inventory closes every run. Since 2026-10-13 the moments are
-denoised by the spontaneous analysis's 2026-09-21 seed model, fitted per pairing (*"I want us to be doing what we did
-in the spontaneous analysis project"*).
+[`src/pipelines/metamer/`](../../pipelines/metamer/.cover.md). Cobos 2022's inversion of the twin against activity the
+animal actually gave. Since 2026-12-05 (Sprint 24) the surface is every metamer each twin can make, on the three matches
+the twins are named by - the image pair, the image recording before DOI with both spontaneous recordings, all four
+recordings: each twin's regular metamers of its own and the other DOI recording, one for every single image-evoked
+trial, one for each spontaneous recording averaged and one for every whole half-second of it - 162,159 over 33977 and
+34452 in Suite2P and 33328. One recipe for all of it, Cobos's (`synthesis.cobos_batch`), the walker moments retired; on
+the fast path, or the quick path (the Triton depthwise kernel) once the box holds it to the fast path. Every activity
+on one scale a recording, whichever twin reads it: image-evoked on its own map, spontaneous through its own session's
+image map, as the twins' training samples were. Filed so a path reads as a sentence -
+`<dataset>/<match>/<twin>/<recording>/<timescale>.npz`, one self-describing file a set, raw activity kept - and
+checked before the long phases (the pair's metamers must come out as stored) and after (the grey screen, the same
+targets across twins, a null). The old products are under each dataset's `superseded/2026-12-05-before-the-revamp/`.
 
 ## `receptive_field` - the plain linear receptive field
 

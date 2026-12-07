@@ -32,8 +32,9 @@ Inside `artifacts/<animal>/`:
 | folder | what | who looks |
 |---|---|---|
 | `figures/` | exactly the figures Doug asked for, and nothing else | Doug |
-| `verification/` (mei, metamer), `validation/` (digital_twin) | the checks, beside their numbers | the team |
-| named caches - `mei/`, `organized/`, `moments/`, `seeds/`, ... | the products, each folder named for what it holds | the pipelines |
+| `verification/` (mei), `checks/` (metamer), `validation/` (digital_twin) | the checks, beside their numbers | the team |
+| named caches - `mei/`, `organized/`, `seeds/`, ... | the products, each folder named for what it holds | the pipelines |
+| `<match>/<twin>/<recording>/<timescale>.npz` (metamer, since 2026-12-05) | one set of metamers a file, its path a sentence (metamer/layout.py) | every reader of a metamer |
 | `build.json` (digital_twin) | the canonical build | every reader of a twin |
 
 ## Around the pipelines
