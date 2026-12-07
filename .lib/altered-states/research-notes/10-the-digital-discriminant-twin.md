@@ -843,6 +843,14 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - Contrast as the other color: a second channel with a pattern, but computed from the image alone, so it carries no
   DOI. DOI scaling it would assume DOI is a contrast gain, and it changes the established twin's input. Asked what he
   means.
+
+> *"I don't understand why it's so hard to integrate a [0 1] binary value into this network and have it attempt to
+> generalize broadly??"*; *"Is that not what these models do>!?"* (2026-12-07)
+
+- It is not hard, and it is what they do. The value is an input, and every layer after it is free to use it however
+  best predicts the neurons; nothing in the twin says what DOI does. My answers above described where the value first
+  meets the image, and made that sound like a limit on what the network can learn. It is not one. The limit is the
+  data: the twin sees only 0 and 1, so what it does at 0.5 is its own generalization, which is what we read.
 - **To run first, at his word:** B on the single map (each neuron's one map over both recordings), on this computer,
   which has no card: the CPU. The build and its CPU tests run as a workflow that stops after one timed epoch, so the
   hours are known before the run starts.
