@@ -883,6 +883,20 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   Nothing existing changes: everything new is in `src/analyses/digital-discriminant-twin/` and one test file.
 - Wrong turn: a builder gave the recordings a behaviour field by copying both into the analysis folder, and pooled a
   statistic to scale the value. Machinery around a value that needs none; the copies were deleted.
+
+> *"No there are normalization modes. We are still building a bunch here. Find ot goldilocks"* (2026-12-07)
+
+- There are, and I had said there were none: the responses' sine map per recording (every pipeline twin) or across
+  both (his single map, this twin); behaviour's "pooled" mode (`configs/defaults.toml` [behaviour],
+  `data/behaviour.py`, from the retired behaviour arm); the lab's standardisation of the images.
+- **Set, the goldilocks:** reuse what the pipeline has (the pre-post cells, the lab's loader as `loaders.loaders` calls
+  it, the sine map's `table` and `Normalised`, `train.build` with MODEL_CONFIG and TRAIN_CONFIG, five seeds, and
+  `BehaviourLoader`'s pattern for an extra channel); write only the single map across both recordings, the 0/1 channel,
+  the join so batches mix, and the CPU switch. One module of about 100 lines and three or four tests; everything else
+  the earlier builds wrote is deleted.
+- From the past: the pipeline's behaviour arm (behaviour channels plus the eye-position shifter) was retired after its
+  post-DOI MEIs on 33328 collapsed to blurry blobs (`configs/defaults.toml`, `arm`; `analyses/most-exciting-image/
+  comparison.md` F4 and F8). Which part did it is not yet read: read before this twin's MEIs.
 - **To run first, at his word:** the single map (each neuron's one map over both recordings), on this computer, which
   has no card: the CPU. He first chose B, the color one; his revision above made the behaviour way the main twin and
   the color way second, off until its coding is confirmed. The build and its CPU tests run as a workflow that stops
