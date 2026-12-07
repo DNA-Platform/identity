@@ -7,7 +7,9 @@
 
 ---
 
-***Inexplicable phenomena wants rules of its own, and there are three places a rule can stand, each binding a different reader.*** Written 2026-11-05 as ideas, on Doug's word *"come up with some ideas for where we put that information too because we want IXP to have its own rules"*; nothing here is ruled.
+***Inexplicable phenomena wants rules of its own, and there are three places a rule can stand, each binding a different reader.*** Written 2026-11-05 as ideas, on Doug's word *"come up with some ideas for where we put that information too because we want IXP to have its own rules"*. Nothing here was ruled then.
+
+*Since 2026-12-07 the rules are a book, [Developing Inexplicable Phenomena](../developing-inexplicable-phenomena/.cover.md). This book and the manual now stand in the live library, at `library++/.public/.lib` and `library++/reference`.*
 
 ## <a id="homes"></a>Three homes, by whom the rule binds
 

@@ -7,6 +7,8 @@
 
 ---
 
+*This register is of the predecessor library, `library/`, laid out on 2026-11-06 and amended to 2026-11-11. The live library is `library++`, and nothing below was checked against it.*
+
 ***Nineteen books stand in the library at 2026-11-09, every one at its own address, and the prover beside this chapter walks to each of them in a real browser.*** Fourteen laid out in [Sprint 121](../projection/126-sprint-121--every-book-a-stub.md) on Doug's titles, which are his and not the team's, and five more in [Sprint 124](../projection/129-sprint-124--the-subject-of-arithmetic.md), Arithmetic under Mathematics with its project, its textbook and its notebook, and the library of papers; the synopses are proxies and stand until he replaces them. A stub is a cover, a synopsis and a table and nothing else, by his word.
 
 ## <a id="register"></a>The register

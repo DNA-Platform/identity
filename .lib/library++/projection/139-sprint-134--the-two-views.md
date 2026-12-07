@@ -449,6 +449,57 @@ The constraint is met structurally rather than by discipline: there is nowhere i
 
 **Proposed, his to cut**: the last two go, and the six that remain lose their justification apparatus where it documents a decision no standing book depends on.
 
+## <a id="open"></a>The open list, 7 December
+
+Written down on his word: *"Write down a todolist if all the things I have asked and then send out agents to do them."* Each line is what he asked, in his words, and where it stands. A line is closed only when it has been driven in the browser.
+
+**The content tree**
+
+1. **Fast.** *"The componenet is far too slow."* **Done.** A turn in the manual took 1.4 to 3.5 seconds, measured, because every press redrew all seventeen chapters and highlighted each chapter's code twice. While a book is editing only the open chapter and the table are drawn now, and a chapter's own listing is left to the file's page. Median 209 to 270 milliseconds over three drives, worst 410.
+2. **The arrows work.** *"the arrows dond't work"*, then *"Drive the app and check every arrow of the tree... The tree needs to work."* **Done.** A folder holds whether it is shut and its arrow flips that; three arrows driven, each shutting and opening its folder without turning or moving the page, and a shut folder staying shut across a turn.
+3. **Reusable tools, wrapped in $Chemistry.** *"Use reusable tools and wrap them in $Chemistry."* The arrow, the file's name, the square and the head's turns are each a word of the package with its element or role set and a press method, the way the listing bar's tabs are. No library was added.
+4. **Starts open.** *"Start the file tree open. It looks good."* **Done.**
+5. **Copied from his editor's file tree.** *"Copy that one."* **Done.**
+6. **No second face.** A sans was tried in the tree and he struck it: *"no!! We are not having random fonts..."* **Done**; the tree is in the library's own font and the theme has no second one.
+7. **The book view is a table of contents, not a file tree.** *"One is a file list and one tree is not... A file trtee doesn't fit in a table of contents."* **Done.** On the table's own page: each part with its chapters under it, no arrows, squares, files or head.
+8. **The files of a chapter are the files its listing names.** Found by driving: the tree listed every file appended beside a chapter while the pane could show only the one its listing named, so most file rows did nothing. **Done.**
+
+**Opening a book**
+
+9. **No cover on a refresh.** *"The cover flickers on refresh for non cover chapters."* Measured: the front was drawn for about a second before the chapter, because the app first drew every book at its address without the fragment, a rule made for a printed page that the live server has no print to agree with. **Done** in the binder's `application/main.tsx`, the suite at 187 of 187, carried to all five copies on his yes. The bound site has a second cause and is left: *"The published site is being deprecated. Leave it."*
+10. **A turn lands at the top.** *"Check for that janky hop - I think it has to do with placment of anchors."* He was right: the browser scrolled to the chapter title's anchor after every turn and stopped 75 pixels down, past the running head. The title's anchor carries a scroll margin of a whole screen now. **Done**; 75 before, 0 after, on every press.
+11. **Manuals are special; every other book is normal.** *"Yes referenec manuals are special. They get their own parts. Every other book is normal. The rerferebncem manual parts should work for a full screen appendix that we can put in any book to hold its toold."* **Done** for the first two sentences: the wide view as default, the content tree and opening at the first part are said by `$TheManual`; an ordinary book opens on the page and its cover opens its table. I had spread all three to every book that morning on his word to generalize. **Owed:** the full-screen appendix for any book. Nothing is built for it and no book has one.
+12. **A section heading no longer throws the reader to the cover.** Found by driving: a heading is a link to its own fragment, and a paginated book opens its cover for a fragment that is not a chapter. Headings other than a part's are not pressable now. **Mitigated**, not fixed: the book resolving a fragment inside a chapter is the package's, and is a pitch.
+
+**The look**
+
+13. **The ink is a pencil's grey with the least Tiffany blue that can be seen.** *"pencil grey mixed with a min perceptible tiffany blue"*, *"Find a pencil grade that's darker"*, and of the names, *"Just call it pencil grey and express the meaning in comments/ Add a comment for all the colors."* **Done.** `pencilGrey` is a 9B laid down firmly, `#303030`, read off pencil makers' grade charts since no standard publishes a grade softer than No. 2; the ink is that with fifteen parts in a hundred of `dougsTiffanyBlue`, resolving to `#3d4645`. Every colour of the theme has a name and a comment. The measurements are in [How the Library Looks](../developing-inexplicable-phenomena/04-how-the-library-looks.md), section 5.
+14. **The title's hover can be seen.** **Done**; it rests at the ink and settles to `hofstadtersBlack`.
+15. **A standard reading size.** *"Why is our font for the reading impared?"* **Done**: 16px, labels 13px.
+16. **No bold.** *"no bold. The file tree top can be slightly bold. Subtle."* **Done**, the cover's title and a table's header row included.
+17. **No fade on a page opening.** **Done.**
+
+**His name**
+
+18. **The signature.** *"make this component a resource associated with a chapter in my book, so that people know it represents me. And import it from there where my name goes."* **Done**: `$Signature` beside The Signature chapter of his book, drawn on every front's author line. Measured: turquoise inside a black outline as the pointer nears, growing only within about 48 pixels; the shimmer at 0 after one second of hover, full at eleven; staying when the pointer leaves; resuming at once. The paragraph in his chapter is ghostwritten and is his to correct. Opening the book resets the shimmer, since the front is not drawn then.
+
+**The rules**
+
+19. **No comments in a chapter.** *"Chapters are not allowed to have comments. You have to use .lib"*, and *"Remember to move comments to a book in your libraray called inexplicable-phenomena."* **Done.** 357 comments came out of ten code files, every other token proven identical; their 7,000 words are chapters 4 to 13 of [Inexplicable Phenomena](../inexplicable-phenomena/.cover.md), with a mark wherever one is no longer true. The theme's colours keep a comment each, on his word.
+20. **The development specification.** **Done**: [Developing Inexplicable Phenomena](../developing-inexplicable-phenomena/.cover.md), six chapters, catalogued.
+21. **The manual's chapters agree with its code.** Being finished as this is written.
+22. **Drive the app and use it.** *"Please drive the app and attempt to use it."* **Done** twice: the whole app by Queenie, sixteen defects listed, and the tree by me, 31 checks of 31.
+
+**Found by the drive and not fixed**
+
+- Every chapter of the manual is labelled CHAPTER 1. Inherited; the fix is the index in the model, which is his.
+- At 1280 wide the listing bar's last switch is cut off; at 1920 it fits.
+- The wide view keeps an empty right column for a chapter with no file.
+- Every cover carries the same imprint line twice.
+- A few links point at the page they stand on and show the hand.
+- The browser tab reads the same on every page.
+- React's "cannot update a component while rendering" warning on every turn. Inherited: the book's view defines its annotations, and Paginated moves a class on two chapters while it does.
+
 ## <a id="scope"></a>What this sprint is not
 
 - **No design book.** His word: *"We can work outside of a design, just because we don't have a design yet. After we have our core classes, we can initialize a design book."* So the mockups are not sketches of a design book; the design book is initialized after the classes stand, and it is the next sprint's opening.
