@@ -828,6 +828,21 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   first layer's patterns directly.
 - Both can express a lot. They differ in where DOI meets the image: the neuron through the thresholds, the color in
   the filters.
+
+> *"I mean its a bit silly, but you can make a color that is lowest and highest always. But then we can play around
+> with it to see what the knobs end up controling. So it would be like two numbers come in. Does that fix anything?
+> Another way is to normalize the picture by pulling contrast out, and have contrast be the other color"* (2026-12-07)
+
+- A plane at its lowest before DOI and its highest after is his DOI neuron. Trained only on uniform planes, each
+  first-layer feature's DOI filter is pinned by the data only through its sum; its shape is its random start and the
+  smoothness penalty. So painting DOI over part of the image in A reads no data.
+- In B the DOI channel is c x, so its filters are learned from the images. Painting c over a receptive field's center
+  and not its surround is a picture lit by two colors, eLife 89996's center-surround test in silico, outside the
+  training images as MEIs are. The nested neuron's plane keeps A's problem within 4 px of a painted border (its
+  kernel's reach), to be shown when the test is run.
+- Contrast as the other color: a second channel with a pattern, but computed from the image alone, so it carries no
+  DOI. DOI scaling it would assume DOI is a contrast gain, and it changes the established twin's input. Asked what he
+  means.
 - **To run first, at his word:** B on the single map (each neuron's one map over both recordings), on this computer,
   which has no card: the CPU. The build and its CPU tests run as a workflow that stops after one timed epoch, so the
   hours are known before the run starts.
