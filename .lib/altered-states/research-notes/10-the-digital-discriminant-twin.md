@@ -897,6 +897,16 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - From the past: the pipeline's behaviour arm (behaviour channels plus the eye-position shifter) was retired after its
   post-DOI MEIs on 33328 collapsed to blurry blobs (`configs/defaults.toml`, `arm`; `analyses/most-exciting-image/
   comparison.md` F4 and F8). Which part did it is not yet read: read before this twin's MEIs.
+
+> *"You aren't editing the pipeline you know that right?"*; *"Okay well why don't you give a first version a shot. I
+> have to sign off"* (2026-12-07)
+
+- The pipeline is not edited (git: 0 files under `src/pipelines`); the analysis imports it.
+- **His word to go ahead.** While he is away: the build finishes, is reviewed and tested, and two epochs are timed;
+  then the twin trains here on the CPU in the background, the five seeds one after another (each seed's checkpoint
+  kept as it finishes, so a stop loses at most the seed in progress). When seed 0 is done, it is scored on each
+  recording's test trials against the existing pair's twins (same cells, same pictures): the first version to look
+  at. The other seeds keep training.
 - **To run first, at his word:** the single map (each neuron's one map over both recordings), on this computer, which
   has no card: the CPU. He first chose B, the color one; his revision above made the behaviour way the main twin and
   the color way second, off until its coding is confirmed. The build and its CPU tests run as a workflow that stops

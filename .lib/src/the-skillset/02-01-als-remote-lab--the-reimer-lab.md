@@ -67,6 +67,12 @@ was activated, with password and MFA set, on 2026-10-07. Veronica's email of 202
   was the box, from 2026-09-24 (RustDesk, then Tailscale from 09-26), which Jake called *"a back door
   into the BCM network through another BCM lab"*. BCM's training names one other remote route, for
   confidential data: the Citrix MyApps portal, never tried.
+- **VPN access is asked for, not given with the account** (found 2026-12-07): BCM's IT Service Portal
+  (`it.bcm.edu`, which opens `bcm.service-now.com/bcmsp`) has a **VPN Access Request** form, "On-Premises
+  Systems Only". It asks for the systems needed, a business and technical justification ("Requests
+  that do not clearly articulate why on-premises access is required will be denied"), and the device
+  connecting (BCM-managed, another institution's, or personal). BCM's own Windows 11 guide names no
+  group: sign in at `vpn.bcm.edu`, download Cisco Secure Client there, and connect it to `vpn.bcm.edu`.
 - **ProtonVPN** on this machine has a kill switch that blocked Tailscale before. Expect it to fight the
   BCM VPN too, and turn it off first.
 
