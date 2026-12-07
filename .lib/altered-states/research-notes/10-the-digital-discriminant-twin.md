@@ -922,6 +922,33 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   31 to 45 for the five. Started 2026-12-07 15:04:47 on this computer's CPU, 12 of its 14 threads, at below-normal
   priority so his own work comes first.
 
+> *"Scoreing what? The score is it's ability to provide sensibly different results pre and post-DOI. We need to create
+> MEI and metamers for DOI 0, 1, and something like 0.5 or some new way to drive it so that it represents maximum
+> uncertainty."*; *"Don't break my computer. Take it a little easy on compute if possible, I felt a jank. I don't know
+> why you hate interpolation. If I wanted a lookup table I would make one. We have a measure of misinterpretation
+> right? the middle is perhaps the network having the same probability of misinterpretating the uncertain MEI for
+> pre-DOI MEI and post-DOI MEI. That's clean"* (2026-12-07)
+
+- **Set: the score is the twin's MEIs and metamers**, at DOI 0, at 1 and in the middle: whether they differ sensibly
+  before and after DOI, at the ends against the pair's MEIs and metamers of the same neurons (tests 4 and 5 of the
+  revised plan). Scoring prediction accuracy against the pair is not the score; the build of it was stopped and
+  removed (its `score.py` kept in the scratchpad, the test file restored to its launch bytes).
+- **Set: the middle by misinterpretation (his).** We have the measure, the mistake formalism
+  (`library/theory/interpretation-as-mistakes/`): the twin misinterprets picture x for picture y with a probability
+  falling as e^(-d(f(x) || f(y))), d the Poisson divergence between the twin's predicted activities (computed in
+  `src/analyses/spontaneity-and-emptiness/emptiness/reinterpretation.py`). The middle for a neuron is the value v at
+  which its MEI at v is as likely misinterpreted for its MEI at 0 as for its MEI at 1:
+  d(f(MEI_v) || f(MEI_0)) = d(f(MEI_v) || f(MEI_1)). My reading, put to him: one twin reads all three pictures, held at
+  v.
+- Wrong turn: I called what the twin does at 0.5 "its own interpolation", as a caveat. The interpolation is the
+  design.
+- **Set: easier on his computer.** The jank came while a check loaded both recordings beside the training. Nothing
+  heavy runs beside the training now, and the run restarted on 8 of the 14 threads at 2026-12-07 15:53:26 (the
+  12-thread run stopped at seed 0's epoch 5, before any checkpoint). The machine is an Ultra 7 255U, twelve cores of
+  three kinds; that 12 threads waited on its two low-power cores is my reading, not measured.
+- Proposed, not yet his: one instrument check before reading any MEI, the twin's FEVE on each recording's test trials
+  beside the pair's recorded FEVE (test 1).
+
 ## Where it stands
 
 *(edited, never appended; last edited 2026-12-07)*
@@ -939,10 +966,11 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   [`src/analyses/digital-discriminant-twin/`](../../../src/analyses/digital-discriminant-twin/.cover.md), one module
   (`discriminant_twin.py`, sha256 `126ef4f6...`) and four tests. Timed on two epochs: 10.5 min for the first (it reads
   every trial from disk), 7.3 min for each after.
-- **Training since 2026-12-07 15:04:47**, at his word (*"even if it takes a while"*): the five seeds one after another,
-  each kept as it finishes in `artifacts/33977-suite2p/twin/seed<k>.pt`, then `ensemble.json`. About 6 to 9 hours a
-  seed and 31 to 45 for the five, if it stops where the pair's seeds stopped (50 to 74 epochs).
-  - Process 42788, started by the venv's launcher (28288), in its own minimized window; closing that window stops it.
+- **Training since 2026-12-07 15:53:26**, at his word (*"even if it takes a while"*), on 8 of the 14 threads at
+  below-normal priority (*"Take it a little easy on compute"*): the five seeds one after another, each kept as it
+  finishes in `artifacts/33977-suite2p/twin/seed<k>.pt`, then `ensemble.json`. At 12 threads, 6 to 9 hours a seed if it
+  stops where the pair's seeds stopped (50 to 74 epochs); the 8-thread hours are measured on its first cached epoch.
+  - Process 28704, started by the venv's launcher (32052), in its own minimized window; closing that window stops it.
   - Progress: `train.log` beside the checkpoints, one line an epoch and one a seed. Errors: `train.err.log`.
   - Before launching anything, check python.exe is not already running: two runs would both train the same seed.
   - Resume after any stop: rerun the launcher
@@ -950,9 +978,11 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
     temporary), or from `src/` the module's own command. A seed on disk is not retrained.
 - Seed 0's validation number is not comparable with the pair's: early stopping reads both recordings' validation
   trials together, so it includes the level change between the states (the published trainer on our joined data).
-  The comparison is on each recording's test trials. **Open for him:** which responses both twins are scored against
-  there, each recording's own sine map (the pair's) or the single one (this twin's); the two agree at a median r of
-  0.975 per neuron.
+- **Next, his score:** MEIs for the 931 cells and metamers of the seven standard images at DOI 0, at 1 and at his
+  middle (the value where the MEI at v is as likely misinterpreted for the MEI at 0 as for the one at 1), by the
+  pipeline's recipes with DOI held, judged at the ends against the pair's. Being mapped, reading only. Built while seed 0
+  trains, with nothing heavy beside the run; run when seed 0 lands, after he sees the hours. **Open for him:** whether
+  one twin held at v reads all three pictures (my reading).
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
   but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
   wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
