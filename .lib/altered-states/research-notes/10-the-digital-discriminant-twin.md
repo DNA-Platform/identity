@@ -873,24 +873,38 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - Time on this computer, from the code map: one CPU epoch of the established twin on one recording took 5.5 minutes;
   joined, about 11 minutes by arithmetic. The pair trained 50 to 74 epochs a seed, so about 9 to 14 hours a seed and 2
   to 3 days for five. The build times two real epochs before any run starts.
-- **To run first, at his word:** B on the single map (each neuron's one map over both recordings), on this computer,
-  which has no card: the CPU. The build and its CPU tests run as a workflow that stops after one timed epoch, so the
-  hours are known before the run starts.
+
+> *"We aren't updting every twin!!"*; *"Yeesh, we are doing one analysis"*; *"There is no reason to adapt to any
+> normalization mode"*; *"And why do we hagve to do anything? 0 and 1 are fine right?"* (2026-12-07)
+
+- **Set: one analysis, one twin.** DOI is a raw 0 or 1, added to the image as one constant channel by the framework's
+  own function (`transform_function`, which AddBehaviorAsChannels calls): no statistics, no scaling, no copies of the
+  recordings. The single map only; images as the pipeline feeds them. No color channel, no variants, no options.
+  Nothing existing changes: everything new is in `src/analyses/digital-discriminant-twin/` and one test file.
+- Wrong turn: a builder gave the recordings a behaviour field by copying both into the analysis folder, and pooled a
+  statistic to scale the value. Machinery around a value that needs none; the copies were deleted.
+- **To run first, at his word:** the single map (each neuron's one map over both recordings), on this computer, which
+  has no card: the CPU. He first chose B, the color one; his revision above made the behaviour way the main twin and
+  the color way second, off until its coding is confirmed. The build and its CPU tests run as a workflow that stops
+  after two timed epochs, so the hours are known before the run starts.
 
 ## Where it stands
 
 *(edited, never appended; last edited 2026-12-07)*
 
 - **Designed** (2026-12-06): one twin of the two image recordings joined, the pre-post cells (931); rungs A his DOI
-  neuron (the null), A shuffled, B DOI as a single color dimension with the DOI neuron inside it (the design), B
-  shuffled, each on both sinusoidal maps (eight twins; no assumption of mine in the model, his rule); the tests of the revised plan and the color reading. Next, at his word: the
-  code and its CPU tests here, then stop and report. Nothing built; the box offline since 2026-12-02.
+  neuron (the null), A shuffled, B DOI as a single color dimension with the DOI neuron inside it, B shuffled, each on
+  both sinusoidal maps (eight twins; no assumption of mine in the model, his rule); the tests of the revised plan and
+  the color reading. B was the design until 2026-12-07, when his revision made A, through the framework's behaviour
+  path, the main twin (below). The box offline since 2026-12-02.
 - Settled by him: one network, both recordings intermingled, every weight shared; DOI an input the network integrates,
   trained at 0 and 1, our value passed in; no mixture of states and no two twins averaged; the one-neuron control for
   each twin; two maps per neuron, separate then concatenated and together then concatenated; Suite2P.
 - 2026-12-07, his choice: **DOI through the framework's behaviour path, on the single map, run first, here on the CPU**
-  (this machine has no card); the color way an option, off. Being built with its CPU tests; it stops after two timed
-  epochs, then the hours go to him (about 9 to 14 a seed by arithmetic, five seeds) and the run starts at his yes.
+  (this machine has no card); the color way an option, off. Built with its CPU tests, in
+  [`src/analyses/digital-discriminant-twin/`](../../../src/analyses/digital-discriminant-twin/.cover.md); one real batch
+  has gone through it forward and backward. It stops after two timed epochs, then the hours go to him (about 9 to 14 a
+  seed by arithmetic, five seeds) and the run starts at his yes.
 - The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
   but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
   wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
