@@ -815,6 +815,19 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - The neuron changes how strongly each feature fires; through the nonlinearities it can turn whole features up, down
   or off by state, but it never reshapes one. The second cone reshapes every feature, center and surround alike: W - U
   before, W + U after, W at 0.5. A is nested in B, so B against A is what the image-dependent part adds.
+
+> *"Okay then I don't get why. Color is something like a new number coming in as a pair with every pixel. It should be
+> able to express a LOT of different patterns"* (2026-12-07)
+
+- Yes: a second number at every pixel is what two cones give. One cone gives one number per pixel, so there is no pair.
+- DOI is the same number at every pixel of a trial, and a filter finds only the patterns in its input: over a uniform
+  plane c, U * c = c ΣU, one number whatever U's shape. So his neuron enters as an offset and reaches patterns only
+  deeper in, by moving features across their thresholds.
+- DOI as the light's color, for a grey scene (our images): each cone sees the same image scaled by how strongly it
+  catches that light, so the second number is c x(p). It varies with the image, and U * (c x) = c (U * x) reshapes the
+  first layer's patterns directly.
+- Both can express a lot. They differ in where DOI meets the image: the neuron through the thresholds, the color in
+  the filters.
 - **To run first, at his word:** B on the single map (each neuron's one map over both recordings), on this computer,
   which has no card: the CPU. The build and its CPU tests run as a workflow that stops after one timed epoch, so the
   hours are known before the run starts.
