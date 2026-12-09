@@ -1226,6 +1226,32 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   up); units at FEV ≥ 0.15 2,050 → 2,259 and 1,605 → 1,667; the pair's cut 931 → 984 cells, 912 kept. The report:
   caiman-and-suite2p's second deck, `suite2p-normalization.pdf`. The sine norm stays for its outlier handling (his
   view); with and without are the two twins to compare. Not trained yet: his word first.
+- **Found, why every floor correction reverses the drift** (the 548 cells of the-day, images before DOI, first ten
+  minutes → last ten, each cell over its mean stored response; scratchpad `floor_check.py` on floor.py's own
+  functions): the stored response 1.049 → 0.958; the sliding floor 0.836 → 0.752, **four fifths of the stored
+  response** (0.80 at the start, 0.78 at the end); the light floor 0.866 → 0.752; the field light 1.106 → 0.960.
+  **Subtraction alone leaves the median cell flat: x − m 0.195 → 0.205.** Dividing that by the floor, which fell
+  10%, gives 0.844 → 0.969: the reversal is the division. The light floor falls 13% where the cell's own floor falls
+  10% (F − 0.7 Fneu has most of the field's decline taken out; the field is neuropil), so scaled to the median it is
+  too high early and too low late, and even its subtraction rises (0.178 → 0.201); its brief dips after DOI, which
+  the somata do not share, come through as spikes once divided. For a busy cell the maximin of its *responses* is
+  its activity's lower envelope, not the floor: unit 7043's "floor" fell ×0.29 while the light fell ×0.87 (its
+  trials above 1.5× the floor: 21% early, 50% late); subtract that and the cell's own decline goes, divide by it
+  and it flips ×3. Whether 7043's fall is the cell or the plane is decidable only from its fluorescence trace. The
+  median cell rests within 10% of its floor on 23.5% of trials, so the response-maximin is a fair floor for typical
+  cells and a wrong one for busy ones. [measured]
+- **What would be straight** (my reading, his word first): Suite2P's own missing step, after the fact, nothing
+  fitted — x′ = max(x − (1 − g)·⟨b⟩_window, 0), b(t) Suite2P's `preprocess` maximin (60 s, 10 frames) on the
+  stored `Fluorescence.Trace` (F − 0.7 Fneu, each recording in its own units), g = 0.81 from the lab's tau and fps,
+  the window the exporter's Hamming; OASIS is linear but for the clip, so this is `preprocess` → `oasis` by
+  linearity. **No division**: the FAQ's F0 division presumes bleaching, where the transient scales with F0; here the
+  floor fell 10% and the floor-subtracted events did not fall (+5%), so the fall is additive (resting baseline,
+  residual neuropil, the plane), and dividing by it is the overshoot. Needs one database read per image recording
+  (`meso.Fluorescence.Trace` of the matched cells: about 230 MB for the 931 per recording, 1.5 GB for every
+  unit) — a read like the light per frame, of that size, so his approval. For the spontaneous recordings the frame
+  events are local and OASIS's own recursion c_t = g c_{t−1} + s_t rebuilds the fluorescence, no read needed.
+  Checks before the twins: the median cell flat within pre; 7043 decided by its own F0; no spikes at the light's
+  dips. Then his three twins (the pre and post pair, the no-DOI twin on one map, the full sine norm).
 
 ## Where it stands
 
@@ -1262,6 +1288,13 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
     (`floor.py`), the repeated images agree better (oracle 0.460 → 0.475 before DOI) and 984 cells clear FEV 0.15.
 - **Next, at his word:** DOI neuron · maps together on the floor-corrected responses and their 984 cells, with the
   sine norm and without, on David's box; the metamers beside today's.
+- **An idea for later, his** (2026-12-09): *"woah what if we give the twin a sense of time! Not right now ... build a
+  metamer where we show a bunch of examples and then also pass in something about time, and then see if we see a
+  change. Doi- can have negative values and DOI+ can have positive values, and we might capture some of the
+  transition."* The DOI neuron's channel carrying signed time from the injection; the published ways to give a twin
+  temporal structure: a state channel (Franke 2022), feature-wise conditioning (FiLM, Perez 2018), a latent state
+  (Bashiri 2021), recurrent video models (Sinz 2018; Wang 2025). Needs the floor correction first, or time learns the
+  light's slide.
 - **Open, his decisions:** which twin carries the analysis from here (recommended to him: the twin without DOI on each
   recording's own map; the alternative, A held at DOI- on the same map); whether his filter, or a deformation between
   metamers, is the one picture-level comparison to build.
