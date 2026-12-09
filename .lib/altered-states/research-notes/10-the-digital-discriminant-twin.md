@@ -1288,6 +1288,19 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
     (`floor.py`), the repeated images agree better (oracle 0.460 → 0.475 before DOI) and 984 cells clear FEV 0.15.
 - **Next, at his word:** DOI neuron · maps together on the floor-corrected responses and their 984 cells, with the
   sine norm and without, on David's box; the metamers beside today's.
+- **The floor subtracted, the three examples** (2026-12-09, his *"Build the three examples so we can see"*):
+  `33977-suite2p-floor` (floor_dataset.py; max(x - m, 0), m Suite2P's sliding baseline of each cell's responses),
+  the pipelines run on it unchanged. FEV median 0.096 -> 0.118 before DOI, 0.093 -> 0.101 after; units at 0.15
+  2,050 -> 2,456 and 1,605 -> 1,771; the pair's cells 931 -> 1,074; the lab's oracle 0.215 -> 0.251 and 0.209 ->
+  0.222; validation (median of five seeds) pre 0.265 -> 0.279, post 0.252 -> 0.259, the twin without DOI on one map
+  0.248 -> 0.277 (on 1,074 cells, not 931; read from the ensemble records by the deck). His reading: *"I looked at the
+  comparisons and everything looks better"*; the idea, his: *"less pressure on the twin to generalize because values
+  are more stable over time. And there's more neurons."* The comparison set (20 MEIs, the seven reference images'
+  metamers, the twin without DOI's seven) is in the deck, slides 17-20 of `suite2p-normalization.pdf`; the dataset
+  and everything made of it housed in the analysis (`floor_space.py`), src/pipelines untouched. Looked at: his *"a bit
+  of resolution improvement"* in the MEIs; the twin without DOI keeps the beetle's stripes, the ridge and the dial
+  after DOI where the stored one smears them. **Next, at his word:** the fuller set of our twins (two maps and one,
+  the DOI neuron) on the floor-subtracted dataset, housed in the analysis.
 - **An idea for later, his** (2026-12-09): *"woah what if we give the twin a sense of time! Not right now ... build a
   metamer where we show a bunch of examples and then also pass in something about time, and then see if we see a
   change. Doi- can have negative values and DOI+ can have positive values, and we might capture some of the
