@@ -1174,6 +1174,37 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - **Set on David's box:** the halves of the other six twins (`run-20261209-1025-discriminant-twin-halves-of-the-other-six`),
   launched at his *"we need to keep computing"* before his ruling; pictures only from here.
 
+### 2026-12-09 — The light, corrected
+
+> *"I'm taking back my no sensible metamer. I want you to look into the data and see if we believe that the activity
+> is a faithful representation of the change in activity relative to pre DOI and not a calcium artifact"*; *"Well then
+> we want to produce that correction - remember this is suite2p - and then sinenorm with one map. If you need
+> continuitty for the correction, you'll need the spontaneous recordings. I want you to work with existing code ... and
+> I want this to be instantaneous"*; *"Well let's get the correction done. We will have to rebuild all the twins when we
+> think we have this"* (2026-12-09)
+
+- **Found, the instrument:** Suite2P subtracts a baseline and never divides (dcnv.py `preprocess`), so its events are
+  in the fluorescence's units. 33977's light falls all day (`meso.Quality.MeanIntensity` above `QuantalSize`'s zero):
+  x0.87 within the image recording before DOI, x0.82 from it to the one after, in steps; the quantal size holds
+  (246-268). The events follow the light with a slope near 0.6.
+- **Set:** `light_ruler.py`. Each field's light above zero, Suite2P's own maximin baseline (60 s, 10 frames), over the
+  day's first 5%, read at the frame each trial was read from (the exporter's onset + 0.3 s), for its cell's field.
+  Each event is divided by it to the power beta, fitted on the before-DOI images minute by minute: **beta 0.59**.
+- **Found, the checks** (after over before; median over cells):
+
+  | | as recorded | beta 0.59 | beta 1 |
+  |---|---|---|---|
+  | the blank screen across the injection (never fitted) | 0.974 | 1.025 | 1.063 |
+  | drift within the before-DOI images | 0.945 | 0.997 | 1.035 |
+  | drift within the after-DOI images | 0.976 | 0.980 | 0.984 |
+  | the images across DOI | 0.831 | 0.947 | 1.035 |
+
+  The day, before and after: `light-ruler-the-day.png`. After the light, the image-driven events still fall about 5%
+  after DOI while the blank screen does not.
+- **Set:** `discriminant_twin.py --light` (and `preview.py --light`): the ten twins again on the corrected events,
+  then the sine norm, in their own `-light` folders. The ruler per trial is kept in `ruler-by-trial.npz`, so the box
+  needs neither Suite2P nor the lab. Not trained: his word first.
+
 ## Where it stands
 
 *(edited, never appended; last edited 2026-12-09)*
@@ -1205,6 +1236,10 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
     trial-to-trial variance (x0.70). His reading: *"Less reliable responses sounds like hallucination."*
   - looked at: on each recording's own map the five twins draw the same before-DOI and after-DOI pictures; on the
     single map the after-DOI activity read at DOI- is a pale field.
+  - the light: Suite2P's events follow the microscope's light, which falls x0.82 from the image recording before DOI
+    to the one after. Corrected (`light_ruler.py`, beta 0.59), the blank screen holds across the injection (1.025) and
+    the images still fall (0.947).
+- **Ready, not trained:** the ten twins on the light-corrected events (`--light`), at his word.
 - **Open, his decisions:** which twin carries the analysis from here (recommended to him: the twin without DOI on each
   recording's own map; the alternative, A held at DOI- on the same map); whether his filter, or a deformation between
   metamers, is the one picture-level comparison to build.
