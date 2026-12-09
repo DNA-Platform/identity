@@ -1314,14 +1314,14 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - **The hunt, instantaneous metamers** (2026-12-10, his *"Can I task you with trying to find hallucination in the
   metamers? ... Instantaneous metamers"*; runs 20261210-0004, -0059; `instantaneous.py`, pages in the analysis's
   `instantaneous/`): one metamer per single test trial, the no-map twin at 0.15 on the floor data, the reader held at
-  DOI- (the literal). Before DOI every trial keeps the image; after DOI some single trials lose it (the dog's last
-  three repeats, the clock's last two, ...), and those trials are not the light's dips. The instrument's check, each
-  trial's values scrambled across the cells, draws the same tangled, swirling strokes before and after DOI: the forms
-  are the twin's, so what DOI shows is a trial carrying the image less often, the image-locked share falling (as
-  reliability found, own maps 0.194 to 0.139), not a form of its own. Averaged over every image, a weak brightening at
-  DOI- that the DOI+ reading undoes. Without the blur, fine hatching both recordings carry. Read as null for a
-  DOI-specific form, at the image-evoked trials. **Next, offered:** the spontaneous half-seconds on the floor data,
-  where no image is on the screen to be lost, with the same scrambled check.
+  DOI- (the literal). His reading, which stands: *"I don't see any lost images. I do see more distorted ones"* - after
+  DOI the single trials are the image, more distorted (most in the dog's last three repeats and the clock's last two),
+  and the most distorted are not the light's dips. The instrument's check, each trial's values scrambled across the
+  cells, draws tangled strokes and no image at all, before DOI and after: unlike the after-DOI trials, which keep the
+  image and add distortion to it. Averaged over every image, a weak brightening at DOI- that the DOI+ reading undoes.
+  Without the blur, fine hatching both recordings carry. **Withdrawn the same day:** my first reading, "some trials
+  lose the image" and "the forms are the twin's", called null; he looked and saw distortion. **Next, offered:** the
+  spontaneous half-seconds on the floor data, with the same scrambled check.
 - **An idea for later, his** (2026-12-09): *"woah what if we give the twin a sense of time! Not right now ... build a
   metamer where we show a bunch of examples and then also pass in something about time, and then see if we see a
   change. Doi- can have negative values and DOI+ can have positive values, and we might capture some of the
