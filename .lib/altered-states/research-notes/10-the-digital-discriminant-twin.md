@@ -1301,6 +1301,16 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   of resolution improvement"* in the MEIs; the twin without DOI keeps the beetle's stripes, the ridge and the dial
   after DOI where the stored one smears them. **Next, at his word:** the fuller set of our twins (two maps and one,
   the DOI neuron) on the floor-subtracted dataset, housed in the analysis.
+- **The sweep** (2026-12-09, his *"What if we turned the FEV up to 0.2? Or 0.175? 0.25? ... look at the metamers by
+  hand"*; *"DOI integrated as neuron with right values, and the same map or no map (consider it)"*): the DOI neuron
+  twin on the floor dataset, one map or no map (the lab's NeuroNormalizer, one standard deviation over both
+  recordings), FEV 0.15/0.175/0.2/0.25 (1,074/875/713/430 cells), and -1/+1 at 0.15 (run-20261209-2107; the fuller
+  set stopped after its first twin for it, run-20261209-2038). All on `metamers-sweep-floor.png`. By eye: no map the
+  sharpest; a higher cut separates DOI+ from DOI- more but blurs DOI- with it (fewer cells, less constraint, so not
+  read as DOI); -1/+1 draws what 0/1 draws, as the core predicts (unpadded first layer, batch norm after it, batches
+  mixing both states). Validation rises with the cut because the kept cells are the reliable ones, and is not
+  comparable across normalizations. Recommended to him: 0/1, no map, FEV 0.15. **Open, his:** no map gives up the sine
+  norm; and the split halves at each cut would say whether the higher cuts' DOI difference is beyond noise.
 - **An idea for later, his** (2026-12-09): *"woah what if we give the twin a sense of time! Not right now ... build a
   metamer where we show a bunch of examples and then also pass in something about time, and then see if we see a
   change. Doi- can have negative values and DOI+ can have positive values, and we might capture some of the
