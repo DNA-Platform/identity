@@ -7,9 +7,9 @@
 
 **Status: ACTIVE (2026-08-21).** Prompted by David, who followed his error-in-variables email with two
 more links: [plenoptic](https://docs.plenoptic.org) (Simoncelli lab) and
-[Shin et al. 2025](../../papers/shin-recurrent-pattern-completion-2025/.cover.md) on recurrent
+[Shin et al. 2025](../../papers/adesnik--shin~~recurrent-pattern-completion-drives-sensory-inference-2025/.cover.md) on recurrent
 pattern completion. The reading of *why he sent both* is in
-[that paper's commentary](../../papers/shin-recurrent-pattern-completion-2025/08-commentary.md).
+[that paper's commentary](../../papers/adesnik--shin~~recurrent-pattern-completion-drives-sensory-inference-2025/08-commentary.md).
 
 Doug's own framing set the sprint: **he wants to be taught this, not handed it** — and to read every
 line of code we write. So the sprint has two halves. This chapter records the first, which is done.

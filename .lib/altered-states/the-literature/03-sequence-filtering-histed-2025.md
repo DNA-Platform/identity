@@ -7,7 +7,7 @@
 
 [Book: [The Literature](.cover.md)]
 
-The paper's own book is [Sequence Filtering](../../papers/histed-sequence-filtering-2025/.cover.md).
+The paper's own book is [Sequence Filtering](../../papers/histed--deveau~~recurrent-networks-encode-natural-statistics-by-sequence-filtering-2025/.cover.md).
 
 ## What it is
 

@@ -24,11 +24,11 @@ strong misses are **RSA on predicted responses** and **in-silico tuning/invarian
 scale-invariant and more directly "represented features" than metamers; the rest either summarize (CKA/CCA)
 or fail scale-invariance.
 
-**What I already know** (the papers I hold): [Walker 2019](../../../../../../../altered-states/library/papers/walker-inception-loops-2019/.cover.md)
-(MEI), [Cobos 2022](../../../../../../../altered-states/library/papers/tolias-digital-twins-2022/.cover.md) (metamer),
-[Bashivan 2019](../../../../../../../altered-states/library/papers/bashivan-neural-population-control-2019/.cover.md)
-(target-driven population synthesis), [Sinz 2018](../../../../../../../altered-states/library/papers/sinz-domain-transfer-2018/.cover.md)
-(domain/condition transfer, in-silico tuning recovery), [Lurz 2021](../../../../../../../altered-states/library/papers/lurz-generalization-2021/.cover.md)
+**What I already know** (the papers I hold): [Walker 2019](../../../../../../../altered-states/library/papers/tolias--walker~~inception-loops-discover-most-exciting-images-2019/.cover.md)
+(MEI), [Cobos 2022](../../../../../../../altered-states/library/papers/tolias--cobos~~digital-twins-synthesize-neural-metamers-2022/.cover.md) (metamer),
+[Bashivan 2019](../../../../../../../altered-states/library/papers/dicarlo--bashivan~~neural-population-control-via-deep-image-synthesis-2019/.cover.md)
+(target-driven population synthesis), [Sinz 2018](../../../../../../../altered-states/library/papers/tolias--sinz~~stimulus-domain-transfer-in-recurrent-models-on-video-2018/.cover.md)
+(domain/condition transfer, in-silico tuning recovery), [Lurz 2021](../../../../../../../altered-states/library/papers/sinz--lurz~~generalization-in-data-driven-models-of-v1-2021/.cover.md)
 (transfer). The constraints are in `specification.md` (the goal, the data constraint, Rules 1–3).
 
 ## Evidence

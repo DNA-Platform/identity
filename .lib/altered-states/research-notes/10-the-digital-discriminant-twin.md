@@ -960,45 +960,229 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   its converged activity is the same at every v, and it is equally mistakable for the metamers at 0 and at 1
   everywhere. Their middle needs another reading (or the MEIs' middle), to be put to him with the map.
 
+> *"You just opened a terminal outside. You seem to be taking liberties withm y machine that are not okay"*; *"Please
+> stop"*; *"Well run it in the usual way please"*; *"Run it notmally. Have it restartable if things shut down"*; *"You
+> lost last night, you lost all of today"*; *"Basic resume logic. Whatever you can support"*; *"It's not hard"*;
+> *"Minimize loss with a few little tricks"* (2026-12-07)
+
+- Wrong turn, mine: the launcher started the run in its own minimized console window outside the editor, so it would
+  outlive the session, and the restart opened a second. I chose that alone and never told him. The 8-thread run ended
+  at about 15:59 in seed 0's first epoch, and nothing ran from then until 19:13: the afternoon lost, after the night.
+- **Set: the usual way.** The run is a background task of the session, in the editor, on 8 threads; nothing outside it.
+- **Set: basic resume (his).** The twin's weights are kept after every epoch, each save written whole, and a restart
+  resumes after the last kept epoch: the lab's trainer started again from those weights. It keeps its learning rate,
+  Adam's moments and early stopping inside itself, so those three begin again; each seed records the epochs it resumed
+  after. A sixth piece of glue, held by a fifth test on the toys.
+
+### 2026-12-08 — Pictures, then David's box
+
+> *"Is there any way to get some test MEI and metamers at DOI 0 and 1"*; *"Put in analysis and send links"*; *"I want
+> to see left as DOI- and rright as DOI+ same for metamers. The figure for MEI looks great though"*; *"I don't care
+> about the other twins. You can use them as a sanity check"* (2026-12-08)
+
+- **Set:** `preview.py` makes MEIs (Walker's recipe, the twenty cells the MEI comparison opens with) and metamers
+  (Cobos's recipe, the seven reference images) from the twin with DOI held at 0 and at 1, DOI- left and DOI+ right,
+  the pages at the top of the analysis. The pair's MEIs are read only as a sanity check in the record.
+
+> *"Good the MEI is exactly as predicted. We expected them to be the same"*; *"We would have to have a computational
+> means of seeing"*; *"No you have to look at metamers. Please look. There is no correlation that connects cartoon faces
+> to human faces"*; *"But without the comparison to non-DOI, if a hallucination is lossless, it can be removed by the
+> model"*; *"A subjective thing can only appear relatively, so you need a stronger epistemic stance to justify these
+> comparisons"* (2026-12-08)
+
+- **Set: the comparison a subjective change needs.** The reader held at DOI-, the literal before DOI, and only the
+  activity varied: the post-DOI responses read at DOI- beside the pre-DOI responses read there
+  (`metamers-read-before-doi*.png`). Looked at, never tallied; a twin with DOI as an input can undo a lossless
+  hallucination when each recording is read in its own state.
+
+> *"David's box is open. Please run the creation of the various twins there and verify that it works"*;
+> *"Discriminant twins in the analysis. Why would we change pipeline twins?!?"* (2026-12-08)
+
+- **On the box** (RTX 5080), about 3 minutes a seed: the twin on the single map, five seeds, validation 0.4317 to
+  0.4360, 69 to 82 epochs; on each recording's own map, 0.266 to 0.273, 67 to 76 epochs. The two numbers are not
+  comparable: on the single map, validation includes the level change between the states. The CPU run stopped
+  at 20:15 that evening (seed 0 finished, 0.4359 after 77 epochs; seed 1 at epoch 33), kept in `twin/`.
+- **Found, the single map:** the post-DOI responses read at DOI- re-evoke -0.38 to 0.38 over the 100 test images, and
+  the seven reference images collapse to one generic picture (median r between images 0.50). The cause is a level
+  change common to every image: after minus before, -0.213 on the map on average, cell by cell (its spread across cells
+  0.164, against 0.101 for the levels before), 55 to 62% of each image's change.
+- **Found, each recording's own map:** the common change vanishes (mean -0.002; one image's change against another's,
+  median r 0.01), and the cross reading re-evokes 0.50 to 0.78. By eye the same objects come out busier after DOI:
+  the dog's bands, the beetle's stripes turned to blobs, the sunglasses broken up. Whether the single map's level drop
+  is DOI (Michaiel 2019's reduced gain) or the session, one recording on each side cannot tell.
+
+> *"we can look at this, I'm not sure the resolution is good enough to capture it but maybe it is!! We should be doing
+> that analysis on the DOI model, but we have to find the right model"* (2026-12-08)
+
+- **The spectrum and the filter** (the pipeline's `draw_spectrum_and_filter`, on the 100 test images, on the crop the
+  cells read):
+  - own maps, before and after DOI both read at DOI-: the filter 0.86 to 1.06, no extra fine detail;
+  - own maps, DOI- to DOI+: flat up to 16 cycles, then 0.82 to 0.96, slightly less fine detail;
+  - single map, DOI- to DOI+: flat, 0.97 to 1.17;
+  - single map, read at DOI-: halves at 6 cycles, the generic picture.
+- So the busier look is not extra fine detail at 36 x 64 (the cells read about 20 x 36). More of the picture pushed
+  to black and white is not in this measure at all, since each picture's contrast is standardised.
+
+### 2026-12-09 — The other twins of the design
+
+> *"Did you train all the twins so we can compare them? We had a bunch?"* (2026-12-09)
+
+- No: two of the eight, his DOI neuron (A) on both maps. The narrowing of 12-07 was made while only his CPU could
+  train, at hours a seed; the box trains a twin of five seeds in about fifteen minutes.
+- **Set: the other six, trained on the box,** each with its pictures and spectra:
+  - B, DOI as a colour, on both maps;
+  - A shuffled and B shuffled, each on both maps.
+
+  These are pieces 7 and 8 of the glue: the colour channel, and the shuffle (Franke 2022's: one permutation of the
+  values across the trials of each tier, training and validation, over both recordings; the test trials keep
+  theirs). Three new tests; eight pass.
+- **Decided, put to him after:** the colour axis is c = 2v - 1, so the image times -1 before DOI and +1 after, beside
+  his 0/1 channel. That is his *"there is NO color off ... Color opponency"*, the reading that was awaiting his yes
+  since 12-07; the other reading, c = v, leaves the channel blank before DOI.
+
+### 2026-12-09 — Patterns in the metamers
+
+> *"Great and think about how we can make the DOI difference clearer and the twin we have been playing with. And can
+> we say anything about the difference between the metamers? Play around. Look for patterns in the metamers to conclude
+> something about DOI might do"* (2026-12-09)
+
+- **Stance:** the twin held at DOI- and only the activity varied, each image's metamer of its before-DOI activity
+  against its metamer of its after-DOI activity. References: the DOI input changed alone, the activity fixed (what the
+  input does); two different images (far); the same target made twice (1.000). A (his DOI neuron) on both maps, the 100
+  test images, in the window the cells read. Every measure the pipeline's; every number recomputed by a second reader.
+- **Found, each recording's own map:**
+  - the before and after metamers of an image correlate 0.67 (median; quartiles 0.57 to 0.75), against 0.93 for the
+    DOI input alone and 0.02 for different images. In all 100 images the activity moves the metamer more than the
+    input does.
+  - no shift shared by the images: fine detail -0.002, contrast x0.97 (interval 0.93 to 1.00), brightness -0.01,
+    covered area -0.008, sameness across images +0.003. The busier look of 12-08 is in none of them. Part of it was
+    the pages' grey stretch, one per picture: the dog's after-DOI metamer has 0.59 of the before-DOI contrast and was
+    stretched 1.7 times more.
+  - per image, contrast moves both ways (quartiles 0.86 to 1.06). Its spread follows how far each target starts from
+    the twin's answer to the blank (rank r 0.64), as it does between any two images (0.49): the recipe's.
+  - the two cross readings each re-evoke only 0.02 to 0.025 below their own reading, so the asymmetry criterion
+    (The Altered Cortex, ch7, clause 1) has little to work with on own maps.
+  - the twin trained only before DOI draws the same change (0.705 against 0.670; contrast changes ranked alike, 0.77):
+    the change does not come from training the two recordings together.
+- **Found, the single map:** the after-DOI metamers at DOI- are mostly one picture shared by all 100 (median 63% of
+  each metamer's variance; before DOI 3%). It is a pale window, brighter (+0.92) and lower in contrast (x0.65), and
+  the fit barely leaves its start (9% of the first error removed). It follows from the responses' fall (-0.21 a cell
+  on average), which the twin at DOI- reaches from no image. The image survives under it: with the shared picture
+  removed, a metamer picks out its own image among 100 in 32 (before DOI 85; chance 1). Reading the pre-DOI activity
+  at DOI+ makes a shared picture too (median 38%): any reading across the states does.
+- **What DOI might do, in these terms** (the literature read for it; each claim checked against its source):
+  - reduced gain, tuning kept (Michaiel, Parker & Niell 2019, DOI, awake mouse V1): in its direction on the single
+    map, the fall of every cell's responses;
+  - image identity kept (Michaiel 2019; De Filippo 2026): in its direction on own maps, where 98 of 100 after-DOI
+    metamers pick out their image's before-DOI metamer once each reading's shared picture is removed;
+  - less fine detail (Skyberg 2025): not seen (fine and total power x0.95 and x0.94);
+  - periodic patterns from a cortical instability (Ermentrout & Cowan 1979; Bressloff 2001): no narrow band in the
+    filter at this resolution; by eye some own-map metamers gain evenly spaced parallel marks (98691);
+  - more activity not locked to the image (Kometer 2013; Carhart-Harris 2016): it predicts the two halves of the
+    after-DOI repeats agree less than the two halves before. The halves test it.
+- **Open:** how much of the own-map 0.67 is trial noise, about ten repeats an image. The split halves answer it, image
+  by image: half against half within a reading (only the trials differ) beside half against half across the readings.
+
+> *"Maybe we don't want to label DOI. Let it generalize on its own and see what happens"* (2026-12-09)
+
+- **Set: the twin without DOI** on both maps (`--no-doi`): the image alone, both recordings' trials intermingled,
+  never told which are DOI. It is Franke 2022's model without the state input; its validation against A's is their
+  measure of what the input adds, the same trials held out. One reader for the activity before and after DOI.
+- **Set: the split halves** (`preview.py --halves`): every test image's repeats split alternately, each half's
+  metamers in every reading, `metamers-all-half{0,1}.npz`; for A and for the twin without DOI, both maps. Both sets
+  in `run-20261209-0321-discriminant-twin-no-doi-and-halves`, beside the other six twins' run; nine tests pass.
+
+### 2026-12-09 — The ten twins, the twin without DOI, the halves
+
+- **Home from David's box:** both runs closed. The second close stopped on the two runs' store records; resolved by
+  `cherry-pick -X theirs`, then `sync`, the run's own files checked identical to its branch. Every number below was
+  recomputed by a second reader; the corrections are in.
+- **What the DOI input adds** (Franke 2022's comparison). The score is validation r: per cell, the r over the 197
+  validation trials of both recordings pooled, averaged over the 931 cells.
+  - Single map: told DOI 0.432 to 0.438 (A, B); not told, or told shuffled values, 0.240 to 0.252 (A shuffled, B
+    shuffled, no DOI). The input adds 0.19; every told seed is above every untold one.
+  - Own maps: all five 0.265 to 0.275; told above untold by 0.003, inside the seeds' spread. Null.
+  - The shuffled twins match the twin without DOI in validation, re-evoke and metamers: the null holds. Their
+    validation trials carry shuffled values, so scoring every twin on the test trials with the true values would make
+    the comparison exact.
+  - MEIs, DOI- against DOI+, aligned r: 0.967 to 0.985 told, 0.988 to 0.998 shuffled (lower in the told twin in 15 to
+    18 of the 20 cells).
+- **The halves** (each image's repeats split alternately, 4 to 5 a half; read at DOI-, or by the one reader of the
+  twin without DOI):
+  - own maps: before against before 0.68 to 0.69, after against after 0.60 to 0.63, before against after 0.57 to
+    0.59. Per image the change sits below its noise in 82 of 100 images, both twins (Wilcoxon, p about 1e-10).
+    Corrected for attenuation (Spearman 1904) 0.87 to 0.89. Trial noise alone would leave the full-repeat r at 0.78
+    to 0.79 (Spearman-Brown); it is 0.67 to 0.68. So most of the own-map difference is trial noise, and a smaller
+    change remains, with no shift shared by the images in brightness, contrast or fine detail.
+  - single map: before against after 0.21 to 0.34, far below the nears (0.69 to 0.82); corrected 0.36 to 0.42, and
+    0.49 to 0.63 with each reading's shared picture removed: the level fall, and an image-by-image change beyond noise.
+  - the DOI input alone, the activity held, moves a metamer beyond trial noise on own maps, less than the activity
+    does (-0.018 and -0.009 against -0.048).
+  - instrument: half 0 always takes the earlier of each pair of presentations; the drift this carries is under 1% of
+    the noise variance. One alternating split cannot say which images change.
+- **Reliability (The Altered Cortex, H2):**
+  - own maps, the after-DOI halves agree less: per cell 0.545 to 0.440 (714 of 931 lower, below all 10,000 label
+    shuffles); per image 0.528 to 0.445 (86 of 100); the image-locked share of a trial's variance (Sahani & Linden
+    2003) 0.194 to 0.139. The metamers' halves agree less too.
+  - single map: a slight rise (+0.015 per cell). The two maps disagree on the ruler, and which is right is open. The
+    deconvolved amplitude at fixed gain (his ruling, 2026-09-25) decides it; a split-half r is scale-free.
+  - single map, at a matched response level (variance against mean, Tolhurst, Movshon & Dean 1983; the matching is
+    new): the after-DOI trial variance is x1.19 the before-DOI one, above every label shuffle (0.96 to 1.04).
+    Interpretation: a gain that fluctuates (Goris, Movshon & Simoncelli 2014), or a slow change of state, which is DOI's
+    effect too.
+- **The twin without DOI:** on own maps it draws the same change as A at DOI- (0.683 against 0.670), and the two
+  twins' metamers of one target agree (0.79 to 0.81) more than one twin's two halves do. On the single map it draws
+  the fall on both sides: before-DOI metamers darker than the blank start and higher in contrast, after-DOI ones
+  brighter at half the contrast. A at DOI- puts the whole fall after DOI.
+- **The pages:** the spectrum pages' subtitle ran off the page and lost the legend's key; now two lines
+  (`spectrum_and_filter.py`), all 18 redrawn. The dark frames on some after-DOI metamer pages lie outside the window
+  the cells read, drawn black by each picture's own grey range.
+
 ## Where it stands
 
-*(edited, never appended; last edited 2026-12-07)*
+*(edited, never appended; last edited 2026-12-09)*
 
-- **Designed** (2026-12-06): one twin of the two image recordings joined, the pre-post cells (931); rungs A his DOI
-  neuron (the null), A shuffled, B DOI as a single color dimension with the DOI neuron inside it, B shuffled, each on
-  both sinusoidal maps (eight twins; no assumption of mine in the model, his rule); the tests of the revised plan and
-  the color reading. B was the design until 2026-12-07, when he narrowed it to one analysis, one twin (below). The box
-  offline since 2026-12-02.
-- Settled by him: one network, both recordings intermingled, every weight shared; DOI an input the network integrates,
-  trained at 0 and 1, our value passed in; no mixture of states and no two twins averaged; the one-neuron control for
-  each twin; two maps per neuron, separate then concatenated and together then concatenated; Suite2P.
-- 2026-12-07, his choice: **one analysis, one twin: DOI a raw 0 or 1 as one input channel, the single map, here on the
-  CPU** (this machine has no card), and nothing else:
-  [`src/analyses/digital-discriminant-twin/`](../../../src/analyses/digital-discriminant-twin/.cover.md), one module
-  (`discriminant_twin.py`, sha256 `126ef4f6...`) and four tests. Timed on two epochs: 10.5 min for the first (it reads
-  every trial from disk), 7.3 min for each after.
-- **Training since 2026-12-07 15:53:26**, at his word (*"even if it takes a while"*), on 8 of the 14 threads at
-  below-normal priority (*"Take it a little easy on compute"*): the five seeds one after another, each kept as it
-  finishes in `artifacts/33977-suite2p/twin/seed<k>.pt`, then `ensemble.json`. At 12 threads, 6 to 9 hours a seed if it
-  stops where the pair's seeds stopped (50 to 74 epochs); the 8-thread hours are measured on its first cached epoch.
-  - Process 28704, started by the venv's launcher (32052), in its own minimized window; closing that window stops it.
-  - Progress: `train.log` beside the checkpoints, one line an epoch and one a seed. Errors: `train.err.log`.
-  - Before launching anything, check python.exe is not already running: two runs would both train the same seed.
-  - Resume after any stop: rerun the launcher
-    (`C:\Users\dougl\AppData\Local\Temp\claude\7a1c0ca9729bca3f\0eb2d0ca-d917-495e-aea5-4551477db4bc\scratchpad\ddt\run\launch.py`,
-    temporary), or from `src/` the module's own command. A seed on disk is not retrained.
-- Seed 0's validation number is not comparable with the pair's: early stopping reads both recordings' validation
-  trials together, so it includes the level change between the states (the published trainer on our joined data).
+- **The ten twins**, one network on the two image recordings joined, the 931 pre-post cells, five seeds each. The
+  design's eight (2026-12-06): DOI as his DOI neuron (A, one channel, 0 before DOI and 1 after) or as a colour (B, the
+  image times -1 before DOI and +1 after, beside A's channel), each also with its DOI values shuffled across trials
+  (the null), each on both maps (his single map over both recordings; each recording's own). And on each map the twin
+  without DOI (2026-12-09, his *"Let it generalize on its own"*). Settled by him: one network, both recordings
+  intermingled, every weight shared; DOI an input the network integrates, trained at 0 and 1; no mixture of states and
+  no two twins averaged; Suite2P.
+- **The code:** [`src/analyses/digital-discriminant-twin/`](../../../src/analyses/digital-discriminant-twin/.cover.md),
+  `discriminant_twin.py` (any twin by `--own-maps`, `--color` or `--no-doi`, `--shuffled`; `--every-twin` all ten),
+  `preview.py` (the pictures; `--all` the 100 test images; `--halves` their split halves), `spectrum_and_filter.py`;
+  nine tests. The pipeline is imported, never edited.
+- **All ten trained on David's box**, in `artifacts/33977-suite2p/twin-cuda<suffix>/`, with their pictures; the split
+  halves of A and of the twin without DOI on both maps. Both runs of 2026-12-09 closed; both machines on one commit.
+  His CPU run of 12-07 stays stopped (`twin/`).
+- **The pictures**, at the top of the analysis (its cover lists them by suffix). Each metamer there has its own grey
+  range: shape, not size.
+- **Found** (2026-12-09, every number recomputed by a second reader):
+  - the DOI input carries the fall of every cell's response after DOI and nothing the twin can use beyond it: single
+    map validation 0.43 told against 0.25 untold, own maps 0.27 for all five; shuffled values do what no input does.
+  - own maps, the twin held at DOI-: most of the before/after metamer difference is trial noise (the halves); a
+    smaller change remains (corrected r 0.87 to 0.89), image by image, with no shift shared by the images. The twin
+    without DOI draws the same.
+  - own maps, the after-DOI responses are less reliable (per cell 0.545 to 0.440; the image-locked share of a trial
+    0.194 to 0.139). The single map does not show it; which map is right is open.
+  - single map, the before/after difference is the response fall (A at DOI- draws one shared pale picture), with an
+    image-by-image change beyond noise under it.
+- **Open, in order:**
+  1. which map reliability is read on: the deconvolved amplitude at fixed gain (his ruling, 2026-09-25) decides it;
+     minutes of CPU;
+  2. which images change beyond trial noise: many random splits in place of one alternating split, about 4.4 GPU
+     minutes a split for each twin and map;
+  3. the shuffled twins scored on the test trials with the true values, so the input's 0.19 is exact;
+  4. what the recipe draws by itself (The Altered Cortex ch7's noise targets), about 7 GPU minutes.
 - **Next, his score:** MEIs for the 931 cells and metamers of the seven standard images at DOI 0, at 1 and at his
-  middle (the value where the MEI at v is as likely misinterpreted for the MEI at 0 as for the one at 1), by the
-  pipeline's recipes with DOI held, judged at the ends against the pair's. Being mapped, reading only. Built while seed 0
-  trains, with nothing heavy beside the run; run when seed 0 lands, after he sees the hours. Each MEI is read by its
-  converged activity at its own value (his, 2026-12-07); a cell's middle is found by halving from 0.5. **Open:** the
-  metamers' middle, where his rule gives no answer.
-- The readout-position fix is commit `8eb73d868`, pushed to GitHub 2026-12-07 at his word: *"Have github up to date,
-  but you may not be first to run on the box"*. Sprint 24's scheduled launcher was disabled the same day (*"David's box
-  wont be ready for a long time"*), so nothing launches by itself. Another session's run may be on the box first:
-  before launching any twin, `status` on the box, since a run already on the card halves the speed of both.
+  middle (the value where the MEI at v is as likely misinterpreted for the MEI at 0 as for the one at 1, the mistake
+  formalism), by the pipeline's recipes with DOI held, judged at the ends against the pair's. Each MEI is read by its
+  converged activity at its own value; a cell's middle is found by halving from 0.5. **Open:** the metamers' middle,
+  where his rule gives no answer.
+- **Runs:** on the box only, by the run protocol (`bash src/.lib/the-skillset/01-als-remote--box.sh`), `status` first:
+  two runs side by side halve each other's speed and conflict at close in the store records (cherry-pick -X theirs,
+  then sync). Nothing launches by itself.
 
 ## Entries
 

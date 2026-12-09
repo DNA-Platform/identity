@@ -62,7 +62,8 @@ was activated, with password and MFA set, on 2026-10-07. Veronica's email of 202
   10.x servers is not yet known; 10NET may be the group that does. Doug asked Ming and Cameron.
   BCM-Default refused it the same way, on 2026-10-07 and again on 2026-12-07, when ERC, 10NET and
   10NETVENDOR did too: the account is on no VPN group's list. The lab's wiki names no group, only
-  "the BCM VPN" or BCM's wifi. No sign-in to the VPN has ever got through, and this PC has never had
+  "the BCM VPN" or BCM's wifi; Doug was told on 2026-12-07 that **10NET** is the lab's group, and to
+  submit a ticket for access. No sign-in to the VPN has ever got through, and this PC has never had
   Cisco's client (its driver logs, from 2025-01-01, never install Cisco's adapter). What worked before
   was the box, from 2026-09-24 (RustDesk, then Tailscale from 09-26), which Jake called *"a back door
   into the BCM network through another BCM lab"*. BCM's training names one other remote route, for
@@ -73,6 +74,27 @@ was activated, with password and MFA set, on 2026-10-07. Veronica's email of 202
   that do not clearly articulate why on-premises access is required will be denied"), and the device
   connecting (BCM-managed, another institution's, or personal). BCM's own Windows 11 guide names no
   group: sign in at `vpn.bcm.edu`, download Cisco Secure Client there, and connect it to `vpn.bcm.edu`.
+  The lab's instruction (Slack, 2026-12-07) is this form, with `jr-database` and `jr-compute001` to
+  `005` (all `.ad.bcm.edu`) as the systems; the form names Jacob Reimer as approving manager and the AD
+  group `SG-BCM-VPN-ACCESS`. Doug submitted it with the lab's text at 11:11 that day: **REQ0243935**.
+  At 17:58 UTC, when Jake said to try, 10NET still refused: AADSTS50105, u267393 "not a direct member of
+  a group with access". The client can't be had before that changes: the portal hands it out only after
+  the sign-in, and the client itself would sign in through the same 10NET page. Its item, RITM0268793,
+  shows why: Jake approved it at 11:22 Houston time, and it then went to a second approval, by BCM's
+  IT Security Compliance group, still pending when 10NET refused at 11:58 Houston time (17:58 UTC).
+  Unchanged at 13:18 UTC on 2026-12-08: no approval, comment or other activity since, the twelve people
+  named for the group approval none having acted (the list still labels it "Awaiting Manager
+  Approval"), and 10NET refused again at 12:36 UTC.
+  **Approved** at 12:27 Houston time on 2026-12-08 (18:27 UTC): Ferrell Riley, for IT Security
+  Compliance; the portal lists the request under Completed Work. On 2026-12-09, `vpn.bcm.edu` with group
+  10NET (`10NET-SSL-V2`) went to BCM's single sign-on, which asks for `ECA@bcm.edu`: Doug's sign-in.
+  No other route to the Windows client works for a guest (checked that day against Cisco's and
+  Microsoft's own pages): Cisco's Microsoft Store app ("AnyConnect", 9WZDNCRDJ8LH) has no SAML 2.0,
+  which BCM's groups sign in with, and Cisco's download site needs a service contract. Cisco documents
+  only the portal's download after the sign-in, or an installer handed out by the institution's IT.
+  A general Request for Assistance asking for 10NET (REQ0243911) went in the
+  same day and closed itself twenty minutes later ("Request Automatically Closed as all Line Items were
+  complete"), the page saying no more.
 - **ProtonVPN** on this machine has a kill switch that blocked Tailscale before. Expect it to fight the
   BCM VPN too, and turn it off first.
 
