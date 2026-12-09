@@ -1183,8 +1183,8 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 > I want this to be instantaneous"*; *"Well let's get the correction done. We will have to rebuild all the twins when we
 > think we have this"* (2026-12-09)
 
-- **Found, the instrument:** Suite2P subtracts a baseline and never divides (dcnv.py `preprocess`), so its events are
-  in the fluorescence's units. 33977's light falls all day (`meso.Quality.MeanIntensity` above `QuantalSize`'s zero):
+- **Found, the instrument:** the lab's spike method 7 runs Suite2P's `oasis` on the stored F with no baseline removed
+  and no division (runs/lab/20261027-214942), so its events are in the fluorescence's units. 33977's light falls all day (`meso.Quality.MeanIntensity` above `QuantalSize`'s zero):
   x0.87 within the image recording before DOI, x0.82 from it to the one after, in steps; the quantal size holds
   (246-268). The events follow the light with a slope near 0.6.
 - **Set:** `light_ruler.py`. Each field's light above zero, Suite2P's own maximin baseline (60 s, 10 frames), over the
@@ -1204,6 +1204,28 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - **Set:** `discriminant_twin.py --light` (and `preview.py --light`): the ten twins again on the corrected events,
   then the sine norm, in their own `-light` folders. The ruler per trial is kept in `ruler-by-trial.npz`, so the box
   needs neither Suite2P nor the lab. Not trained: his word first.
+- **Withdrawn the same day:** the fitted power 0.59 (an invented step); the ruler now divides at power 1, Suite2P's
+  FAQ's division by F0 with the field's light standing in. The cross-recording numbers above carry the lab's
+  per-recording rescale before Suite2P (meso.Segmentation.make, method 19) and are not used.
+
+### 2026-12-09 — The floor
+
+> *"What do you think we can do WITH the data we have to fix the image-evoked data"*; *"Yes do it ... Don't get lost
+> too much on this"*; *"We also will have to recompute FEV right because it might change which neurons to keep with
+> our 0.15 cutoff"* (2026-12-09)
+
+- **Found, the lab's chain** (runs/lab, 2026-12-09, all read only): the stored trace is Suite2P's F − 0.7 Fneu, from
+  a movie each recording rescaled by its own minimum and maximum (remade from the raw movie, one line for every cell,
+  r 0.9999999); spike method 7 runs OASIS on it with no baseline removed. So every event sits on (1 − g) F0, about
+  0.19 of the neuron's resting fluorescence, its own and sliding with the light. (A movie re-extraction on the lab's
+  server was stopped at his word, unapproved, and cleaned up: *"You need APPROVAL to run things on the lab
+  computers"*.)
+- **Set:** `floor.py`. x̃ = max(x − m, 0) / m, m one constant per neuron times its field's light (beside it,
+  Suite2P's sliding baseline of the responses): Suite2P's baseline step and its FAQ's division by F0, approximately.
+- **Found:** the lab's oracle of the 931 cells 0.460 → 0.475 before DOI (721 cells up) and 0.428 → 0.438 after (694
+  up); units at FEV ≥ 0.15 2,050 → 2,259 and 1,605 → 1,667; the pair's cut 931 → 984 cells, 912 kept. The report:
+  caiman-and-suite2p's second deck, `suite2p-normalization.pdf`. The sine norm stays for its outlier handling (his
+  view); with and without are the two twins to compare. Not trained yet: his word first.
 
 ## Where it stands
 
@@ -1236,10 +1258,10 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
     trial-to-trial variance (x0.70). His reading: *"Less reliable responses sounds like hallucination."*
   - looked at: on each recording's own map the five twins draw the same before-DOI and after-DOI pictures; on the
     single map the after-DOI activity read at DOI- is a pale field.
-  - the light: Suite2P's events follow the microscope's light, which falls x0.82 from the image recording before DOI
-    to the one after. Corrected (`light_ruler.py`, beta 0.59), the blank screen holds across the injection (1.025) and
-    the images still fall (0.947).
-- **Ready, not trained:** the ten twins on the light-corrected events (`--light`), at his word.
+  - the floor: the lab's events sit on (1 − g) F0 of each neuron, sliding with the light; taken off and divided by
+    (`floor.py`), the repeated images agree better (oracle 0.460 → 0.475 before DOI) and 984 cells clear FEV 0.15.
+- **Next, at his word:** DOI neuron · maps together on the floor-corrected responses and their 984 cells, with the
+  sine norm and without, on David's box; the metamers beside today's.
 - **Open, his decisions:** which twin carries the analysis from here (recommended to him: the twin without DOI on each
   recording's own map; the alternative, A held at DOI- on the same map); whether his filter, or a deformation between
   metamers, is the one picture-level comparison to build.
