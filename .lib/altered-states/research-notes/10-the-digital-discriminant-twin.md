@@ -1046,6 +1046,11 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 > we say anything about the difference between the metamers? Play around. Look for patterns in the metamers to conclude
 > something about DOI might do"* (2026-12-09)
 
+- **Withdrawn the same day, at his word:** every number below that is computed on a metamer (r between metamers or
+  with the image shown, contrast, brightness, fine detail, covered area, shared-picture shares, corrected r, and the
+  tests built on them). *"NO!!! You can't use numerical techniques for metamers ... COrrelation means nothing!!"*
+  (Doing Science, its second red rule). What stands: the validation scores, the reinvoke as the recipe's check, the
+  response fall on the single map, and the pictures, looked at.
 - **Stance:** the twin held at DOI- and only the activity varied, each image's metamer of its before-DOI activity
   against its metamer of its after-DOI activity. References: the DOI input changed alone, the activity fixed (what the
   input does); two different images (far); the same target made twice (1.000). A (his DOI neuron) on both maps, the 100
@@ -1137,6 +1142,37 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
 - **The pages:** the spectrum pages' subtitle ran off the page and lost the legend's key; now two lines
   (`spectrum_and_filter.py`), all 18 redrawn. The dark frames on some after-DOI metamer pages lie outside the window
   the cells read, drawn black by each picture's own grey range.
+- **Withdrawn the same day, at his word:** the halves' metamer numbers above (before against after, corrected r,
+  Wilcoxon on them) and the twin without DOI's metamer numbers. No numbers on metamers (Doing Science).
+
+### 2026-12-09 — Reliability on the amplitude; the metamers of the halves, looked at
+
+> *"Less reliable responses sounds like hallucination. How about we check that first before other things. I need to
+> see summary examples. You can't compute things about metamers quantitatively unless using fancy methods of
+> comparison, though my filter technique might be a decent step"*; *"NO!!! You can't use numerical techniques for
+> metamers. Please write that in Doing Science. We have this problem ALWAYS. I will except maybe deformation results to
+> move between them, but they look like cartoons. COrrelation means nothing!!"* (2026-12-09)
+
+- **Set:** `reliability.py` in the analysis. No map: each recording's deconvolved amplitude (`Scan.responses()`),
+  fixed gain (his ruling, 2026-09-25), the 931 cells, the 100 test images shown in both. Every number is on the
+  activity; the metamers are drawn to be looked at.
+- **Found, the lab's oracle per cell** (`Scan.reliability`'s formula; each image cut to the same repeats before and
+  after): median 0.460 before, 0.428 after; lower after in 530 of 931 cells; the median change (-0.021) lies outside
+  every one of 10,000 label shuffles (their middle 95%: -0.009 to +0.009). Split halves per cell (r over the images):
+  0.740 to 0.644, lower in 718 of 931. So the after-DOI responses are less reliable on the amplitude itself; the
+  single map's slight rise was the map's.
+- **Found, signal and noise per cell, after over before** (Sahani & Linden 2003): the image-driven variance x0.64, the
+  trial-to-trial variance x0.70, the mean response x0.83 (a level across scans, which carries the gain). Both fall; the
+  image-driven part falls more, so a smaller share of each response is locked to the image.
+- **Summary examples** (`reliability-examples.png`, cells at the 10th, 50th and 90th percentile of the oracle's
+  change): at the 10th the cell's tuning flattens after DOI (its best images from about 1,500 to about 650) while the
+  spread of its repeats stays; at the 50th little changes; at the 90th the cell is more reliable after.
+- **The metamers of the halves** (`metamers-of-the-halves-own-maps-<k>.png`, A on each recording's own map, read at
+  DOI-, one grey axis), looked at, all 100: the two halves already differ before DOI; after DOI a few pairs differ
+  strongly (the dog 29621, the leaf 49572, 103917); across the hundred I do not see the after-DOI halves disagree more
+  than the before-DOI ones.
+- **Set on David's box:** the halves of the other six twins (`run-20261209-1025-discriminant-twin-halves-of-the-other-six`),
+  launched at his *"we need to keep computing"* before his ruling; pictures only from here.
 
 ## Where it stands
 
@@ -1154,27 +1190,24 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   `preview.py` (the pictures; `--all` the 100 test images; `--halves` their split halves), `spectrum_and_filter.py`;
   nine tests. The pipeline is imported, never edited.
 - **All ten trained on David's box**, in `artifacts/33977-suite2p/twin-cuda<suffix>/`, with their pictures; the split
-  halves of A and of the twin without DOI on both maps. Both runs of 2026-12-09 closed; both machines on one commit.
+  halves of A and of the twin without DOI on both maps, the other six's halves on the box since 2026-12-09 10:25
+  (`run-20261209-1025-discriminant-twin-halves-of-the-other-six`). The earlier runs of 2026-12-09 are closed.
   His CPU run of 12-07 stays stopped (`twin/`).
 - **The pictures**, at the top of the analysis (its cover lists them by suffix). Each metamer there has its own grey
   range: shape, not size.
-- **Found** (2026-12-09, every number recomputed by a second reader):
+- **No numbers on metamers** (his ruling, 2026-12-09; Doing Science): metamers are looked at, side by side on one grey
+  axis; numbers are on the activity. Today's metamer numbers are withdrawn in their entries.
+- **Found** (2026-12-09):
   - the DOI input carries the fall of every cell's response after DOI and nothing the twin can use beyond it: single
     map validation 0.43 told against 0.25 untold, own maps 0.27 for all five; shuffled values do what no input does.
-  - own maps, the twin held at DOI-: most of the before/after metamer difference is trial noise (the halves); a
-    smaller change remains (corrected r 0.87 to 0.89), image by image, with no shift shared by the images. The twin
-    without DOI draws the same.
-  - own maps, the after-DOI responses are less reliable (per cell 0.545 to 0.440; the image-locked share of a trial
-    0.194 to 0.139). The single map does not show it; which map is right is open.
-  - single map, the before/after difference is the response fall (A at DOI- draws one shared pale picture), with an
-    image-by-image change beyond noise under it.
-- **Open, in order:**
-  1. which map reliability is read on: the deconvolved amplitude at fixed gain (his ruling, 2026-09-25) decides it;
-     minutes of CPU;
-  2. which images change beyond trial noise: many random splits in place of one alternating split, about 4.4 GPU
-     minutes a split for each twin and map;
-  3. the shuffled twins scored on the test trials with the true values, so the input's 0.19 is exact;
-  4. what the recipe draws by itself (The Altered Cortex ch7's noise targets), about 7 GPU minutes.
+  - the after-DOI responses are less reliable, on the deconvolved amplitude itself: the lab's oracle 0.460 to 0.428
+    (530 of 931 cells lower, outside every label shuffle); the image-driven variance falls more (x0.64) than the
+    trial-to-trial variance (x0.70). His reading: *"Less reliable responses sounds like hallucination."*
+  - looked at: on each recording's own map the five twins draw the same before-DOI and after-DOI pictures; on the
+    single map the after-DOI activity read at DOI- is a pale field.
+- **Open, his decisions:** which twin carries the analysis from here (recommended to him: the twin without DOI on each
+  recording's own map; the alternative, A held at DOI- on the same map); whether his filter, or a deformation between
+  metamers, is the one picture-level comparison to build.
 - **Next, his score:** MEIs for the 931 cells and metamers of the seven standard images at DOI 0, at 1 and at his
   middle (the value where the MEI at v is as likely misinterpreted for the MEI at 0 as for the one at 1, the mistake
   formalism), by the pipeline's recipes with DOI held, judged at the ends against the pair's. Each MEI is read by its
