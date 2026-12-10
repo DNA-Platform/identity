@@ -1322,6 +1322,18 @@ two cones (B):    W_f * x  +  c (U_f * x)     adds a second filtered picture
   Without the blur, fine hatching both recordings carry. **Withdrawn the same day:** my first reading, "some trials
   lose the image" and "the forms are the twin's", called null; he looked and saw distortion. **Next, offered:** the
   spontaneous half-seconds on the floor data, with the same scrambled check.
+- **What DOI does to a single trial's metamer, quantified** (2026-12-10; his *"you have to start quantifying features
+  of these metamers"*, *"which ones specifically and what do they mean when put togeyher"*, *"these are good results.
+  Keep track"*; the analysis cover's section of that name holds every number and page). Portilla & Simoncelli's
+  statistics, the imaginary-representation report's LDA, each image taken out: 1.09 bits a trial held out, 70% on
+  their own side (shuffled within image 48%). The families that carry it, in P&S's words: edges extending further and
+  regularity (periodic or globally oriented structure) up, corners and cross-scale alignment down, each beyond time
+  alone; grey levels and phase no more than time. By eye: stripes running on and curling, lattices, parallel stripes.
+  Identification (Kay et al. 2008) on the activity: 93% before, 74% after, 79 of 100 images lower. Weak per trial,
+  consistent across images. His readings that set the course: *"I don't see any lost images. I do see more distorted
+  ones"*; *"Ripples, swirls and lattices are great"*; *"If there is an effect in theese metamers, it is weak"*.
+  Instrument failures recorded: hand-built ripple/lattice/swirl measures (known ends failed), Poisson bits
+  (saturate). Limits: one twin, one dataset, DOI and time confounded.
 - **An idea for later, his** (2026-12-09): *"woah what if we give the twin a sense of time! Not right now ... build a
   metamer where we show a bunch of examples and then also pass in something about time, and then see if we see a
   change. Doi- can have negative values and DOI+ can have positive values, and we might capture some of the
