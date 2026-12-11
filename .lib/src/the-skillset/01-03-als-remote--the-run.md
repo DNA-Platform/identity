@@ -23,6 +23,8 @@ And, the same night, once runs were long: *"remember that all code it written he
 
 **3. Branch, into the parent folder** — `run-<YYYYMMDD-HHMM>-<name>`: flat, so it is also a folder name; `run-` first, so runs sort together; then when; then what. A git worktree beside `main`, so runs stand side by side without touching `main`. The ignored paths under `library/data` are symbolic links into `main`, excluded in the clone's local `info/exclude`: the data is immutable input and is never copied per run. Caches and outputs the run makes for itself, in its own tree.
 
+**A run that builds a dataset never runs beside a run that reads it.** Because every worktree's `library/data/<dataset>` is a link into `main`, a build in one run (a `--build` that removes and remakes the folder) deletes the files another run is reading at that moment. On 2026-12-11 the rest-pages run began with `floor_dataset.py --build --signed` while the image-twins run was averaging metamers from the same `33977-suite2p-floor-signed`: `FileNotFoundError` on a response file, exit 1, and its tail relaunched. Build a dataset in its own run, or at the head of the only run that reads it; a new dataset name, which no running run reads, is safe beside anything.
+
 **4. Run, and commit everything about it there** — detached, so it survives a dropped connection, inside the folder's environment. `runs/<branch>/` records:
 
 | file | what it records |

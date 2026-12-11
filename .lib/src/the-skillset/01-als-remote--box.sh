@@ -292,7 +292,15 @@ P=runs/$branch/probes; mkdir -p \$P
 cat > \$P/$stamp-$name.sh <<'ALS_PROBE_END'
 $cmd
 ALS_PROBE_END
-$runner \$P/$stamp-$name.sh 2>&1 | tee \$P/$stamp-$name.out"; } \
+$runner \$P/$stamp-$name.sh 2>&1 | tee \$P/$stamp-$name.out
+# A RECORD NEVER HOLDS THE SECRET (David's review, 2026-12-11; the lab tool's own rule, lab.sh line 118): checked in
+# the shell that holds it, the pattern given through a pipe and never on a command line; a record holding it is
+# removed before anything can commit it
+if [ -n \"\${ALS_SECRET_VALUE:-}\" ] && grep -qF -f <(printf '%s\n' \"\$ALS_SECRET_VALUE\") \$P/$stamp-$name.sh \$P/$stamp-$name.out; then
+    rm -f \$P/$stamp-$name.sh \$P/$stamp-$name.out
+    echo 'the record held the secret: removed, nothing recorded'
+    exit 1
+fi"; } \
         | if [ -n "$value" ]; then
               # the script runs IN the shell that read the secret (eval), because `bash -s` would be
               # a child that an unexported variable never reaches - and exporting it would put it in

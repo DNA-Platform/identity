@@ -32,12 +32,344 @@ his, with my corrections marked.
 
 ## Where it stands
 
-**Status:** waiting on Doug
+**Status:** running (2026-12-11, 22:10)
 
-The plan is sized and nothing has run. The job is a probe of the lab's code, the correction on every stored trace of
-the four recordings, and the lab's own exporters: about half an hour of 4-CPU containers. It **waits on his explicit
-yes**. Nothing has run on the lab's computers since his stop of 2026-12-09. The decay time it uses is a question for
-Erin.
+Doug said yes, 2026-12-11:
+
+> *"Pull, but make sure that it has the right corrections. That is is better than what we have. That it gets all
+> existing settings right."*
+
+> *"And do this for both datasets. Let's have them"*; *"We don't have 33328 suite2p yet so it will be great to get
+> another test for the image-evoked results"*
+
+- **33977 is read.** David's box read the lab's tables:
+  - 18,295 soma units across the four recordings;
+  - 6 GB in about 80 s;
+  - no NaN, and every count the lab's processing table gives.
+
+  The probes are on `run-20261211-2112-lab-pull-33977`.
+- **The gate passed exactly.** Every existing setting is reproduced, so the pull changes only the baseline.
+  - Spike method 7, rerun on all 18,295 soma units, equals the stored activity (largest difference 0).
+  - Our export of it equals the delivered dataset byte for byte:
+    - 12-1: 5,965 of 5,965 trials;
+    - 17-3: 5,836 of 5,836 trials;
+    - the statistics: 10 of 10 for each;
+    - both rest recordings: traces identical.
+- **The version is the lab's own Suite2P, 1.0.0.1.** 33328's first chain printed its baseline
+  ([record](../../../runs/lab/20261211-214253-chain-33328.out), lines 54-110). It is a torch maximin:
+  - its Gaussian is cut at 3σ, where 0.14.4's scipy baseline cuts at 4σ;
+  - it pads a trace's ends by repeating the end sample, where 0.14.4 mirrors them.
+
+  The two versions' events:
+
+  ```
+  more than 60 s from a recording's ends   differ by 18 to 113    (largest events 11,000 to 15,000)
+  within the first and last 60 s           differ by up to 2,188
+  ```
+
+  - [suite2p_1001.py](../../../src/analyses/signal-correction/lab-pull/suite2p_1001.py) carries 1.0.0.1's text to the
+    box, verbatim.
+  - The lab's image proved the carried text gives its own values exactly
+    ([second chain](../../../runs/lab/20261211-215033-chain-33328.out)).
+  - 0.14.4 is kept as the variant to compare. Queenie's review asked that this be settled before the build.
+- **33328's chain ran** in the lab's image, on the October files.
+  - On all 4,848 soma masks, both versions' OASIS give the kept method-7 activity exactly.
+  - The chain rests in 70-72% of frames; method 7 in 7-14%.
+- **Running:**
+  - 33977's 0.14.4 build and score, on the box (`run-20261211-2142-lab-pull-33977-build`);
+  - 33328's stack coordinates and four exports, on jr-compute003.
+- **Then:**
+  - 33977's 1.0.0.1 build;
+  - the scores against the bar: before DOI, **2,457 units at FEV 0.15, oracle 0.2515**;
+  - the clean-up.
+
+The plan as written before the yes follows. Its scripts are no longer drafts.
+
+## The right pull: Suite2P's default on the lab's fluorescence (plan, 2026-12-11)
+
+Doug, 2026-12-11:
+
+> *"Then let's do it right, pull a different version of this daatset, and prefereably, in the process, pull a version
+> of the original 33328 in suite2p with this too"*
+
+> *"Okay great, well let's still benchmark the floor version. Get that nailed down with the different twins, and while
+> that runs, figure out how to do it right when pulling this from the lab"*
+
+This is that plan. For 33977 it replaces the route of [The build, step by step](#the-build-step-by-step).
+
+- **The compute moves to David's box.** The box reads the lab's database itself, as it did on 2026-10-05
+  ([the login](../../../runs/run-20261005-1531-reimer-access/probes/20261005-153525-database-login.out),
+  [a trace](../../../runs/run-20261005-1531-reimer-access/probes/20261005-153757-fetch-a-trace.out)).
+- So for 33977, **nothing runs on the lab's servers and no file is written there**.
+- Adam read the records for it today. The steps follow his reading; the plan and its wording are mine.
+- The scripts are drafts in [lab-pull](../../../src/analyses/signal-correction/lab-pull/.cover.md), **not run**.
+
+Nothing below runs before his yes. His condition holds for every step: *"make sure not to change anything permenant
+right? Scoped to me"* (2026-12-10).
+
+### 33977, step by step
+
+1. **Suite2P on the box.**
+   - The box has no Suite2P: its package list has none
+     ([run-20261211-1859](../../../runs/run-20261211-1859-spontaneous-v2-floor-bound/environment.txt)).
+   - Here it is 0.14.4, installed without its dependencies. The same install there,
+     `uv pip install --no-deps suite2p==0.14.4` into the box's `.venv`, keeps the two machines in step.
+   - The drafts load only its `extraction/dcnv.py`, by the file. They check it by sha256 against the copy here
+     (`32647bce…09f20`). It needs numpy, numba and scipy, and the box has them.
+   - This is asked of Doug, under the rule to install only what the work needs.
+2. **A run to hold the probes.**
+   - `launch lab-pull-33977`, whose command is
+     [common.py](../../../src/analyses/signal-correction/lab-pull/common.py) `--environment`. It prints the versions,
+     Suite2P's file and its sha256, and the free disk in Doug's folder. Seconds.
+   - The reads below are probes recorded on its branch
+     ([the box tool](../../../src/.lib/the-skillset/01-als-remote--box.sh), `probe`, lines 274-311).
+3. **What is read**, by [read_the_lab.py](../../../src/analyses/signal-correction/lab-pull/read_the_lab.py), one
+   probe per recording. The password arrives on stdin, as the 2026-10-05 probes read it (`ALS_SECRET=REIMER_PASSWORD`).
+   - The key: animal 33977, pipe 1, segmentation 19, channel 1; recordings 12-1, 12-2, 17-1 and 17-3; field by field.
+   - The units: soma under classification 4, the only classification of segmentation 19
+     ([processings](../../../runs/lab/20261012-224958-processings.out), lines 13-25). That is 6,084, 3,449, 3,859 and
+     4,903 units.
+   - `meso.Fluorescence.Trace`, the stored fluorescence. It is read by the join the lab's own `meso.Activity.make`
+     reads it with, `ScanSet.Unit * Fluorescence.Trace`
+     ([the lab's code](../../../runs/lab/20261013-170541-suite2p-code.out), line 1518).
+   - `meso.Activity.Trace` of spike method 7, with each unit's `ms_delay` and `mask_id`, for the gate. It is read by
+     the stimulus export's own expression
+     ([nexport_in_the_lab_image.py](../../../src/pipelines/export/nexport_in_the_lab_image.py), lines 170-173).
+   - `meso.ScanInfo` fps (9.41834). For 12-1 and 17-3 also `stimulus.Sync`, every second value, as the exporter takes
+     it (lines 143-144). This was read the same way on 2026-12-09
+     ([frame-times](../../../runs/lab/20261209-114633-frame-times-33977.py)).
+   - Nothing else. The spontaneous recordings have no Sync row
+     ([spontaneous-clock](../../../runs/lab/20261007-223126-spontaneous-clock.out)), and their exported times are the
+     delivered files' own.
+4. **Where it goes.** `~/doug/altered-states/lab-pull/33977/<session>-<scan>/` on the box.
+   - This is Doug's folder there (`ALS_ROOT`), outside git and outside every run's worktree.
+   - Each field gets a `field<f>.npz`: unit ids, mask ids and delays, with the fluorescence and the activity as
+     float32. Each recording also gets `frame_times.npy`, `scan.json` and `MANIFEST.sha256`.
+   - Each file is written beside its final name and moved in whole, so a dropped connection resumes at the next field.
+   - 12-2 goes first, and its first field times the read.
+5. **The gate**, [gate.py](../../../src/analyses/signal-correction/lab-pull/gate.py), before anything is trusted. It
+   writes `GATE-PASSED` only when all four checks hold, and the chain refuses to run without that file.
+   - The lab's spike method 7 is rerun on the pulled fluorescence of **every soma unit, all 18,295**: `dcnv.oasis`,
+     batch 1, tau 0.5, the scan's fps, no baseline
+     ([the lab's code](../../../runs/lab/20261013-170541-suite2p-code.out), lines 1590-1605). It must give the pulled
+     stored activity exactly, every value. On 2026-10-27 seven units did, largest difference 0
+     ([spike method 7](../../../runs/lab/20261027-214942-suite2p-spike-method-7.out)).
+   - There is no NaN in the pulled fluorescence. The lab's make fills NaNs first (line 1521), with a function whose
+     source is not in our records.
+   - The pulled soma units are the delivered dataset's, recording by recording.
+   - Step 7's export, run on the stored activity, gives:
+     - the delivered `data/responses` byte for byte (values, dtype and shape);
+     - the delivered response statistics exactly;
+     - each spontaneous field file's traces exactly.
+
+     So the export reproduces the delivered dataset row for row before it is given anything new.
+   - If the first check falls short of exact, the run stops, and the units and the largest difference come to Doug.
+     One possible reason: 2026-10-27 ran in the lab's own Suite2P image, while this runs on the box, with a different
+     numba and math library. The two `oasis` functions are the same text: 0.14.4's `dcnv.py` lines 9-37 against the
+     1.0.0.1 source the record prints. The fallback is the same check in the lab's image.
+6. **The computation**, [deconvolve.py](../../../src/analyses/signal-correction/lab-pull/deconvolve.py), field by
+   field, each unit's row alone. It is exactly Suite2P 0.14.4's pipeline
+   (`.venv/Lib/site-packages/suite2p/run_s2p.py`, lines 199-209), with the lab's own settings
+   ([the make's settings](../../../runs/lab/20261029-162948-suite2p-make-33328.out)):
+
+   ```
+   dF   = the stored trace                                 line 202, dF = F - neucoeff Fneu with neucoeff 0.7. The
+                                                           stored trace is this, bit for bit (practice.out line 3:
+                                                           1,588 of 1,588 cells)
+   dF   = preprocess(dF, "maximin", 60.0, 10.0, fps, 8.0)  lines 203-207; dcnv_preprocess, the make's lines 282-286
+   spks = oasis(dF, 500, 0.5, fps)                         lines 208-209; tau line 192, batch_size line 273
+   ```
+
+   - The stored trace needs no scale argument here. It is line 202's `dF` itself, in the units Suite2P worked in. The
+     scale and offset of [What the literature does](#what-the-literature-does) matter only for the microscope's units.
+   - The known end is 12-2's share of frames at rest: 77.4% to 77.9% on 2026-12-09
+     ([the 12-2 run](../../../runs/lab/20261209-125423-f0-events-33977-12-2.out)). It is printed beside this run's
+     share and beside the stored activity's 29.9% to 35.9%.
+   - The comparison should come out near, not equal. That run used Suite2P 1.0.0.1, which computes its baseline in
+     torch, and how it treats a trace's ends is unread.
+   - `--tau` makes Erin's value a variant of its own, from the same pull.
+7. **The export**, [export.py](../../../src/analyses/signal-correction/lab-pull/export.py): the delivered dataset's
+   own windows.
+   - The image recordings go through nexport's response step (lines 175-180 and 191). Its own functions (`fill_nans`,
+     `NaNSpline`, `SplineCurve`, `get_filter`, `run_stats`; lines 68-139) are compiled from its file, so there is one
+     copy of them. Each unit's trace is timed by the frame clock plus its delay, filtered by the 9-tap Hamming window,
+     and read through a linear spline at onset + 0.3 s.
+   - The trials, their order and their timepoints are the delivered ones (`meta/trials/sampling_timepoints.npy`).
+     Which trials are kept never depends on the activity (lines 184-190 and 196-225).
+   - The splines are built one unit at a time, with SplineCurve's own scan-wide t0 (lines 104-114), so the box holds
+     one unit's spline, not 6,084. On made-up numbers this equals SplineCurve over every unit, bit for bit (a
+     seconds-long smoke test here). The gate proves it on the real data.
+   - The statistics follow nexport's own rule: the train tier, float32, std with ddof 1 (lines 135-139 and 336-338).
+     The floor dataset used every trial and ddof 0
+     ([floor_dataset.py](../../../src/analyses/digital-discriminant-twin/floor_dataset.py), lines 60 and 123), and
+     this does not repeat that.
+   - The spontaneous recordings keep the delivered files' form
+     ([spontaneous_in_the_lab_image.py](../../../src/pipelines/export/spontaneous_in_the_lab_image.py), lines 89-97):
+     the delivered timestamps, with the events as traces. The twin bins them into 0.5 s means unchanged
+     ([spontaneous.py](../../../src/pipelines/digital_twin/data/spontaneous.py), lines 100-121).
+8. **The new dataset, `library/data/33977-suite2p-baselined/`.** The name is mine from 2026-12-10, after the docs'
+   "We first baseline the traces". The brief's `-s2p-default` abbreviates Suite2P, and his rule against abbreviations
+   rules that out.
+   - `export.py --build` makes it the way the floor dataset was made. Every file of 33977-suite2p is hard-linked. Then
+     it replaces `data/responses` and `meta/statistics/responses` in both image recordings' export and assembled
+     folders, replaces each spontaneous field file, copies the four cell-location tables and writes `PROVENANCE.json`.
+   - The scan folders keep the delivered names (`…-1-19-7-…`), as the floor dataset's do, because the pipelines key
+     on them.
+   - On the box it is written into the box's main, from which every run's worktree links `library/data`
+     ([the box tool](../../../src/.lib/the-skillset/01-als-remote--box.sh), lines 171-178).
+   - Its config is [33977-suite2p-baselined.toml](../../../src/analyses/signal-correction/lab-pull/33977-suite2p-baselined.toml),
+     housed in the analysis as the floor's config is. src/pipelines stays untouched.
+   - Registering it for the pipelines, the floor's way
+     ([floor_space.py](../../../src/analyses/digital-discriminant-twin/floor_space.py)), comes with the first twins.
+9. **One run for steps 5 to 8:** `launch lab-pull-33977-build`, which runs the gate, the chain, the export and the
+   build, each only if the one before held. Then `close`.
+10. **Home, at his word.** The export's small files (`.export/`, about 0.85 GB) come by `receive`. That takes about 15
+    minutes at the link's 1 MB/s ([reaching the box](../../../src/.lib/the-lab-box/01-reaching-the-box.md)). Then
+    `--build` runs here. The twins can train on the box without it.
+11. **Clean-up**, by a recorded probe: `rm -rf ~/doug/altered-states/lab-pull/33977`, once the dataset is built and
+    the gate's numbers have been read.
+    - What stays: the dataset and its `.export/` on the box (and here, if brought home), and the run records in git.
+    - On the lab's side there is nothing to remove for 33977.
+
+The exact commands, in order, are on the [lab-pull cover](../../../src/analyses/signal-correction/lab-pull/.cover.md).
+
+### Sizes and times, 33977
+
+```
+read from the database   soma only, both tables: 6.04 GB of float32
+                         (12-1 2.98, 12-2 0.31, 17-1 0.35, 17-3 2.40)
+read speed               from the box: unmeasured. The lab's container read 12-1's 1.49 GB of activity in 13 s
+                         (runs/lab/20261012-172946-nexport-33977-12-1-1-19-7.out, line 7). 12-2's first field
+                         times it
+disk on the box          about 11 GB at most: the pull 6.0, the events 3.0, the export 0.85, the dataset's new files
+                         0.8. About 1.7 GB stays: the dataset's new files and .export
+memory                   about 13 GB at most, in 12-1's response step: 1.5 GB of traces, the 3 GB grid of frame
+                         times, and copies of it. The box has 60 GB and 24 CPUs; the drafts use 8 threads
+time on the box          the gate's method 7: minutes. The chain: minutes (755 M samples). The exports: about 8 min
+                         per image recording and version (the lab's 500 s for 12-1 in October), four with the gate's,
+                         so about 30 min. In all about an hour, my estimate
+on this machine          nothing heavy; 0.85 GB comes home, at his word
+```
+
+### What changes nothing in the lab
+
+- **The database is only read.** Doug's grant on `pipeline_*` is SELECT
+  ([the login](../../../runs/run-20261005-1531-reimer-access/probes/20261005-153525-database-login.out)), so the
+  server itself would refuse a write.
+  - The reader creates no schema: a virtual module creates nothing.
+  - It never touches `doug_*`.
+- **For 33977, no container, no process and no file on any lab server.** The lab's code, images and storage are
+  untouched.
+- **None of the lab's defaults change.** Its settings are read from its records and applied in our copy only.
+- **The password** goes from `.env` here to the probe's stdin, as on 2026-10-05. No record holds it.
+
+### 33328, second
+
+The lab's tables hold 33328 only in CaImAn
+([segmentations](../../../runs/lab/20261029-150654-segmentations-33328.out)). **Our Suite2P segmentation of it already
+exists.**
+
+- On 2026-10-29 we ran the lab's `Segmentation.Suite2p.make`, unchanged, on 6-2 and 7-1, 16 fields each
+  ([one field](../../../runs/lab/20261029-174528-suite2p-33328-6-2-mstored-f01.py)).
+- It ran on the scans' stored rigid motion, because the lab segments every Suite2P scan on the motion it already has.
+- Each field kept `F - 0.7 Fneu` and its spike-method-7 activity, which recomputes identically
+  ([check](../../../runs/lab/20261029-175910-suite2p-33328-check-f01.out)).
+- The units are 2,934 soma before DOI and 1,914 after
+  ([units](../../../runs/lab/20261029-232941-suite2p-33328-units.out)).
+- They sit in `~/doug-out` on jr-compute003 and were never fetched.
+
+So 33328 needs no new segmentation. It needs only the same chain and the lab's exporter.
+
+**This part runs on the lab's server.** The records show the box cannot do it well:
+
+- the kept files exist only on jr-compute003;
+- the stack-coordinate step and the exporter need the lab's packages, which only the lab's images hold;
+- the one path from the lab to the box runs through this machine, at about 1 MB/s.
+
+The steps:
+
+1. **A probe**, seconds, on jr-compute003. It lists `~/doug-out` and checks each 2026-10-29 folder against its
+   manifest. Nothing has listed them since 10-29.
+2. **The chain**, [chain_33328_in_the_lab_image.py](../../../src/analyses/signal-correction/lab-pull/chain_33328_in_the_lab_image.py),
+   in `suite2p-minion:310`, 4 CPUs, 16 GB, about 10 minutes.
+   - The gate runs first, on every soma mask: 1.0.0.1's `oasis` and 0.14.4's must each give the kept activity
+     exactly.
+   - Then the same 0.14.4 chain as 33977's runs. Its text is carried in and checked by sha256.
+   - On field 1 of each scan, the image's own 1.0.0.1 chain runs beside it, and its `baseline_maximin` is printed.
+     That answers the question of the two versions.
+   - It writes `field<f>-downstream.npz` for method 7 and for the chain, and a `units.csv`.
+3. **Stack coordinates, twice**, by [the lab's step](../../../src/pipelines/export/stack_coordinates_in_the_lab_image.py),
+   in `ml-gpu-pipeline:cleaned`, seconds each: stack 6-3, registration 5
+   ([processings](../../../runs/lab/20261012-224958-processings.out), lines 9 and 11).
+4. **nexport, four times**: 6-2 and 7-1, each for method 7 and for the chain. They run in `ml-gpu-pipeline:cleaned`,
+   4 CPUs, 32 GB, a few minutes each.
+   - `units_from` reads steps 2 and 3.
+   - `tiers_from` and `compare_with` read the delivered CaImAn archives,
+     `/mnt/jrdj_stor01/astroml/static-33328-{6-2,7-1}-1-6-5-GrayImageNet-d2759b….zip`.
+   - Every file but the neurons, the responses and their statistics should match those archives (inferred). The
+     comparison is printed.
+5. **Fetch** the four archives: about 0.5 GB, about 10 minutes. Then `send` them to the box.
+6. **Clean-up.** This session's `~/doug-out` folders are removed and the removal checked, as on 2026-12-09
+   ([clean](../../../runs/lab/20261209-133304-clean-f0-runs-33977.sh)). The 43 folders from 2026-10-29 are removed
+   only at his word.
+7. **Two datasets**: `33328-suite2p` (method 7, as the lab would store it) and `33328-suite2p-baselined`. Their configs
+   are housed in the analysis.
+
+```
+on jr-compute003    about 30 minutes of 4-CPU containers in all; at most about 2 GB in ~/doug-out, removed after
+brought home        about 0.5 GB of archives (two scans, two versions), about 10 minutes, then to the box
+```
+
+**Nothing has to be asked of Erin first.** The stored motion is the lab's practice and tau 0.5 is the lab's constant.
+Her answers set variants.
+
+### Not known yet (marked in the drafts)
+
+1. How fast the box reads from the database: unmeasured. 12-2's first field measures it.
+2. The free disk in Doug's folder on the box: unread. Step 2 prints it.
+3. Whether datajoint 0.14.9 on the box accepts the stimulus export's join, which has run only in 0.12.9. If not, the
+   reader fetches by unit ids (a TODO in read_the_lab.py).
+4. Whether the box's numba and math library give spike method 7 exactly. If not, the gate stops.
+5. Whether any stored trace holds a NaN. None have so far; if one does, the lab's `fill_nans` has to be read first.
+6. How 1.0.0.1's baseline treats a trace's ends: unread. 33328's step 2 prints it.
+7. Whether the 2026-10-29 products of 33328 are still in `~/doug-out`.
+8. Which coordinates 33328's Suite2P export carries. With `units_from`, nexport writes stack coordinates. 33328's
+   CaImAn deliveries carry motor coordinates rounded to whole microns, and the matched pipeline reads
+   `.archive/unit_stack_coords.csv`. This is settled before 33328's export.
+9. 33328's archive names. The meaning of the hash (`d2759b…`, like 33977's `0d5b35c9…`) is recorded nowhere. Its
+   deliveries carry images; whether ours should is open.
+10. The [signal-correction cover](../../../src/analyses/signal-correction/.cover.md) does not yet link lab-pull. That
+    is left for the next edit of that cover.
+
+### For Doug, one question each
+
+1. Do you approve the 33977 job as sized? It means:
+   - Suite2P 0.14.4 installed on the box without its dependencies;
+   - the box reading about 6 GB from the lab's database through probes;
+   - about an hour of the box's CPUs;
+   - nothing on the lab's servers;
+   - the pull removed afterwards.
+2. Should it run beside the floor benchmark's runs, or after they close? It is CPU work: 8 threads, about 13 GB at
+   most. The twins use the GPU. Runs side by side meet at `close`.
+3. Is 33328 in the same yes, or after 33977's gate passes? It runs on the lab's server: about 30 minutes of 4-CPU
+   containers, about 0.5 GB home, and its 2026-10-29 folders removed afterwards, at your word.
+
+Decided unless you say otherwise:
+
+- the lab's tau 0.5 first, with Erin's value as a variant;
+- Suite2P 0.14.4 for both mice, the version the brief names and the box can carry, with 1.0.0.1 compared on one
+  field of each 33328 scan;
+- the name `33977-suite2p-baselined`;
+- the dataset's new files come home only at your word.
+
+For Erin, added to the one message below:
+
+- The indicator. The lab's session table says GCaMP6s for every session of both mice. Her deck says "GCaMP8m
+  reporter mice", with AAV-CamKII-Cre ([the design](../../resources/erins-presentation/02-the-experimental-design.md),
+  slide 4). It sets tau for 33328, and for 33977 alongside question 1.
+- Whether any 33328 scan is a spontaneous recording. 3-1 and 3-2, recorded the day of 6-2, have no trials and were
+  never processed.
+- Whether the lab plans its own Suite2P segmentation of 33328, or a nonrigid registration (method 17) for it.
 
 ## The account
 
@@ -205,6 +537,10 @@ each frame's events. It stays a variant, as [chapter 16](16-spontaneous-metamers
 - the lab read it saves is small: the two spontaneous recordings' soma traces, about 0.33 GB.
 
 ### The build, step by step
+
+2026-12-11: steps 2 to 7 below planned the chain on the lab's server. For 33977 they are replaced by
+[The right pull](#the-right-pull-suite2ps-default-on-the-labs-fluorescence-plan-2026-12-11), which runs on David's box.
+They are kept as they were written.
 
 Nothing in steps 2 to 7 runs before his yes.
 
