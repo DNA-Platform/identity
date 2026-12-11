@@ -240,6 +240,24 @@ About the first (mine):
    trial's own activity. It says how much of the trial the output still carries.
 5. Whether a number may say how like its photo an output is, is his ruling.
 
+### The spontaneous recordings: its test, and where the hallucination is
+
+Doug, 2026-12-11, seeing the spontaneous metamers taking shape (chapter [16](16-spontaneous-metamers.md)): *"Ah this
+is a great test of our inversion algorithm. Remember training the network to invert the metamer back to the image?
+However that works, the hallucination we expect is the thing on the OTHER side of that network"*.
+
+So the spontaneous recordings give the network a test and a result (my reading of his words, marked mine):
+
+- **The test.** The recording before DOI was made in front of the 127.5 grey screen. Whatever the network does, it
+  must turn the metamers of that rest, its global metamer and its single samples, back into the blank screen. The
+  twin's own metamer of the blank screen is the simplest case.
+- **The result.** The after-DOI samples were made in front of the same blank screen. What the network turns their
+  metamers into, on its output side, is the hallucination candidate. That is the photograph, not the metamer.
+- **His trust check carries over** (*"The nature of hallucination is not that there would be a constant one"*): the
+  network's output for the after-DOI full metamer should be blank, and its outputs for single samples should vary.
+- **The known ends stay:** scrambled samples, and the test chart's planted patterns (chapter
+  [11](11-the-test-chart.md)), passed through the same network.
+
 ### Where it runs, and its size
 
 On the box, by [the run protocol](../../../src/.lib/the-skillset/01-03-als-remote--the-run.md). Nothing on the lab's
