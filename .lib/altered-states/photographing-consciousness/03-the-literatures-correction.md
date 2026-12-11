@@ -32,7 +32,7 @@ his, with my corrections marked.
 
 ## Where it stands
 
-**Status:** running (2026-12-11, 22:10)
+**Status:** both datasets pulled, gated and scored (2026-12-11, 22:30); the variants next
 
 Doug said yes, 2026-12-11:
 
@@ -75,13 +75,53 @@ Doug said yes, 2026-12-11:
 - **33328's chain ran** in the lab's image, on the October files.
   - On all 4,848 soma masks, both versions' OASIS give the kept method-7 activity exactly.
   - The chain rests in 70-72% of frames; method 7 in 7-14%.
-- **Running:**
-  - 33977's 0.14.4 build and score, on the box (`run-20261211-2142-lab-pull-33977-build`);
-  - 33328's stack coordinates and four exports, on jr-compute003.
-- **Then:**
-  - 33977's 1.0.0.1 build;
-  - the scores against the bar: before DOI, **2,457 units at FEV 0.15, oracle 0.2515**;
-  - the clean-up.
+- **The pull beats the per-trial floor on both recordings** ([score](../../../src/analyses/signal-correction/lab-pull/artifacts/score-tau-0.5.json),
+  [score.py](../../../src/analyses/signal-correction/lab-pull/score.py): the very functions the bar was scored by).
+  Units at FEV ≥ 0.15 / median oracle / share of trial responses at exactly zero:
+
+  ```
+                                   images before DOI (12-1)     images after DOI (17-3)
+  as delivered                     2,050 / 0.2146 /  1%         1,605 / 0.2086 /  1%
+  per-trial floor (the bar)        2,457 / 0.2515 / 22%         1,771 / 0.2220 / 21%
+  the pull, Suite2P 1.0.0.1        2,628 / 0.2676 /  8%         1,889 / 0.2359 /  8%
+  the pull, Suite2P 0.14.4         2,628 / 0.2676 /  8%         1,890 / 0.2359 /  8%
+  ```
+
+  - **Not by clipping more.** My corrections harness found that these measures rise with the share clipped to zero
+    ([corrections.py](../../../src/analyses/signal-correction/corrections.py)). The pull rises with under half the
+    floor's zeros.
+  - The versions differ by one unit after DOI: their difference is the first and last minute, where few test trials
+    fall.
+  - **The box computes the lab's own default.** The carried 1.0.0.1 text gives 12-2's share of frames at rest
+    identical, to every printed digit, to the known end measured in the lab's image on 12-09 (0.7752, 0.7795,
+    0.7744, 0.7793).
+  - Built: `library/data/33977-suite2p-baselined` (the lab's 1.0.0.1) and `33977-suite2p-baselined-0.14.4`, on the box.
+    The pull (6 GB) stays in Doug's folder there for the variants of [the cover](../../../src/analyses/signal-correction/lab-pull/.cover.md#the-variants-and-how-one-is-chosen).
+- **33328's exports equal the lab's own CaImAn delivery of the same scans in every file but the neurons:** trials,
+  tiers, images, behaviour, pupil, and their statistics. Suite2P finds 2,934 soma before DOI and 1,914 after, against
+  CaImAn's 1,654 and 1,449.
+- **33328 replicates the shape, more strongly** ([score](../../../src/analyses/signal-correction/lab-pull/artifacts/score-33328.json),
+  [score_33328.py](../../../src/analyses/signal-correction/lab-pull/score_33328.py)). Units at FEV ≥ 0.15 / median
+  oracle; the two Suite2P versions like for like, CaImAn's delivery on its own, fewer cells:
+
+  ```
+                                              images before DOI (6-2)    images after DOI (7-1)
+  Suite2P, spike method 7 (as the lab would)      1,516 / 0.3103             706 / 0.2258
+  Suite2P, the pull (the lab's 1.0.0.1)           1,764 / 0.3630           1,043 / 0.3291
+  CaImAn as delivered (other cells)                 937 / 0.3458             634 / 0.2655
+  ```
+
+  - The pull above method 7: +16% reliable units before DOI, +48% after, where the floor hurt the dimmer recording
+    most. About 10% of its responses are exactly zero.
+  - Above CaImAn's delivery too, with nearly twice the reliable units; other cells, so what each processing offers,
+    not a like-for-like.
+  - Built: `library/data/33328-suite2p` and `33328-suite2p-baselined` ([build_33328.py](../../../src/analyses/signal-correction/lab-pull/build_33328.py)),
+    here and on the box.
+- **The lab is clean.** This session's eight folders on jr-compute003 are removed, none of today's left, no container
+  of ours running ([record](../../../runs/lab/20261211-222144-clean-33328-chain-and-exports.out)). What remains in
+  `~/doug-out` are 104 older folders, 12 GB, the October 33328 runs among them: removed only at Doug's word.
+- **Then:** the variants (tau 1.25 for GCaMP6s, Stringer 2021, chosen by Pachitariu 2018's split-half benchmark), the
+  decay the lab's CaImAn fit measured on these mice, and the benchmark twins on the pull.
 
 The plan as written before the yes follows. Its scripts are no longer drafts.
 
