@@ -181,8 +181,34 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
      the new correction   0.130 -> 0.160    (on the before-DOI map: 0.116)
      ```
 
-   - **Open, for Doug's eye**: whether the new correction's single moments are images or what any moment of
-     sparse events gives (the scramble says close to the latter before DOI).
+   - **Doug's reading** (2026-12-12): *"the correction really isn't working. You'll have to dig into that. We want to
+     improve the instrument we are building. Why didn't this work? Your floor almost did. It did better than this I
+     think. So what's going on? Where would you explore next?"*
+   - **Why** (scratchpad `rest_distance.py`, on each first pass's own targets): the distance of a target from the
+     grey screen's activity in the metamer objective's units, mean over the cells of ((r - grey) / cell_std)^2. Rest
+     reads blank before DOI only where a real moment is much closer to grey than its own scramble:
+
+     ```
+     before DOI                 moment   scramble   reads
+     delivered, no map          0.72     2.18       blank
+     floor trend off, no map    0.81     2.56       blank
+     floor bound, no map        0.62     2.79       blank
+     delivered, sine map        0.77     1.22       blank
+     floor signed, sine map     1.01     1.03       images
+     new, sine map              0.96     0.99       images
+     new, no map                0.59     0.66       images
+     ```
+
+     Neither distance alone nor how concentrated a moment's deviation is (top 5% of cells: 0.60 floor bound, 0.67
+     new, no map) separates them. **Each cell's own level at rest does**: where cells keep a stable level of their
+     own, a moment matches the taught grey pattern and its scramble does not. The trend-off and floor-bound twins keep
+     each cell's floor level (m_bar) and drop only its drift; the sine map normalises the level away; the new
+     correction's 60 s maximin baseline removes it by construction.
+   - **What that level is decides which instrument is right**: the cell's brightness turned into events (method 7
+     runs OASIS with no baseline taken off), or tonic firing. Next, in order: (1) each cell's rest level against its
+     baseline fluorescence, before and after DOI (a box probe on the pulled fluorescence; one named variable); (2) the
+     rest test on Suite2P's own constant-percentile baseline, already built as the percentile variant; (3) on the new
+     correction, every moment against its scramble (the full pass), the test that needs no level.
 5. **The deck** (`report/new-correction-deck.py`): 29 slides, no boxes on metamers. New since `3aae4b3f5`:
    - the activity, rest and images (`report/new-correction-meis.py`);
    - the four-version MEIs;
