@@ -131,6 +131,34 @@ repeats) is the next sprint's, not this one's.
   a bout lifts it 1% of its height (maximin 41%, loop 1 39%); of a slow rise in a quiet rate it takes 14% (loop 3 92%,
   loop 1 100%). Its learned speed is fast (reach 0.25 min) and harmless there. Over the measured light the planted
   gain comes back to 0.96 to 1.04 at the last ninth (0.81 to 0.87 without).
-- **Running:** `run-20261213-0234-kalman-bottom` - round 3 of the simulated recording (bouts shared by 24 cells, the
-  light's slow part), then loop 4 on all four recordings, the light, the gain's law, the three datasets, the scores and
-  the checks.
+- **The simulated recording, round 3** (in `run-20261213-0234-kalman-bottom`, 168 cells, seven kinds with bouts shared
+  by 24 cells, the light's slow part): loop 4's floor error 0.02 to 0.10; over the light's slow part the planted gain
+  comes back exactly (1.000 to 1.004 at the last ninth), the shared bouts 1.048.
+- **Loop 4 on the real traces** (`run-20261213-0234-kalman-bottom`, and at the shared speed
+  `run-20261213-0247-kalman-bottom-shared-floors`):
+  - **R2 failed:** only 5 to 11% of a cell's windows read as active (the median cell 6 to 7%), against the simulation's
+    27 to 74%: on these traces most spikes raise the trace by less than twice its noise, so amplitude cannot mark them.
+    The floor of the quiet windows then sits at the middle of the trace's noise (47 to 48% of frames below it, loop
+    3's 8%), and after OASIS 84% of frames rest at zero (loop 3 58%).
+  - The speed learned on each cell's quiet windows is 12 s (0.2 min): fast enough to take small activity. At the
+    field's shared speed the reach is 2.3 to 3.1 min in 12-1 and about 22 min at rest (12-2, three fields of four).
+  - **By eye, at the shared speed:** at rest the floor stays flat under unit 4999's bouts (loop 3 rose about 100); in
+    12-1 it still rises into unit 4229's eight-minute bout, about 170 against loop 3's 230, because that bout sits
+    inside the noise band and nothing marks it active (**R1 failed** for that cell).
+  - **The gain's law failed:** learned from the activity by minute against the light, the powers came out 2.0, 2.0,
+    3.2 and 2.0 (r 0.54 to 0.62): the activity by minute rises and falls with the light's slow dips, which come with the
+    animal, so the slope measures the animal. Recorded and not used; the light is divided at power 1, the published
+    divide. (At the shared speed the same estimator gave NaN: minutes of non-positive activity; now guarded.)
+- **Loop 5, the light first** (Doug's invitation to loop: *"try different Kalman variations if you see something
+  justifiable and even elegant"*): the paper's Corollary 4.2 - divided by the light, a cell's floor is beta_t + d/l_t,
+  which moves only with its own optics and the offset's slow rise; every movement the cells share is the light's,
+  measured. So: each trace over its field's light's slow part (power 1) first, then loop 4's floor of the divided trace
+  at the shared speed (`floors.py --model bottom-shared --over-light`, variant `kalman-over-light`). In the simulated
+  recording (round 3, "loop 4 over the light, the shared speed") it took 2% of a slow rise, its reach 22.7 min, the
+  gain 1.00. Chosen for the twin under the rule above before its real floors were seen (the slower floor; the light at
+  power 1, the learned power having failed); if its floors fail by eye the twin is discarded and the reason written
+  here.
+- **Running:** `run-20261213-0311-kalman-over-light-twin` - loop 5's floors, the dataset
+  `33977-suite2p-baselined-kalman-over-light`, scores and checks, then the twin (twin.py --no-map --cells-of
+  33977-suite2p-baselined, 5 seeds), --measure on it and on both maximin twins, and the rest test (the_clip.py --twins
+  kalman, both scales). `run-20261213-0234-kalman-bottom` is finishing its scores and checks.
