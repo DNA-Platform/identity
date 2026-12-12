@@ -262,6 +262,13 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
      field, tested, not assumed. Rest has no second level: b from the silences and a from a single event's size in the
      fluorescence (MLspike, Deneux et al. 2016), or a and b carried from the image recordings beside it, which needs
      the lab's rescale of each movie undone (a jump in a and b at every recording; unmeasured in 17-1 and 17-3).
+   - **The filter** (Doug: *"How might you specify a kalman filter to help with this. It is a filter. That is what we
+     want. And we can probably do a non-realtime version. Filtered forward and backwards?"*). Forward then backward is
+     the Kalman smoother (Rauch, Tung & Striebel 1965); its noise sizes by expectation-maximization (Shumway & Stoffer
+     1982). Per cell, trial by trial: state (a_t, b_t), each a random walk with small steps q_a, q_b (q_b = 0 is no
+     drift at all); observation y_t = μ(p_t) a_t + b_t + noise, μ(p) the cell's response to image p in 12-1's units,
+     learned from the repeats by alternating with the smoother. The row (μ(p_t), 1) changes with the image, so a and b
+     are separable there; at the grey screen it is fixed, and the smoother's own covariance shows where they are not.
    - **Next, in order**: (1) the rest test made to answer its question: the reached share beside his contrast, and the
      scramble that keeps each cell's level (here, on stored targets); (2) the rest test on the constant-percentile
      dataset (one box run, Run 4's size); (3) the theory paper for his a·x + b, outline first for his word.
