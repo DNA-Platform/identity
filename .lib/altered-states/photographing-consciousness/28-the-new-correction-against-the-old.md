@@ -269,6 +269,27 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
      drift at all); observation y_t = μ(p_t) a_t + b_t + noise, μ(p) the cell's response to image p in 12-1's units,
      learned from the repeats by alternating with the smoother. The row (μ(p_t), 1) changes with the image, so a and b
      are separable there; at the grey screen it is fixed, and the smoother's own covariance shows where they are not.
+   - **The problem phrased as a Kalman filter** (Doug: *"don't we train out model on DOI- under assumption that a
+     should be... 1 because the system is moving all over the place and gain shouldn't change? And then we use
+     something? … I'm talking about phrasing the problem as a kalman filter. You can phrase lots of problems like
+     that … I believe in your implementation mor if you just have to specify a Kalman filter problem"*). In Durbin &
+     Koopman's state-space form, with every 0.5 s sample of the day in time order:
+
+     ```
+     observation   y_t = f(p_t) + m_t + e_t      e_t ~ N(0, C)
+     state         m_t = m_(t-1) + w_t           w_t ~ N(0, Q)
+     ```
+
+     y_t every cell's activity; p_t what was on the screen (an image, or grey at rest); f the DOI- twin; m_t each
+     cell's floor, the state; C what the twin does not predict; Q how fast the floors move. His formalism,
+     E[r|p] = f(p) + m and Cov[r|p] = C, is the observation equation with m allowed to move. The gain held at 1
+     everywhere (his assumption before DOI; after DOI it stays 1, so DOI's own gain is left in the activity, not
+     filtered away). Q and C learned on DOI- (12-1 and 12-2) by maximum likelihood; then the smoother, forward and
+     backward, with them fixed, on 17-1 and 17-3. Out: the floor at every sample with its uncertainty; the activity
+     on that floor, which the twin reads. Implementation: statsmodels' state-space models (0.14.6 in the root venv),
+     which follow Durbin & Koopman. Limits: a change slower than DOI-'s floors moved is called floor; the twin was
+     fitted with the floor in, so the twin and the filter alternate; the lab's rescale jumps at each recording, and
+     at the DOI boundary a free jump would take DOI's change of level, so that rescale is measured, not fitted.
    - **Next, in order**: (1) the rest test made to answer its question: the reached share beside his contrast, and the
      scramble that keeps each cell's level (here, on stored targets); (2) the rest test on the constant-percentile
      dataset (one box run, Run 4's size); (3) the theory paper for his a·x + b, outline first for his word.
