@@ -44,12 +44,13 @@ and nothing else. **Loop 4 reads the floor on the quiet windows only**: the stru
 window missing to the smoother (D&K 2012 section 2.7), so a bout is bridged from the quiet on either side; which
 windows are active is read from the floor itself and iterated (a window more than two noise sds above it; the
 asymmetric truncated quadratic of baseline estimation, Mazet et al. 2005); the noise is read below the floor, where
-only noise lives. The published form of the same idea is the Allen Brain Observatory's inactive-frame floor (frames
-above a line plus 3 sd masked, the floor the median of the rest over 600 s; de Vries 2020, ophys_etl_pipelines); CNMF's
-baseline is the fluorescence averaged over an interval with no spikes. Ours is its Kalman form.
+only noise lives. The released form of the same idea is the Allen Institute's two-photon pipeline's inactive-frame
+floor (frames above a line plus 3 sd masked, the floor the median of the rest over 600 s; ophys_etl_pipelines, read in
+its code; de Vries 2020 used a 180 s running median, a different floor); CNMF's baseline is the fluorescence averaged
+over an interval with no spikes. Ours is its Kalman form.
 
 **The gain**: the light ruler (light_ruler.py, 2026-12-09) at its slow part only - its running median over 600 s, the
-Allen floor window - because the light's brief dips come with the animal (pupil r -0.41, running r -0.25; chapter 4)
+Allen pipeline's floor window - because the light's brief dips come with the animal (pupil r -0.41, running r -0.25; chapter 4)
 and behaviour is evidence. The activity above the floor is divided by it to the power each field's gain follows it
 with, learned before DOI on 12-1's activity by minute with the repeated test images left out (his *"train on DOI- under
 the assumption that a should be 1"*); the published divide (power 1, Suite2P's FAQ) beside it. Dividing by each cell's
@@ -81,6 +82,19 @@ The twins (after the dataset):
 | T1 | Explained variance: the Kalman floor's twin over the light, no map, at least the maximin twin's, no map (FEVE median and correlation to the repeat average) | lower |
 | T2 | MEIs by eye: the same cells' MEIs with the same structure as the maximin twin's (place, orientation, polarity), and cleaner than the maximin's no-map twin (its cross-hatch, fine detail 0.257 against 0.153 on the map) | different structure, or more cross-hatch |
 | T3 | The rest test: no better than the maximin twin's (0.82 of the distance left at rest, 0.54 on image trials): chapter 28 put the gap in rest's own fluctuations | - (it decides only if it moves) |
+
+## How the twin's dataset is chosen, written before the real numbers came home
+
+- **The floor:** the loop-4 version whose floor, by eye on Sprint 25's example cells, runs under the bouts and does
+  not follow the trace's slow wandering in quiet stretches. If both speeds (each cell's quiet windows; the field's
+  quiet windows together) run under the bouts, the slower one, the shared speed: it leaves slow activity to the
+  activity ("we don't believe in drift").
+- **The light's power:** the one under which the held-out repeats' gain is flattest across the four fields (the
+  median over fields of the gain's trend % an hour, nearest 0); the learned power if the two tie within a point.
+- Recorded here, 2026-12-13, before either was seen: on the first real numbers only 7% of windows read as active
+  (R2 failed for field 1 of 12-1) and the learned speed was 12 s, which on these traces would take the small activity
+  under the threshold, so loop 4 at the shared speed (`floors.py --model bottom-shared`) was started beside it
+  (`run-20261213-0247-kalman-bottom-shared-floors`).
 
 ## The figures
 
