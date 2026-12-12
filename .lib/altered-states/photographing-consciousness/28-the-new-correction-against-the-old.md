@@ -183,7 +183,7 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
 
    - **Open, for Doug's eye**: whether the new correction's single moments are images or what any moment of
      sparse events gives (the scramble says close to the latter before DOI).
-5. **The deck** (`report/new-correction-deck.py`): 28 slides, no boxes on metamers. New since `3aae4b3f5`:
+5. **The deck** (`report/new-correction-deck.py`): 29 slides, no boxes on metamers. New since `3aae4b3f5`:
    - the activity, rest and images (`report/new-correction-meis.py`);
    - the four-version MEIs;
    - rest moment by moment, sine map and no map, the scramble, his contrast measure (`report/new-correction-rest.py`).
