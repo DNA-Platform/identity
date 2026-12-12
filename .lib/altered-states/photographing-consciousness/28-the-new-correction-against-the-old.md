@@ -293,10 +293,10 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
    - **Next, in order**: (1) the rest test made to answer its question: the reached share beside his contrast, and the
      scramble that keeps each cell's level (here, on stored targets); (2) the rest test on the constant-percentile
      dataset (one box run, Run 4's size); (3) the theory paper for his a·x + b, outline first for his word.
-5. **The deck** (`report/new-correction-deck.py`): 29 slides, no boxes on metamers. New since `3aae4b3f5`:
-   - the activity, rest and images (`report/new-correction-meis.py`);
+5. **The deck** (`report/maximin-for-suite2p-deck.py`): 29 slides, no boxes on metamers. New since `3aae4b3f5`:
+   - the activity, rest and images (`report/maximin-for-suite2p-meis.py`);
    - the four-version MEIs;
-   - rest moment by moment, sine map and no map, the scramble, his contrast measure (`report/new-correction-rest.py`).
+   - rest moment by moment, sine map and no map, the scramble, his contrast measure (`report/maximin-for-suite2p-rest.py`).
 6. **For Doug's decision**:
    - merging a neuron's repeats across planes;
    - the MEI recipe's blur, the knob for the slightly finer new-plus-map MEIs;
@@ -341,7 +341,7 @@ for the population). **What the new correction does to DOI's effect: the two mic
 both, where spike method 7 gave 16% against 38%. The 33977 population figures below stand as numbers; the claim was
 wrong.
 
-**The mechanism of the metamers** (`report/new-correction-reliability.py`, `artifacts/new-correction/reliability.json`):
+**The mechanism of the metamers** (`report/maximin-for-suite2p-reliability.py`, `artifacts/maximin-for-suite2p/reliability.json`):
 split-half reliability on the repeated images, every unit, old → new, median:
 
 ```
@@ -368,8 +368,8 @@ new                  0.156        0.120     -23%            2,133               
 
 The floor added image-independent variance to both recordings and blunted the drop.
 
-**The cell counts** ([numbers.json](../../../src/reports/caiman-and-suite2p/artifacts/new-correction/numbers.json),
-`report/new-correction-numbers.py`). Old to new (gained, lost):
+**The cell counts** ([numbers.json](../../../src/reports/caiman-and-suite2p/artifacts/maximin-for-suite2p/numbers.json),
+`report/maximin-for-suite2p-numbers.py`). Old to new (gained, lost):
 - 33977 before DOI 2,050 → 2,628 (+583, −5); after 1,605 → 1,890 (+307, −22).
 - The pair twin's cells 931 → 1,144; the DOI− twin with the two spontaneous recordings 622 → 744; all four recordings
   329 → 381.
@@ -453,9 +453,9 @@ new, no map            0.216 / 0.199   0.317 / 0.283   (above delivered + map in
 ## Links
 
 - The new datasets: [the data catalogue](../../data/.cover.md#suite2p-with-the-floor-done-right-2026-12-11);
-  [lab-pull](../../../src/analyses/signal-correction/lab-pull/.cover.md); the scores,
-  [33977](../../../src/analyses/signal-correction/lab-pull/artifacts/score-tau-0.5.json) and
-  [33328](../../../src/analyses/signal-correction/lab-pull/artifacts/score-33328.json).
+  [lab-pull](../../../src/analyses/corrections/lab-pull/.cover.md); the scores,
+  [33977](../../../src/analyses/corrections/lab-pull/artifacts/score-tau-0.5.json) and
+  [33328](../../../src/analyses/corrections/lab-pull/artifacts/score-33328.json).
 - The matched cell code: [matched](../../../src/pipelines/matched/.cover.md).
 - The sine-map test as the report ran it: [the floor test](../../../src/reports/caiman-and-suite2p/.cover.md#the-floor-test-2026-12-11-not-yet-run),
   [most-exciting-image-standardization](../../../src/analyses/most-exciting-image-standardization/.cover.md).

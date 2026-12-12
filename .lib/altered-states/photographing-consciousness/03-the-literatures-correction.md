@@ -67,7 +67,7 @@ Doug said yes, 2026-12-11:
   within the first and last 60 s           differ by up to 2,188
   ```
 
-  - [suite2p_1001.py](../../../src/analyses/signal-correction/lab-pull/suite2p_1001.py) carries 1.0.0.1's text to the
+  - [suite2p_1001.py](../../../src/analyses/corrections/lab-pull/suite2p_1001.py) carries 1.0.0.1's text to the
     box, verbatim.
   - The lab's image proved the carried text gives its own values exactly
     ([second chain](../../../runs/lab/20261211-215033-chain-33328.out)).
@@ -75,8 +75,8 @@ Doug said yes, 2026-12-11:
 - **33328's chain ran** in the lab's image, on the October files.
   - On all 4,848 soma masks, both versions' OASIS give the kept method-7 activity exactly.
   - The chain rests in 70-72% of frames; method 7 in 7-14%.
-- **The pull beats the per-trial floor on both recordings** ([score](../../../src/analyses/signal-correction/lab-pull/artifacts/score-tau-0.5.json),
-  [score.py](../../../src/analyses/signal-correction/lab-pull/score.py): the very functions the bar was scored by).
+- **The pull beats the per-trial floor on both recordings** ([score](../../../src/analyses/corrections/lab-pull/artifacts/score-tau-0.5.json),
+  [score.py](../../../src/analyses/corrections/lab-pull/score.py): the very functions the bar was scored by).
   Units at FEV ≥ 0.15 / median oracle / share of trial responses at exactly zero:
 
   ```
@@ -88,7 +88,7 @@ Doug said yes, 2026-12-11:
   ```
 
   - **Not by clipping more.** My corrections harness found that these measures rise with the share clipped to zero
-    ([corrections.py](../../../src/analyses/signal-correction/corrections.py)). The pull rises with under half the
+    ([corrections.py](../../../src/analyses/corrections/corrections.py)). The pull rises with under half the
     floor's zeros.
   - The versions differ by one unit after DOI: their difference is the first and last minute, where few test trials
     fall.
@@ -96,12 +96,12 @@ Doug said yes, 2026-12-11:
     identical, to every printed digit, to the known end measured in the lab's image on 12-09 (0.7752, 0.7795,
     0.7744, 0.7793).
   - Built: `library/data/33977-suite2p-baselined` (the lab's 1.0.0.1) and `33977-suite2p-baselined-0.14.4`, on the box.
-    The pull (6 GB) stays in Doug's folder there for the variants of [the cover](../../../src/analyses/signal-correction/lab-pull/.cover.md#the-variants-and-how-one-is-chosen).
+    The pull (6 GB) stays in Doug's folder there for the variants of [the cover](../../../src/analyses/corrections/lab-pull/.cover.md#the-variants-and-how-one-is-chosen).
 - **33328's exports equal the lab's own CaImAn delivery of the same scans in every file but the neurons:** trials,
   tiers, images, behaviour, pupil, and their statistics. Suite2P finds 2,934 soma before DOI and 1,914 after, against
   CaImAn's 1,654 and 1,449.
-- **33328 replicates the shape, more strongly** ([score](../../../src/analyses/signal-correction/lab-pull/artifacts/score-33328.json),
-  [score_33328.py](../../../src/analyses/signal-correction/lab-pull/score_33328.py)). Units at FEV ≥ 0.15 / median
+- **33328 replicates the shape, more strongly** ([score](../../../src/analyses/corrections/lab-pull/artifacts/score-33328.json),
+  [score_33328.py](../../../src/analyses/corrections/lab-pull/score_33328.py)). Units at FEV ≥ 0.15 / median
   oracle; the two Suite2P versions like for like, CaImAn's delivery on its own, fewer cells:
 
   ```
@@ -115,7 +115,7 @@ Doug said yes, 2026-12-11:
     most. About 10% of its responses are exactly zero.
   - Above CaImAn's delivery too, with nearly twice the reliable units; other cells, so what each processing offers,
     not a like-for-like.
-  - Built: `library/data/33328-suite2p` and `33328-suite2p-baselined` ([build_33328.py](../../../src/analyses/signal-correction/lab-pull/build_33328.py)),
+  - Built: `library/data/33328-suite2p` and `33328-suite2p-baselined` ([build_33328.py](../../../src/analyses/corrections/lab-pull/build_33328.py)),
     here and on the box.
 - **The lab is clean.** This session's eight folders on jr-compute003 are removed, none of today's left, no container
   of ours running ([record](../../../runs/lab/20261211-222144-clean-33328-chain-and-exports.out)). What remains in
@@ -142,7 +142,7 @@ This is that plan. For 33977 it replaces the route of [The build, step by step](
   [a trace](../../../runs/run-20261005-1531-reimer-access/probes/20261005-153757-fetch-a-trace.out)).
 - So for 33977, **nothing runs on the lab's servers and no file is written there**.
 - Adam read the records for it today. The steps follow his reading; the plan and its wording are mine.
-- The scripts are drafts in [lab-pull](../../../src/analyses/signal-correction/lab-pull/.cover.md), **not run**.
+- The scripts are drafts in [lab-pull](../../../src/analyses/corrections/lab-pull/.cover.md), **not run**.
 
 Nothing below runs before his yes. His condition holds for every step: *"make sure not to change anything permenant
 right? Scoped to me"* (2026-12-10).
@@ -159,11 +159,11 @@ right? Scoped to me"* (2026-12-10).
    - This is asked of Doug, under the rule to install only what the work needs.
 2. **A run to hold the probes.**
    - `launch lab-pull-33977`, whose command is
-     [common.py](../../../src/analyses/signal-correction/lab-pull/common.py) `--environment`. It prints the versions,
+     [common.py](../../../src/analyses/corrections/lab-pull/common.py) `--environment`. It prints the versions,
      Suite2P's file and its sha256, and the free disk in Doug's folder. Seconds.
    - The reads below are probes recorded on its branch
      ([the box tool](../../../src/.lib/the-skillset/01-als-remote--box.sh), `probe`, lines 274-311).
-3. **What is read**, by [read_the_lab.py](../../../src/analyses/signal-correction/lab-pull/read_the_lab.py), one
+3. **What is read**, by [read_the_lab.py](../../../src/analyses/corrections/lab-pull/read_the_lab.py), one
    probe per recording. The password arrives on stdin, as the 2026-10-05 probes read it (`ALS_SECRET=REIMER_PASSWORD`).
    - The key: animal 33977, pipe 1, segmentation 19, channel 1; recordings 12-1, 12-2, 17-1 and 17-3; field by field.
    - The units: soma under classification 4, the only classification of segmentation 19
@@ -187,7 +187,7 @@ right? Scoped to me"* (2026-12-10).
      float32. Each recording also gets `frame_times.npy`, `scan.json` and `MANIFEST.sha256`.
    - Each file is written beside its final name and moved in whole, so a dropped connection resumes at the next field.
    - 12-2 goes first, and its first field times the read.
-5. **The gate**, [gate.py](../../../src/analyses/signal-correction/lab-pull/gate.py), before anything is trusted. It
+5. **The gate**, [gate.py](../../../src/analyses/corrections/lab-pull/gate.py), before anything is trusted. It
    writes `GATE-PASSED` only when all four checks hold, and the chain refuses to run without that file.
    - The lab's spike method 7 is rerun on the pulled fluorescence of **every soma unit, all 18,295**: `dcnv.oasis`,
      batch 1, tau 0.5, the scan's fps, no baseline
@@ -207,7 +207,7 @@ right? Scoped to me"* (2026-12-10).
      One possible reason: 2026-10-27 ran in the lab's own Suite2P image, while this runs on the box, with a different
      numba and math library. The two `oasis` functions are the same text: 0.14.4's `dcnv.py` lines 9-37 against the
      1.0.0.1 source the record prints. The fallback is the same check in the lab's image.
-6. **The computation**, [deconvolve.py](../../../src/analyses/signal-correction/lab-pull/deconvolve.py), field by
+6. **The computation**, [deconvolve.py](../../../src/analyses/corrections/lab-pull/deconvolve.py), field by
    field, each unit's row alone. It is exactly Suite2P 0.14.4's pipeline
    (`.venv/Lib/site-packages/suite2p/run_s2p.py`, lines 199-209), with the lab's own settings
    ([the make's settings](../../../runs/lab/20261029-162948-suite2p-make-33328.out)):
@@ -228,7 +228,7 @@ right? Scoped to me"* (2026-12-10).
    - The comparison should come out near, not equal. That run used Suite2P 1.0.0.1, which computes its baseline in
      torch, and how it treats a trace's ends is unread.
    - `--tau` makes Erin's value a variant of its own, from the same pull.
-7. **The export**, [export.py](../../../src/analyses/signal-correction/lab-pull/export.py): the delivered dataset's
+7. **The export**, [export.py](../../../src/analyses/corrections/lab-pull/export.py): the delivered dataset's
    own windows.
    - The image recordings go through nexport's response step (lines 175-180 and 191). Its own functions (`fill_nans`,
      `NaNSpline`, `SplineCurve`, `get_filter`, `run_stats`; lines 68-139) are compiled from its file, so there is one
@@ -257,7 +257,7 @@ right? Scoped to me"* (2026-12-10).
      on them.
    - On the box it is written into the box's main, from which every run's worktree links `library/data`
      ([the box tool](../../../src/.lib/the-skillset/01-als-remote--box.sh), lines 171-178).
-   - Its config is [33977-suite2p-baselined.toml](../../../src/analyses/signal-correction/lab-pull/33977-suite2p-baselined.toml),
+   - Its config is [33977-suite2p-baselined.toml](../../../src/analyses/corrections/lab-pull/33977-suite2p-baselined.toml),
      housed in the analysis as the floor's config is. src/pipelines stays untouched.
    - Registering it for the pipelines, the floor's way
      ([floor_space.py](../../../src/analyses/digital-discriminant-twin/floor_space.py)), comes with the first twins.
@@ -271,7 +271,7 @@ right? Scoped to me"* (2026-12-10).
     - What stays: the dataset and its `.export/` on the box (and here, if brought home), and the run records in git.
     - On the lab's side there is nothing to remove for 33977.
 
-The exact commands, in order, are on the [lab-pull cover](../../../src/analyses/signal-correction/lab-pull/.cover.md).
+The exact commands, in order, are on the [lab-pull cover](../../../src/analyses/corrections/lab-pull/.cover.md).
 
 ### Sizes and times, 33977
 
@@ -330,7 +330,7 @@ The steps:
 
 1. **A probe**, seconds, on jr-compute003. It lists `~/doug-out` and checks each 2026-10-29 folder against its
    manifest. Nothing has listed them since 10-29.
-2. **The chain**, [chain_33328_in_the_lab_image.py](../../../src/analyses/signal-correction/lab-pull/chain_33328_in_the_lab_image.py),
+2. **The chain**, [chain_33328_in_the_lab_image.py](../../../src/analyses/corrections/lab-pull/chain_33328_in_the_lab_image.py),
    in `suite2p-minion:310`, 4 CPUs, 16 GB, about 10 minutes.
    - The gate runs first, on every soma mask: 1.0.0.1's `oasis` and 0.14.4's must each give the kept activity
      exactly.
@@ -378,7 +378,7 @@ Her answers set variants.
    `.archive/unit_stack_coords.csv`. This is settled before 33328's export.
 9. 33328's archive names. The meaning of the hash (`d2759b…`, like 33977's `0d5b35c9…`) is recorded nowhere. Its
    deliveries carry images; whether ours should is open.
-10. The [signal-correction cover](../../../src/analyses/signal-correction/.cover.md) does not yet link lab-pull. That
+10. The [corrections cover](../../../src/analyses/corrections/.cover.md) does not yet link lab-pull. That
     is left for the next edit of that cover.
 
 ### For Doug, one question each

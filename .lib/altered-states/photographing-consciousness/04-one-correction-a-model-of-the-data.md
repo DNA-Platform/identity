@@ -32,13 +32,13 @@ below), and each correction to be judged on the three benchmark twins (*Next*).
 
 **Files and folders** (2026-12-11):
 
-- the analysis: [src/analyses/signal-correction/](../../../src/analyses/signal-correction/) - its
-  [cover](../../../src/analyses/signal-correction/.cover.md), [pca.py](../../../src/analyses/signal-correction/pca.py),
-  [pages/](../../../src/analyses/signal-correction/pages/), [artifacts/pca.json](../../../src/analyses/signal-correction/artifacts/pca.json);
-- the deck: [signal-correction.pdf](../../../src/reports/caiman-and-suite2p/signal-correction.pdf), built by
-  [signal-correction-deck.py](../../../src/reports/caiman-and-suite2p/report/signal-correction-deck.py) from
-  [signal-correction-figures.py](../../../src/reports/caiman-and-suite2p/report/signal-correction-figures.py)'s
-  [figures](../../../src/reports/caiman-and-suite2p/artifacts/signal-correction/) and the pages below;
+- the analysis: [src/analyses/corrections/](../../../src/analyses/corrections/) - its
+  [cover](../../../src/analyses/corrections/.cover.md), [pca.py](../../../src/analyses/corrections/pca.py),
+  [pages/](../../../src/analyses/corrections/pages/), [artifacts/pca.json](../../../src/analyses/corrections/artifacts/pca.json);
+- the deck: [floor-and-drift.pdf](../../../src/reports/caiman-and-suite2p/floor-and-drift.pdf), built by
+  [floor-and-drift-deck.py](../../../src/reports/caiman-and-suite2p/report/floor-and-drift-deck.py) from
+  [floor-and-drift-figures.py](../../../src/reports/caiman-and-suite2p/report/floor-and-drift-figures.py)'s
+  [figures](../../../src/reports/caiman-and-suite2p/artifacts/floor-and-drift/) and the pages below;
 - the versions, the day and single cells (the original on top since 2026-12-11):
   [stationary.py](../../../src/analyses/digital-twin-resolution/stationary.py),
   [stationary/](../../../src/analyses/digital-twin-resolution/stationary/);
@@ -258,7 +258,7 @@ model:
   units, oracle 0.485; fields 2 and 4 pass held out, field 1 fails; the 548 day cells' level over all 12-1 trials climbs
   0.83 → 0.97.
 - **No version yet makes 12-1's level by minute stationary.**
-- **What every cell shares** ([pca.py](../../../src/analyses/signal-correction/pca.py)): the first principal component
+- **What every cell shares** ([pca.py](../../../src/analyses/corrections/pca.py)): the first principal component
   of the 6,083 cells' minute-to-minute returns holds 12% of the variance (1% shuffled) and follows the light's brief
   dips (r +0.57); a full division by the light overshoots (r -0.54: the cells' beta on the light is below 1); the slow
   rise is the second component in every version.
@@ -266,7 +266,7 @@ model:
   follows them with its own beta (split-half r 0.61), some the other way. They are evidence, not hedged.
 - **Each cell's own trend is real and no version narrows it**: 62% of cells change by more than 10% an hour before DOI
   (3% with each cell's minutes shuffled); the light's correction centres the median cell (-8% to 0% an hour) and leaves
-  the spread ([each-cells-trend.png](../../../src/reports/caiman-and-suite2p/artifacts/signal-correction/each-cells-trend.png)).
+  the spread ([each-cells-trend.png](../../../src/reports/caiman-and-suite2p/artifacts/floor-and-drift/each-cells-trend.png)).
 - **Each cell's floor moves with its responses**: floor trend against response trend r 0.68 across cells, slope 0.55,
   so the responses move about half as much as their floors; dividing by the whole floor overshoots (66% against 62%).
 - **The clip**: max(x - m, 0) tied 21% of the image trials and 36% of rest samples at the bottom of each cell's sine
