@@ -179,8 +179,28 @@ cells; what each loop changed; the conclusion.
 
 ## Where things stand
 
-*(edited, never appended; last edited 2026-12-12, 23:30)*
+*(edited, never appended; last edited 2026-12-13)*
 
+- **The verdict** (Doug, 2026-12-13: *"Explain better what you succeded at and failed at. I can't even tell if you
+  think something went right"*; then *"Can you please try to synthesize and take responsibility"*). My position: a
+  potential improvement, and it is his a x + b with a tool for each half: b the Kalman floor (loop 3), a the
+  microscope's light, which is measured (the light ruler, 2026-12-09, Suite2P's published divide).
+  - **The light is the gain, before DOI.** Through 12-1 by ninths the field's light (median of four) falls 1.000 0.945
+    0.938 0.908 0.880 0.860 0.858 0.856 0.859, and the held-out repeats' gain 1.000 0.959 0.996 0.981 0.921 0.911
+    0.864 0.885 0.868: the same fall end to end, the gain lagging in ninths 2 to 4. In 17-3 the light dips and
+    recovers (0.91 to 0.96) and the gain does not follow it (ninth 7 at 0.74 with the light at 0.96): there the gain
+    is not the light, and stays in as evidence.
+  - **The levels over the light** (rough: each recording's level over its mean light, 12-1 = 1; light 1, 0.926,
+    0.852, 0.812): images before DOI 210, rest before 184, rest after 196, images after 220. His three expectations,
+    if the division holds moment by moment.
+  - **Failed in Sprint 25:** treating his *a* as something a floor could fix; shipping loop 3 untested on the
+    simulated recording (whose 30 s bouts loop 1 passed while failing by eye on minute-long ones) with its long memory
+    chosen, not estimated; building the model with no theory paper.
+  - **Proposed, at his word:** (1) the theory paper (b the Kalman floor, a the measured light, x stationary in fixed
+    units; why one cell cannot identify its own floor and the shared trace and the light can); (2) a simulated
+    recording with minute-long bouts and the light planted, every part recovered, the long memory profiled; (3) the
+    dataset (floor, then over the light) and the DOI- twin, usual sine normalization, beside the maximin twin; (4)
+    explained variance, MEIs by eye, the rest test at Run 4's size. If (2) fails, there is no floor, only the light.
 - Renames done, committed and pushed (`76d38e4da`).
 - **Built** ([corrections/kalman/](../../../src/analyses/corrections/kalman/.cover.md), `0e11c0c9d`): kalman.py,
   simulate.py, floors.py, checks.py; lab-pull/deconvolve.py's variant `kalman-baseline` (role "ours").
