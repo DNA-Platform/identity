@@ -33,6 +33,98 @@
 > *"Looking forward to the report. Please try to get it done entirely. Remember to look and iterate and look. Don't just
 > do, Correct yourself, anchor yourself on the goal and loop until it is achieved please"*
 
+> *"Remember that all datasets should be on my side of the system too. My machine should have the data"*
+
+> *"Really looking forward to this correction. Hope we can prove sinenorm not necessary"*
+
+> *"Hope we can find one solution that produces the best result in terms of number of cells, quality of the MEIs and
+> metamers in the various contexts... WE need to find one solution that is an optimum for all of them, because it's all
+> a matter of relsolution. There shouldn't be a tradeoff"*
+
+> *"Wow amazing! And we'll compare MEIs sinenorm and without. It they coincide, we don't need it"*
+
+> *"Looking forward to seeing clear, easy to understand results in the report"*
+
+> *"I dont see an improvement. Not sure I can say we accomplished anything. Perhaps the instantaneous metamers have
+> something to say. Does that have sinenotm or not? Maybe you can check that"* (on the deck's metamer slide,
+> 2026-12-12)
+
+> *"Can you please get metamers in there? WE need to see more. Instantaneous metamers please"*
+
+> *"Why does 33328 not have metamers? We will need to account for that"*
+
+**His reading of the metamer slide stands: no visible improvement in the image metamers.** The gains are in the numbers
+(cells, FEV, the oracle, DOI's effect on FEV); in these pictures they do not show. The deck says so. Then:
+- **Instantaneous metamers first.** Run 4 launched beside Run 2a, the new correction's twins first, sine map and no
+  map. Until now every instantaneous metamer was made on the sine map.
+- **33328's image metamers go in.** Run 1 made them; the first deck left them out. Method 7 against the new
+  correction, the same seven images. Its cells see 18-19% of the screen, so its metamers carry less of the image.
+- **33328 has no spontaneous recordings**, so the instantaneous test is 33977's alone. The deck states it.
+- **No metamer correlations as evidence**: the pictures, judged by eye.
+
+> *"I do want to know if sinenorm is making things worse. Build a grid of things to try and test and get tthem in the
+> report. We want to evaluate"*
+
+**The grid** (being built, 2026-12-12): every combination of
+
+- **the data**: as delivered, the per-trial floor, the new correction;
+- **the normalization**: the sine map, none (the lab's), and a plain rank map only if a published source supports it;
+- **the twin**: before DOI, after DOI, the DOI+/− twin, the DOI− twin with the two spontaneous recordings;
+- **the mouse**: 33977, and 33328 for the image twins.
+
+Each is judged by every test:
+
+- the rank correlation (the fair footing for map against none);
+- FEVE in the recording's units (the sine twin mapped back, chapter 27);
+- the test correlation;
+- MEIs, image metamers and instantaneous metamers by eye;
+- cells at the cutoff.
+
+> *"We need to see, not see the grid. Grid is summary but we need to see tangible examples"*
+
+**The deck is pictures first.** Every comparison is shown in tangible examples:
+
+- **MEIs**: the same neurons side by side, sine map against no map, old against new, CaImAn beside them, eight to a
+  slide; all the rest on appendix pages.
+- **Image metamers**: the same images before and after DOI, from the DOI+/− twin with and without the map, old and
+  new.
+- **Instantaneous metamers**: his page form, the global metamer of rest with its single samples, before and after
+  DOI, map and no map, old and new.
+- **33328's MEIs and metamers.**
+
+Each slide has one line saying what to look at, and the numbers only as support. The grid is one summary page at the
+end.
+
+> *"Keep trying to conclude. Make adjustments. Find the rgith answer. Could there be a bug? We are looking for
+> canonical twins"*
+
+> (on "the sine map keeps only each cell's ranks ... so with the map, old and new data look nearly the same to the
+> twin") *"yes this is the expression that I solved the floor problem with sinenorm..."*
+
+**The report's argument.** His sine map and the new correction are two solutions to one problem, the floor:
+
+- **the sine map** removes the floor by keeping each cell's order, at the cost of its magnitudes;
+- **the new correction** removes the floor at the source and keeps the magnitudes.
+
+That is why, with the map, the delivered data and the new correction give the same metamers: the map had already
+solved it. **The canonical twin is then decided by one test.** With the floor removed at the source, does the twin
+still need the map?
+
+- **The new data with no map** against **the sine map**: the MEIs of the same neurons, the metamers, the instantaneous
+  metamers, and prediction on the rank footing.
+- If no-map matches or beats the map, the map can go.
+- If the map still wins, it does more than handle the floor (outliers, scale between cells, the light's drift), and it
+  stays.
+
+**Every slide is held to that.** Each one opens with its answer in one plain line, shows one picture, and uses large
+text and few numbers, with the compared ones side by side. The method comes before the result; detail goes to the
+appendix. Every page is rendered and read as he would read it before it goes in, and any that takes effort to read is
+redrawn.
+
+**The sine-map criterion is his:** the same neurons' MEIs from the twin on the sine map and the twin without it, on
+the new data, side by side. **If they coincide, the map is not needed.** By eye first, every reliable neuron on pages;
+the aligned correlation between each neuron's two MEIs beside it as support, never the verdict.
+
 ## The goal
 
 **One deck in [the CaImAn and Suite2P report](../../../src/reports/caiman-and-suite2p/.cover.md)** that shows what the
@@ -53,6 +145,13 @@ each trace's baseline off before OASIS ([chapter 3](03-the-literatures-correctio
    ([chapter 16](16-spontaneous-metamers.md)).
 7. Both mice where the data allow: 33328 is images only.
 
+**The verdict question:** is there **one solution** that is best on every count? The counts are cells at the cutoff,
+the twins' scores, MEI quality, and metamers, image-evoked and instantaneous, before and after DOI. The scorecard lays
+every candidate across all of them and says whether one dominates. Doug expects no trade-off, because all of these are
+resolution. If one appears, it is shown where it is and its cause is sought, not hidden.
+
+Every dataset is on both machines, checked by hash, before it counts.
+
 ## The loop
 
 For every product: make it, **look at it** (render it and read it), check it against the goal and against the file each
@@ -61,20 +160,185 @@ reported as it is.
 
 ## Where it stands
 
-1. **Data** - done. Pulled, gated, scored:
-   - `33977-suite2p-baselined` on the box; here, being rebuilt from its received files;
-   - `33328-suite2p`, `33328-suite2p-baselined`, here and on the box;
-   - all three in the data cache: configs in `src/pipelines/digital_twin/configs/`, labelled in the
-     [data catalogue](../../data/.cover.md).
-2. **The matched cell code and FEV, here** - running for 33328's two; 33977's when its files land.
-3. **Cell counts** - after 2.
-4. **The wiring** - a workflow is planning the run matrix, the runner changes for the new datasets (map and no map),
-   and the scorecard's new lines.
-5. **Box runs** - after 4: the new data's twins (pipeline, standardization, the two conditions), MEIs, metamers, the
-   instantaneous metamers test, 33328's twins.
-6. **The scorecard** - after 5.
-7. **Figures**, each looked at and corrected - after 5.
-8. **The deck**, rendered, looked at, corrected - last.
+2026-12-12, afternoon. **Every run is home and closed**: the variants, Run 1, Run 2a, Run 3 and Run 4; the three
+machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not launched: low priority, the appendix.
+
+1. **Data** - done: pulled, gated, scored, in the cache, labelled in the [data catalogue](../../data/.cover.md), on
+   both machines checked by hash.
+2. **Cell counts, FEV, the oracle, the pair twins** - done (Results, below).
+3. **The MEIs** - done, with a retraction (below): without the map the new correction's MEIs carry a pixel-scale
+   cross-hatch no other version has. **The canonical candidate is the new correction with his sine map.**
+4. **The instantaneous metamers (Run 4)** - done, looked at, in the deck. **They change the rest story**:
+   - As delivered, single moments of rest before DOI read as the blank screen, after DOI as images: the old result.
+   - With the new correction, single moments of rest read as images **on both days**, with the map and without.
+   - Read through the before-DOI map, the delivered data's after-DOI moments are as flat as before DOI. Their after-DOI
+     structure appears only through the after-DOI day's own map.
+   - With the new correction, a moment before DOI reads only a little flatter than its own values scrambled.
+   - His measure, median of 24, sine map, before -> after DOI on its own day's map:
+
+     ```
+     as delivered         0.032 -> 0.140    (on the before-DOI map: 0.031)
+     the new correction   0.130 -> 0.160    (on the before-DOI map: 0.116)
+     ```
+
+   - **Open, for Doug's eye**: whether the new correction's single moments are images or what any moment of
+     sparse events gives (the scramble says close to the latter before DOI).
+5. **The deck** (`report/new-correction-deck.py`): 28 slides, no boxes on metamers. New since `3aae4b3f5`:
+   - the activity, rest and images (`report/new-correction-meis.py`);
+   - the four-version MEIs;
+   - rest moment by moment, sine map and no map, the scramble, his contrast measure (`report/new-correction-rest.py`).
+6. **For Doug's decision**:
+   - merging a neuron's repeats across planes;
+   - the MEI recipe's blur, the knob for the slightly finer new-plus-map MEIs;
+   - the decay read (a lab table, read-only);
+   - the 104 older lab folders.
+
+## Results so far
+
+**Run 1: the pipeline's pair twins, sine map, the matched cell code's cells**
+([validation](../../../src/pipelines/digital_twin/artifacts/33977-suite2p-baselined/validation/), 2026-12-12):
+
+```
+33977, the pair's twin before DOI       old (as delivered)    new correction
+  cells (pre-post, FEV >= 0.15 in both)      931                1,144   (+213, +23%)
+  FEVE median (cells it can score)           0.547 (427)        0.594 (669)
+  signal correlation median                  0.566              0.611
+  single-trial correlation median            0.271              0.300
+```
+
+- **Before DOI the new twin is better on every median, while holding 23% more cells.**
+- **Each twin's median is over its own cells**, so medians mix the gain with the new, weaker cells. The fair readings
+  are on the same cells:
+  - DOI− against DOI+: the pipeline's compare, below;
+  - old against new: the standardization's rank correlation per cell (Run 2a).
+
+**DOI− against DOI+ on the same cells** (the pipeline's compare: cells reliable in both recordings):
+
+```
+                                         old       new
+  cells reliable before and after DOI    233       359   (+54%)
+  FEVE before DOI / after DOI            0.583 / 0.651    0.617 / 0.619
+  after minus before, paired median      +0.059    -0.006
+  cells worse after than before          31%       52%
+```
+
+**With the old data the after-DOI twin looked better than the before-DOI twin; with the new correction they are
+equal.** That asymmetry was the instrument.
+
+**CORRECTED 2026-12-12 (the deck's science review):** "stronger with the new correction" holds for 33977's population
+median only. Per neuron, 33977 barely moves (22% → 25%), and 33328 goes the other way (38% → 22% per neuron, 38% → 18%
+for the population). **What the new correction does to DOI's effect: the two mice now agree**, a fall of about 20-25% in
+both, where spike method 7 gave 16% against 38%. The 33977 population figures below stand as numbers; the claim was
+wrong.
+
+**The mechanism of the metamers** (`report/new-correction-reliability.py`, `artifacts/new-correction/reliability.json`):
+split-half reliability on the repeated images, every unit, old → new, median:
+
+```
+                       magnitudes (Pearson)        ranks (Spearman; all the sine map keeps)
+33977 before DOI       0.314 -> 0.328 (64% up)     0.255 -> 0.244 (51%: unchanged)
+33977 after DOI        0.330 -> 0.367 (73%)        0.233 -> 0.246 (58%)
+33328 before DOI       0.461 -> 0.529 (81%)        0.307 -> 0.353 (70%)
+33328 after DOI        0.324 -> 0.490 (92%)        0.192 -> 0.323 (86%)
+```
+
+In 33977 the new correction improves the magnitudes and not the ranks, so sine-map twins draw the same metamers (Doug's
+reading). In 33328 it improves the ranks too, so there even the sine-map twin could show it; his eye decides.
+
+**DOI's effect on the recording, 33977's population** (the pipeline's explained-variance figures,
+[old](../../../src/pipelines/digital_twin/artifacts/33977-suite2p/figures/explained-variance.png) and
+[new](../../../src/pipelines/digital_twin/artifacts/33977-suite2p-baselined/figures/explained-variance.png); the same
+matched neurons):
+
+```
+median FEV         before DOI   after DOI   fall      cells driven before (FEV >= 0.10)   of them losing
+old                  0.121        0.101     -16%            1,845                              69%
+new                  0.156        0.120     -23%            2,133                              71%
+```
+
+The floor added image-independent variance to both recordings and blunted the drop.
+
+**The cell counts** ([numbers.json](../../../src/reports/caiman-and-suite2p/artifacts/new-correction/numbers.json),
+`report/new-correction-numbers.py`). Old to new (gained, lost):
+- 33977 before DOI 2,050 → 2,628 (+583, −5); after 1,605 → 1,890 (+307, −22).
+- The pair twin's cells 931 → 1,144; the DOI− twin with the two spontaneous recordings 622 → 744; all four recordings
+  329 → 381.
+- 33328 before 1,516 → 1,764; after 706 → 1,043 (none lost); the pair's cells 438 → 606.
+- One cross-check off by one: unit 2712 sits on the threshold, FEV 0.1500008 in the pipeline's float32 cache and
+  0.1499995 in float64. The report uses the pipeline's count.
+
+**Units are not neurons where imaging planes overlap** (2026-12-12). It showed by eye first: 33328's top MEIs
+include seven units with the same MEI, at the same x-y within 2.6 µm and stacked 5 µm apart in depth. Measured on
+every soma unit: the share with another unit within 3 µm in x-y and 3-20 µm away in depth, against chance (each plane
+moved sideways by its own offset):
+
+```
+                                         with a partner   by chance   repeats beyond chance
+33977, Suite2P (2 planes, 10 um apart)       25.4%           6.9%          18.5%
+33328, Suite2P (8 planes, 5 um apart)        87.5%          15.7%          71.8%
+33328, the lab's CaImAn (the same 8)         86.0%           7.0%          79.1%
+```
+
+- Every cell count here is in **units**, as the lab and the pipelines count them.
+- **Old against new is unaffected**: both versions share one segmentation, so every repeat is in both columns.
+- **The absolute counts overstate neurons**: 33328's by several times, in both processings, the lab's own included;
+  33977's modestly.
+- Whether the canonical pipeline should merge a neuron's repeats (keep its best plane) is Doug's decision.
+
+33328's pair, old (spike method 7) against new, median FEVE / single-trial correlation:
+- before DOI 0.605 / 0.332 against 0.623 / 0.360;
+- after DOI 0.655 / 0.284 against 0.608 / 0.308. The after-DOI median falls over a larger cell set; same-cell
+  comparison to come.
+
+**The MEIs, four versions, the same neurons** (2026-12-12; Doug: *"Look at the before on the MEI. Much cleaner"*;
+*"prove it. I have been looking at meis for a long time and I've never seen those"*). I had claimed the texture was
+in all four versions; **retracted**. The DOI+/− twin's MEIs at DOI−, the eight cells both twins' first twenty hold,
+one grey scale a row, and the first report's fine-detail measure (cycles a pixel below which 90% of the power lies),
+median over the eight:
+
+```
+delivered, sine map   0.146   the MEIs he knows: coarse bumps at most          (cleanest)
+new, sine map         0.153   close; unit 272 gains vertical stripes
+delivered, no map     0.164   finer dots in the textured cells
+new, no map           0.257   a cross-hatch near the pixel limit: 2136, 272, 6143, 563 at 0.37-0.38
+```
+
+**His sine map is what keeps the MEIs clean**; removing it distorts them, much more on the new correction. On MEIs
+the delivered data with his map is the cleanest: the new correction gains cells and FEV but not cleaner pictures.
+That is the trade-off he said should not exist; its cause is being sought, starting with the activity itself.
+Figure and script: scratchpad `mei-four-versions.png`, `mei_four_versions.py` (to move into the report).
+
+**What the correction fixed, in the activity** (scratchpad `activity-old-new.png`, `activity_old_new.py`):
+- **At rest**, the delivered events never stop: a constant chatter of small events (zero in 14-27% of frames). The new
+  correction keeps the same big events at the same moments and drops the chatter (zero in 75-78%).
+- **Image trials**, the delivered responses ride on a floor of about 400-800 that drifts; the new correction puts it at
+  zero, the big responses the same.
+- **Not fixed**: a slow loss of gain, units 272 and 3718 answering strongly in the first ~3,000 trials and much less
+  later, in both versions.
+
+**Why the map matters after the correction.** With the floor gone the responses are sparse and heavy-tailed. Without
+the map the few large responses dominate training and the twin fits pixel-scale detail of the images that drove them:
+the cross-hatch. His map flattens that tail. The delivered floor did the same crudely, by lifting every trial.
+
+**The standardization twins, every reliable neuron** (Run 2a; pair.json, prediction.json). MEI fine detail before /
+after DOI, and the rank correlation on the 921 cells all four twins hold:
+
+```
+                       fine detail     rank correlation, same 921 cells
+delivered, sine map    0.143 / 0.142   0.272 / 0.263
+delivered, no map      0.147 / 0.152   0.274 / 0.265
+new, sine map          0.166 / 0.140   0.308 / 0.273
+new, no map            0.216 / 0.199   0.317 / 0.283   (above delivered + map in 89% / 77% of cells)
+```
+
+**The canonical candidate: the new correction with his sine map.**
+- It predicts held-out responses better than anything on the delivered data.
+- Its MEIs are near the delivered ones, slightly finer before DOI.
+- The map costs a little prediction and keeps the pictures clean.
+- **The remaining trade** is those slightly finer MEIs. The MEI recipe's blur is the likely knob; changing it is his
+  decision.
+
+**No boxes on metamers** (Doug, 2026-12-12): removed from the deck's metamer figures.
 
 ## Links
 
