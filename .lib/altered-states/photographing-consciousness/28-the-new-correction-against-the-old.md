@@ -253,6 +253,15 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
      them in the stored events. The floor is read where the cell is silent: with no drift, one number a cell, Suite2P's
      constant-percentile baseline, built for 33977 and never twinned (zero at rest 58%, against 14-27% delivered and
      75-78% with the maximin). The gain is read from the repeated images (Lin 2015).
+   - **Separable under which constraints** (Doug: *"Yeah but you need constraints for those things to be separable.
+     Do we need the Kalman filter or something?"*). Two images the cell answers differently, in a stretch where a and
+     b hold still, give both; one grey screen gives only a·μ0 + b. The constraints, each his: x's zero at the cell's
+     silences; a = 1 in a reference stretch (12-1); each cell's response to each image the same all day (from the
+     repeats); a and b slower than the images change, the Kalman smoother's job (a and b random walks, given the
+     responses a dynamic regression, West & Harrison; chapter 4 has it as Gaussian processes, Yu 2009); b shared in a
+     field, tested, not assumed. Rest has no second level: b from the silences and a from a single event's size in the
+     fluorescence (MLspike, Deneux et al. 2016), or a and b carried from the image recordings beside it, which needs
+     the lab's rescale of each movie undone (a jump in a and b at every recording; unmeasured in 17-1 and 17-3).
    - **Next, in order**: (1) the rest test made to answer its question: the reached share beside his contrast, and the
      scramble that keeps each cell's level (here, on stored targets); (2) the rest test on the constant-percentile
      dataset (one box run, Run 4's size); (3) the theory paper for his a·x + b, outline first for his word.
