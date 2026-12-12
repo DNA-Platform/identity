@@ -1,7 +1,7 @@
 # Sprint 25 — The Kalman floor for Suite2P
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
-- **status:** `active` (2026-12-12, evening): the whole chunk his to have done - predictions first, then build, run,
+- **status:** `report delivered` (2026-12-12, 23:30), awaiting his reading; built as asked - predictions first, then build, run,
   look, loop, report. See [Where things stand](#where-things-stand).
 
 ---
@@ -179,11 +179,124 @@ cells; what each loop changed; the conclusion.
 
 ## Where things stand
 
-*(edited, never appended; last edited 2026-12-12, evening)*
+*(edited, never appended; last edited 2026-12-12, 23:30)*
 
-- Renames done and committed (`cd46c47de`, not yet pushed).
-- This chapter written; nothing built or run yet.
+- Renames done, committed and pushed (`76d38e4da`).
+- **Built** ([corrections/kalman/](../../../src/analyses/corrections/kalman/.cover.md), `0e11c0c9d`): kalman.py,
+  simulate.py, floors.py, checks.py; lab-pull/deconvolve.py's variant `kalman-baseline` (role "ours").
+- **The simulated recording, loop 0 then loop 1** (`simulate.json`, `pages/simulated-recording.png`):
+  - **P11 held.** Our local level smoother equals statsmodels' to 1e-14 at the same q; our structural smoother to
+    5e-7 (the start differs: exact against our exact-diffuse-by-hand).
+  - **Loop 0, the local level alone, failed P1.** Maximum likelihood, ours and statsmodels' alike, puts q above 1
+    (log10 q +0.17 to +0.36): the level follows the activity window by window. The 0.5 s windows are not white: a
+    transient lasts two of them. The assumption that failed: "the activity is white noise around the level".
+  - **Loop 1, the structural model** (a level plus an AR(1) for the activity's short memory), fitted per cell, each
+    field's medians used for every cell. The floor's reach (68% of the level's weight) is 5.2 minutes. Shape error over
+    the planted fall, the median cell:
+
+    ```
+                                   sparse   ordinary   tonic
+    the Kalman floor (loop 1)      0.044    0.14       0.88
+    each cell's own fit            0.049    0.11       9.9     (a tonic cell's AR goes to phi = 1)
+    the local level alone          0.68     2.0        13
+    Suite2P's maximin (60 s)       0.041    0.30       4.4
+    Suite2P's percentile           0.27     0.27       0.27
+    ```
+
+    P1 holds for sparse and ordinary cells and fails for tonic ones (0.88 against "within a quarter"): activity held
+    for two minutes leaks into a floor that reaches five. The field's numbers, not each cell's, are what keep a tonic
+    cell's floor from running away (9.9 to 0.88). The percentile is immune to the tonic cell and blind to the fall.
+- **Loop 1 on the real traces** (`run-20261212-2058-kalman-floor`, David's box: floors, OASIS, export, build, score,
+  checks). Learned on 12-1, every 10th cell by unit id, each field:
+
+  ```
+  field   cells fitted   phi (median)   r_mu      the floor's reach
+  1       178            0.59           0.0028    0.47 min
+  2       130            0.62           0.0043    0.41 min
+  3       176            0.60           0.0034    0.44 min
+  4       126            0.62           0.0039    0.43 min
+  12-2, the diagnostic: the same, 0.39 to 0.50 min
+  ```
+
+  - **P2 failed.** The floor reaches 25 seconds, faster than the maximin's minute. The calcium's memory is about a
+    second (phi 0.6 a window); the traces carry activity slower than that and still reverting (the image blocks and
+    their pauses, the animal's state), and with one memory the likelihood can put it only in the level.
+  - **P12 failed.** The floors' minute-to-minute movement is each cell's own: the first principal component holds 14
+    to 19% in the image recordings and 22 to 27% at rest. A floor that follows each cell's activity is not the light.
+  - Frames at zero after OASIS: 58.4% to 58.6% in every recording, the percentile baseline's 58%: the 8th-percentile
+    pin, not the level's shape, sets how much rests at zero.
+  - **The checks** (checks.json; its wander and trend were NaN in the image recordings, whose pauses leave minutes
+    empty: fixed in `835e974f0`, rerun after loop 2). Minutes outside the shuffled band, the median unit's mean:
+
+    ```
+                      12-1 (107)   12-2 (21)   17-1 (21)   17-3 (107)   rest windows at zero
+    as delivered      89           14          6           45           0.04%
+    maximin           66           14          14          63           31%
+    percentile        80           12          8           62           5.1%
+    kalman, loop 1    19           3           2           19           5.2%
+    ```
+
+    The held-out repeats' gain a (r = a mu + b, by ninths of 12-1): the Kalman's holds at 1.01 to 0.99 for the first
+    four ninths and then falls to 0.88; every other version falls from the start (0.92 to 0.78, 0.98 to 0.83, 0.91
+    to 0.75). P3 holds in the mean, P6 and P7 hold, **P4 and P5 hold as predicted: the gain falls**, and Doug's "same
+    standard deviation" does not hold from a floor alone.
+  - **By eye, the flaw** ([the floors on cells](../../../src/reports/caiman-and-suite2p/artifacts/kalman-for-suite2p/floors-images-before-doi.png)):
+    the loop-1 floor rides up into sustained bouts (unit 137 at minutes 55, 76, 87 and 97; unit 4229 at 17 to 20).
+    Part of the flat day is bought by taking those bouts away.
+- **Loop 2, the activity with two memories** (`58f35a233`, `run-20261212-2130-kalman-two-memories`): a short and a
+  long autoregression beside the level, so the level keeps only what never reverts, his "stationary thing with a
+  slowly changing drift". **It had no effect.** Per cell, the likelihood did not use the long memory: it came out at
+  phi 0.65 to 0.71 a window (about 1.5 s), the calcium's memory split in two, and the floor still reaches 18 to 23 s.
+  The simulated recording's slow-state cells (a planted 30 s state) were not caught either (shape error 0.77 against
+  loop 1's 0.52). Every check equals loop 1's within a minute or two of the band. Units at FEV >= 0.15: 2,595 before
+  DOI, 1,814 after (loop 1: 2,588 and 1,812; the maximin 2,628 and 1,889; the percentile 2,106 and 1,671).
+  - **What it showed:** from one cell's own trace a Gaussian model cannot tell a slowly moving floor from slow
+    activity; both are slow variance and the likelihood gives it to the level. The constraint must come from outside
+    the cell.
+- **The shared floor's speed** (`shared_speed.py`, `run-20261212-2217-kalman-shared-speed`): the same models on each
+  field's mean trace (each cell over its own mean), where each cell's own activity averages out. With one memory the
+  reach is still short (0.1 to 0.5 min in 12-1). **With two memories the long one is used** (phi 0.99, about 50 s: the
+  shared slow state) and the floor left moves on minutes where the light falls and hardly at all where it is flat:
+
+  ```
+  12-1 (images, before DOI)   2.9 to 7.6 min
+  12-2 (rest, before DOI)     24 to 34 min (barely moves)
+  17-1 (rest, after DOI)      4.2 to 34 min
+  17-3 (images, after DOI)    6.7 to 34 min
+  ```
+
+  The physics of chapter 4 (the light falls within the image recordings, flat within 2% at rest), and his "we don't
+  believe in drift". Caution: the long memory sits almost at its starting value (0.99), so the likelihood may be flat
+  there; loop 3 starts it twice (0.99 and 0.999) and keeps the higher likelihood.
+- **Loop 3, past the two loops I wrote above** (Doug: *"Loop on it until you fix your assumptions or disciover the
+  technique you imagined didn't have the effect"*; loops 1 and 2 found the technique per cell has no effect, and the
+  shared trace names the assumption to fix): the two-memory model learned on each field's mean trace in 12-1, its
+  numbers smoothing every cell of every recording, the variant `kalman-shared` (`run-20261212-2236-kalman-shared`).
+  - **It worked as the floor his sketch asks for.** Started at 0.99 and 0.999, the long memory stays at its start in
+    every field; 0.99 has the higher likelihood (by 8 to 29): chosen, not estimated. The floor's reach 2.9 to 7.6
+    minutes. By eye it runs along the bottom of each trace and under the bouts (unit 137's at 55, 76, 87, 97); unit
+    4229's eight-minute bout still lifts it; at rest it rises about 100 into a bout where loop 1 rose 500.
+  - The day, minutes outside the band, the median unit's mean: 12-1 41 of 107 (loop 1 19; the Suite2P versions 66 to
+    89), 12-2 10 of 21, 17-1 5, 17-3 40. What is left is the animal's shared state, kept as activity (behaviour is
+    evidence). Levels: pre-DOI images 210, rest 170 and 167, post-DOI images 179. Rest windows at zero 5.1%.
+  - The gain on the held-out repeats: 1.00 to 0.87 through 12-1, as every version.
+  - Units at FEV >= 0.15: 2,503 before DOI, 1,765 after (maximin 2,628 and 1,889; percentile 2,106 and 1,671):
+    keeping the slow state costs reliability, since the state is not the image.
+  - P12 still under half: 14 to 26% of the floors' movement shared in 12-1, 28 to 45% at rest. Each cell's floor keeps
+    a slow change of its own.
+- **The report**, [kalman-for-suite2p.pdf](../../../src/reports/caiman-and-suite2p/kalman-for-suite2p.pdf), 18
+  slides, every page looked at (`0641cdbe9`, `b8d896889`; the three machines on one commit). Predictions marked: six
+  held (P2 at the shared speed, P4, P5, P6, P10, P11), three in part (P1, P3, P7), one failed (P12), two descriptive.
+- **Next, at his word:** (1) the gain as a state, y = a_k mu(p) + b_k on the repeats, the next Kalman problem; (2) the
+  shared speed on the simulated recording; (3) a profile of the long memory instead of two starts; (4) the rest test
+  (the instantaneous metamers, Run 4's size) on `33977-suite2p-baselined-kalman-shared`.
 
 ## Wrong turns, so they are not taken again
 
-- *(none yet)*
+- **Learning the floor's speed from each cell's own trace, with any number of memories** (loops 1 and 2). The
+  likelihood cannot tell a cell's slow activity from a slow floor; both are slow variance and it gives it to the level.
+  Learn the speed where each cell's own activity averages out (the field's mean trace).
+
+- **The local level alone, learned by maximum likelihood on 0.5 s windows.** The calcium's memory makes the windows
+  correlated, and the likelihood calls that correlation the level's movement. The level needs the activity modelled
+  beside it (loop 1).
