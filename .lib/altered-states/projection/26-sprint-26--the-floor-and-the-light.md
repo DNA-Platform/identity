@@ -1,8 +1,8 @@
 # Sprint 26 — The floor and the light
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
-- **status:** `running` (2026-12-13): the paper, the second simulated recording and loop 4 on the real recordings; the
-  twins next. See [Where things stand](#where-things-stand).
+- **status:** `running` (2026-12-13): the paper built, loops 4 to 6 on the real recordings, the twin trained without the
+  sine map; its tests and the report next. See [Where things stand](#where-things-stand).
 - **before it:** [Sprint 25](25-sprint-25--the-kalman-floor-for-suite2p.md), the Kalman floor (loops 0 to 3) and its
   verdict.
 
@@ -149,16 +149,32 @@ repeats) is the next sprint's, not this one's.
     3.2 and 2.0 (r 0.54 to 0.62): the activity by minute rises and falls with the light's slow dips, which come with the
     animal, so the slope measures the animal. Recorded and not used; the light is divided at power 1, the published
     divide. (At the shared speed the same estimator gave NaN: minutes of non-positive activity; now guarded.)
+- **Loop 4's datasets** (`run-20261213-0234-kalman-bottom`, home): the held-out repeats' gain in 12-1, % an hour:
+  maximin -11.4, loop 3 -9.8, loop 4 (the floor only) -13.5, loop 4 over the light at power 1 **-0.3**, at the learned
+  power (2 to 3) +18.9 (the failed law). The median unit's sd: maximin -12, loop 4 over the light -4.8. Units at FEV >=
+  0.15 before / after DOI: loop 4 over the light 2,668 / 1,927 (maximin 2,628 / 1,889, the most of any version). Rest
+  windows at zero 48% (R7 failed). By eye loop 4 at each cell's quiet speed (12 s) follows the trace's wandering inside
+  the noise: rejected.
 - **Loop 5, the light first** (Doug's invitation to loop: *"try different Kalman variations if you see something
   justifiable and even elegant"*): the paper's Corollary 4.2 - divided by the light, a cell's floor is beta_t + d/l_t,
   which moves only with its own optics and the offset's slow rise; every movement the cells share is the light's,
-  measured. So: each trace over its field's light's slow part (power 1) first, then loop 4's floor of the divided trace
-  at the shared speed (`floors.py --model bottom-shared --over-light`, variant `kalman-over-light`). In the simulated
-  recording (round 3, "loop 4 over the light, the shared speed") it took 2% of a slow rise, its reach 22.7 min, the
-  gain 1.00. Chosen for the twin under the rule above before its real floors were seen (the slower floor; the light at
-  power 1, the learned power having failed); if its floors fail by eye the twin is discarded and the reason written
-  here.
-- **Running:** `run-20261213-0311-kalman-over-light-twin` - loop 5's floors, the dataset
-  `33977-suite2p-baselined-kalman-over-light`, scores and checks, then the twin (twin.py --no-map --cells-of
-  33977-suite2p-baselined, 5 seeds), --measure on it and on both maximin twins, and the rest test (the_clip.py --twins
-  kalman, both scales). `run-20261213-0234-kalman-bottom` is finishing its scores and checks.
+  measured. Each trace over its field's light's slow part (power 1) first, then loop 4's floor of the divided trace at
+  the shared speed (`floors.py --model bottom-shared --over-light`, variant `kalman-over-light`,
+  `run-20261213-0311-kalman-over-light-twin`, home; its twin step stopped because a run sees only the data folders that
+  existed at its launch). Reach 3.2 to 7.1 min in 12-1. **By eye** the smoothest floor yet: at rest flat under unit
+  4999's bouts; unit 4229's eight-minute bout lifts it about 90 (loop 4 at the shared speed 170, loop 3 230): R1 in part.
+  Its checks: the held-out gain in 12-1 +1.1% an hour (fields +0.2, +5.2, -4.4, +7.1), sd -3.5% an hour, 2,567 / 1,868
+  units, rest 49% at zero, levels 65.7 / 54.2 / 59.4 / 72.6 (images after DOI +10.5%, rest after +9.6%).
+- **The light's power, field by field:** at power 1 the bright fields (1, 3) hold and the dim ones (2, 4) overshoot by
+  10 to 28% over 12-1 - chapter 4's powers (1.1 and 0.6) are real; the pooled trend hid it. **Loop 6**
+  (`light_power.py`, `run-20261213-0350-kalman-light-powers`, running): each field's power learned on half the repeats
+  (the even places in hash order, the team's gain law), the other half held out; learned 1.28, 0.62, 1.84, 0.23 (r 0.25,
+  -0.35, 0.57, -0.62) - the right direction, noisy from nine blocks of fifty images.
+- **The twin** (`run-20261213-0346-kalman-over-light-twin-2`, running): twin.py --no-map --cells-of
+  33977-suite2p-baselined on `33977-suite2p-baselined-kalman-over-light`, the maximin twin's 744 cells, 5 seeds:
+  validation correlation 0.312 to 0.320 (the maximin's no-map twin 0.323 to 0.328), 50 to 59 epochs, 5.8 min; measured
+  722 of 744 cells reliable, FEVE median 0.4625, correlation to the repeat mean 0.618, single-trial 0.351. Then its
+  rest-test first passes, the maximin twins measured, and the rest test.
+- **The paper** built: `library/theory/the-floor-and-the-light/the-floor-and-the-light.pdf`, 6 pages, 29 checks pass
+  (`check.py`: SymPy for Propositions 2.2, 3.3 and 4.1; the simulated recording's claims).
+
