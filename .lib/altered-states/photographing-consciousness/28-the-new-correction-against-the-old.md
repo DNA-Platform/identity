@@ -204,11 +204,58 @@ machines on one commit (`207e87d5d`). Run 2b (33328's standardization) is not la
      own, a moment matches the taught grey pattern and its scramble does not. The trend-off and floor-bound twins keep
      each cell's floor level (m_bar) and drop only its drift; the sine map normalises the level away; the new
      correction's 60 s maximin baseline removes it by construction.
-   - **What that level is decides which instrument is right**: the cell's brightness turned into events (method 7
-     runs OASIS with no baseline taken off), or tonic firing. Next, in order: (1) each cell's rest level against its
-     baseline fluorescence, before and after DOI (a box probe on the pulled fluorescence; one named variable); (2) the
-     rest test on Suite2P's own constant-percentile baseline, already built as the percentile variant; (3) on the new
-     correction, every moment against its scramble (the full pass), the test that needs no level.
+   - **The test, checked** (2026-12-12, evening; scratchpad `level_check.py`, the same targets). Each moment split
+     into each cell's level (its mean over the 24 moments) and the moment's fluctuation; a third target keeps each
+     cell's own level and moves only the fluctuations between cells (a fixed cyclic shift by half the cells):
+
+     ```
+     before DOI                 real    scrambled   level kept, scrambled   level alone
+     delivered, sine map        0.774   1.215       0.790                   0.041
+     delivered, no map          0.723   2.180       0.712                   0.039
+     floor trend off, no map    0.810   2.560       0.837                   0.053
+     floor bound, no map        0.620   2.794       0.636                   0.049
+     new, sine map              0.959   0.989       0.958                   0.066
+     new, no map                0.588   0.656       0.606                   0.041
+     ```
+
+     - **The scramble's gap is each cell's level, in every twin**: kept, the scramble sits as close to grey as the
+       real moment. The floor twins win the comparison because their levels differ widely between cells, and that
+       level is mostly the cell's brightness (the floor, 0.19 F0, about four fifths of a stored response, chapter
+       [2](02-cleaning-the-lens-the-floor.md)). The comparison measures brightness, not the pattern.
+     - **Before DOI every twin, the new correction included, puts each cell's rest level at its grey level** (level
+       alone 0.04 to 0.07).
+     - **No twin's metamer reaches a rest moment.** The share of the distance from grey still left at the end:
+
+       ```
+                                rest moment   image trial
+       delivered, sine map      1.15          0.56
+       delivered, no map        0.98          0.45
+       floor trend off, no map  0.91          0.60
+       floor bound, no map      0.89          0.59
+       new, sine map            0.89          0.75
+       new, no map              0.82          0.54
+       ```
+
+       As delivered with the map, the metamer ends farther from the moment than the grey screen is: nothing beats
+       grey, so the picture is flat. With the new correction, an image with contrast beats grey. My reading, open:
+       the delivered rest fluctuations are mostly noise that OASIS over a floor turns into events (chapter 2), which
+       no image explains; the new correction keeps only events, and part of them the twin can draw. Spontaneous
+       activity resembling evoked maps before any drug is published (Kenet et al. 2003, Nature 425: orientation maps in cat visual cortex at rest).
+   - **Doug's model** (2026-12-12, evening): *"we don't want to remove the floor right? I was thinking that we have
+     drift versus gain. Maybe they are hard to distinguish but one is additive and one is multiplicative. Floor would
+     be the zero of the multiplicative. And we don't believe in drift at all. This really isn't something we can do?
+     Represent it as a stationary thing with a slowly changing drift and slowly changing gain specified well enough
+     to factorize them. To comprehend it, it would need to be like: a*x + b … b is correlated across all neurons, b
+     could be, but is not assumed to … we definitely don't want to remove the floow. We want to know what the
+     accurate floor is"*. It is chapter [4](04-one-correction-a-model-of-the-data.md)'s model at its core, designed,
+     not built. In fluorescence the floor is F0 and an event is a fraction of F0, so the light moves both alike; the
+     neuropil's 0.7, the lab's rescale of each movie (unmeasured in 17-1 and 17-3) and OASIS with no baseline untie
+     them in the stored events. The floor is read where the cell is silent: with no drift, one number a cell, Suite2P's
+     constant-percentile baseline, built for 33977 and never twinned (zero at rest 58%, against 14-27% delivered and
+     75-78% with the maximin). The gain is read from the repeated images (Lin 2015).
+   - **Next, in order**: (1) the rest test made to answer its question: the reached share beside his contrast, and the
+     scramble that keeps each cell's level (here, on stored targets); (2) the rest test on the constant-percentile
+     dataset (one box run, Run 4's size); (3) the theory paper for his a·x + b, outline first for his word.
 5. **The deck** (`report/new-correction-deck.py`): 29 slides, no boxes on metamers. New since `3aae4b3f5`:
    - the activity, rest and images (`report/new-correction-meis.py`);
    - the four-version MEIs;
