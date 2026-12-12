@@ -1,0 +1,122 @@
+# Sprint 26 — The floor and the light
+
+- **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
+- **status:** `running` (2026-12-13): the paper, the second simulated recording and loop 4 on the real recordings; the
+  twins next. See [Where things stand](#where-things-stand).
+- **before it:** [Sprint 25](25-sprint-25--the-kalman-floor-for-suite2p.md), the Kalman floor (loops 0 to 3) and its
+  verdict.
+
+---
+
+His a x + b with a tool for each half: b, the floor, read only where the cell is quiet (loop 4); a, the gain, the
+microscope's measured light. Then the twin trained on it without the sine map, beside the maximin twin on the same
+cells, and our tests. The report stays `src/reports/caiman-and-suite2p/kalman-for-suite2p.pdf`, extended.
+
+## The request, verbatim
+
+Doug, 2026-12-13, after Sprint 25's verdict (*"Explain better what you succeded at and failed at. I can't even tell if
+you think something went right"*; *"Can you please try to synthesize and take responsibility"*), of the plan:
+
+> *"Sounds great and get it in the report, which is really good so far. I like what your're doing there*
+>
+> *Feel free to loop and try different Kalman veriations if you see something justifiable and even elegant but more
+> sophisticated, just explain you reasoning, and move forward and build the twins. I don't think we want to need
+> sinenorm with this. Imagine you are addressing that. You can test that the MEIs are the same or are more clear or
+> whatever. You have a feel for why your floor almost worked but didn't. You can probably get a sense for whether you
+> are improving this. Feel free to peek at the calcium imaging / kalman filtering for specific use cases. It might be
+> there. Or it might be related to other domains where you have a sort of convolved spike train. Do your work. You are
+> doing great"*
+
+The plan he approved (mine, 2026-12-13): (1) the model as a short theory paper - b the Kalman floor, a the measured
+light, x stationary in fixed units; why one cell's trace cannot identify its own floor, and why the shared trace and
+the light can; (2) a simulated recording with minute-long bouts and a planted light fall, every part recovered, the
+slow speed fitted properly; (3) the dataset (floor, then over the light), the twin before DOI beside the maximin twin
+on the same cells and settings - **without the sine map** (his edit); (4) explained variance, MEIs by eye, the rest
+test at Run 4's size.
+
+## Why the floor almost worked, and the change (loop 4)
+
+Loops 1 to 3 made the floor the trace's slow **mean**, shifted down by a constant (Suite2P's 8th percentile). A bout
+raises the mean, so it raised the floor; learning the speed from the field's shared trace (loop 3) made it slower, not
+different in kind. But activity only adds fluorescence (spikes are never negative: Vogelstein et al. 2010; Friedrich,
+Zhou & Paninski 2017), so the floor is seen only where the cell is quiet, and there the trace is the floor plus noise
+and nothing else. **Loop 4 reads the floor on the quiet windows only**: the structural model's level with every active
+window missing to the smoother (D&K 2012 section 2.7), so a bout is bridged from the quiet on either side; which
+windows are active is read from the floor itself and iterated (a window more than two noise sds above it; the
+asymmetric truncated quadratic of baseline estimation, Mazet et al. 2005); the noise is read below the floor, where
+only noise lives. The published form of the same idea is the Allen Brain Observatory's inactive-frame floor (frames
+above a line plus 3 sd masked, the floor the median of the rest over 600 s; de Vries 2020, ophys_etl_pipelines); CNMF's
+baseline is the fluorescence averaged over an interval with no spikes. Ours is its Kalman form.
+
+**The gain**: the light ruler (light_ruler.py, 2026-12-09) at its slow part only - its running median over 600 s, the
+Allen floor window - because the light's brief dips come with the animal (pupil r -0.41, running r -0.25; chapter 4)
+and behaviour is evidence. The activity above the floor is divided by it to the power each field's gain follows it
+with, learned before DOI on 12-1's activity by minute with the repeated test images left out (his *"train on DOI- under
+the assumption that a should be 1"*); the published divide (power 1, Suite2P's FAQ) beside it. Dividing by each cell's
+own floor (dF/F) is ruled out on these traces: the stored trace is 3.854 (F - 0.7 Fneu) + 292.4 (chapter 3), an offset
+the light never touches.
+
+## Predictions, written before the real recordings ran
+
+The simulated recording's first two rounds had run (below, Where things stand); the real recordings had not.
+
+| | Prediction | Fails if |
+|---|---|---|
+| R1 | By eye, on Sprint 25's example cells: loop 4's floor runs under unit 137's bouts and under unit 4229's eight-minute bout (loop 3 rose into it), and under the bouts at rest | it rises into a bout |
+| R2 | Active windows: 25 to 75% of a cell's windows (the simulated kinds 27 to 74%) | under 10% or over 90% |
+| R3 | The speed learned on 12-1's quiet windows: a reach under a minute (simulated 0.25) | - (descriptive) |
+| R4 | 12-1, the median unit's mean by minute, over the light: no more minutes outside the band than loop 3's 41 of 107 | more than 41 |
+| R5 | The held-out repeats' gain, 12-1 by ninths: without the light it falls as every floor (to about 0.87); over the light at the learned power, inside the shuffled band in every ninth and in every field | the gain still falls by more than the band, or rises |
+| R6 | The gain's law: fields 1 and 3 near 1.0 to 1.1, fields 2 and 4 near 0.6 (chapter 4's 1.10, 0.61, 1.11, 0.59) | - (descriptive) |
+| R7 | Rest: more windows at zero than loop 3's 5.1% (the floor at the quiet's mean, not below it), fewer than the maximin's 31% | outside 5 to 31% |
+| R8 | Over the light, the images after DOI within 10% of the images before DOI in level (the rough division: 220 against 210) | more than 10% apart |
+| R9 | Over the light, rest after DOI at or above rest before (the rough division: 196 against 184): "possibly some gain" | rest after DOI more than 10% below |
+| R10 | Units at FEV >= 0.15 before DOI, over the light: at least loop 3's 2,503 (the repeats no longer drift in gain) | fewer than 2,503 |
+| R11 | The simulated shared bouts: the light carries part of them, so over the light their gain inside the bouts falls below outside (0.9 to 1.0); without the light, 1 | below 0.9: the light must have the activity taken out first |
+
+The twins (after the dataset):
+
+| | Prediction | Fails if |
+|---|---|---|
+| T1 | Explained variance: the Kalman floor's twin over the light, no map, at least the maximin twin's, no map (FEVE median and correlation to the repeat average) | lower |
+| T2 | MEIs by eye: the same cells' MEIs with the same structure as the maximin twin's (place, orientation, polarity), and cleaner than the maximin's no-map twin (its cross-hatch, fine detail 0.257 against 0.153 on the map) | different structure, or more cross-hatch |
+| T3 | The rest test: no better than the maximin twin's (0.82 of the distance left at rest, 0.54 on image trials): chapter 28 put the gap in rest's own fluctuations | - (it decides only if it moves) |
+
+## The figures
+
+1. The simulated recording, one cell a kind: the planted floor, the maximin, loop 3, loop 4 (simulate_light.py's page).
+2. The real floors on Sprint 25's example cells, loop 4 beside loop 3 (pre-DOI images, pre-DOI rest).
+3. The day by minute, mean and sd, with loop 4 and loop 4 over the light.
+4. The held-out repeats' gain by ninths, every field, with and without the light.
+5. The twins: explained variance; the MEIs of the same cells side by side (maximin sine map, maximin no map, the
+   Kalman floor over the light no map); the rest test's distance left.
+
+## Where it stops
+
+At the twins' tests (T1 to T3) and the report rebuilt with them, every page looked at. A loop that changes the floor or
+the light is run only if a prediction fails for a reason the next loop names; the gain as a Kalman state (a_k on the
+repeats) is the next sprint's, not this one's.
+
+## Where things stand
+
+*(edited, never appended; last edited 2026-12-13)*
+
+- **The readers** (a workflow of three, 2026-12-13): the twins' code mapped (Run 4's twin.py command, 744 cells, 5
+  seeds, 22 minutes a twin; no explained variance, MEIs or distance-left script existed), every correction already
+  tried (25 versions; no twin ever trained on light-divided data), and the literature (the floor is separated from
+  slow activity only by one-sidedness pinned at quiet frames, an independent measurement, or structure shared across
+  cells; the Allen inactive-frame floor; photometry's control channel; MLspike's Brownian floor; Aravkin's generalized
+  Kalman smoothing).
+- **Built** (`b3a97d6c5` to the Sprint 26 plumbing commit): kalman.py loop 4 (structural_level_masked, each cell its own
+  missing windows, equal to statsmodels to 6e-15; bottom_level; learn_bottom; learn_bottom_shared); simulate_light.py;
+  floors.py --model bottom with the light and the gain's law; deconvolve variants kalman-bottom, kalman-bottom-light,
+  kalman-bottom-light-1; checks by field; twin.py --cells-of and --measure; the_clip.py --twins kalman and the distance
+  left (reproduces chapter 28's 0.823 and 0.537).
+- **The simulated recording, round 2** (`run-20261213-0214-kalman-simulate-light-2`, 144 cells, six kinds): loop 4's
+  floor error 0.02 to 0.10 of the floor's range in every kind (loop 3 0.08 to 0.35, loop 1 to 2.8, the maximin to 2.1);
+  a bout lifts it 1% of its height (maximin 41%, loop 1 39%); of a slow rise in a quiet rate it takes 14% (loop 3 92%,
+  loop 1 100%). Its learned speed is fast (reach 0.25 min) and harmless there. Over the measured light the planted
+  gain comes back to 0.96 to 1.04 at the last ninth (0.81 to 0.87 without).
+- **Running:** `run-20261213-0234-kalman-bottom` - round 3 of the simulated recording (bouts shared by 24 cells, the
+  light's slow part), then loop 4 on all four recordings, the light, the gain's law, the three datasets, the scores and
+  the checks.
