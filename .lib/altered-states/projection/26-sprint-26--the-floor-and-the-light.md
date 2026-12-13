@@ -1,8 +1,8 @@
 # Sprint 26 — The floor and the light
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
-- **status:** `running` (2026-12-13): the paper built, loops 4 to 6 on the real recordings, the twin trained without the
-  sine map; its tests and the report next. See [Where things stand](#where-things-stand).
+- **status:** `report delivered` (2026-12-13): kalman-for-suite2p.pdf Part 2 (slides 19-38) and the paper
+  the-floor-and-the-light.pdf, every page looked at; awaiting his reading. See [Where things stand](#where-things-stand).
 - **before it:** [Sprint 25](25-sprint-25--the-kalman-floor-for-suite2p.md), the Kalman floor (loops 0 to 3) and its
   verdict.
 
@@ -170,11 +170,53 @@ repeats) is the next sprint's, not this one's.
   (`light_power.py`, `run-20261213-0350-kalman-light-powers`, running): each field's power learned on half the repeats
   (the even places in hash order, the team's gain law), the other half held out; learned 1.28, 0.62, 1.84, 0.23 (r 0.25,
   -0.35, 0.57, -0.62) - the right direction, noisy from nine blocks of fifty images.
-- **The twin** (`run-20261213-0346-kalman-over-light-twin-2`, running): twin.py --no-map --cells-of
-  33977-suite2p-baselined on `33977-suite2p-baselined-kalman-over-light`, the maximin twin's 744 cells, 5 seeds:
-  validation correlation 0.312 to 0.320 (the maximin's no-map twin 0.323 to 0.328), 50 to 59 epochs, 5.8 min; measured
-  722 of 744 cells reliable, FEVE median 0.4625, correlation to the repeat mean 0.618, single-trial 0.351. Then its
-  rest-test first passes, the maximin twins measured, and the rest test.
+- **The twin** (`run-20261213-0346-kalman-over-light-twin-2`, home): twin.py --no-map --cells-of 33977-suite2p-baselined
+  on `33977-suite2p-baselined-kalman-over-light`, the maximin twin's 744 cells, 5 seeds; validation 0.312 to 0.320
+  (the maximin's no-map twin 0.323 to 0.328). Measured beside both maximin twins (twin.py --measure; the report's
+  `twins.json`), on the 353 cells reliable on all three: FEVE 0.560 (maximin, sine map), 0.549 (maximin, no map),
+  **0.537 (ours, no map)**; correlation to the repeat mean 0.644, 0.692, 0.683. Sixteen MEIs side by side: **the same
+  structure** in every cell (place, orientation, polarity); fine detail 0.143, 0.177, 0.169 - the sine map's the
+  smoothest, ours a little cleaner than the maximin's without the map. **The rest test** (Run 4's size, the share of
+  the distance from grey still left, own scale, every start): rest before DOI 0.89, 0.82, **0.78**; after 0.84, 0.78,
+  0.76; image trials 0.75, 0.54, 0.52 (the before-DOI scale, fair scramble: 0.90, 0.84, 0.82).
+- **The report**, [kalman-for-suite2p.pdf](../../../src/reports/caiman-and-suite2p/kalman-for-suite2p.pdf), 38 slides:
+  Part 1 (slides 2-18) word for word as delivered on 12-12 (checked against the committed PDF's text); the title line
+  now names both parts; Part 2 (19-38): where Sprint 25 left us, why the floor almost worked, the paper, the simulated
+  recording, the real traces (what the simulation did not have), loop 5's floors, the light's power (failed from
+  activity), the standards field by field, loop 6, the spread, the cells, the twins (explained variance, MEIs, the rest
+  test), the predictions marked, what we conclude. Every page rendered and looked at; three fixed (a title under its
+  figure, a caption into the footer, R8 rounded to look passed).
+- **The predictions, marked** (loop 5 unless named): R1 in part (flat under rest's bouts; an eight-minute bout lifts
+  it about 90, loop 3 230); **R2 failed** (6-7% of windows active); R3 descriptive; **R4 failed** (64 of 107 minutes
+  outside the band; sparser events narrow the band itself); R5 in part (pooled +1.1% an hour against -11.4, the dim
+  fields overshoot); **R6 failed** (powers 2.0-3.2 from activity: the animal); **R7 failed** (49% of rest at zero);
+  **R8 failed narrowly** (+10.4%); R9 held (+9.6%); R10 held (2,567); R11 held (1.03); **T1 failed narrowly** (0.537
+  against 0.549); T2 in part (the same MEIs, not clearer than the sine map's); T3 better than said (0.78 against 0.82).
+- **My position** (the report's last slide): a real improvement in the data's units - the gain is the light before DOI,
+  the floor is the trace at the cell's quiet - and the same twin without the sine map, not yet a better one. Next, at
+  his word: each field's power learned on the once-shown images (the team's method, the repeats held out) and the twin
+  retrained; then the DOI comparisons in fixed units.
+- **Why a mathematician might not be impressed by the paper** (to hand over with it, not yet improved): Proposition 2.2
+  is a limit, with no rate or bound for a given memory and length; the quiet-window estimator's consistency is not
+  proved (its fixed point, and the bias from activity under the threshold, are named, not bounded); Proposition 3.3
+  conditions on exact end values; the light's power is set to 1 by argument, not derived; the neuropil subtraction's
+  activity-driven part is outside the model (only its constant part is the offset d); the selection of the quiet
+  windows depends on the values, so the likelihood on them is not the full one.
 - **The paper** built: `library/theory/the-floor-and-the-light/the-floor-and-the-light.pdf`, 6 pages, 29 checks pass
   (`check.py`: SymPy for Propositions 2.2, 3.3 and 4.1; the simulated recording's claims).
 
+
+## Wrong turns, so they are not taken again
+
+- **Judging a floor on a simulated recording whose spikes stand far above the noise** (rounds 1 and 2): every
+  quiet-window floor passed, and on the real traces only 7% of windows could be marked. Plant spikes inside the noise.
+- **Learning the light's power from the activity by minute** (floors.py gain_law): the light's slow dips come with the
+  animal, so the slope measured the animal (2.0 to 3.2). Learn it where the light's movement is not the animal's, and
+  hold a test out.
+- **A floor's speed learned on each cell's quiet windows** (12 s): it follows the trace's own wandering inside the
+  noise. Learn the speed where cells' activity averages out, and on the trace over the light.
+- **Reading a pooled gain trend as flat** (+1.1% an hour): the fields cancelled (+7 and -4). Read every field.
+- **Training a twin in the run that builds its dataset:** a run's worktree sees only the data folders that existed at
+  its launch. Build the dataset, close, then launch the twin.
+- **Citing de Vries 2020 for the 600 s inactive-frame floor:** that is the Allen Institute's released pipeline code; de
+  Vries 2020 used a 180 s running median.
