@@ -1,9 +1,8 @@
 # Sprint 28 — Normalised to the recording
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
-- **status:** `active` (2026-12-13, evening): the pattern twin is being built (a build-review-fix workflow writing
-  `src/analyses/spontaneous-metamers-v2/pattern_twin.py`); the pauses analysis delivered; two literature reviews done.
-  See [Where things stand](#where-things-stand).
+- **status:** `active` (2026-12-14): the pattern twin built, run and home (a sensible twin: see [Where things
+  stand](#where-things-stand)); the pauses delivered; two literature reviews done; the next steps await his word.
 - **before it:** [Sprint 27](27-sprint-27--one-map-and-the-whole-recording.md), one map and the whole recording
   (kalman-for-suite2p.pdf Part 3).
 
@@ -209,9 +208,29 @@ held values, with the scramble) on the box. One build, then the position.
 
 - **Delivered:** the audit of every discriminant across DOI; the wild row's account; the two literature reviews; the
   pauses (page and numbers); Part 3 of kalman-for-suite2p.pdf (Sprint 27).
-- **In progress:** the build of `pattern_twin.py` (workflow wf_979a0d78-fea: build, review, fix). When it returns:
-  read the fix report, run `--check` here, commit, launch on the box with the documented loop, close, look at the
-  measures and the pages, write the position.
+- **The pattern twin, delivered (2026-12-14, `run-20261213-2342-pattern-twin`, home at a3d672a71).** A sensible
+  twin. On the new correction's 744 cells, both ranges beside the current sine-map twin:
+
+  | | current twin | pattern, 0 to 1 | pattern, -1 to 1 |
+  |---|---|---|---|
+  | validation correlation, 5 seeds | 0.254-0.257 | 0.255-0.264 | 0.262-0.264 |
+  | FEVE, median over reliable cells (count) | 0.56 (358) | 0.60 (341) | 0.61 (341) |
+  | the pattern score, per test trial Spearman | 0.28 | 0.30 | 0.30 |
+  | the channel-read test (1.0 = planes unread) | - | 0.96 | 0.96 |
+
+  Seeds trained in about 2 minutes each, early-stopped at 73-107 epochs. The planes are read a little (the
+  screen's predicted pattern moves to 0.91 between the images' and rest's planes); the MEIs barely move with them.
+  The two ranges are the same to the second decimal. MEIs by eye: the current twin's pictures, a few cells with
+  more fine texture (8, 141, 6027, 112). The rest metamers at rest's held planes (the first 24 moments before DOI
+  not taught, the first 24 after): before and after DOI alike, faint and textured; the scramble throws up violent
+  tiles; re-evoke 0.24-0.27 real against 0.21-0.25 scrambled. The taught blank is learned: the screen at rest's
+  planes predicts a pattern correlating 0.81 with the mean of the 2,322 untaught rest moments. Pages:
+  `src/analyses/spontaneous-metamers-v2/pages/33977-suite2p-baselined-pattern-<range>-even-100-{meis,rest-metamers}.png`;
+  numbers in `artifacts/33977-suite2p-baselined/pattern-<range>-even-100/{ensemble,measure,metamers/record}.json`.
+  Position: the factorisation works as a twin; the pattern is almost invariant to the magnitude in this model,
+  and read at one magnitude, rest after DOI looks like rest before.
+- **Next, at his word:** the pauses as the taught blank; every rest moment after DOI against before in this twin at
+  one magnitude, the map-free DOI test; the jitter variant; the pauses' light variant rerun.
 - **Box:** main at f8edc6b0e; the lab pull still on the box; the floor run `run-20261213-0546-kalman-whole`
   unharvested (out of review). The foreign open-datasets files (69) are set aside with `git stash push -u` around
   every launch, close and sync, never committed.
