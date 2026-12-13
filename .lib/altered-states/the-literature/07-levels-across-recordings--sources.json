@@ -1,0 +1,252 @@
+{
+  "task": "solution landscape: comparing activity levels across recordings and across DOI, from the five literature sweeps and their citation checks",
+  "date": "2026-12-13",
+  "rule": "Only sources a citation check marked CONFIRMED or PARTLY. A source any check marked PARTLY is starred in the text and used only for what was confirmed. No new searches were made.",
+  "checks": {
+    "cross-session-levels": "scratchpad/literature/cross-session-levels-citation-check/sources-verified.json",
+    "calibrated-spike-inference": "scratchpad/literature/calibrated-spike-inference-check/verdicts.json",
+    "drug-before-after": "scratchpad/literature/drug-before-after-citecheck/verdicts.json",
+    "normalisation-relative-coding": "scratchpad/literature/check-normalisation-relative-coding/verdicts.json",
+    "photon-calibration": "scratchpad/literature/photon-calibration-check/verdicts.json"
+  },
+  "sources": [
+    {"id": "devries2020", "authors": "de Vries SEJ, Lecoq JA, Buice MA, Groblewski PA, Ocker GK, et al. (Allen Brain Observatory; last authors Reid RC, Koch C)", "year": 2020, "title": "A large-scale standardized physiological survey reveals functional organization of the mouse visual cortex", "venue": "Nature Neuroscience 23(1):138-151", "doi": "10.1038/s41593-019-0550-9", "pmid": "31844315", "pmcid": "PMC6948932", "open_access": "yes, author manuscript in PMC",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "normalisation-relative-coding": "CONFIRMED", "photon-calibration": "CONFIRMED", "calibrated-spike-inference": "PARTLY (the L0 penalty is tuned against events under 2 noise standard deviations; not a hard cut)"},
+     "used": [
+       {"point": "gain and laser power chosen per session; a session failed on a loss of baseline intensity above 20% (bleaching or immersion water); focus drift above 10 um excluded", "location": "author manuscript pp.14-15, Methods 'Two photon in vivo calcium imaging'"},
+       {"point": "dF/F over a 180 s median-filter baseline, computed after neuropil subtraction and floored at the noise", "location": "p.19, Methods 'dF/F'; p.18 'Neuropil Subtraction'"},
+       {"point": "event penalty tuned per neuron to minimise events smaller than 2 noise standard deviations", "location": "pp.19-20, 'L0 penalized event detection'"}]},
+    {"id": "suite2p_docs", "authors": "Pachitariu M, Stringer C, et al. (MouseLand)", "year": null, "title": "Suite2P documentation: FAQ 'Deconvolution means what?' and the 'Spike deconvolution' page; code suite2p/extraction/dcnv.py (preprocess, baseline_maximin)", "venue": "software documentation and code, not peer reviewed", "url": "https://suite2p.readthedocs.io/en/latest/FAQ/ ; https://github.com/MouseLand/suite2p/blob/main/docs/FAQ.md ; https://github.com/MouseLand/suite2p/blob/main/suite2p/extraction/dcnv.py", "open_access": "yes (public)",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "calibrated-spike-inference": "CONFIRMED", "photon-calibration": "CONFIRMED", "normalisation-relative-coding": "CONFIRMED (dcnv.py)"},
+     "used": [
+       {"point": "deconvolved amplitudes treated as arbitrary units; for absolute rates divide events by F0, for example the mean F before neuropil subtraction; F0 can be near zero or negative; little weight can be put on such normalisations; the developers avoid absolute firing-rate statements", "location": "FAQ, 'Deconvolution means what?' and 'How do you compare across cells then...'"},
+       {"point": "the baseline is subtracted, never divided", "location": "dcnv.py, preprocess (installed 0.14.4) and baseline_maximin (main)"}]},
+    {"id": "giovannucci2019", "authors": "Giovannucci A, Friedrich J, Gunn P, Kalfon J, Brown BL, Koay SA, Taxidis J, Najafi F, Gauthier JL, Zhou P, Khakh BS, Tank DW, Chklovskii DB, Pnevmatikakis EA", "year": 2019, "title": "CaImAn an open source tool for scalable calcium imaging data analysis", "venue": "eLife 8:e38173", "doi": "10.7554/eLife.38173", "pmid": "30652683", "pmcid": "PMC6342523", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"cross-session-levels": "CONFIRMED"},
+     "used": [
+       {"point": "running-percentile baseline over the trace plus background; dF/F eases drifting baselines", "location": "Materials and methods, 'Extraction of dF/F'"},
+       {"point": "traces detrended before deconvolution to remove photobleaching", "location": "Methods, 'Deconvolution'"}]},
+    {"id": "grienberger2022", "authors": "Grienberger C, Giovannucci A, Zeiger W, Portera-Cailliau C", "year": 2022, "title": "Two-photon calcium imaging of neuronal activity", "venue": "Nature Reviews Methods Primers 2:67", "doi": "10.1038/s43586-022-00147-1", "pmid": "38124998", "pmcid": "PMC10732251", "open_access": "yes, author manuscript",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "to compare within and across sessions, normalise for baseline brightness by a z-score against a baseline or by dF/F; both imperfect", "location": "manuscript p.14, 'Fluorescence signal extraction'"},
+       {"point": "only ratiometric indicators give absolute calcium", "location": "p.6, 'Selecting a calcium indicator'"}]},
+    {"id": "keemink2018", "authors": "Keemink SW, Lowe SC, Pakan JMP, Dylda E, van Rossum MCW, Rochefort NL", "year": 2018, "title": "FISSA: A neuropil decontamination toolbox for calcium imaging signals", "venue": "Scientific Reports 8:3493", "doi": "10.1038/s41598-018-21640-2", "pmid": "29472547", "pmcid": "PMC5823956", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"cross-session-levels": "CONFIRMED"},
+     "used": [
+       {"point": "median locomotion modulation index 0.29 raw, 0.16 after subtraction, 0.04 after CNMF, 0.09 after FISSA", "location": "Results, 'FISSA performance on in vivo calcium imaging data'"},
+       {"point": "baseline taken from the uncorrected trace", "location": "Methods, 'Baseline'"}]},
+    {"id": "huang2021", "authors": "Huang L, Ledochowitsch P, Knoblich U, Lecoq J, Murphy GJ, Reid RC, de Vries SEJ, Koch C, Zeng H, Buice MA, Waters J, Li L", "year": 2021, "title": "Relationship between simultaneously recorded spiking activity and fluorescence signal in GCaMP6 transgenic mice", "venue": "eLife 10:e51675", "doi": "10.7554/eLife.51675", "pmid": "33683198", "pmcid": "PMC8060029", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "calibrated-spike-inference": "PARTLY (overreach on light and bias; not used here)"},
+     "used": [
+       {"point": "F0 after neuropil subtraction (coefficient 0.8)", "location": "Materials and methods, 'Neuropil subtraction' and 'Trace analysis'"},
+       {"point": "too large a coefficient makes F0 negative and inverts dF/F", "location": "Figure 2 legend"}]},
+    {"id": "brockett2024", "authors": "Brockett AT, Francis NA", "year": 2024, "title": "Psilocybin decreases neural responsiveness and increases functional connectivity while preserving pure-tone frequency selectivity in mouse auditory cortex", "venue": "Journal of Neurophysiology 132(1):45-53", "doi": "10.1152/jn.00124.2024", "pmid": "38810366", "pmcid": "PMC11383378", "open_access": "yes, CC BY",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "drug-before-after": "CONFIRMED"},
+     "used": [
+       {"point": "dF/F from C - 0.7 N against a silent pre-tone baseline, then divided by each neuron's response standard deviation; a different site each session; saline group on the same schedule", "location": "Materials and Methods, 'Two-Photon Imaging'"},
+       {"point": "each group tested on its own; no drug-by-time test", "location": "Results, 'Psilocybin Has a Biphasic Effect...'"}]},
+    {"id": "rupprecht2025_scientifica", "authors": "Rupprecht P", "year": 2025, "title": "How to compute dF/F from calcium imaging data", "venue": "Scientifica Learning Zone, web article (posted 27 March 2025), not peer reviewed", "url": "https://scientifica.uk.com/learning-zone/how-to-compute-δf-f-from-calcium-imaging-data", "open_access": "yes",
+     "verdicts": {"cross-session-levels": "CONFIRMED"},
+     "used": [
+       {"point": "estimate and subtract the detector offset, and background, before computing dF/F", "location": "section 'F0 may be confounded by background'"}]},
+    {"id": "cichon2023", "authors": "Cichon J, Wasilczuk AZ, Looger LL, Contreras D, Kelz MB, Proekt A", "year": 2023, "title": "Ketamine triggers a switch in excitatory neuronal activity across neocortex", "venue": "Nature Neuroscience 26(1):39-52 (online 2022-11-24)", "doi": "10.1038/s41593-022-01203-5", "pmid": "36424433", "pmcid": "PMC10823523", "open_access": "yes, author manuscript",
+     "verdicts": {"cross-session-levels": "PARTLY (amplitudes were compared too, not only counts)", "drug-before-after": "CONFIRMED"},
+     "used": [
+       {"point": "same regions re-imaged about 10 minutes after ketamine or saline", "location": "Methods, 'Surgical preparation before in vivo imaging'"},
+       {"point": "background measured over a GCaMP-free vessel region subtracted; F0 the mean of inactive parts; a transient counts above 3 noise standard deviations; judged against saline", "location": "Methods, 'Analysis of KET effects on the number of calcium transients'; Fig. 1i"}]},
+    {"id": "lees2025", "authors": "Lees RM, Bianco IH, Campbell RAA, Orlova N, Peterka DS, Pichler B, Smith SL, Yatsenko D, Yu C-H, Packer AM", "year": 2025, "title": "Standardized measurements for monitoring and comparing multiphoton microscope systems", "venue": "Nature Protocols 20(8):2171-2208", "doi": "10.1038/s41596-024-01120-w", "pmid": "40097833", "pmcid": "PMC7618499", "open_access": "yes, CC BY",
+     "verdicts": {"photon-calibration": "CONFIRMED"},
+     "used": [
+       {"point": "relative scales such as dF/F mask a loss of signal; report detected photons", "location": "Introduction, 'Estimating absolute magnitudes of fluorescence signals' (accepted manuscript p.8)"},
+       {"point": "emitted fluorescence goes with the square of the laser power", "location": "Introduction, 'Laser power at the sample' (p.3)"},
+       {"point": "photon transfer curve from ~500 raw frames before motion correction: sensitivity (grey levels a photon) and zero level", "location": "Procedure 7 (accepted manuscript pp.23-27); PMC Box 7 and Box 8"},
+       {"point": "a laser-power change above 5% over a day, with the laser itself stable, may be the power modulator; open the shutters 30-60 min before measuring", "location": "Table 1, Troubleshooting, Procedure 1 step 4 (p.27)"}]},
+    {"id": "hires2008", "authors": "Hires SA, Tian L, Looger LL", "year": 2008, "title": "Reporting neural activity with genetically encoded calcium indicators", "venue": "Brain Cell Biology 36(1-4):69-86", "doi": "10.1007/s11068-008-9029-4", "pmid": "18941901", "pmcid": "PMC2755531", "open_access": "yes, author manuscript",
+     "verdicts": {"photon-calibration": "CONFIRMED"},
+     "used": [
+       {"point": "single-wavelength sensors need an independent estimate of calcium", "location": "'GECI expression levels'"},
+       {"point": "baseline fluorescence depends on the dynamic range and the fractional saturation at resting calcium", "location": "'Theoretical improvements', with Eq. 9 in 'GECI kinetics'"}]},
+    {"id": "maravall2000", "authors": "Maravall M, Mainen ZF, Sabatini BL, Svoboda K", "year": 2000, "title": "Estimating intracellular calcium concentrations and buffering without wavelength ratioing", "venue": "Biophysical Journal 78(5):2655-2667", "doi": "10.1016/S0006-3495(00)76809-3", "pmid": "10777761", "pmcid": "PMC1300854", "open_access": "yes, PMC",
+     "verdicts": {"photon-calibration": "CONFIRMED (abstract only)", "cross-session-levels": "UNVERIFIABLE beyond the abstract (exists; its abstract says the same)"},
+     "used": [
+       {"point": "a single-wavelength method that relies on fluorescence near the indicator's saturation measured in the same experiment; tested with a synthetic dye in hippocampal slices", "location": "Abstract"}]},
+    {"id": "siegle2021", "authors": "Siegle JH, Ledochowitsch P, Jia X, Millman DJ, Ocker GK, et al. (27 authors; last de Vries SEJ)", "year": 2021, "title": "Reconciling functional differences in populations of neurons recorded with two-photon imaging and electrophysiology", "venue": "eLife 10:e69068", "doi": "10.7554/eLife.69068", "pmid": "34270411", "pmcid": "PMC8285106", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"calibrated-spike-inference": "CONFIRMED"},
+     "used": [
+       {"point": "Suite2P's non-negative deconvolution run on dF/F traces; bins zeroed below multiples of the noise from 0 to 10", "location": "Methods, 'NND'"},
+       {"point": "false positives 8% (exact L0) against 21% (non-negative deconvolution) of 100 ms bins; noise-multiple thresholds change selectivity and responsiveness", "location": "Results, 'Impact of event detection on functional metrics'"},
+       {"point": "test how conclusions depend on the processing", "location": "Discussion"}]},
+    {"id": "ali2020", "authors": "Ali F, Gerhard DM, Sweasy K, Pothula S, Pittenger C, Duman RS, Kwan AC", "year": 2020, "title": "Ketamine disinhibits dendrites and enhances calcium signals in prefrontal dendritic spines", "venue": "Nature Communications 11:72", "doi": "10.1038/s41467-019-13809-8", "pmid": "31911591", "pmcid": "PMC6946708", "open_access": "yes, CC BY",
+     "verdicts": {"drug-before-after": "CONFIRMED"},
+     "used": [
+       {"point": "the same cells before and 30-60 min after the injection; F0 the 10th percentile in a 2 min window", "location": "Methods, 'Analysis of calcium imaging data'"},
+       {"point": "(post - pre)/pre against saline; saline alone +9.4% (pyramidal) and +13% (SST)", "location": "Results; Fig. 1f and 1j legends"}]},
+    {"id": "shao2025", "authors": "Shao LX, Liao C, Davoudian PA, Savalia NK, Jiang Q, Wojtasiewicz C, Tan D, Nothnagel JD, Liu RJ, Woodburn SC, Bilash OM, Kim H, Che A, Kwan AC", "year": 2025, "title": "Psilocybin's lasting action requires pyramidal cell types and 5-HT2A receptors", "venue": "Nature 642:411-420", "doi": "10.1038/s41586-025-08813-6", "pmid": "40175553", "pmcid": "PMC12188471", "open_access": "author manuscript free in PMC",
+     "verdicts": {"drug-before-after": "CONFIRMED"},
+     "used": [
+       {"point": "the same dendrites before and after; one mask for both periods; F0 the 10th percentile in a 2 min sliding window", "location": "Methods, 'Analysis of the imaging data'"},
+       {"point": "fractional change against saline; saline alone +5% (PT branches), +37% (PT spines), +16% (IT spines)", "location": "Results, 'Effects on dendritic Ca2+ signals'; Fig. 3"},
+       {"point": "electrophysiology z-scored on the pre-drug rate", "location": "Fig. 4g legend"}]},
+    {"id": "zirkel2025", "authors": "Zirkel RT, Isaacson M, Liao C, Yi M, Yamaguchi K, Rivera D, Kuceyeski A, Nishimura N, Kwan AC, Schaffer CB", "year": 2025, "title": "Psilocybin prolongs the neurovascular coupling response in mouse visual cortex", "venue": "bioRxiv preprint (first posted 2025-07-31; version read posted 2026-03-25), not peer reviewed", "doi": "10.1101/2025.07.25.666803", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "drug-before-after": "CONFIRMED", "photon-calibration": "CONFIRMED"},
+     "used": [
+       {"point": "the same V1 neurons before and after psilocybin or saline", "location": "p.5"},
+       {"point": "each neuron normalised to its own 3 s pre-stimulus baseline in each period", "location": "p.30 (window) and p.31"},
+       {"point": "resting vessel diameters larger after DOI (10 mg/kg), surface vessels from widefield reflectance; DOI against control p < 0.01 for arterioles and venules", "location": "p.8; Fig. 5b"}]},
+    {"id": "michaiel2019", "authors": "Michaiel AM, Parker PRL, Niell CM", "year": 2019, "title": "A hallucinogenic serotonin-2A receptor agonist reduces visual response gain and alters temporal dynamics in mouse V1", "venue": "Cell Reports 26(13):3475-3483.e4", "doi": "10.1016/j.celrep.2019.02.104", "pmid": "30917304", "pmcid": "PMC6559379", "open_access": "yes, CC BY-NC-ND",
+     "verdicts": {"drug-before-after": "CONFIRMED", "normalisation-relative-coding": "CONFIRMED", "cross-session-levels": "PARTLY (the 10th percentile is per pixel, not per trace; per-block F not stated)"},
+     "used": [
+       {"point": "a stimulus set, DOI or saline, a 15-20 min wait, the same set in reverse order; saline on the same schedule", "location": "Results p.3476; STAR Methods 'Experiments' p.e2"},
+       {"point": "evoked dF/F falls within each ~20 min block in both groups (read by eye; no statistic)", "location": "Fig. S1B"},
+       {"point": "in spikes, L2/3 evoked rates changed more under DOI than saline (p = 0.005, mean absolute modulation index); spontaneous rate (grey blank and 1 s gaps) not affected", "location": "Results p.3479; Fig. 3E-F; STAR Methods p.e3"},
+       {"point": "reduced response gain without a change in basic tuning", "location": "Discussion p.3479"}]},
+    {"id": "skyberg2025", "authors": "Skyberg RJ, Fields CW, Martins DM, Niell CM", "year": 2025, "title": "The impact of the serotonergic psychedelic DOI on active vision in freely moving mice", "venue": "bioRxiv preprint (version 1, 2025-10-15), not peer reviewed", "doi": "10.1101/2025.10.14.682230", "open_access": "yes, CC BY-NC 4.0",
+     "verdicts": {"drug-before-after": "CONFIRMED (version 1)"},
+     "used": [
+       {"point": "in darkness, baseline firing did not change after DOI (p = 0.68); no saline arm in darkness", "location": "p.14"}]},
+    {"id": "defilippo2026", "authors": "De Filippo R, Gillis R, Wyrick D, Carlson M, et al., Koch C, Rembado I, Lecoq JA, Ott T", "year": 2026, "title": "Psilocybin collapses visual change detection and drives cortical dynamics toward a state of surprise", "venue": "bioRxiv preprint (posted 2026-08-25), not peer reviewed", "doi": "10.64898/2026.08.21.745777", "open_access": "yes, CC BY-NC-ND 4.0",
+     "verdicts": {"drug-before-after": "CONFIRMED"},
+     "used": [
+       {"point": "saline on day 1, psilocybin on day 2; saline-saline mice control the fixed order", "location": "Methods p.12"},
+       {"point": "z-scores use the pre-injection block's statistics for both blocks", "location": "Methods pp.16-17"}]},
+    {"id": "momi2026", "authors": "Momi D, Nahas Y, Wyrick D, Marks LC, Claar LD, De Filippo R, Seyfourian P, Pizzagalli DA, Buice M, Ott T, Koch C, Rembado I", "year": 2026, "title": "Brain-wide reconfiguration of burst firing by psilocybin reveals 5-HT2A-dependent circuit dynamics", "venue": "bioRxiv preprint (version 2, 2026-09-07), not peer reviewed", "doi": "10.64898/2026.08.14.744865", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"drug-before-after": "CONFIRMED"},
+     "used": [
+       {"point": "saline-saline sessions run beside the drug sessions", "location": "p.5"},
+       {"point": "under saline, firing rose over the session", "location": "p.9"}]},
+    {"id": "padawercurry2025", "authors": "Padawer-Curry JA, Krentzman OJ, Kuo CC, Wang X, Bice AR, Nicol GE, Snyder AZ, Siegel JS, McCall JG, Bauer AQ", "year": 2025, "title": "Psychedelic 5-HT2A receptor agonism alters neurovascular coupling and differentially affects neuronal and hemodynamic measures of brain function", "venue": "Nature Neuroscience 28(11):2330-2343", "doi": "10.1038/s41593-025-02069-z", "pmid": "41083844", "pmcid": "PMC12699989", "open_access": "NIH author manuscript free in PMC; not open at the journal",
+     "verdicts": {"drug-before-after": "PARTLY (timeline was the pilot's; the slice calcium rise is small and hedged)", "photon-calibration": "CONFIRMED (abstract)"},
+     "used": [
+       {"point": "arms DOI 4 mg/kg, MDL100907, DOI plus MDL100907, saline; n = 8", "location": "Methods 2"},
+       {"point": "widefield fluorescence corrected for haemoglobin absorption; slow light-level trends removed with a 5th-order polynomial; correction tested in Thy1-YFP mice", "location": "Results 2.2; Methods 8.2"},
+       {"point": "slices: photobleaching fitted and regressed out; F0 the epoch before the drug", "location": "Methods 4; Extended Data Fig. 3"},
+       {"point": "5-HT2A activation constricts vessels (a literature statement, their reference 66)", "location": "Discussion 3.4"}]},
+    {"id": "yogesh2025", "authors": "Yogesh B, Heindorf M, Jordan R, Keller GB", "year": 2025, "title": "Quantification of the effect of hemodynamic occlusion in two-photon imaging of mouse cortex", "venue": "eLife 14:RP104914", "doi": "10.7554/eLife.104914", "pmid": "40434064", "pmcid": "PMC12119086", "open_access": "yes, CC BY",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "drug-before-after": "CONFIRMED", "photon-calibration": "PARTLY (locations of the ~1% figure and the variance figure)"},
+     "used": [
+       {"point": "activity-independent GFP changes with the vessels, in many cases comparable to activity-sensor signals; varies with depth and area", "location": "Abstract; Results"},
+       {"point": "control with activity-independent fluorescence; concurrent isosbestic two-photon imaging needs a second tunable laser and is hard to do accurately", "location": "Introduction, last paragraph; Discussion, 'How to mitigate the problem'"},
+       {"point": "fast stimulus- and locomotion-locked changes; slow drift removed by an 8th-percentile filter", "location": "Methods, 'Extraction of neuronal and GRAB activity'"}]},
+    {"id": "hicks_irizarry2015", "authors": "Hicks SC, Irizarry RA", "year": 2015, "title": "quantro: a data-driven approach to guide the choice of an appropriate normalization method", "venue": "Genome Biology 16:117", "doi": "10.1186/s13059-015-0679-0", "pmid": "26040460", "pmcid": "PMC4495646", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "quantile normalisation assumes every sample has the same distribution; when it fails, global changes of biological interest are wiped out", "location": "Background"},
+       {"point": "raw data alone cannot tell a technical global change from a biological one", "location": "Figure 2 legend, panel c"}]},
+    {"id": "hicks2018", "authors": "Hicks SC, Okrah K, Paulson JN, Quackenbush J, Irizarry RA, Corrada Bravo H", "year": 2018, "title": "Smooth quantile normalization", "venue": "Biostatistics 19(2):185-198", "doi": "10.1093/biostatistics/kxx028", "pmid": "29036413", "pmcid": "PMC5862355", "open_access": "free in PMC under publisher copyright",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED (summary only)"},
+     "used": [
+       {"point": "the same distribution assumed within a group or condition, allowed to differ between them", "location": "Summary"}]},
+    {"id": "loven2012", "authors": "Loven J, Orlando DA, Sigova AA, Lin CY, Rahl PB, Burge CB, Levens DL, Lee TI, Young RA", "year": 2012, "title": "Revisiting global gene expression analysis", "venue": "Cell 151(3):476-482", "doi": "10.1016/j.cell.2012.10.012", "pmid": "23101621", "pmcid": "PMC3505597", "open_access": "author manuscript in PMC",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "normalising to each sample's own total makes values that differ look equal when a treatment raises everything", "location": "'Assumptions and Interpretation'"},
+       {"point": "normalise to outside spike-in standards", "location": "'Implications'"}]},
+    {"id": "lewis2017", "authors": "Lewis CR, Preller KH, Kraehenmann R, Michels L, Staempfli P, Vollenweider FX", "year": 2017, "title": "Two dose investigation of the 5-HT-agonist psilocybin on relative and global cerebral blood flow", "venue": "NeuroImage 159:70-78", "doi": "10.1016/j.neuroimage.2017.07.020", "pmid": "28711736", "open_access": "no",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED (abstract only)"},
+     "used": [
+       {"point": "after global adjustment relative perfusion rose in some regions and fell in others, while absolute perfusion fell across all four lobes; relative changes to be read against the absolute signal", "location": "Abstract"}]},
+    {"id": "lurz2021", "authors": "Lurz K-K, Bashiri M, Willeke K, Jagadish AK, Wang E, Walker EY, Cadena SA, Muhammad T, Cobos E, Tolias AS, Ecker AS, Sinz FH", "year": 2021, "title": "Generalization in data-driven models of primary visual cortex", "venue": "International Conference on Learning Representations (ICLR) 2021", "doi": "10.1101/2020.10.05.326256 (bioRxiv copy)", "url": "https://iclr.cc/virtual/2021/poster/3042", "open_access": "yes",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "each neuron's responses divided by its standard deviation on the training set", "location": "Section 2.1 'Data', p.3"},
+       {"point": "a scan-specific scale and bias for each neuron when features are shared across scans; fraction oracle is a correlation", "location": "p.5"}]},
+    {"id": "willeke2022", "authors": "Willeke KF, Fahey PG, Bashiri M, Pede L, Burg MF, Blessing C, Cadena SA, Ding Z, Lurz K-K, Ponder K, Muhammad T, Patel SS, Ecker AS, Tolias AS, Sinz FH", "year": 2022, "title": "The Sensorium competition on predicting large-scale mouse primary visual cortex activity", "venue": "arXiv:2206.08666 (NeurIPS 2022 Competition Track)", "doi": "10.48550/arXiv.2206.08666", "open_access": "yes",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "target activities standardised with the statistics of each recording's own training trials", "location": "'Materials and Methods', 'Model training', p.10"}]},
+    {"id": "neuronormalizer", "authors": "Sinz lab", "year": null, "title": "NeuroNormalizer, neuralpredictors/data/transforms.py", "venue": "public code, GitHub sinzlab/neuralpredictors (main branch, read 2026-12-13)", "url": "https://github.com/sinzlab/neuralpredictors/blob/main/neuralpredictors/data/transforms.py", "open_access": "yes (public code)",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "responses multiplied by 1 over each neuron's standard deviation (floored at 1% of the mean), no mean subtracted", "location": "class NeuroNormalizer, docstring and __init__ (line 333)"}]},
+    {"id": "wang2025", "authors": "Wang EY, Fahey PG, Ding Z, Papadopoulos S, Ponder K, Weis MA, et al., Sinz FH, Tolias AS", "year": 2025, "title": "Foundation model of neural activity predicts response to new stimulus types", "venue": "Nature 640:470-477", "doi": "10.1038/s41586-025-08829-y", "pmid": "40205215", "pmcid": "PMC11981942", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "a readout with a per-neuron bias; scored by a normalised correlation; no response normalisation step stated", "location": "Methods, 'Readout module', 'Model testing', 'Scan and behavioural data preprocessing'"}]},
+    {"id": "franke2022", "authors": "Franke K, Willeke KF, Ponder K, Galdamez M, Zhou N, Muhammad T, Patel S, Froudarakis E, Reimer J, Sinz FH, Tolias AS", "year": 2022, "title": "State-dependent pupil dilation rapidly shifts visual feature selectivity", "venue": "Nature 610:128-134", "doi": "10.1038/s41586-022-05270-3", "pmid": "36171291", "pmcid": "PMC10635574", "open_access": "author manuscript in PMC; journal paywalled",
+     "verdicts": {"normalisation-relative-coding": "PARTLY (MEI colour tuning was compared too; 'all states together' an inference)"},
+     "used": [
+       {"point": "colour preference measured within each state because the active state changes the gain; absolute amplitudes across states hard to interpret", "location": "Methods, 'Spectral contrast'"},
+       {"point": "separate models for the control and eye-drop conditions; MEI structure and colour tuning compared", "location": "Results, 'Pupil dilation shifts neural tuning'; Fig. 3"}]},
+    {"id": "stringer2019", "authors": "Stringer C, Michaelos M, Pachitariu M (preprint); Stringer C, Michaelos M, Tsyboulski D, Lindo SE, Pachitariu M (Cell 2021)", "year": 2019, "title": "High precision coding in visual cortex", "venue": "bioRxiv 679324 v2 (2019); Cell 184(10):2767-2778.e15 (2021)", "doi": "10.1101/679324 (preprint); 10.1016/j.cell.2021.03.042 (Cell)", "pmid": "33857423", "open_access": "preprint CC BY; Cell version free to read (open archive)",
+     "verdicts": {"calibrated-spike-inference": "CONFIRMED"},
+     "used": [
+       {"point": "32 s grey screens after every 150 stimuli; stimulus responses z-scored with each neuron's mean and variance from that ongoing activity, for a control analysis", "location": "preprint p.14, Methods 'Removal of ongoing activity dimensions'"}]},
+    {"id": "azimi2020", "authors": "Azimi Z, Barzan R, Spoida K, Surdin T, Wollenweber P, Mark MD, Herlitze S, Jancke D", "year": 2020, "title": "Separable gain control of ongoing and evoked activity in the visual cortex by serotonergic input", "venue": "eLife 9:e53552", "doi": "10.7554/eLife.53552", "pmid": "32252889", "pmcid": "PMC7138610", "open_access": "yes, CC BY",
+     "verdicts": {"drug-before-after": "CONFIRMED", "normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "four conditions per trial in pseudorandom order (blank or grating, with or without raphe stimulation)", "location": "Methods, 'Visual stimuli and DRN photostimulation'"},
+       {"point": "each trial divided by its first 200 ms; the evoked component taken against the blank of the same condition", "location": "Methods, 'Data analysis'; Results, 'Suppression of visually evoked activity'; Fig. 5 legend"},
+       {"point": "5-HT1A divides spontaneous activity, 5-HT2A divides evoked gain (not a DOI study)", "location": "Abstract; Figs. 6-7"}]},
+    {"id": "deitch2021", "authors": "Deitch D, Rubin A, Ziv Y", "year": 2021, "title": "Representational drift in the mouse visual cortex", "venue": "Current Biology 31(19):4327-4339.e6", "doi": "10.1016/j.cub.2021.07.062", "pmid": "34433077", "open_access": "accepted manuscript open (CC BY-NC-ND)",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "binary events and correlation measures across days", "location": "accepted manuscript p.24 'Detection of Ca2+ events'; pp.25-26"}]},
+    {"id": "ince2017", "authors": "Ince RAA, Giordano BL, Kayser C, Rousselet GA, Gross J, Schyns PG", "year": 2017, "title": "A statistical framework for neuroimaging data analysis based on mutual information estimated via a gaussian copula", "venue": "Human Brain Mapping 38(3):1541-1573", "doi": "10.1002/hbm.23471", "pmid": "27860095", "pmcid": "PMC5324576", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "rank normalisation per participant to account for signal differences between participants; the copula is independent of the marginal distributions", "location": "'Conditional mutual information'; 'Estimating MI between two continuous variables with a Gaussian copula'"}]},
+    {"id": "carandini_heeger2012", "authors": "Carandini M, Heeger DJ", "year": 2012, "title": "Normalization as a canonical neural computation", "venue": "Nature Reviews Neuroscience 13(1):51-62", "doi": "10.1038/nrn3136", "pmid": "22108672", "pmcid": "PMC3273486", "open_access": "author manuscript in PMC",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "a neuron's response divided by the summed activity of a pool", "location": "opening section"}]},
+    {"id": "turrigiano2008", "authors": "Turrigiano GG", "year": 2008, "title": "The self-tuning neuron: synaptic scaling of excitatory synapses", "venue": "Cell 135(3):422-435", "doi": "10.1016/j.cell.2008.10.008", "pmid": "18984155", "pmcid": "PMC2834419", "open_access": "author manuscript in PMC",
+     "verdicts": {"normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "neurons hold a target firing rate, restored over many hours", "location": "'Synaptic Scaling: the Phenomenon'"}]},
+    {"id": "rupprecht2021", "authors": "Rupprecht P, Carta S, Hoffmann A, Echizen M, Blot A, Kwan AC, Dan Y, Hofer SB, Kitamura K, Helmchen F, Friedrich RW", "year": 2021, "title": "A database and deep learning toolbox for noise-optimized, generalized spike inference from calcium imaging", "venue": "Nature Neuroscience 24(9):1324-1337", "doi": "10.1038/s41593-021-00895-5", "pmid": "34341584", "pmcid": "PMC7611618", "open_access": "author manuscript in PMC",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "photon-calibration": "CONFIRMED", "calibrated-spike-inference": "PARTLY (p.14 is hedged; p.11 is a motivation)"},
+     "used": [
+       {"point": "on the Allen data, expected bias 0.27 +/- 1.00 and error 0.70 +/- 0.96 (median +/- standard deviation across neurons)", "location": "author manuscript p.12"},
+       {"point": "factors such as indicator or baseline calcium concentration may affect generalisation (hedged)", "location": "p.14"},
+       {"point": "noise level nu = median |dF/F(t+1) - dF/F(t)| / sqrt(frame rate); dF/F noise scales as 1 over the square root of the photon count", "location": "p.22, Methods 'Computation of noise levels'; Results p.4"}]},
+    {"id": "cascade_readme", "authors": "HelmchenLabSoftware", "year": null, "title": "Cascade, README and FAQ", "venue": "GitHub repository documentation (read 2026-12-13)", "url": "https://github.com/HelmchenLabSoftware/Cascade", "open_access": "yes, GPL-3.0",
+     "verdicts": {"calibrated-spike-inference": "CONFIRMED"},
+     "used": [
+       {"point": "absolute rates need approximately correct dF/F, otherwise the output is arbitrary units", "location": "FAQ 'Can I use Cascade as well for endoscopic 1p calcium imaging data?'"},
+       {"point": "a one-frame timing offset in some pretrained models, fixed", "location": "README update dated 2026-10-27"}]},
+    {"id": "deneux2016", "authors": "Deneux T, Kaszas A, Szalay G, Katona G, Lakner T, Grinvald A, Rozsa B, Vanzetta I", "year": 2016, "title": "Accurate spike estimation from noisy calcium signals for ultrafast three-dimensional imaging of large neuronal populations in vivo", "venue": "Nature Communications 7:12190", "doi": "10.1038/ncomms12190", "pmid": "27432255", "pmcid": "PMC4960309", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"calibrated-spike-inference": "PARTLY (amplitude pooled across sessions, not fitted per session)"},
+     "used": [
+       {"point": "for neurons recorded over several sessions, the amplitude per spike and the decay were fitted on all trials pooled; only the noise per session", "location": "Methods, 'Real data'"}]},
+    {"id": "wei2020", "authors": "Wei Z, Lin B-J, Chen T-W, Daie K, Svoboda K, Druckmann S", "year": 2020, "title": "A comparison of neuronal population dynamics measured with calcium imaging and electrophysiology", "venue": "PLoS Computational Biology 16(9):e1008198", "doi": "10.1371/journal.pcbi.1008198", "pmid": "32931495", "pmcid": "PMC7518847", "open_access": "yes, CC BY",
+     "verdicts": {"calibrated-spike-inference": "CONFIRMED"},
+     "used": [
+       {"point": "the spike-to-fluorescence transform differs across neurons, likely from expression, calcium influx and extrusion", "location": "Results, 'Spike-to-fluorescence transformations...'"},
+       {"point": "use forward models to test how metrics depend on the processing", "location": "Discussion, 'Going forward'"}]},
+    {"id": "mao2008", "authors": "Mao T, O'Connor DH, Scheuss V, Nakai J, Svoboda K", "year": 2008, "title": "Characterization and subcellular targeting of GCaMP-type genetically-encoded calcium indicators", "venue": "PLoS ONE 3(3):e1796", "doi": "10.1371/journal.pone.0001796", "pmid": "18350138", "pmcid": "PMC2262942", "open_access": "yes, CC BY",
+     "verdicts": {"photon-calibration": "CONFIRMED"},
+     "used": [
+       {"point": "signal-to-noise goes with the square root of the collected photons times dF/F", "location": "Results, 'GECI brightness' (PDF p.6)"}]},
+    {"id": "neugornet2021", "authors": "Neugornet A, O'Donovan B, Ortinski PI", "year": 2021, "title": "Comparative Effects of Event Detection Methods on the Analysis and Interpretation of Ca2+ Imaging Data", "venue": "Frontiers in Neuroscience 15:620869", "doi": "10.3389/fnins.2021.620869", "pmid": "33841076", "pmcid": "PMC8032960", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"cross-session-levels": "CONFIRMED"},
+     "used": [
+       {"point": "cocaine either lowered or raised transient amplitude depending on the event-detection approach (baseline definition with a threshold rule, or wavelet); slices, camera imaging", "location": "Discussion, 'Consequences for the Interpretation of Experimental Data'; Materials and Methods, 'Ca2+ Imaging'"}]},
+    {"id": "baruchin2026", "authors": "Baruchin LJ, Cozan M, Mikhniak A, Stringer C, Schroder S", "year": 2026, "title": "Correcting axial-motion artifacts in two-photon calcium imaging with suite2p-in-depth", "venue": "bioRxiv preprint (posted 2026-09-30), not peer reviewed", "doi": "10.64898/2026.09.25.754364", "open_access": "yes, CC BY",
+     "verdicts": {"cross-session-levels": "CONFIRMED (abstract)", "photon-calibration": "CONFIRMED (abstract only)"},
+     "used": [
+       {"point": "axial motion changes fluorescence independently of activity; each structure rescaled to a reference depth by its own axial profile from a z-stack", "location": "Abstract"}]},
+    {"id": "gee2014", "authors": "Gee JM, Smith NA, Fernandez FR, Economo MN, Brunert D, Rothermel M, et al. (17 authors; last Tvrdik P)", "year": 2014, "title": "Imaging activity in neurons and glia with a Polr2a-based and Cre-dependent GCaMP5G-IRES-tdTomato reporter mouse", "venue": "Neuron 83(5):1058-1072", "doi": "10.1016/j.neuron.2014.07.024", "pmid": "25155958", "pmcid": "PMC4156920", "open_access": "author manuscript in PMC",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "calibrated-spike-inference": "CONFIRMED", "photon-calibration": "CONFIRMED"},
+     "used": [
+       {"point": "co-expressed tdTomato could normalise the GCaMP5G signal ratiometrically (proposed, not tested)", "location": "Discussion"}]},
+    {"id": "vanwalleghem2021", "authors": "Vanwalleghem G, Constantin L, Scott EK", "year": 2021, "title": "Calcium Imaging and the Curse of Negativity", "venue": "Frontiers in Neural Circuits 14:607391 (online 2021-01-06)", "doi": "10.3389/fncir.2020.607391", "pmid": "33488363", "pmcid": "PMC7815594", "open_access": "yes, CC BY 4.0",
+     "verdicts": {"cross-session-levels": "PARTLY (CaImAn did best, not worst)", "calibrated-spike-inference": "PARTLY (not every tool failed)", "normalisation-relative-coding": "CONFIRMED"},
+     "used": [
+       {"point": "OASIS, Suite2P's deconvolution, did poorly on inhibited neurons (rho 0.37; CaImAn's FOOPSI best at 0.60), on simulated traces", "location": "Results, 'Spike Inference From Simulated Calcium Traces'"}]},
+    {"id": "patterson_piston2000", "authors": "Patterson GH, Piston DW", "year": 2000, "title": "Photobleaching in two-photon excitation microscopy", "venue": "Biophysical Journal 78(4):2159-2162", "doi": "10.1016/S0006-3495(00)76762-2", "pmid": "10733993", "pmcid": "PMC1300807", "open_access": "yes, PMC",
+     "verdicts": {"cross-session-levels": "CONFIRMED", "photon-calibration": "CONFIRMED (abstract only)"},
+     "used": [
+       {"point": "under two-photon excitation the bleaching rate rises with the laser power to the third power or more (thin dye samples)", "location": "Abstract"}]}
+  ],
+  "repository_facts_used": [
+    {"fact": "recording times, quantal size and zero level per field, photons per pixel, light above zero by tenth, depth in the stack by affine registration", "path": "c:/Source/dna-platform/altered-states/src/analyses/recording-quality/artifacts/33977-suite2p/lab.json (the lab's quality tables, read 2026-11-25)"},
+    {"fact": "the field light ruler: each event over its field's light above the detector's zero, frame by frame; each cell's F0 not stored; gain holds", "path": "c:/Source/dna-platform/altered-states/src/analyses/digital-discriminant-twin/light_ruler.py (docstring)"},
+    {"fact": "stored trace = 3.854 (F - 0.7 Fneu) + 292.4 for 12-1 field 1; 12-2's scales 3.88 to 3.99; unread for the rest; nine pauses of about 61 s in each image recording; questions for Erin drafted", "path": "c:/Source/dna-platform/altered-states/library/.lib/photographing-consciousness/03-the-literatures-correction.md"},
+    {"fact": "the rescale within about 3.5% where read, unread for 17-1 and 17-3; results over the light", "path": "c:/Source/dna-platform/altered-states/library/.lib/projection/27-sprint-27--one-map-and-the-whole-recording.md"},
+    {"fact": "the pauses are a blank screen, in the scans' full traces, not in the exports", "path": "c:/Source/dna-platform/altered-states/library/.lib/doing-science-on-altered-states/.cover.md"},
+    {"fact": "the deconvolution reads the lab's stored full traces on the box", "path": "c:/Source/dna-platform/altered-states/src/analyses/corrections/lab-pull/deconvolve.py (docstring)"},
+    {"fact": "no saline injection in our data", "path": "c:/Source/dna-platform/altered-states/library/.lib/photographing-consciousness/15-time-and-doi.md"},
+    {"fact": "indicator GCaMP8m in Erin's deck", "path": "c:/Source/dna-platform/altered-states/library/.lib/datasets/01-the-two-scans.md"}
+  ]
+}

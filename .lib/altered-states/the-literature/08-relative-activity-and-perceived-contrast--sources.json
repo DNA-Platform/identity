@@ -1,0 +1,1963 @@
+{
+ "task": "standing of the hypothesis (relative activity is content, magnitude is contrast): synthesis of five sweeps and five citation checks",
+ "date": "2026-12-13",
+ "rule": "Only sources a citation check marked CONFIRMED or PARTLY are used. 'verdicts' lists the verdict of every check that examined the source, keyed by the sweep it checked. 'level' is the depth at which the supporting text was read by the checks (full text, abstract, scanned copy, preprint). 'used_in' lists the sections of notes.md that cite the source. PARTLY notes say exactly what was off; the finding used is unaffected unless the note says otherwise.",
+ "verdict_key": "CONFIRMED = record right and every attributed sentence found in the source; PARTLY = record right but part of the attribution wrong (location, access status, preprint-only, an over-statement); UNVERIFIABLE = the text that would carry the claim could not be read (excluded)",
+ "abbreviations": "doi = digital object identifier; pmid = PubMed identifier; pmc = PubMed Central identifier",
+ "sources": [
+  {
+   "key": "Sclar and Freeman 1982",
+   "authors": "Sclar G, Freeman RD",
+   "year": 1982,
+   "title": "Orientation selectivity in the cat's striate cortex is invariant with stimulus contrast",
+   "venue": "Experimental Brain Research 46(3):457-461",
+   "doi": "10.1007/BF00238641",
+   "pmid": "7095050",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED",
+    "population-codes-pattern-vs-gain": "CONFIRMED (Springer Summary)"
+   },
+   "level": "abstract",
+   "system": "cat V1, electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Ohzawa 1982",
+   "authors": "Ohzawa I, Sclar G, Freeman RD",
+   "year": 1982,
+   "title": "Contrast gain control in the cat visual cortex",
+   "venue": "Nature 298(5871):266-268",
+   "doi": "10.1038/298266a0",
+   "pmid": "7088176",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Ohzawa 1985",
+   "authors": "Ohzawa I, Sclar G, Freeman RD",
+   "year": 1985,
+   "title": "Contrast gain control in the cat's visual system",
+   "venue": "Journal of Neurophysiology 54(3):651-667",
+   "doi": "10.1152/jn.1985.54.3.651",
+   "pmid": "4045542",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED",
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, electrophysiology",
+   "used_in": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "key": "Skottun 1987",
+   "authors": "Skottun BC, Bradley A, Sclar G, Ohzawa I, Freeman RD",
+   "year": 1987,
+   "title": "The effects of contrast on visual orientation and spatial frequency discrimination: a comparison of single cells and behavior",
+   "venue": "Journal of Neurophysiology 57(3):773-786",
+   "doi": "10.1152/jn.1987.57.3.773",
+   "pmid": "3559701",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED",
+    "population-codes-pattern-vs-gain": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1 electrophysiology and human psychophysics",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Heeger 1992",
+   "authors": "Heeger DJ",
+   "year": 1992,
+   "title": "Normalization of cell responses in cat striate cortex",
+   "venue": "Visual Neuroscience 9(2):181-197",
+   "doi": "10.1017/S0952523800009640",
+   "pmid": "1504027",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, model",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Carandini, Heeger and Movshon 1997",
+   "authors": "Carandini M, Heeger DJ, Movshon JA",
+   "year": 1997,
+   "title": "Linearity and normalization in simple cells of the macaque primary visual cortex",
+   "venue": "Journal of Neuroscience 17(21):8621-8644",
+   "doi": "10.1523/JNEUROSCI.17-21-08621.1997",
+   "pmid": "9334433",
+   "pmc": "PMC6573724",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque V1, electrophysiology and model",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Finn 2007",
+   "authors": "Finn IM, Priebe NJ, Ferster D",
+   "year": 2007,
+   "title": "The emergence of contrast-invariant orientation tuning in simple cells of cat visual cortex",
+   "venue": "Neuron 54(1):137-152",
+   "doi": "10.1016/j.neuron.2007.02.029",
+   "pmid": "17408583",
+   "pmc": "PMC1993919",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, intracellular electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Carandini and Sengpiel 2004",
+   "authors": "Carandini M, Sengpiel F",
+   "year": 2004,
+   "title": "Contrast invariance of functional maps in cat primary visual cortex",
+   "venue": "Journal of Vision 4(3):130-143",
+   "doi": "10.1167/4.3.1",
+   "pmid": "15086304",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, optical imaging",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Busse 2009",
+   "authors": "Busse L, Wade AR, Carandini M",
+   "year": 2009,
+   "title": "Representation of concurrent stimuli by population activity in visual cortex",
+   "venue": "Neuron 64(6):931-942",
+   "doi": "10.1016/j.neuron.2009.11.004",
+   "pmid": "20064398",
+   "pmc": "PMC2807406",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED (two loci mislabelled: Figure 1 not 2; Appendix not supplement)",
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "cat V1, multielectrode arrays",
+   "used_in": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "key": "Sit 2009",
+   "authors": "Sit YF, Chen Y, Geisler WS, Miikkulainen R, Seidemann E",
+   "year": 2009,
+   "title": "Complex dynamics of V1 population responses explained by a simple gain-control model",
+   "venue": "Neuron 64(6):943-956",
+   "doi": "10.1016/j.neuron.2009.08.041",
+   "pmid": "20064399",
+   "pmc": "PMC2807412",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake macaque V1, voltage-sensitive dye imaging",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Ringach 2010",
+   "authors": "Ringach DL",
+   "year": 2010,
+   "title": "Population coding under normalization",
+   "venue": "Vision Research 50(22):2223-2232",
+   "doi": "10.1016/j.visres.2009.12.007",
+   "pmid": "20034510",
+   "pmc": "PMC4607357",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "theory plus macaque V1 arrays",
+   "used_in": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "key": "Carandini and Heeger 2012",
+   "authors": "Carandini M, Heeger DJ",
+   "year": 2012,
+   "title": "Normalization as a canonical neural computation",
+   "venue": "Nature Reviews Neuroscience 13(1):51-62",
+   "doi": "10.1038/nrn3136",
+   "pmid": "22108672",
+   "pmc": "PMC3273486",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED",
+    "population-codes-pattern-vs-gain": "PARTLY"
+   },
+   "partly_note": "'Normalization in V1 discards information about contrast to encode image pattern' is in Box 2 (theoretical rationales), not in the section on V1; the equation was not checked verbatim",
+   "level": "full text",
+   "system": "review",
+   "used_in": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "key": "Lee 2019",
+   "authors": "Lee S, Park J, Smirnakis SM",
+   "year": 2019,
+   "title": "Internal gain modulations, but not changes in stimulus contrast, preserve the neural code",
+   "venue": "Journal of Neuroscience 39(9):1671-1687",
+   "doi": "10.1523/JNEUROSCI.2012-18.2019",
+   "pmid": "30647148",
+   "pmc": "PMC6391566",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "PARTLY"
+   },
+   "partly_note": "Findings and numbers right. Preparation mis-described: 18 of 28 fields of view were from sedated (fentanyl plus dexmedetomidine) mice, 10 awake; the awake-only replication of the key result is the Figure 14 legend, not Figure 10",
+   "level": "full text",
+   "system": "mouse V1 layer 2/3, two-photon imaging (mostly sedated)",
+   "used_in": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Kraynyukova 2022",
+   "authors": "Kraynyukova N, Renner S, Born G, Bauer Y, Spacek MA, Tushev G, Busse L, Tchumatchenko T",
+   "year": 2022,
+   "title": "In vivo extracellular recordings of thalamic and cortical visual responses reveal V1 connectivity rules",
+   "venue": "Proceedings of the National Academy of Sciences 119(41):e2207032119",
+   "doi": "10.1073/pnas.2207032119",
+   "pmid": "36191204",
+   "pmc": "PMC9564935",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake mouse V1 and thalamus, extracellular electrophysiology",
+   "used_in": [
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "key": "Tring 2024",
+   "authors": "Tring E, Dipoppa M, Ringach DL",
+   "year": 2024,
+   "title": "On the contrast response function of adapted neural populations",
+   "venue": "Journal of Neurophysiology 131(2):446-453; preprint bioRxiv 2023",
+   "doi": "10.1152/jn.00413.2023",
+   "preprint_doi": "10.1101/2023.10.06.561309",
+   "pmid": "38264786",
+   "pmc": "PMC11305633",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse V1, two-photon imaging, 9 mice",
+   "used_in": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Anderson 2000",
+   "authors": "Anderson JS, Lampl I, Gillespie DC, Ferster D",
+   "year": 2000,
+   "title": "The contribution of noise to contrast invariance of orientation tuning in cat visual cortex",
+   "venue": "Science 290(5498):1968-1972",
+   "pmid": "11110664",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, intracellular electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1126/science.290.5498.1968"
+  },
+  {
+   "key": "Li 2012",
+   "authors": "Li YT, Ma WP, Li LY, Ibrahim LA, Wang SZ, Tao HW",
+   "year": 2012,
+   "title": "Broadening of inhibitory tuning underlies contrast-dependent sharpening of orientation selectivity in mouse visual cortex",
+   "venue": "Journal of Neuroscience 32(46):16466-16477",
+   "pmid": "23152629",
+   "pmc": "PMC3548445",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "mouse V1 layer 4, electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1523/JNEUROSCI.3221-12.2012"
+  },
+  {
+   "key": "Geisler and Albrecht 1992",
+   "authors": "Geisler WS, Albrecht DG",
+   "year": 1992,
+   "title": "Cortical neurons: isolation of contrast gain control",
+   "venue": "Vision Research 32(8):1409-1410",
+   "pmid": "1455713",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED (abstract names no species)"
+   },
+   "level": "abstract",
+   "system": "visual cortex, electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1016/0042-6989(92)90196-P"
+  },
+  {
+   "key": "Albrecht and Geisler 1991",
+   "authors": "Albrecht DG, Geisler WS",
+   "year": 1991,
+   "title": "Motion selectivity and the contrast-response function of simple cells in the visual cortex",
+   "venue": "Visual Neuroscience 7(6):531-546",
+   "pmid": "1772804",
+   "open_access": false,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "cat V1, electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1017/S0952523800010336"
+  },
+  {
+   "key": "Troyer 1998",
+   "authors": "Troyer TW, Krukowski AE, Priebe NJ, Miller KD",
+   "year": 1998,
+   "title": "Contrast-invariant orientation tuning in cat visual cortex: thalamocortical input tuning and correlation-based intracortical connectivity",
+   "venue": "Journal of Neuroscience 18(15):5908-5927",
+   "pmid": "9671678",
+   "pmc": "PMC6793055",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "model of cat V1",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1523/JNEUROSCI.18-15-05908.1998"
+  },
+  {
+   "key": "Niell and Stryker 2008",
+   "authors": "Niell CM, Stryker MP",
+   "year": 2008,
+   "title": "Highly selective receptive fields in mouse visual cortex",
+   "venue": "Journal of Neuroscience 28(30):7520-7536",
+   "pmid": "18650330",
+   "pmc": "PMC3040721",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "anesthetized mouse V1, silicon electrode arrays",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1523/JNEUROSCI.0623-08.2008"
+  },
+  {
+   "key": "Niell and Stryker 2010",
+   "authors": "Niell CM, Stryker MP",
+   "year": 2010,
+   "title": "Modulation of visual responses by behavioral state in mouse visual cortex",
+   "venue": "Neuron 65(4):472-479",
+   "doi": "10.1016/j.neuron.2010.01.033",
+   "pmid": "20188652",
+   "pmc": "PMC3184003",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED",
+    "gain-and-perceived-contrast": "CONFIRMED",
+    "population-codes-pattern-vs-gain": "CONFIRMED",
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake mouse V1, single units",
+   "used_in": [
+    "1",
+    "4"
+   ]
+  },
+  {
+   "key": "Dai 2018",
+   "authors": "Dai WP, Zhou D, McLaughlin DW, Cai D",
+   "year": 2018,
+   "title": "Mechanisms underlying contrast-dependent orientation selectivity in mouse V1",
+   "venue": "Proceedings of the National Academy of Sciences 115(45):11619-11624",
+   "pmid": "30337480",
+   "pmc": "PMC6233123",
+   "open_access": true,
+   "verdicts": {
+    "contrast-invariance-normalisation": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "model of mouse V1",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1073/pnas.1719044115"
+  },
+  {
+   "key": "McAdams and Maunsell 1999",
+   "authors": "McAdams CJ, Maunsell JH",
+   "year": 1999,
+   "title": "Effects of attention on orientation-tuning functions of single neurons in macaque cortical area V4",
+   "venue": "Journal of Neuroscience 19(1):431-441",
+   "doi": "10.1523/JNEUROSCI.19-01-00431.1999",
+   "pmid": "9870971",
+   "pmc": "PMC6782389",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque V4 and V1, electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Treue and Martinez Trujillo 1999",
+   "authors": "Treue S, Martinez Trujillo JC",
+   "year": 1999,
+   "title": "Feature-based attention influences motion processing gain in macaque visual cortex",
+   "venue": "Nature 399:575-579",
+   "doi": "10.1038/21176",
+   "pmid": "10376597",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque middle temporal area, electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Reynolds, Pasternak and Desimone 2000",
+   "authors": "Reynolds JH, Pasternak T, Desimone R",
+   "year": 2000,
+   "title": "Attention increases sensitivity of V4 neurons",
+   "venue": "Neuron 26:703-714",
+   "doi": "10.1016/s0896-6273(00)81206-4",
+   "pmid": "10896165",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque V4, electrophysiology",
+   "used_in": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "key": "Reynolds and Heeger 2009",
+   "authors": "Reynolds JH, Heeger DJ",
+   "year": 2009,
+   "title": "The normalization model of attention",
+   "venue": "Neuron 61:168-185",
+   "doi": "10.1016/j.neuron.2009.01.002",
+   "pmid": "19186161",
+   "pmc": "PMC2752446",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "theory",
+   "used_in": [
+    "1",
+    "2"
+   ]
+  },
+  {
+   "key": "Carrasco, Ling and Read 2004",
+   "authors": "Carrasco M, Ling S, Read S",
+   "year": 2004,
+   "title": "Attention alters appearance",
+   "venue": "Nature Neuroscience 7:308-313",
+   "doi": "10.1038/nn1194",
+   "pmid": "14966522",
+   "pmc": "PMC3882082",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Liu 2009",
+   "authors": "Liu T, Abrams J, Carrasco M",
+   "year": 2009,
+   "title": "Voluntary attention enhances contrast appearance",
+   "venue": "Psychological Science 20:354-362",
+   "doi": "10.1111/j.1467-9280.2009.02300.x",
+   "pmid": "19254239",
+   "pmc": "PMC2657200",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Störmer 2009",
+   "authors": "Störmer VS, McDonald JJ, Hillyard SA",
+   "year": 2009,
+   "title": "Cross-modal cueing of attention alters appearance and early cortical processing of visual stimuli",
+   "venue": "Proceedings of the National Academy of Sciences 106:22456-22461",
+   "doi": "10.1073/pnas.0907573106",
+   "pmid": "20007778",
+   "pmc": "PMC2799760",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human electroencephalography and psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Fuller and Carrasco 2006",
+   "authors": "Fuller S, Carrasco M",
+   "year": 2006,
+   "title": "Exogenous attention and color perception: performance and appearance of saturation and hue",
+   "venue": "Vision Research 46:4032-4047",
+   "doi": "10.1016/j.visres.2006.07.014",
+   "pmid": "16979690",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Gobell and Carrasco 2005",
+   "authors": "Gobell J, Carrasco M",
+   "year": 2005,
+   "title": "Attention alters the appearance of spatial frequency and gap size",
+   "venue": "Psychological Science 16:644-651",
+   "doi": "10.1111/j.1467-9280.2005.01588.x",
+   "pmid": "16102068",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Dadarlat and Stryker 2017",
+   "authors": "Dadarlat MC, Stryker MP",
+   "year": 2017,
+   "title": "Locomotion enhances neural encoding of visual stimuli in mouse V1",
+   "venue": "Journal of Neuroscience 37(14):3764-3775",
+   "doi": "10.1523/JNEUROSCI.2728-16.2017",
+   "pmid": "28264980",
+   "pmc": "PMC5394894",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "awake mouse V1, electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Georgeson 1985",
+   "authors": "Georgeson MA",
+   "year": 1985,
+   "title": "The effect of spatial adaptation on perceived contrast",
+   "venue": "Spatial Vision 1:103-112",
+   "doi": "10.1163/156856885x00125",
+   "pmid": "3940052",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Boynton 1999",
+   "authors": "Boynton GM, Demb JB, Glover GH, Heeger DJ",
+   "year": 1999,
+   "title": "Neuronal basis of contrast discrimination",
+   "venue": "Vision Research 39:257-269",
+   "doi": "10.1016/s0042-6989(98)00113-8",
+   "pmid": "10326134",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human fMRI and psychophysics",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Ress and Heeger 2003",
+   "authors": "Ress D, Heeger DJ",
+   "year": 2003,
+   "title": "Neuronal correlates of perception in early visual cortex",
+   "venue": "Nature Neuroscience 6:414-420",
+   "doi": "10.1038/nn1024",
+   "pmid": "12627164",
+   "pmc": "PMC2278238",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human fMRI",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Ress, Backus and Heeger 2000",
+   "authors": "Ress D, Backus BT, Heeger DJ",
+   "year": 2000,
+   "title": "Activity in primary visual cortex predicts performance in a visual detection task",
+   "venue": "Nature Neuroscience 3(9):940-945",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human fMRI",
+   "used_in": [
+    "2"
+   ],
+   "doi": "10.1038/78856",
+   "pmid": "10966626"
+  },
+  {
+   "key": "Vinck 2015",
+   "authors": "Vinck M, Batista-Brito R, Knoblich U, Cardin JA",
+   "year": 2015,
+   "title": "Arousal and locomotion make distinct contributions to cortical activity patterns and visual encoding",
+   "venue": "Neuron 86(3):740-754",
+   "pmid": "25892300",
+   "pmc": "PMC4425590",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED",
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake mouse V1, electrophysiology",
+   "used_in": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "doi": "10.1016/j.neuron.2015.03.028"
+  },
+  {
+   "key": "Georgeson and Sullivan 1975",
+   "authors": "Georgeson MA, Sullivan GD",
+   "year": 1975,
+   "title": "Contrast constancy: deblurring in human vision by spatial frequency channels",
+   "venue": "Journal of Physiology 252(3):627-656",
+   "pmc": "PMC1348487",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ],
+   "doi": "10.1113/jphysiol.1975.sp011162",
+   "pmid": "1206570"
+  },
+  {
+   "key": "Blakemore and Campbell 1969",
+   "authors": "Blakemore C, Campbell FW",
+   "year": 1969,
+   "title": "On the existence of neurones in the human visual system selectively sensitive to the orientation and size of retinal images",
+   "venue": "Journal of Physiology 203(1):237-260",
+   "pmc": "PMC1351526",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ],
+   "doi": "10.1113/jphysiol.1969.sp008862",
+   "pmid": "5821879"
+  },
+  {
+   "key": "Martinez-Trujillo and Treue 2002",
+   "authors": "Martinez-Trujillo JC, Treue S",
+   "year": 2002,
+   "title": "Attentional modulation strength in cortical area MT depends on stimulus contrast",
+   "venue": "Neuron 35(2):365-370",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque middle temporal area, electrophysiology",
+   "used_in": [
+    "2"
+   ],
+   "doi": "10.1016/s0896-6273(02)00778-x",
+   "pmid": "12160753"
+  },
+  {
+   "key": "Martinez-Trujillo and Treue 2004",
+   "authors": "Martinez-Trujillo JC, Treue S",
+   "year": 2004,
+   "title": "Feature-based attention increases the selectivity of population responses in primate visual cortex",
+   "venue": "Current Biology 14(9):744-751",
+   "pmid": "15120065",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque middle temporal area, electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1016/j.cub.2004.04.028"
+  },
+  {
+   "key": "Williford and Maunsell 2006",
+   "authors": "Williford T, Maunsell JHR",
+   "year": 2006,
+   "title": "Effects of spatial attention on contrast response functions in macaque area V4",
+   "venue": "Journal of Neurophysiology 96(1):40-54",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "macaque V4, electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1152/jn.01207.2005",
+   "pmid": "16772516"
+  },
+  {
+   "key": "Erisken 2014",
+   "authors": "Erisken S, Vaiceliunaite A, Jurjut O, Fiorini M, Katzner S, Busse L",
+   "year": 2014,
+   "title": "Effects of locomotion extend throughout the mouse early visual system",
+   "venue": "Current Biology 24(24):2899-2907",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "awake mouse visual system, electrophysiology",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1016/j.cub.2014.10.045",
+   "pmid": "25484299"
+  },
+  {
+   "key": "Cutrone 2014",
+   "authors": "Cutrone EK, Heeger DJ, Carrasco M",
+   "year": 2014,
+   "title": "Attention enhances contrast appearance via increased input baseline of neural responses",
+   "venue": "Journal of Vision 14(14):16",
+   "pmc": "PMC4280203",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics and model",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1167/14.14.16",
+   "pmid": "25549920"
+  },
+  {
+   "key": "Anton-Erxleben 2007",
+   "authors": "Anton-Erxleben K, Henrich C, Treue S",
+   "year": 2007,
+   "title": "Attention changes perceived size of moving visual patterns",
+   "venue": "Journal of Vision 7(11):5.1-9",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ],
+   "doi": "10.1167/7.11.5",
+   "pmid": "17997660"
+  },
+  {
+   "key": "Carrasco and Barbot 2019",
+   "authors": "Carrasco M, Barbot A",
+   "year": 2019,
+   "title": "Spatial attention alters visual appearance",
+   "venue": "Current Opinion in Psychology 29:56-64",
+   "pmc": "PMC7661009",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "PARTLY"
+   },
+   "partly_note": "All quoted sentences verbatim; the channel re-weighting explanation is offered only for spatial frequency, flicker rate and speed, not for size or gap size as the sweep applied it",
+   "level": "full text",
+   "system": "review of human psychophysics",
+   "used_in": [
+    "2",
+    "5"
+   ],
+   "doi": "10.1016/j.copsyc.2018.10.010",
+   "pmid": "30572280"
+  },
+  {
+   "key": "Schneider 2006",
+   "authors": "Schneider KA",
+   "year": 2006,
+   "title": "Does attention alter appearance?",
+   "venue": "Perception and Psychophysics 68(5):800-814",
+   "open_access": false,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics",
+   "used_in": [
+    "2"
+   ],
+   "doi": "10.3758/bf03193703",
+   "pmid": "17076348"
+  },
+  {
+   "key": "Goris 2014",
+   "authors": "Goris RLT, Movshon JA, Simoncelli EP",
+   "year": 2014,
+   "title": "Partitioning neuronal variability",
+   "venue": "Nature Neuroscience 17(6):858-865",
+   "doi": "10.1038/nn.3711",
+   "pmid": "24777419",
+   "pmc": "PMC4135707",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "PARTLY",
+    "population-codes-pattern-vs-gain": "CONFIRMED",
+    "mouse-v1-twins-and-geometry": "PARTLY"
+   },
+   "partly_note": "'Gain fluctuations carry most pairwise correlation' overstates the paper, which says 'a substantial portion'; one sweep called it paywalled although a free author manuscript exists (PMC4135707). The quoted sentences themselves are verbatim",
+   "level": "full text",
+   "system": "macaque lateral geniculate nucleus, V1, V2, middle temporal area, electrophysiology",
+   "used_in": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Lin 2015",
+   "authors": "Lin I-C, Okun M, Carandini M, Harris KD",
+   "year": 2015,
+   "title": "The nature of shared cortical variability",
+   "venue": "Neuron 87(3):644-656",
+   "doi": "10.1016/j.neuron.2015.06.035",
+   "pmid": "26212710",
+   "pmc": "PMC4534383",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED",
+    "population-codes-pattern-vs-gain": "CONFIRMED",
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "anesthetized cat V1 and quietly awake mouse V1, single units",
+   "used_in": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "key": "Michaiel 2019",
+   "authors": "Michaiel AM, Parker PRL, Niell CM",
+   "year": 2019,
+   "title": "A hallucinogenic serotonin-2A receptor agonist reduces visual response gain and alters temporal dynamics in mouse V1",
+   "venue": "Cell Reports 26(13):3475-3483.e4",
+   "doi": "10.1016/j.celrep.2019.02.104",
+   "pmid": "30917304",
+   "pmc": "PMC6559379",
+   "open_access": true,
+   "verdicts": {
+    "gain-and-perceived-contrast": "CONFIRMED",
+    "population-codes-pattern-vs-gain": "CONFIRMED",
+    "mouse-v1-twins-and-geometry": "CONFIRMED",
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake mouse V1, widefield, two-photon and single units; DOI 10 mg/kg",
+   "used_in": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Ma 2006",
+   "authors": "Ma WJ, Beck JM, Latham PE, Pouget A",
+   "year": 2006,
+   "title": "Bayesian inference with probabilistic population codes",
+   "venue": "Nature Neuroscience 9(11):1432-1438",
+   "doi": "10.1038/nn1790",
+   "pmid": "17057707",
+   "open_access": false,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (heading is 'Experimental predictions')"
+   },
+   "level": "full text (authors' copy)",
+   "system": "theory",
+   "used_in": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "key": "Arandia-Romero 2016",
+   "authors": "Arandia-Romero I, Tanabe S, Drugowitsch J, Kohn A, Moreno-Bote R",
+   "year": 2016,
+   "title": "Multiplicative and additive modulation of neuronal tuning with population activity affects encoded information",
+   "venue": "Neuron 89(6):1305-1316",
+   "doi": "10.1016/j.neuron.2016.01.044",
+   "pmid": "26924437",
+   "pmc": "PMC5129626",
+   "open_access": true,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (preprint abstract wording differs slightly)"
+   },
+   "level": "full text (abstract and arXiv preprint)",
+   "system": "macaque V1 (four anesthetized, one awake), electrophysiology",
+   "used_in": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "key": "Rabinowitz 2015",
+   "authors": "Rabinowitz NC, Goris RL, Cohen M, Simoncelli EP",
+   "year": 2015,
+   "title": "Attention stabilizes the shared gain of V4 populations",
+   "venue": "eLife 4:e08998",
+   "doi": "10.7554/eLife.08998",
+   "pmid": "26523390",
+   "pmc": "PMC4758958",
+   "open_access": true,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "macaque V4, multielectrode arrays",
+   "used_in": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "key": "Thorpe 2001",
+   "authors": "Thorpe S, Delorme A, Van Rullen R",
+   "year": 2001,
+   "title": "Spike-based strategies for rapid processing",
+   "venue": "Neural Networks 14(6-7):715-725",
+   "doi": "10.1016/s0893-6080(01)00083-1",
+   "pmid": "11665765",
+   "open_access": false,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (authors' preprint)"
+   },
+   "level": "full text (authors' preprint)",
+   "system": "theory and model",
+   "used_in": [
+    "3"
+   ]
+  },
+  {
+   "key": "Van Rullen and Thorpe 2001",
+   "authors": "Van Rullen R, Thorpe SJ",
+   "year": 2001,
+   "title": "Rate coding versus temporal order coding: what the retinal ganglion cells tell the visual cortex",
+   "venue": "Neural Computation 13(6):1255-1283",
+   "doi": "10.1162/08997660152002852",
+   "pmid": "11387046",
+   "open_access": false,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (abstract only; contrast-invariance claim unverified)"
+   },
+   "level": "abstract",
+   "system": "model",
+   "used_in": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "key": "Montijn 2016",
+   "authors": "Montijn JS, Meijer GT, Lansink CS, Pennartz CMA",
+   "year": 2016,
+   "title": "Population-level neural codes are robust to single-neuron variability from a multidimensional coding perspective",
+   "venue": "Cell Reports 16(9):2486-2498",
+   "doi": "10.1016/j.celrep.2016.07.065",
+   "pmid": "27545876",
+   "open_access": true,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse V1 layer 2/3, two-photon imaging",
+   "used_in": [
+    "3"
+   ]
+  },
+  {
+   "key": "Stopfer 2003",
+   "authors": "Stopfer M, Jayaraman V, Laurent G",
+   "year": 2003,
+   "title": "Intensity versus identity coding in an olfactory system",
+   "venue": "Neuron 39(6):991-1004",
+   "doi": "10.1016/j.neuron.2003.08.011",
+   "pmid": "12971898",
+   "open_access": true,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (abstract only)"
+   },
+   "level": "abstract",
+   "system": "locust antennal lobe and mushroom body, electrophysiology",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Bolding and Franks 2018",
+   "authors": "Bolding KA, Franks KM",
+   "year": 2018,
+   "title": "Recurrent cortical circuits implement concentration-invariant odor coding",
+   "venue": "Science 361(6407):eaat6904",
+   "doi": "10.1126/science.aat6904",
+   "pmid": "30213885",
+   "pmc": "PMC6492549",
+   "open_access": true,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (the spike-timing sentence cites the authors' earlier work)"
+   },
+   "level": "full text (author manuscript)",
+   "system": "mouse olfactory bulb and piriform cortex, electrophysiology",
+   "used_in": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "key": "Stringer 2019 Science",
+   "authors": "Stringer C, Pachitariu M, Steinmetz N, Reddy CB, Carandini M, Harris KD",
+   "year": 2019,
+   "title": "Spontaneous behaviors drive multidimensional, brainwide activity",
+   "venue": "Science 364(6437):eaav7893",
+   "doi": "10.1126/science.aav7893",
+   "pmid": "31000656",
+   "pmc": "PMC6525101",
+   "open_access": true,
+   "verdicts": {
+    "population-codes-pattern-vs-gain": "CONFIRMED (normalisation method in unreachable supplement, unverified)",
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text (author manuscript)",
+   "system": "mouse V1, two-photon imaging of about 10,000 neurons; electrophysiology",
+   "used_in": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Stringer 2019 Nature",
+   "authors": "Stringer C, Pachitariu M, Steinmetz N, Carandini M, Harris KD",
+   "year": 2019,
+   "title": "High-dimensional geometry of population responses in visual cortex",
+   "venue": "Nature 571(7765):361-365",
+   "doi": "10.1038/s41586-019-1346-5",
+   "pmid": "31243367",
+   "pmc": "PMC6642054",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text (author manuscript)",
+   "system": "mouse V1, two-photon imaging",
+   "used_in": [
+    "3"
+   ]
+  },
+  {
+   "key": "Stringer 2021",
+   "authors": "Stringer C, Michaelos M, Tsyboulski D, Lindo SE, Pachitariu M",
+   "year": 2021,
+   "title": "High-precision coding in visual cortex",
+   "venue": "Cell 184(10):2767-2778.e15",
+   "doi": "10.1016/j.cell.2021.03.042",
+   "pmid": "33857423",
+   "preprint_doi": "10.1101/679324",
+   "open_access": false,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "PARTLY"
+   },
+   "partly_note": "Quotations and numbers (2.31 to 2.20 degrees; 1.27 versus 1.06 degrees) located only in the 2019 preprint; the published abstract reports different neuron counts and thresholds, so the numbers may not match the Cell paper",
+   "level": "preprint",
+   "system": "mouse V1, two-photon imaging",
+   "used_in": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "key": "Dipoppa 2018",
+   "authors": "Dipoppa M, Ranson A, Krumin M, Pachitariu M, Carandini M, Harris KD",
+   "year": 2018,
+   "title": "Vision and locomotion shape the interactions between neuron types in mouse visual cortex",
+   "venue": "Neuron 98(3):602-615.e8",
+   "doi": "10.1016/j.neuron.2018.03.037",
+   "pmid": "29656873",
+   "pmc": "PMC5946730",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake mouse V1, two-photon imaging of four cell classes",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Musall 2019",
+   "authors": "Musall S, Kaufman MT, Juavinett AL, Gluf S, Churchland AK",
+   "year": 2019,
+   "title": "Single-trial neural dynamics are dominated by richly varied movements",
+   "venue": "Nature Neuroscience 22(10):1677-1686",
+   "doi": "10.1038/s41593-019-0502-4",
+   "pmid": "31551604",
+   "pmc": "PMC6768091",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "PARTLY"
+   },
+   "partly_note": "Record and all numbers right; one quotation placed in Results is the last paragraph of the Introduction",
+   "level": "full text",
+   "system": "mouse dorsal cortex, widefield and two-photon imaging",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Sinz 2018",
+   "authors": "Sinz F, Ecker AS, Fahey P, Walker E, Cobos E, Froudarakis E, Yatsenko D, Pitkow Z, Reimer J, Tolias A",
+   "year": 2018,
+   "title": "Stimulus domain transfer in recurrent models for large scale cortical population prediction on video",
+   "venue": "Advances in Neural Information Processing Systems 31",
+   "url": "https://proceedings.neurips.cc/paper/2018/hash/9d684c589d67031a627ad33d59db65e5-Abstract.html",
+   "preprint_doi": "10.1101/452672",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED (contains no MEIs)"
+   },
+   "level": "full text",
+   "system": "mouse V1 digital twin, two-photon data",
+   "used_in": [
+    "1",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "key": "Walker 2019",
+   "authors": "Walker EY, Sinz FH, Cobos E, Muhammad T, Froudarakis E, Fahey PG, Ecker AS, Reimer J, Pitkow X, Tolias AS",
+   "year": 2019,
+   "title": "Inception loops discover what excites neurons most using deep predictive models",
+   "venue": "Nature Neuroscience 22(12):2060-2065",
+   "doi": "10.1038/s41593-019-0517-x",
+   "pmid": "31686023",
+   "preprint_doi": "10.1101/506956",
+   "open_access": false,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "PARTLY"
+   },
+   "partly_note": "Record right; all quotations located only in the 2018 bioRxiv preprint (different title and author order), not the paywalled published Methods. The sweep's statement that behavioural inputs were frozen at their mean for MEI synthesis is in no sentence; the freezing is stated only for the fraction-of-oracle computation",
+   "level": "preprint",
+   "system": "mouse V1 digital twin, two-photon data, MEIs",
+   "used_in": [
+    "3",
+    "5"
+   ]
+  },
+  {
+   "key": "Lurz 2021",
+   "authors": "Lurz K-K, Bashiri M, Willeke K, Jagadish AK, Wang E, Walker EY, Cadena SA, Muhammad T, Cobos E, Tolias AS, Ecker AS, Sinz FH",
+   "year": 2021,
+   "title": "Generalization in data-driven models of primary visual cortex",
+   "venue": "International Conference on Learning Representations 2021",
+   "url": "https://iclr.cc/virtual/2021/poster/3042",
+   "preprint_doi": "10.1101/2020.10.05.326256",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse V1 digital twin, two-photon data",
+   "used_in": [
+    "3"
+   ]
+  },
+  {
+   "key": "Bashiri 2021",
+   "authors": "Bashiri M, Walker E, Lurz K-K, Jagadish A, Muhammad T, Ding Z, Ding Z, Tolias A, Sinz F",
+   "year": 2021,
+   "title": "A flow-based latent state generative model of neural population responses to natural images",
+   "venue": "Advances in Neural Information Processing Systems 34",
+   "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/84a529a92de322be42dd3365afd54f91-Paper.pdf",
+   "preprint_doi": "10.1101/2021.09.09.459570",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse visual cortex generative twin, two-photon data",
+   "used_in": [
+    "1"
+   ]
+  },
+  {
+   "key": "Franke 2022",
+   "authors": "Franke K, Willeke KF, Ponder K, Galdamez M, Zhou N, Muhammad T, Patel S, Froudarakis E, Reimer J, Sinz FH, Tolias AS",
+   "year": 2022,
+   "title": "State-dependent pupil dilation rapidly shifts visual feature selectivity",
+   "venue": "Nature 610(7930):128-134",
+   "doi": "10.1038/s41586-022-05270-3",
+   "pmid": "36171291",
+   "pmc": "PMC10635574",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text (author manuscript)",
+   "system": "awake mouse V1, two-photon imaging with a digital twin",
+   "used_in": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "key": "Wang 2025",
+   "authors": "Wang EY, Fahey PG, Ding Z, Papadopoulos S, Ponder K, Weis MA, Chang A, Muhammad T, Patel S, Ding Z, Tran D, Fu J, Schneider-Mizell CM, and others, with Sinz FH, Ecker AS, Pitkow X, Reimer J, Tolias AS",
+   "year": 2025,
+   "title": "Foundation model of neural activity predicts response to new stimulus types",
+   "venue": "Nature 640(8058):470-477",
+   "doi": "10.1038/s41586-025-08829-y",
+   "pmid": "40205215",
+   "pmc": "PMC11981942",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse visual cortex foundation model, two-photon data",
+   "used_in": [
+    "1",
+    "3"
+   ]
+  },
+  {
+   "key": "Burg 2021",
+   "authors": "Burg MF, Cadena SA, Denfield GH, Walker EY, Tolias AS, Bethge M, Ecker AS",
+   "year": 2021,
+   "title": "Learning divisive normalization in primary visual cortex",
+   "venue": "PLoS Computational Biology 17(6):e1009028",
+   "doi": "10.1371/journal.pcbi.1009028",
+   "pmid": "34097695",
+   "pmc": "PMC8211272",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "PARTLY"
+   },
+   "partly_note": "Record and substance right (feature-specific normalisation beats non-specific, 52% versus 41% of the gap); one quotation attributed to the Abstract is in the Introduction and one 'Results heading' is the Figure 3 legend title",
+   "level": "full text",
+   "system": "macaque V1, electrophysiology with a learned model",
+   "used_in": [
+    "1",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "key": "Montijn 2015",
+   "authors": "Montijn JS, Goltstein PM, Pennartz CMA",
+   "year": 2015,
+   "title": "Mouse V1 population correlates of visual detection rely on heterogeneity within neuronal response patterns",
+   "venue": "eLife 4:e10163",
+   "doi": "10.7554/eLife.10163",
+   "pmid": "26646184",
+   "pmc": "PMC4739777",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake mouse V1, two-photon imaging of about 100 neurons, contrast-detection task",
+   "used_in": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Cobos 2022",
+   "authors": "Cobos E, Muhammad T, Fahey PG, Ding Z, Ding Z, Reimer J, Sinz FH, Tolias AS",
+   "year": 2022,
+   "title": "It takes neurons to understand neurons: digital twins of visual cortex synthesize neural metamers",
+   "venue": "bioRxiv preprint",
+   "preprint_doi": "10.1101/2022.12.09.519708",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED (text covers training inputs only)"
+   },
+   "level": "preprint",
+   "system": "mouse V1 digital twin",
+   "used_in": [
+    "5"
+   ]
+  },
+  {
+   "key": "Ebrahimi 2022",
+   "authors": "Ebrahimi S, Lecoq J, Rumyantsev O, Tasci T, Zhang Y, Irimia C, Li J, Ganguli S, Schnitzer MJ",
+   "year": 2022,
+   "title": "Emergent reliability in sensory cortical coding and inter-area communication",
+   "venue": "Nature 605(7911):713-721",
+   "pmid": "35589841",
+   "pmc": "PMC10985415",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "mouse visual cortex, two-photon imaging",
+   "used_in": [
+    "1"
+   ],
+   "doi": "10.1038/s41586-022-04724-y"
+  },
+  {
+   "key": "Ding 2026",
+   "authors": "Ding Z, Tran D, Ponder K, Ding Z, Froebe R, Ntanavara L, Fahey PG, Cobos E, Baroni L, Diamantaki M, Wang EY, Chang A, Papadopoulos S, Fu J, Muhammad T, Papadopoulos C, Cadena SA, Evangelou A, Willeke K, Anselmi F, Sanborn S, Antolik J, Froudarakis E, Patel S, Walker EY, Reimer J, Sinz FH, Ecker AS, Franke K, Pitkow X, Tolias AS",
+   "year": 2026,
+   "title": "Functional bipartite invariance in mouse primary visual cortex receptive fields",
+   "venue": "Nature Neuroscience 29(4):851-863",
+   "doi": "10.1038/s41593-026-02213-3",
+   "pmid": "41741659",
+   "pmc": "PMC13061618",
+   "open_access": true,
+   "verdicts": {
+    "mouse-v1-twins-and-geometry": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse V1, digital twin; terminology only",
+   "used_in": [
+    "5"
+   ]
+  },
+  {
+   "key": "Azimi 2020",
+   "authors": "Azimi Z, Barzan R, Spoida K, Surdin T, Wollenweber P, Mark MD, Herlitze S, Jancke D",
+   "year": 2020,
+   "title": "Separable gain control of ongoing and evoked activity in the visual cortex by serotonergic input",
+   "venue": "eLife 9:e53552",
+   "doi": "10.7554/eLife.53552",
+   "pmid": "32252889",
+   "pmc": "PMC7138610",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "mouse V1, widefield calcium imaging with optogenetic raphe stimulation; no DOI given",
+   "used_in": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Seillier 2017",
+   "authors": "Seillier L, Lorenz C, Kawaguchi K, Ott T, Nieder A, Pourriahi P, Nienborg H",
+   "year": 2017,
+   "title": "Serotonin decreases the gain of visual responses in awake macaque V1",
+   "venue": "Journal of Neuroscience 37(47):11390-11405",
+   "doi": "10.1523/JNEUROSCI.1339-17.2017",
+   "pmid": "29042433",
+   "pmc": "PMC5700422",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "awake macaque V1, electrophysiology with iontophoresis",
+   "used_in": [
+    "1",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "key": "Watakabe 2009",
+   "authors": "Watakabe A and colleagues",
+   "year": 2009,
+   "title": "Enriched expression of serotonin 1B and 2A receptor genes in macaque visual cortex and their bidirectional modulatory effects on neuronal responses",
+   "venue": "Cerebral Cortex 19(8):1915-1928",
+   "doi": "10.1093/cercor/bhn219",
+   "pmid": "19056862",
+   "pmc": "PMC2705701",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED (full text; the 2A agonist was DOI, 44 neurons)"
+   },
+   "level": "full text",
+   "system": "anesthetized, paralyzed macaque V1, electrophysiology; DOI",
+   "used_in": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Zirkel 2025",
+   "authors": "Zirkel RT, Isaacson M, Liao C, Yi M, Yamaguchi K, Rivera D, Kuceyeski A, Nishimura N, Kwan AC, Schaffer CB",
+   "year": 2025,
+   "title": "Psilocybin prolongs the neurovascular coupling response in mouse visual cortex",
+   "venue": "bioRxiv preprint, version 2 posted 2026-03-25, not peer reviewed",
+   "preprint_doi": "10.1101/2025.07.25.666803",
+   "pmid": "40766642",
+   "pmc": "PMC12324220",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text (preprint)",
+   "system": "awake mouse V1 layer 2/3, two-photon and widefield imaging; psilocybin 1 mg/kg",
+   "used_in": [
+    "1",
+    "5"
+   ]
+  },
+  {
+   "key": "Swanson 2024",
+   "authors": "Swanson LR, Jungers S, Varghese R, Cullen KR, Evans MD, Nielson JL, Schallmo MP",
+   "year": 2024,
+   "title": "Enhanced visual contrast suppression during peak psilocybin effects: psychophysical results from a pilot randomized controlled trial",
+   "venue": "Journal of Vision 24(12):5",
+   "doi": "10.1167/jov.24.12.5",
+   "pmid": "39499526",
+   "pmc": "PMC11540033",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human psychophysics, n = 6, 25 mg psilocybin",
+   "used_in": [
+    "2",
+    "5"
+   ]
+  },
+  {
+   "key": "Jaeckel 2026",
+   "authors": "Jaeckel LF, Logvinski D, Kanana M, Muller F, Rohner N, Becker AM, Liechti ME, Sterzer P",
+   "year": 2026,
+   "title": "Low-dose lysergic acid diethylamide alters subjective visual perception but not visual contrast surround suppression",
+   "venue": "Neuroscience of Consciousness 2026(1):niag050",
+   "doi": "10.1093/nc/niag050",
+   "pmid": "42626628",
+   "pmc": "PMC13492661",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human psychophysics and questionnaires, n = 30, 10 and 20 micrograms LSD",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Aqil 2025",
+   "authors": "Aqil M, de Hollander G, Vreugdenhil N, Knapen T, Dumoulin SO",
+   "year": 2025,
+   "title": "Psilocybin alters visual contextual computations",
+   "venue": "Nature Communications 16:10271",
+   "doi": "10.1038/s41467-025-65150-y",
+   "pmid": "41271688",
+   "pmc": "PMC12639093",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human 7 tesla fMRI (n = 12) and psychophysics (n = 18); psilocybin 5 and 10 mg",
+   "used_in": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "key": "Carter 2004",
+   "authors": "Carter OL, Pettigrew JD, Burr DC, Alais D, Hasler F, Vollenweider FX",
+   "year": 2004,
+   "title": "Psilocybin impairs high-level but not low-level motion perception",
+   "venue": "Neuroreport 15(12):1947-1951",
+   "doi": "10.1097/00001756-200408260-00023",
+   "pmid": "15305143",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics, n = 9",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Carter 2005",
+   "authors": "Carter OL and colleagues",
+   "year": 2005,
+   "title": "Modulating the rate and rhythmicity of perceptual rivalry alternations with the mixed 5-HT2A and 5-HT1A agonist psilocybin",
+   "venue": "Neuropsychopharmacology 30(6):1154-1162",
+   "doi": "10.1038/sj.npp.1300621",
+   "pmid": "15688092",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics, n = 12",
+   "used_in": [
+    "2"
+   ],
+   "title_unchecked": "the citation check recorded venue and identifiers only; this title was not re-verified in this synthesis"
+  },
+  {
+   "key": "Carter 2007",
+   "authors": "Carter OL and colleagues",
+   "year": 2007,
+   "title": "Psilocybin links binocular rivalry switch rate to attention and subjective arousal levels in humans",
+   "venue": "Psychopharmacology 195(3):415-424",
+   "doi": "10.1007/s00213-007-0930-9",
+   "pmid": "17874073",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human psychophysics, n = 10, with ketanserin",
+   "used_in": [
+    "2"
+   ],
+   "title_unchecked": "the citation check recorded venue and identifiers only; this title was not re-verified in this synthesis"
+  },
+  {
+   "key": "Kometer 2013",
+   "authors": "Kometer M, Schmidt A, Jancke L, Vollenweider FX",
+   "year": 2013,
+   "title": "Activation of serotonin 2A receptors underlies the psilocybin-induced effects on alpha oscillations, N170 visual-evoked potentials, and visual hallucinations",
+   "venue": "Journal of Neuroscience 33(25):10544-10551",
+   "doi": "10.1523/JNEUROSCI.3007-12.2013",
+   "pmid": "23785166",
+   "pmc": "PMC6618596",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human electroencephalography, n = 15 analysed",
+   "used_in": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "key": "Kometer 2011",
+   "authors": "Kometer M, Cahn BR, Andel D, Carter OL, Vollenweider FX",
+   "year": 2011,
+   "title": "The 5-HT2A/1A agonist psilocybin disrupts modal object completion associated with visual hallucinations",
+   "venue": "Biological Psychiatry 69(5):399-406",
+   "doi": "10.1016/j.biopsych.2010.10.002",
+   "pmid": "21126732",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human electroencephalography, n = 17",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Hartman and Hollister 1963",
+   "authors": "Hartman AM, Hollister LE",
+   "year": 1963,
+   "title": "Effect of mescaline, lysergic acid diethylamide and psilocybin on color perception",
+   "venue": "Psychopharmacologia 4:441-451",
+   "doi": "10.1007/BF00403349",
+   "pmid": "14048565",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED (Summary on publisher page and scanned copy)"
+   },
+   "level": "full text (scan)",
+   "system": "human psychophysics, 20 subjects",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Hollister and Hartman 1962",
+   "authors": "Hollister LE, Hartman AM",
+   "year": 1962,
+   "title": "Mescaline, lysergic acid diethylamide and psilocybin: comparison of clinical syndromes, effects on color perception and biochemical measures",
+   "venue": "Comprehensive Psychiatry 3:235-242",
+   "pmid": "13908449",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "PARTLY"
+   },
+   "partly_note": "Read only as Keeler 1965's paraphrase; nothing in the standing rests on it",
+   "level": "paraphrase in another paper",
+   "system": "human psychophysics",
+   "used_in": [
+    "5"
+   ],
+   "title_unchecked": "the citation check recorded venue and identifiers only; this title was not re-verified in this synthesis"
+  },
+  {
+   "key": "Keeler 1965",
+   "authors": "Keeler MH",
+   "year": 1965,
+   "title": "The effects of psilocybin on a test of after-image perception",
+   "venue": "Psychopharmacologia 8(2):131-139",
+   "doi": "10.1007/BF00404173",
+   "pmid": "5853736",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED (scanned full paper read page by page)"
+   },
+   "level": "full text (scan)",
+   "system": "human psychophysics, 10 subjects, double blind",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Carlson 1958",
+   "authors": "Carlson VR",
+   "year": 1958,
+   "title": "Effect of lysergic acid diethylamide (LSD-25) on the absolute visual threshold",
+   "venue": "Journal of Comparative and Physiological Psychology 51(5):528-531",
+   "doi": "10.1037/h0044098",
+   "pmid": "13587677",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED (scanned full paper; the sweep had it unverified)"
+   },
+   "level": "full text (scan)",
+   "system": "human psychophysics, 9 subjects, 50 or 100 micrograms intravenous",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Fischer 1969",
+   "authors": "Fischer R, Hill RM, Warshay D",
+   "year": 1969,
+   "title": "Effects of psychodysleptic drug psilocybin on visual perception. Changes in brightness preference",
+   "venue": "Experientia 25(2):166-169",
+   "doi": "10.1007/BF01899102",
+   "pmid": "4389138",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "PARTLY"
+   },
+   "partly_note": "12 of 15 subjects preferred less brightness at the drug peak and 3 preferred more (p. 167) is right; the 'p < 0.01, one-tailed' quoted by the sweep belongs to Table I (correlations between two techniques), not to the 12-of-15 count, which carries no test",
+   "level": "full text (scan)",
+   "system": "human psychophysics, 15 subjects",
+   "used_in": [
+    "2",
+    "5"
+   ]
+  },
+  {
+   "key": "Kometer and Vollenweider 2018",
+   "authors": "Kometer M, Vollenweider FX",
+   "year": 2018,
+   "title": "Serotonergic hallucinogen-induced visual perceptual alterations",
+   "venue": "Current Topics in Behavioral Neurosciences 36:257-282",
+   "doi": "10.1007/7854_2016_461",
+   "pmid": "27900674",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "review of human phenomenology and electrophysiology",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Calder 2024",
+   "authors": "Calder AE, Qualls C, Hasler G, Elmiger D, Strassman R",
+   "year": 2024,
+   "title": "The Hallucinogen Rating Scale: updated factor structure in a large, multistudy sample",
+   "venue": "Biological Psychiatry Global Open Science 5(2):100436 (online 2024-12-19; issue 2025)",
+   "doi": "10.1016/j.bpsgos.2024.100436",
+   "pmid": "39926700",
+   "pmc": "PMC11804565",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "full text",
+   "system": "human questionnaire factor analysis",
+   "used_in": [
+    "2"
+   ]
+  },
+  {
+   "key": "Strassman 1994",
+   "authors": "Strassman RJ, Qualls CR, Uhlenhuth EH, Kellner R",
+   "year": 1994,
+   "title": "Dose-response study of N,N-dimethyltryptamine in humans. II.",
+   "venue": "Archives of General Psychiatry 51(2):98-108",
+   "doi": "10.1001/archpsyc.1994.03950020022002",
+   "pmid": "8297217",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED"
+   },
+   "level": "abstract",
+   "system": "human phenomenology",
+   "used_in": []
+  },
+  {
+   "key": "Dittrich 1998",
+   "authors": "Dittrich A",
+   "year": 1998,
+   "title": "The standardized psychometric assessment of altered states of consciousness (ASCs) in humans",
+   "venue": "Pharmacopsychiatry 31 Suppl 2:80-84",
+   "doi": "10.1055/s-2007-979351",
+   "pmid": "9754838",
+   "open_access": false,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED (dimension names; item wording not printed)"
+   },
+   "level": "abstract",
+   "system": "human questionnaire",
+   "used_in": [
+    "5"
+   ],
+   "title_unchecked": "the citation check recorded venue and identifiers only; this title was not re-verified in this synthesis"
+  },
+  {
+   "key": "Studerus 2010",
+   "authors": "Studerus E, Gamma A, Vollenweider FX",
+   "year": 2010,
+   "title": "Psychometric evaluation of the altered states of consciousness rating scale (OAV)",
+   "venue": "PLoS ONE 5(8):e12412",
+   "doi": "10.1371/journal.pone.0012412",
+   "open_access": true,
+   "verdicts": {
+    "psychedelics-gain-and-vividness": "CONFIRMED (item wording not printed)"
+   },
+   "level": "full text",
+   "system": "human questionnaire",
+   "used_in": [
+    "5"
+   ],
+   "pmid": "20824211",
+   "pmc": "PMC2930851"
+  }
+ ],
+ "excluded": [
+  {
+   "key": "Albrecht and Hamilton 1982",
+   "authors": "Albrecht DG, Hamilton DB",
+   "year": 1982,
+   "title": "Striate cortex of monkey and cat: contrast response function",
+   "venue": "Journal of Neurophysiology 48(1):217-237",
+   "doi": "10.1152/jn.1982.48.1.217",
+   "pmid": "7119846",
+   "verdict": "UNVERIFIABLE",
+   "reason": "Record right everywhere, but no sentence of the paper could be read (publisher 403, archives carry only metadata, abstract elided). Every claim it was cited for also rests on confirmed sources (Sclar and Freeman 1982; Skottun 1987; Busse 2009; Carandini and Heeger 2012)"
+  },
+  {
+   "key": "Blakemore, Muncey and Ridley 1973",
+   "authors": "Blakemore C, Muncey JPJ, Ridley RM",
+   "year": 1973,
+   "title": "Stimulus specificity in the human visual system",
+   "venue": "Vision Research 13(10):1915-1931",
+   "pmid": "4746989",
+   "verdict": "UNVERIFIABLE",
+   "reason": "No abstract or text reachable; the sweep quoted nothing from it"
+  },
+  {
+   "key": "Tring and Ringach 2018",
+   "authors": "Tring E, Ringach DL",
+   "year": 2018,
+   "title": "On the subspace invariance of population responses",
+   "venue": "Neurons, Behavior, Data analysis, and Theory 1:837",
+   "verdict": "NOT CHECKED",
+   "reason": "Cited inside Tring 2024's Discussion as reference 9 for the direction of the population vector changing with contrast; not in any sweep, never checked"
+  },
+  {
+   "key": "Van Rullen and Thorpe 2001, contrast-invariance claim",
+   "verdict": "UNVERIFIED CLAIM",
+   "reason": "Source confirmed at abstract level only; the claim that the paper demonstrates contrast invariance of the rank code was not read"
+  },
+  {
+   "key": "Walker 2019, behaviour frozen at its mean for MEI synthesis",
+   "verdict": "UNSUPPORTED CLAIM",
+   "reason": "The preprint states the freezing only for the fraction-of-oracle computation; no sentence covers synthesis. Sinz 2018 has no MEIs; Cobos 2022's quoted text covers training only"
+  },
+  {
+   "key": "Stringer 2021, decoding numbers",
+   "verdict": "PREPRINT ONLY",
+   "reason": "2.31 to 2.20 degrees and 1.27 versus 1.06 degrees located only in the 2019 preprint; the published abstract reports different neuron counts and thresholds"
+  },
+  {
+   "key": "Stringer 2019 Science, normalisation method",
+   "verdict": "UNVERIFIED DETAIL",
+   "reason": "Per-neuron z-scoring and projection of behaviour-predicted dimensions are described in an unreachable supplement; the findings used are confirmed"
+  },
+  {
+   "key": "5D-ASC brightness item wording",
+   "verdict": "UNVERIFIED",
+   "reason": "Neither Dittrich 1998 nor Studerus 2010 prints item texts; public trial documents give only item numbers"
+  }
+ ]
+}
