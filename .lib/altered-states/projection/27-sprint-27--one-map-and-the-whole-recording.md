@@ -207,6 +207,30 @@ the new correction he approved on 12-11; I say "the new correction" from here.
 **The floor run** (`run-20261213-0546-kalman-whole`, out of review) built its dataset; its last step (the twin
 pipeline's ceiling) stopped on the same wall. Closed later as a record.
 
+## The independent audit (a workflow of four, 2026-12-13)
+
+An auditor given the paper and the code, a theorist given the physics and the measured facts, and an adversarial
+verifier for each, none told my answer (journal: the session's workflow wf_2c6504f0-512):
+
+- **Confirmed:** the input is the lab's stored Suite2P trace with no floor removed before ours; the Kalman filter, the
+  exact diffuse start and the RTS smoother are correct for the model they are given (kalman.py:428-472, term by term).
+- **Confirmed violations:** the quiet windows are not quiet here (5-11% marked); the missing windows are chosen by
+  their own values (missing not at random); on the quiet set the residual is neither zero-mean nor white; the speed is
+  not one model's likelihood; the floor over the light is not only the cell's optics; the noise grows with the light
+  (one r_e, OASIS's equal weights); the events are not in one set of units across recordings (the lab's rescale of
+  each movie is never divided out).
+- **The theorist's simplest model** (independently the same as mine): y_i(t) = d_fR + l_f(t)[b_i + k_i c_i(t)] + e,
+  one constant a cell, d from the lab's numbers (12-1 field 1: 493.6; 12-2 fields 1-4: 442, 357, 326, 417, from
+  runs/lab/20261209-125423-f0-events-33977-12-2.out); the one well-formed Kalman role is the light (log l as a smooth
+  common trend with a per-field deviation and an AR(1) for the animal's dips), not each cell's floor.
+- **What the verifiers added:** 12-1's floor speed was used on the 20-minute rest recordings, where the same pipeline
+  finds the floor nearly still (its own 12-2 fit 300 to 6,100 times slower); the field-to-field spread in the gain
+  trend is in the delivered events too (no floor at all: -10.8, -9.4, -12.9, -7.5% an hour), so not only the floor's;
+  with the 8th percentile's noise offset corrected, field 1's straight line is roughly what d = 493.6 predicts.
+- For the new correction over the light, the offset d drops out: Suite2P's own baseline is subtracted before the
+  light divides, so (F - baseline)/l is the activity over the light whatever d is. What remains across recordings is
+  the lab's rescale of each movie (12-1 field 1 3.854, 12-2 3.879 to 3.986: within about 3.5%; 17-1 and 17-3 unread).
+
 ## Where it stops
 
 At the seven twins measured (explained variance, MEIs, the rest test, the pictures), the report extended with them,
