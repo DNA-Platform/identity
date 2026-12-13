@@ -193,9 +193,7 @@ measure (RMS contrast in the cells' crop, recipe start): on each session's own s
 before DOI to 0.17-0.18 after under every map - DOI- quieter. The whole recording's metamer: its own map 0.030 to
 0.058, no map 0.024 to 0.082, one map 0.031 to 0.035. On the before-DOI scale for every map the difference shrinks
 (whole 0.029 to 0.039, 0.029 to 0.035, 0.025 to 0.040; singles 0.116 to 0.116, 0.127 to 0.139, 0.118 to 0.141).
-Neither reading is fixed units: the microscope's light fell about x0.78 between rest before (12-2) and after (17-1)
-and the new correction's events scale with it, so one scale reads rest after DOI about 22% too dim (DOI- quieter
-despite that), while 17-3's scale also normalises away what DOI did to the image responses.
+Neither reading is fixed units: the new correction's events scale with the microscope's light, which as a fraction of the day's first light is 0.877-0.886 in 12-1, 0.805-0.816 in rest before DOI and 0.740-0.746 in rest after - about 8% lower after DOI than in rest before, 16% than in 12-1. **I first said x0.78 and 22%, from memory, to Doug and on the slides; the independent check recomputed it from the light record (runs/lab/20261209-114207-light-per-frame-33977.out through floors.write_light) and the slides were corrected.** One scale reads rest after DOI too dim by that much, while 17-3's scale also normalises away what DOI did to the image responses.
 
 **So: the new correction over the light** (`deconvolve.py --variant light`, `33977-suite2p-baselined-light`: Suite2P's
 default events each divided by its field's light, power 1, the light checked by the noise), then one map on it - the
@@ -238,6 +236,30 @@ reading). Part 1 and Part 2 unchanged but for the title line.
 map), its first passes, and the pair over the light (one map, no map). Its slides are written to appear once its
 pages exist. `run-20261213-0546-kalman-whole` (out of review) stays unharvested until the sprint closes, so its older
 checks.json does not overwrite main's.
+
+## Over the light, and the check of Part 3 (2026-12-13, late)
+
+**The new correction over the light** (`run-20261213-0751` build and `run-20261213-0749-light-twins`; its twins on the
+same 744 cells, its pair on the same neurons): explained variance about where it was (the twin before DOI on one map
+FEVE 0.554 on 379 reliable cells against 0.562 on 359; the pair on one map 0.591 / 0.610, 689 / 421 reliable). On one
+map over the light rest after DOI's median level is 0.32 against rest before 0.25 and six trials of one test image 0.28.
+
+**The independent check of Part 3** (a workflow of two, every number and claim on slides 39-57; 35 problems): the
+light's fall (8% between the rest recordings, 16% from 12-1, not 22%); one map's two readings are the same one map
+asking 655 or 744 cells, not two scales; "image trials" were six trials of one test image (8612); the whole
+recording's metamer before DOI is every moment not taught (2,322), not a second half; its own map reads rest on the
+session's image map; "costs nothing", "the same MEIs", "clearly" overreached; numbers rounded twice. All fixed: the
+numbers now come at full precision from the twins' own files (kalman-for-suite2p-maps.py), with the spread.
+
+**Moment by moment** (his measure over the 24 moments before DOI against the 24 after, one-sided Mann-Whitney, a
+description): its own map separates rest after DOI on the session's reading (0.132 to 0.173, 18 of 24, p 0.009) and
+not on 12-1's (0.115 to 0.116, p 0.39) - the session's re-normalisation; one map does not (p 0.20-0.25); over the light
+no map does on 12-1's scale (0.136 to 0.168, 17 of 24, p 0.006), one map shows a trend (0.156 to 0.188, p 0.13).
+
+**My position now** (the report's last slide): for DOI- against DOI+ the sine map adds nothing - on one scale its ranks
+compress the difference, per recording it makes part of it; in the light's units no map shows rest after DOI more
+active, up to the lab's rescale of each movie (unread for 17-1 and 17-3). One map explains about as much as its own
+map, each on its own targets, and by eye draws alike MEIs.
 
 ## The independent audit (a workflow of four, 2026-12-13)
 
