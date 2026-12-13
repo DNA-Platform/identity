@@ -207,6 +207,38 @@ the new correction he approved on 12-11; I say "the new correction" from here.
 **The floor run** (`run-20261213-0546-kalman-whole`, out of review) built its dataset; its last step (the twin
 pipeline's ceiling) stopped on the same wall. Closed later as a record.
 
+## The pair, and the report's Part 3 (2026-12-13, night)
+
+**The pair** (`run-20261213-0634-pair-maps`, 1,144 cells of the image pair; 14 minutes a map): before DOI / after DOI,
+cells reliable on each twin's own targets and FEVE - its own map 669 / 435, 0.594 / 0.609; one map over 12-1 and 17-3
+633 / 470, 0.585 / 0.623; no map 1,144 / 1,144, 0.521 / 0.560. The independent review of pair.py found no bug; its one
+gap that mattered (a seed that never converged) is now refused.
+
+**By eye**: each neuron keeps its MEI's place, orientation and polarity through DOI under every map; after DOI the sine
+maps' MEIs lose some fine bars; one map and its own map alike. The test images' metamers, read by the twin before DOI:
+recognisable after DOI under every map; fainter after DOI on one map than on its own map (its own map stretches the
+after-DOI responses to the full range; part of the faintness is the light, about 18% lower in 17-3).
+
+**The rest test, the three maps** (the share of the distance from grey still left, own scale): its own map 0.895 /
+0.842 / 0.753 (rest before, rest after, image trials); one map 0.897 / 0.874 / 0.756; no map 0.823 / 0.775 / 0.537.
+
+**The predictions, marked**: **O1 held** (one map explains what its own map explains: 0.562 / 0.560; the pair within
+0.014; the same MEIs); **O2 held** (rest before DOI moved 0.002 of the distance left, rest after 0.032); **O3 held in
+substance** (one map removes nothing on explained variance or MEIs; what it removes is the re-normalisation of the
+session after DOI). W1, W2 and S1 are void: the floor left review.
+
+**The report**: [kalman-for-suite2p.pdf](../../../src/reports/caiman-and-suite2p/kalman-for-suite2p.pdf), 50 slides,
+Part 3 at slides 39-50 (the question, the maps, explained variance, the MEIs of the twin before DOI and of the pair,
+the test images before and after DOI, rest before and after DOI at the same aggregation, the scrambled control, rest's
+quietness by map, his measure on both scales, the rest test, where we are); every slide rendered and looked at, four
+fixed (a panel's overflow, two titles that crowded their tables or overclaimed, the tall figures set beside their
+reading). Part 1 and Part 2 unchanged but for the title line.
+
+**Running**: `run-20261213-0749-light-twins` - the twin before DOI on the new correction over the light (one map, no
+map), its first passes, and the pair over the light (one map, no map). Its slides are written to appear once its
+pages exist. `run-20261213-0546-kalman-whole` (out of review) stays unharvested until the sprint closes, so its older
+checks.json does not overwrite main's.
+
 ## The independent audit (a workflow of four, 2026-12-13)
 
 An auditor given the paper and the code, a theorist given the physics and the measured facts, and an adversarial
