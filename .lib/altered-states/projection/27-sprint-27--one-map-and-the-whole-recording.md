@@ -1,7 +1,7 @@
 # Sprint 27 — One map, and the whole recording
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
-- **status:** `running` (2026-12-13). See [Where things stand](#where-things-stand).
+- **status:** `report delivered` (2026-12-13): kalman-for-suite2p.pdf Part 3 (slides 39-57), checked number by number; awaiting his reading. See [Where things stand](#where-things-stand).
 - **before it:** [Sprint 26](26-sprint-26--the-floor-and-the-light.md), the floor and the light (loop 5, the twin with
   no sine map, kalman-for-suite2p.pdf Part 2).
 
@@ -239,7 +239,7 @@ checks.json does not overwrite main's.
 
 ## Over the light, and the check of Part 3 (2026-12-13, late)
 
-**The new correction over the light** (`run-20261213-0751` build and `run-20261213-0749-light-twins`; its twins on the
+**The new correction over the light** (`run-20261213-0651-light-build` and `run-20261213-0749-light-twins`; its twins on the
 same 744 cells, its pair on the same neurons): explained variance about where it was (the twin before DOI on one map
 FEVE 0.554 on 379 reliable cells against 0.562 on 359; the pair on one map 0.591 / 0.610, 689 / 421 reliable). On one
 map over the light rest after DOI's median level is 0.32 against rest before 0.25 and six trials of one test image 0.28.
