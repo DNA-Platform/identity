@@ -137,6 +137,76 @@ written before its numbers came home):
   3: some slow activity lifts even the 8th percentile) and larger for loop 5's Kalman floor, whose per-cell freedom
   follows slow activity.
 
+**The straight-line test, marked** (`run-20261213-0610-light-line`): **L1 failed** - in 12-1 the line in the measured
+light explains 10 to 13% of each cell's floor's movement over minutes (17% in the cells' own light); **L3 failed** - d
+is not identified (the halves of the cells give -2,553 and -42 in field 3; the lab's constants give 494 in 12-1 field
+1, the fit -760); **L2 failed narrowly** (the cells' light 2 to 4% under the measured in the first ninth); **L4 held** -
+what is left is slow and each cell's own (10-minute means 7 to 8 times the independent minutes' spread; loop 5's floor
+follows more of it, about 10). Each cell's quiet level wanders on its own by far more than the light moves it - with
+the indicator's slow decay a tonically firing cell never reaches its true zero, so much of it is likely slow activity,
+which one trace cannot separate from drift. The well-posed floor would be each cell's lower envelope as a line in the
+light (quantile regression, d shared by the field); written, not run.
+
+## His re-scoping, 2026-12-13
+
+> Good plan. Please get some results in the report. You can compact if you find things that beat past results, you
+> can rewrite as if you were trying that to start if it can be phrased that way
+>
+> I want to see MEI comparisons, metamers, and spontaneous metamers with DOI+ to compare. No one cares about the floor
+> version as it was not better than the existing. It is not under review anymore
+>
+> Any results so far? Are we sure we are training twins efficiently?
+
+So the floor leaves review: no Kalman twins (run C never launched); `run-20261213-0546-kalman-whole` finishes as a
+record only. The sprint is now the maps on the existing correction (Suite2P's maximin), judged by MEIs, metamers and
+spontaneous metamers before and after DOI, in the report's Part 3:
+
+- **the reader** (twin.py, the three-recording match, the twin before DOI): its own map, one map (12-1, 12-2, 17-1),
+  no map - all made;
+- **the pair** (`pair.py`, the image pair's cells, a twin before DOI and a twin after): its own map (the pipeline's
+  pair, loaded), one map over 12-1 and 17-3, no map - MEIs of the same neurons before and after DOI, and the reference
+  test images' metamers before and after DOI read by the twin before DOI.
+
+**One map, the reader** (`run-20261213-0547-maximin-one-map`): validation 0.254 to 0.257 (its own map 0.254 to 0.257),
+FEVE 0.562 on its 359 reliable cells (0.560 on 358): **O1 held** - one map explains what each recording's own map
+explains. The sine map's targets are less reliable than no map's (358 of 744 cells at FEV 0.15, against 744).
+
+**Efficiency**: 1.5 to 1.6 minutes a seed, 7.9 a twin of five; the card about 80% busy with 1.6 of 16 GB. The run
+protocol's close (recording thousands of pipeline files) takes about 15 to 25 minutes, more than training: so one run
+for the pair's three maps, one close.
+
+## What the maps showed, and the light (2026-12-13, evening)
+
+**Rest's quietness** (Doug: *"The one sine map explains the data as well as a separate map for each recording - yeah
+but this doesn't respect the quiteness of spontaneous. Right?"*): right that explained variance on image trials cannot
+see rest. The levels the reader gives each kind of activity (median, share at exactly 0): its own map - rest before
+DOI 0.26 (30%), rest after 0.36 (29%), image trials 0.34 (10%); one map - 0.24, 0.27, 0.32. On 17-3's own map rest
+after DOI reads above the image trials: re-normalising the session after DOI takes its quietness away. One map keeps it.
+Pooling rest's distinct values did not lift rest (my worry, wrong).
+
+**The pages, redrawn at his word** (*"Without spontanoeus DOI+, this is nonsensical. Of course the instantaneous are
+more variable than the full metamer"*): rest before and after DOI on one page, at the same aggregation - each map two
+rows, the whole recording's metamer, then six single moments - and the same moments scrambled.
+
+**His reading** (*"Doesn't look like we have the result. I am surprised. We see DOI- quieter I think"*), and his 11-29
+measure (RMS contrast in the cells' crop, recipe start): on each session's own scale the single moments go 0.13-0.14
+before DOI to 0.17-0.18 after under every map - DOI- quieter. The whole recording's metamer: its own map 0.030 to
+0.058, no map 0.024 to 0.082, one map 0.031 to 0.035. On the before-DOI scale for every map the difference shrinks
+(whole 0.029 to 0.039, 0.029 to 0.035, 0.025 to 0.040; singles 0.116 to 0.116, 0.127 to 0.139, 0.118 to 0.141).
+Neither reading is fixed units: the microscope's light fell about x0.78 between rest before (12-2) and after (17-1)
+and the new correction's events scale with it, so one scale reads rest after DOI about 22% too dim (DOI- quieter
+despite that), while 17-3's scale also normalises away what DOI did to the image responses.
+
+**So: the new correction over the light** (`deconvolve.py --variant light`, `33977-suite2p-baselined-light`: Suite2P's
+default events each divided by its field's light, power 1, the light checked by the noise), then one map on it - the
+per-recording map's drift handling put back in physical units without normalising DOI away. Building in
+`run-20261213-0651-light-build`; its twins in the next run (a run cannot see a data folder made after its launch).
+Doug asked *"What is this maximin? I don't recall even discussing it"* - it is Suite2P's name for its default baseline,
+the new correction he approved on 12-11; I say "the new correction" from here.
+
+**The floor run** (`run-20261213-0546-kalman-whole`, out of review) built its dataset; its last step (the twin
+pipeline's ceiling) stopped on the same wall. Closed later as a record.
+
 ## Where it stops
 
 At the seven twins measured (explained variance, MEIs, the rest test, the pictures), the report extended with them,
