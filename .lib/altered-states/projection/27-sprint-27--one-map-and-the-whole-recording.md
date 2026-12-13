@@ -101,6 +101,42 @@ the three matched. The DOI- and DOI+ pair is the next place the rule goes, at hi
   and that whatever the map does for the reading after DOI is gone by construction. That would mean the per-recording
   map's work was the session normalisation, which the light now does in the data's units.
 
+## Is it principled? His question, and the compaction
+
+Doug, 2026-12-13, while the runs went: *"Are you operating in a principled way? Do you believe you are creating a Kalman
+filter that is well-formed, and respects the assumptions? Are you checkign what the result is, seeing if your approach
+works, and then adjusting? Are you compacting theoretically so as to produce the simplest thing? That is usally where
+the best result is - when you truly undertsand the problem"*; and *"I assume you are working with the original suite2p
+and not ones with the floor removed right?"* (Yes: every floor is read from the lab's stored F - 0.7 Fneu, before any
+baseline; the maximin dataset gives only the comparison twins and the 744 cells.)
+
+My answer: not fully. The pieces are published; the whole is a chain of patches (the light, then a per-cell
+random-walk floor read on windows selected by their own values, then OASIS), and its Gaussian assumption is broken
+where activity sits inside the noise. The compaction our own paper's model gives: if each cell's optics hold still,
+**the floor and the gain move with one thing per field, the light**, and each cell needs one constant -
+floor_i(t) = d + beta_i l(t), activity = (y - d)/l - beta_i - with no per-cell floor that moves on its own. A Kalman
+filter then has one proper job: the field's light as one shared state, measured by the field's mean intensity, every
+cell's quiet level and every cell's noise.
+
+**The noise as a second meter of the light** (`run-20261213-0553-noise-light`, CNMF's noise level by minute): before
+DOI it falls with the light ruler in all four fields (log slopes 0.90 to 1.22, r 0.85 to 0.91; ninth by ninth within
+about 2%, the dim fields included). So the light is right, and the dim fields' low first ninth after loop 5 (0.71,
+0.75) is not the light's: the maximin divided by the same light gives a flatter gain there, and loop 5's first ninth
+sits 7% (field 2) and 12% (field 4) below it - **the per-cell Kalman floor makes it**. After DOI (17-3) the light falls
+5% while the noise holds: noted, not acted on.
+
+**Predictions for the straight-line test** (`light_line.py`, each cell's floor the 8th percentile of each minute;
+written before its numbers came home):
+
+- **L1:** the straight line in the measured light explains most of each cell's floor's movement over 12-1's minutes
+  (median share above 0.6): the light falls 14% and the floors move with it.
+- **L2:** the cells' light (the floors' rank-one factor with a common offset) agrees with the measured light within 2%
+  in every field before DOI, as the noise did.
+- **L3:** d agrees between the two halves of the cells by unit id within 10%.
+- **L4:** each cell's own slow movement, left after the line, is small for the percentile floor (median ratio 1.5 to
+  3: some slow activity lifts even the 8th percentile) and larger for loop 5's Kalman floor, whose per-cell freedom
+  follows slow activity.
+
 ## Where it stops
 
 At the seven twins measured (explained variance, MEIs, the rest test, the pictures), the report extended with them,
