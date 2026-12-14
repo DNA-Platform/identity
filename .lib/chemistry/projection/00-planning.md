@@ -119,6 +119,49 @@
 
 *Doug: "pitch something that is a natural extension of what's there and not a hack." Both come from [Sprint 58 of the public branch](../../../../.public/.lib/projection/64-sprint-58--the-chapter-that-is-its-view.md), where each was needed, measured, and not built.*
 
+## <a id="pitch-component-equality"></a>A component equals every other component at a setter · ***2026-12-10, from the design book of the successor library, measured. Doug: "This is serious. Also come up with a plan for how to address this. We generally need a dedicated session. Are you sure it's a bug or do the chemistry docs cover this and you are just unsure how to use it?"***
+
+**The answer to his question, in three parts.** The rule is chemistry's and it is written down: [`equivalent`](../../package/src/implementation/reconcile.ts) is the one equality, at a setter, at a prop and at a snapshot, and it compares a function by its source. The limit of that rule is written down too: [Sprint 18's plan](.archive/sprint-18/plan.md) says *"Functions with same toString, different closure context: framework says equal; behavior may differ. Document as a known limitation"*, and [the contract's known limits](../authorship/04-the-reactivity-contract.md) carry it. What no chapter says, and what was not seen, is how far that limit reaches: **every component is one arrow's source**, so at a setter every component equals every other.
+
+**What is there:** [`$lift`](../../package/src/abstraction/particle.ts) makes `const Component = (props) => { … }` once for each call, so two components differ only in what they closed over and `String($(A)) === String($(B))` for any two chemicals. [Sprint 103](50-sprint-103--the-instance-owns-its-fields.md) gave a function PROP identity through `byIdentity`, in the lift's memo and in `$apply`, and left the setter and the settle diff comparing by source, *"where a re-created arrow is not news"*.
+
+**Measured 2026-12-10**, stand-alone against the built package, React 19.2.4 over happy-dom, each write made from outside a draw, view passes counted, one news costing two passes in this harness:
+
+| the write | view passes | the value held afterwards |
+| --- | --- | --- |
+| an accessor, `[]` to `[Phone]` | 2 | yes |
+| an accessor, `[Phone]` to `[Tablet]` | **0** | yes |
+| an accessor, `[Phone]` to `[<Tablet />]`, the elements | 2 | yes |
+| an accessor, `[$Tablet]` to `[$Phone]`, the classes | 2 | yes |
+| a field, `Phone` to `Tablet` | **0** | **no: the field still holds `Phone`** |
+| a field, `make(1)` to `make(2)`, two closures of one factory | 0 | no |
+| a field, `one` to `two`, two sources | 2 | yes |
+
+*`Phone === Tablet` is false and `String(Phone) === String(Tablet)` is true; `String($Phone) === String($Tablet)` is false.* **Through an accessor the new value lands and nothing draws. On a plain field the assignment is dropped.** The sentence in [reactive properties](../reactivity/01-reactive-properties.md#a-function-is-behaviour), *"A class held in a field compares as itself and a factory held in a field is the factory"*, holds for a class and is false for a component and for a factory's closures.
+
+**Where it bit:** `.public` keeps what a reader pressed as a list of components, `book.$is`, and its own setter already compares that list by identity ([`Writing.tsx`](../../../../../library++/.public/package/src/writing/Writing.tsx), `reflection.same`). The wrapper chemistry puts around the accessor then compares the answer before and after by source and finds no news. The successor library's [`$Switch` and `$Tab`](../../../../../library++/reference/4.3-on-switches~code.tsx) write that list from a click and the book redraws. [The design book](../../../../../library++/reference/1.3-on-designs~code.tsx) writing the same list from the book's own `key` method redrew once, when the list grew, and never again. It carries a workaround, two writes for one change, which by the count above is four view passes a key where two are owed; that figure is derived and has not been counted in the book itself.
+
+**Not understood: why the click redraws.** A guess, to be measured before anything is built: turning the pressed component into its chemical writes that chemical's `parent`, and the click's scope walks the write up to the book ([the propagation](#pitch-diffuse)), so the switches redraw by a side effect and not by the news. If so, the propagation pitched below would silence every switch in the library the day it lands.
+
+**Was the framework being used wrongly?** In part. Two forms `.public`'s own type for a given annotation accepts are news today, the class and the element, and the list held neither. The library's switches hold the bare component as well, so the mistake is the library's convention and not one line.
+
+**What is wanted, and the rule is his.** Three shapes, the first recommended:
+
+1. **A component is compared by what it lifts.** A function carrying `$chemical` equals another when the chemical is the same one, asked before the source is. A re-created arrow is still not news, and nothing else moves. The factory's closures stay on the documented limit.
+2. **A function is compared by identity at a setter**, as Sprint 103 ruled for a prop, and by source only in the settle diff. The factory's closures are answered too. To count first: every member assigned a fresh arrow on each call becomes news on each call.
+3. **No change, and the limit is taught.** A component is never held in reactive state, a class or an element is, and `.public`'s `$is`, `$Switch` and `$Tab` are rewritten to hold classes.
+
+**The plan for the session, in order:**
+
+1. **Promises first, red.** The table above as a test in chemistry's suite, the accessor road and the field road, with the view passes.
+2. **Measure the click.** Count the book's view passes on a press of a `$Tab` and name what woke it, so the guess above is a fact or is struck.
+3. **The ruling**, with the three shapes and the count the second one needs.
+4. **Build it**, the promises green, chemistry's suite and `.public`'s whole, both packages rebuilt.
+5. **Take the two writes out of the design book.** One change, one news, the passes counted before and after.
+6. **Correct the chapters:** the known limits, whose line on a function prop has been stale since Sprint 103; reactive properties, the sentence quoted above; and [reconcile.ts](../implementation/12-reconcile.md), which still describes only the view diff.
+
+**To check before building:** `$bind` answers a new component for the same chemical, so by identity two components of one chemical differ and by what they lift they are the same, and which of those a holder means; a derivative's component; the settle diff of an element one of whose props is a component; and whether `.public`'s `reflection.same`, by identity, should then ask chemistry's equality and stop keeping its own.
+
 ## <a id="pitch-keyframes"></a>An animation a styled chemical declares — the extension of `@select`
 
 **What is there:** a styled chemical declares its rules as members under a selector, `@select('.pd-row') entry_display = 'flex'`, and the compiler turns `prefix_property` into the property under the prefix's selector; a selector that writes its own braces says its own nesting, so `@media` already holds a descendant rule ([styled.ts](../../package/src/abstraction/styled.ts)).

@@ -7,7 +7,7 @@
 
 ---
 
-***The notes that stood as comments in [`14-the-books~code.tsx`](../../../reference/14-the-books~code.tsx), the code beside [The Books](../../../reference/14-the-books.tsx), until 7 December 2026, moved here on Doug's ruling of that day.*** His words: *"Chapters are not allowed to have comments. You have to use .lib."*
+***The notes that stood as comments in [`14-the-books~code.tsx`](../../../../library/.reference/8-the-books~code.tsx), the code beside [The Books](../../../../library/.reference/8-the-books.tsx), until 7 December 2026, moved here on Doug's ruling of that day.*** His words: *"Chapters are not allowed to have comments. You have to use .lib."*
 
 One comment, under the declaration it stood above. It is word for word: only the comment marks and the line breaks are gone, and a dash is set as a comma, a colon or a full stop, never inside a quotation. It records what the comment said, not what the code is. A line in italic beneath a note says what superseded it; a note without one was not checked against the code of 7 December. The rules as they stand are [Developing Inexplicable Phenomena](../developing-inexplicable-phenomena/.cover.md).
 

@@ -17,17 +17,17 @@
 
 1.3 None stands inside a style: no `/* */` in a `selection` or a `css` template.
 
-1.4 The reason is that the code is published. The listing shows the files of a chapter to readers ([The Reference Manual](../../../reference/12-the-reference-manual.tsx), section 3), so a comment there is a second, unmaintained copy of what the chapter says, printed beside it.
+1.4 The reason is that the code is published. The listing shows the files of a chapter to readers ([The Reference Manual](../../../reference/4-on-reference.tsx), section 3), so a comment there is a second, unmaintained copy of what the chapter says, printed beside it.
 
 1.5 The rule has no sketching stage. The package lets a comment stand while a class is sketched ([The Coding Style](../the-coding-style/03-the-coding-style.md#comments)). That allowance is the package's and is not carried into a book. This is my reading of "not allowed", and his to correct.
 
 1.6 A commented file already standing is not a precedent. It is a file that has not been cleaned.
 
-1.7 One exception stands, and it is his. Each colour of a theme carries a comment of one or two lines saying what the colour is and where it came from. Doug, 2026-12-07, the same day as the rule, offered a name for each grade of pencil: *"Just call it pencil grey and express the meaning in comments/ Add a comment for all the colors."* The fields are in [the theme's code](../../../reference/7-the-theme~code.tsx), the manual states it at [The Theme](../../../reference/7-the-theme.tsx) 1.9, and what the comment may hold is [How the Library Looks](04-how-the-library-looks.md#the-ink-and-the-size) 5.3. The exception is the colours' and does not spread: nothing else in the code of a book is commented because a colour is.
+1.7 One exception stands, and it is his. Each colour of a theme carries a comment of one or two lines saying what the colour is and where it came from. Doug, 2026-12-07, the same day as the rule, offered a name for each grade of pencil: *"Just call it pencil grey and express the meaning in comments/ Add a comment for all the colors."* The fields are in [the theme's code](../../../reference/3.2-on-themes~code.tsx), the manual states it at [The Theme](../../../reference/3.2-on-themes.tsx) 1.9, and what the comment may hold is [How the Library Looks](04-how-the-library-looks.md#the-ink-and-the-size) 5.3. The exception is the colours' and does not spread: nothing else in the code of a book is commented because a colour is.
 
 ## <a id="where-a-note-goes"></a>2. Where a note goes
 
-2.1 What the code is goes in the clauses of its chapter. A clause carries the ruling that made it so, with whose words and the day: [The Form](../../../reference/13-the-form.tsx) 3.1 and 3.4.
+2.1 What the code is goes in the clauses of its chapter. A clause carries the ruling that made it so, with whose words and the day: [The Form](../../../reference/4-on-reference.tsx) 3.1 and 3.4.
 
 2.2 A ruling on how the team works goes in this book, in his words, dated.
 

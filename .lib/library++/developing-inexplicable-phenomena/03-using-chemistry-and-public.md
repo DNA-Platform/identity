@@ -19,13 +19,13 @@
 
 1.4 Its pressed state is a getter read at each draw. Nothing stores it.
 
-1.5 The worked cases are `$Switch` and `$FileTab`, the controls of the listing bar, in [the reference manual's code](../../../reference/12-the-reference-manual~code.tsx). A new control is written as they are. Of the controls of the content tree, `$Leaf` and `$Turn` are links and replace their `span` with an `a`, and `$Toggle`, in [the parts' code](../../../reference/4-the-parts~code.tsx), keeps its `span` and takes the role of a button, since it stands inside the link of its folder, where a `button` may not stand. That reason is my reading of the code.
+1.5 The worked cases are `$Switch` and `$FileTab`, the controls of the listing bar, in [the switches' code](../../../reference/2.4.6-on-switches~code.tsx) and [the listings' code](../../../reference/2.4.4-on-listings~code.tsx). A new control is written as they are. Of the controls of the content tree, `$Leaf` and `$Turn` are links and replace their `span` with an `a`, and `$Toggle`, in [the parts' code](../../../reference/1.4-on-parts~code.tsx), keeps its `span` and takes the role of a button, since it stands inside the link of its folder, where a `button` may not stand. That reason is my reading of the code.
 
 1.6 An anchor or a handler written by hand into a style function is not a control.
 
 ## <a id="state"></a>2. State and a press
 
-2.1 A press adds or removes an annotation of the book, the annotation adds a CSS class, and the rules that read the class were always in the sheet. A press costs one paint and remounts nothing: [How a Book Is Built](../writing-a-book/00-02-how-a-book-is-built.md), section 8, and [The Reference Manual](../../../reference/12-the-reference-manual.tsx) 4.2. A press that concerns one writing and not the book sets a field of that writing instead: a toggle flips the `$shut` of its folder, and the sheet reads the `aria-expanded` the toggle is drawn with.
+2.1 A press adds or removes an annotation of the book, the annotation adds a CSS class, and the rules that read the class were always in the sheet. A press costs one paint and remounts nothing: [How a Book Is Built](../writing-a-book/00-02-how-a-book-is-built.md), section 8, and [The Reference Manual](../../../reference/4-on-reference.tsx) 4.2. A press that concerns one writing and not the book sets a field of that writing instead: a toggle flips the `$shut` of its folder, and the sheet reads the `aria-expanded` the toggle is drawn with.
 
 2.2 No React hook stands in library code. State that lasts is a field of the class. Hover is CSS. Doug, 2026-10-08: *"You shouldn't be playing with chemistry internals like useState..."*
 
@@ -52,3 +52,11 @@
 4.3 A missing mechanism is designed or pitched. It is never worked around. Doug, 2026-09-13: *"we write the framework, and there are no hacks allowed"*.
 
 4.4 Before a member is added, the mechanism already there is found and read. Doug, 2026-09-10: *"STOP adding things. Learn how the framework works."*
+
+## <a id="drawn"></a>5. A design drawn before it is built
+
+5.1 A family of classes is drawn as a code design in characters before it is built, a `.txt` beside the chapter that designs it, drawn by the manual's [Code Abstraction](../../../reference/2.3.4-on-code-abstractions.tsx), and read against three questions: is it elegant, the fewest boxes and lines that say it; does it scale, a new subject adding boxes and never a new kind of line; is its lexicon consistent, one word for one thing, from the book arts. Doug, 2026-12-14: *"I hope that by specifying the code designs, it is helping you realize whether or not your designs are good. You yourself can use the ascii to feel out if the designs are elegant, scalable, have a consistent semantic lexicon etc..."*
+
+5.2 What a drawing shows is a finding. A box the model cannot colour is a class outside the model: a part of the design that needs a name, or plumbing that should not be drawn. One idea drawn in two shapes is a departure from [Subclassing and Composition](../../1.1-subclassing-and-composition.tsx), as book types were on the night this was written, two of them under Book and two under Annotation. A label needed to tell two boxes apart is one name doing two jobs.
+
+5.3 The code follows the drawing. A design that cannot be drawn simply is not built until it can be.

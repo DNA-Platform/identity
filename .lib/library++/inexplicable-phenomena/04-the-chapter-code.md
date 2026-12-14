@@ -7,7 +7,7 @@
 
 ---
 
-***The notes that stood as comments in [`2-the-chapter~code.tsx`](../../../reference/2-the-chapter~code.tsx), the code beside [The Chapter](../../../reference/2-the-chapter.tsx), until 7 December 2026, moved here on Doug's ruling of that day.*** His words: *"Chapters are not allowed to have comments. You have to use .lib."*
+***The notes that stood as comments in [`2-the-chapter~code.tsx`](../../../reference/2.4.5-on-specifications~code.tsx), the code beside [The Chapter](../../../reference/1-on-chapters.tsx), until 7 December 2026, moved here on Doug's ruling of that day.*** His words: *"Chapters are not allowed to have comments. You have to use .lib."*
 
 Two comments, in the order they stood in the file, each under the declaration it stood above. They are word for word: only the comment marks and the line breaks are gone. They record what the comments said, not what the code is. A line in italic beneath a note says what superseded it; a note without one was not checked against the code of 7 December. The rules as they stand are [Developing Inexplicable Phenomena](../developing-inexplicable-phenomena/.cover.md).
 

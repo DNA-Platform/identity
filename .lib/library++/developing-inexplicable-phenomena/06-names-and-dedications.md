@@ -17,9 +17,9 @@
 
 1.3 A name is as general as the code it names: one word in the package, a compound in the code of a library. The rule is [Where a Name Is Read](../the-coding-style/10-where-a-name-is-read.md).
 
-1.4 A name he has not given is a PROXY, marked where he will read it: [The Form](../../../reference/13-the-form.tsx) 3.5.
+1.4 A name he has not given is a PROXY, marked where he will read it: [The Form](../../../reference/4-on-reference.tsx) 3.5.
 
-1.5 In conversation the code is named by its own identifiers, `$TheLibrary` and `$ContentTree`, not by a paraphrase.
+1.5 In conversation the code is named by its own identifiers, `$Book` and `$ContentTree`, not by a paraphrase.
 
 ## <a id="dedications"></a>2. Dedications
 
@@ -36,7 +36,7 @@
 ### <a id="the-black"></a>Hofstadter's black
 
 - value: `#060709`, rgb(6, 7, 9).
-- where: the field `hofstadtersBlack` of the theme, in [the theme's code](../../../reference/7-the-theme~code.tsx). It is what a line on the front of a book darkens to when it is pointed at, and the outline of his signature. The manual states it at [The Theme](../../../reference/7-the-theme.tsx) 1.4.
+- where: the field `hofstadtersBlack` of the theme, in [the theme's code](../../../reference/3.2-on-themes~code.tsx). It is what a line on the front of a book darkens to when it is pointed at, and the outline of his signature. The manual states it at [The Theme](../../../reference/3.2-on-themes.tsx) 1.4.
 - honours: the cover of the twentieth anniversary edition of Douglas R. Hofstadter, *Gödel, Escher, Bach: an Eternal Golden Braid*, Basic Books, 1999, ISBN 9780465026562.
 - measured: 2026-12-07, off the publisher's own cover file, `hachettebookgroup.com/wp-content/uploads/2017/09/97804650265621.jpg`, 494 by 750. The top left corner reads 6, 7, 9 on every one of its 2,205 pixels, and that one value is a third of the whole cover.
 - what it is not: nobody has published the colour, and a file is not printed ink. This is the black of the artwork, not of the paper.

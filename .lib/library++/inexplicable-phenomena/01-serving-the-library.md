@@ -7,7 +7,7 @@
 
 ---
 
-***This library is served on port 4343 and on no other.*** Chosen 2026-11-05 on Doug's word, *"choose a port to run this on, note that in the library branch"*: 4242 is his own library's, the tab he keeps open, which [the sweep](../../../../.claude/library/..environmentalism/11-on-strays.md) spares; 4343 is its sibling, already named in the manual's [Developing the Library](../../../reference/10-developing-the-library.tsx) and in the workbench, and from today the rule rather than a habit.
+***This library is served on port 4343 and on no other.*** Chosen 2026-11-05 on Doug's word, *"choose a port to run this on, note that in the library branch"*: 4242 is his own library's, the tab he keeps open, which [the sweep](../../../../.claude/library/..environmentalism/11-on-strays.md) spares; 4343 is its sibling, already named in the manual's [Developing the Library](../../../reference/3.3-on-workbenches.tsx) and in the workbench, and from today the rule rather than a habit.
 
 ## <a id="addresses"></a>The addresses
 
@@ -31,4 +31,4 @@ npm run preview -- --port 4343 --strictPort
 
 The live library is `library++`. Its predecessor, `library/`, is never bound. Doug, 2026-12-06: *"Running the library binder is not necessary"*. A piece of work is bound once, at its close: [Working Fast and Proving a Change](../developing-inexplicable-phenomena/05-working-fast-and-proving-a-change.md#prove-once).
 
-`--strictPort` is the rule's teeth: a taken port fails rather than sliding to 4344, where a page would be mistaken for this site. The preview serves what the last bind left under `library++/.public`, committed as it was bound, and needs no restart after a bind: five binds of Sprint 121 were read through one preview. The workbench, `node library++/reference/10-developing-the-library~workbench.mjs`, serves the sources live on Vite's 5173 and photographs a look; it is closed before any folder under `library++/` is renamed and reopened after `.pubconfig` changes, for the reasons [Sprint 121](../projection/126-sprint-121--every-book-a-stub.md) records.
+`--strictPort` is the rule's teeth: a taken port fails rather than sliding to 4344, where a page would be mistaken for this site. The preview serves what the last bind left in the compilation folder, `library++/.public/.public` since 14 December 2026, when `.public` became a book and its `.pubconfig` named the folder, committed as it was bound, and needs no restart after a bind: five binds of Sprint 121 were read through one preview. The workbench, `node library++/reference/3.3-on-workbenches~workbench.mjs`, serves the sources live on Vite's 5173 and photographs a look; it is closed before any folder under `library++/` is renamed and reopened after `.pubconfig` changes, for the reasons [Sprint 121](../projection/126-sprint-121--every-book-a-stub.md) records.

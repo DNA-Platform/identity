@@ -17,13 +17,13 @@
 
 1.3 A build that misses what he asked means the reading was wrong. Stop, say his words back, and ask before building again.
 
-1.4 A form that is settled is held by the binder, so a chapter out of form never reaches a page for him to find. Doug, 2026-12-06: *"we need to specify the reference manual more specifically. Guess and check isn't working."* The form is [The Form](../../../reference/13-the-form.tsx). A newly settled form is added to its specification, not written here as advice.
+1.4 A form that is settled is held by the binder, so a chapter out of form never reaches a page for him to find. Doug, 2026-12-06: *"we need to specify the reference manual more specifically. Guess and check isn't working."* The form is [The Form](../../../reference/4-on-reference.tsx). A newly settled form is added to its specification, not written here as advice.
 
 ## <a id="look-live"></a>2. Look live
 
 2.1 Develop against the live dev server. A save reaches the open page by hot reload. Doug, 2026-12-07: *"Use hot reload to bne fast"*.
 
-2.2 The loop and its commands are the manual's: [Developing the Library](../../../reference/10-developing-the-library.tsx), section 1. The protocol with its costs is [How a Library Is Developed](../writing-a-book/01-02-how-a-library-is-developed.md).
+2.2 The loop and its commands are the manual's: [Developing the Library](../../../reference/3.3-on-workbenches.tsx), section 1. The protocol with its costs is [How a Library Is Developed](../writing-a-book/01-02-how-a-library-is-developed.md).
 
 2.3 Nothing is bound in order to look at it.
 
