@@ -181,6 +181,39 @@ twins ability to generate metamers for new images..."*.
   Erin, then copied exactly. ImageNet64 squashes each photo to a square, so its 64 × 64 photos cannot simply be cut
   to 36 rows: the full-size ImageNet is needed, which needs the lab's access.
 
+## His rulings on the plan, 2026-12-14 (evening)
+
+- **Padding with the screen's grey.** *"okay so extract the background grey and pad to that?"*: yes, 127.5 of 255, 0.5
+  in the model's units, the experiment's own blank; the same two rows on photo and metamer, cut off after. The
+  noisy-photo known end checks it beside reflection.
+- **What noise starts give.** *"this is a denoising system, so it shouldn't matter too much. What does noise get us in
+  terms of metamer innovation?"* For a linear twin a noise start differs from a blank one only where the twin is blind,
+  which a denoiser handles. The twin is not linear, so different starts can settle into different strokes inside the
+  window: many members of one metamer class, the variety that teaches the lens what the twin ignores. How much of it is
+  inside the window is measured by the deformation between metamers of one target from different seeds. Noise with a
+  photo's 1/f spectrum puts its power where the twin sees and may move the strokes more than white noise (mine, to
+  measure).
+- **The guidance knob is a variant only.** Explained to him: in a share of the training examples the lens is given no
+  metamer, so it can be run with and without and steered between; the naive lens does not need it.
+- **Nothing is averaged away.** *"the median of artwork? Median based on what? I would think we want everything
+  produced because we will compare them. We want the DOI distortions so we don't want to throw away things in the
+  protocol"*. One metamer per start seed and knob setting, all kept; several drawings per metamer, all kept; compared
+  as populations. Marigold's median is struck.
+- **Real metamers only.** *"metamers are so weird, I would think anything else we add in that isn't one might distort
+  its ability. It will never get anything even kind of like a real image with regular noise"*. Training on photos with
+  synthetic noise (the Zilberstein framing below) is struck from the plan; their paper stays as reading.
+- **His intermediates: the deformation path.** *"If we wanted to interpolate anything, wouldn't we use deformation to
+  make intermediaries between metamers and images? Maybe that could create lotso f innovation to fill the distance
+  space"*. This is the bridge methods' training (InDI, Delbracio & Milanfar 2023: pictures between the degraded and
+  the clean one, blended in a straight line; I²SB likewise) with his path in place of the straight blend: the metamer
+  warped part of the way along its TV-L1 flow to the photo ([chapter 23](23-deformation-between-metamers.md)'s
+  measure), at every distance. The lens learns steps it can chain from metamer to photo. Both ends are real; what is
+  between is built, so the known ends check it.
+- **Our own photos.** *"if we are going to use more images, we need to get them ourselves right?"*: yes. ImageNet is
+  downloaded after agreeing to its terms with an account (image-net.org, or the gated copies on Hugging Face and
+  Kaggle); that agreement is his or the lab's to make. The lab's servers are checked first, at his permission.
+- **The twin's round trip on new photos**, on the pipeline's twins: *"test this on the pipeline twins to see"*.
+
 ## What the literature does
 
 Read 2026-12-14 by a reader working from the papers: ControlNet (v1), EDM, I²SB and InstructPix2Pix from their PDFs
