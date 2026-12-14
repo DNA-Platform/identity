@@ -66,6 +66,9 @@ separate twins and the ten DOI twins on the stored data: eleven pages and their 
 I looked for this chapter; what I see is under Results, marked mine. Nothing is computed on the microscope's twin or on
 single trials, where DOI's change shows. The swirl reading is offered, not built.
 
+On 2026-12-14 Doug made it the measure of [metamer-correction](../../../src/analyses/metamer-correction/.cover.md)
+(chapter 26): a lens's drawing stretched onto its photo, beside the metamer's own stretch, as the dataset grows.
+
 ## The account
 
 ### Before it

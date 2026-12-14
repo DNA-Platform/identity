@@ -518,27 +518,35 @@ It could not:
 - show, through a model of the drug that returns one activity for each, what DOI does apart from the image;
 - say which aberration is a hallucination: that is his to say.
 
-## Next: the ladder, in metamer-correction
+## Next: the dataset exploration, in metamer-correction
 
 Doug, 2026-12-14, the plan: *"I am imagining generating a small dataset for pre-training, then larger and larger and
 seeing where we get. And then building our own diffusion model, and see if we can make a precise metamer
-correction"*; its aim, *"a lens that can **see** the metamers for what they are"*. It is built as its own analysis,
-[metamer-correction](../../../src/analyses/metamer-correction/.cover.md), whose cover holds the rungs, their sizes
-and his rulings. In brief:
+correction"*; its aim, *"a lens that can **see** the metamers for what they are"*; and of the data, *"we have to
+explore what kind of dataset we need right?"*. It is built as its own analysis,
+[metamer-correction](../../../src/analyses/metamer-correction/.cover.md), whose cover holds the estimates, the kinds,
+the steps and his rulings. In brief:
 
-0. The pretrained lens as it is (David's advice): Guth et al.'s grey ImageNet model through SDEdit, its known ends
-   first (above, What could break it), then the seven test images before and after DOI.
-1. Round trips at DOI -1 through his best DOI+/- twin, the knobs making many metamers of each photo: 1,000 pairs,
-   then 10,000, then 100,000, each a fine-tune of the pretrained lens with the metamer as an input started at zero.
-2. Our own diffusion model, trained from scratch at 36 × 64 grey on the largest set.
-3. After DOI: each activity as two metamers of the one twin, at DOI +1 (the lens should return the photo) and at
-   DOI -1 (the candidate). Then the spontaneous recordings (the test and the result above).
+- A training pair is a metamer and the photo it came from (*"We have a number of metamers and we have the actual
+  images. That is it right?"*). The lens is trained to make the photo from the metamer. How well it does as the data
+  grows is read by the deformation (*"one of those topological change measuers, where we find teh shortest path
+  between metamer and image"*, 2026-12-14): [chapter 23](23-deformation-between-metamers.md)'s TV-L1 stretch of the
+  drawing onto its photo, how far and what it leaves, beside the metamer's own stretch onto the photo.
+- How much is meaningful, from published work: fine-tuning a pretrained model with a new input works from small
+  datasets (ControlNet, *"robust with small (<50k) and large (>1m) datasets"*); a diffusion model from scratch stops
+  copying its training photos at about 100,000 of them (Kadkhodaie et al. 2024). So: a few thousand pairs to see
+  whether fine-tuning helps, about 10,000 a kind to compare kinds, about 100,000 distinct photos for our own model,
+  which the 4,900 training photos cannot give; novel ImageNet photos can.
+- The kinds, his list: every metamer of the recordings before DOI; across the gain and offset knobs (not DOI);
+  non-noise starts; novel ImageNet photos through the twin.
+- The steps: the pretrained lens as it is (zero pairs, its known ends first); one fine-tune per kind at the same
+  size; the best mix at growing sizes; our own diffusion model; then after DOI, each activity as two metamers of the
+  one twin, at DOI +1 and DOI -1.
 
-Training sees no DOI+ data. Every rung ends at a page for his eye; nothing after DOI is read before the known ends
-pass. All of it on the box (an RTX 5080), by the run protocol.
+Training sees no DOI+ data. Nothing after DOI is read before the known ends pass. All of it on the box (an RTX 5080),
+by the run protocol.
 
 Questions for Doug:
 
-- May a number set a drawing against its photo, to draw the ladder as a curve? Until he rules, the ladder is pages.
 - May the lens's energy, how probable each metamer is as a grey ImageNet photo, be read as a feature of each metamer
   on its own?
