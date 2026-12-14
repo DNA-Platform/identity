@@ -230,6 +230,22 @@ held values, with the scramble) on the box. One build, then the position.
 
 ## Where things stand
 
+- **THE 2-RECORDING TWIN, CHOSEN AND TESTED (2026-12-14, runs `-0545-pattern-doi-twin`, `-0623-pattern-doi-compare`,
+  `-0640-pattern-doi-control`, `-0713-pattern-doi-paired`, all home).** `src/analyses/digital-discriminant-twin/
+  pattern_doi_twin.py`: both image recordings, each on its own per-cell map, the pair's 1,144 cells, the pattern as the
+  target, DOI his neuron; with gain and offset (light-corrected events, log gain and log offset over gain, stored once in
+  `artifacts/33977-suite2p-baselined/gain-and-offset/`) or DOI only (`--planes none`, the control). Scored against the
+  existing 2-recording twin (DOI neuron, single map, per-cell levels) on the same cells, trials and measured patterns:
+  the pattern score, and each test image's pattern against its repeats over their split-half ceiling (CC_norm, Hsu et
+  al. 2004, Schoppe et al. 2016), with Wilcoxon's paired test image by image. From the image alone the DOI-only pattern
+  twin beats the existing twin on 97% (before DOI) and 98% (after DOI) of the 100 test images (p < 10^-17; median
+  +0.03; over the ceiling 0.711 / 0.739 against 0.673 / 0.697) and the gain-and-offset twin on 76-88%; given each
+  trial's own gain and offset the gain-and-offset twin is best (higher than the existing twin on 98-100%). Position
+  (Nancy): for image metamers between DOI- and DOI+, read at DOI 0, the DOI-only pattern twin; gain and offset belong to
+  state questions. MEIs are the same at DOI 0 and DOI 1 and across gains; the metamers keep their forms and rise in
+  contrast with the gain (for Doug's reading). The light check on the exact correction: after over before, level
+  x1.035 (images), x1.028 (pauses), x1.054 (rest), the share active x1.00. Pages:
+  `src/analyses/digital-discriminant-twin/pages/33977-suite2p-baselined-pattern-doi-0-1[-no-planes]-{pair,levels,compare}.png`.
 - **2026-12-14, late: the focus is the 2-recording twin.** Two workflows run: wf_503ad89e-854 builds
   `src/analyses/digital-discriminant-twin/pattern_doi_twin.py` (gain, offset and DOI as planes beside the image, the
   pattern as the target; both image recordings, each on its own per-cell map; the pair's cells; no blank; gain and
