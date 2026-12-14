@@ -175,7 +175,12 @@ context: *"like the captions in GPT early Dalle"*.
 
 His first of several: *"We will explore things, but here is a first one"* (2026-12-10). Nothing is built and nothing
 has run. On 2026-12-14 Doug asked for a plan that starts from published systems and may then train our own; it is
-under Next, in four stages, the first David's advice: a pretrained denoiser on our metamers before any training. What
+under Next, in four stages, the first David's advice: a pretrained denoiser on our metamers before any training.
+The first test is built and waiting for the box (2026-12-14, evening): `src/analyses/metamer-correction/round_trip.py`,
+the canonical DOI- twin's round trip on 100 training, 100 validation and 100 test photos, read by re-evoke and the
+deformation; its photo selection and the stretch's known ends checked here; not launched because another session
+held the box and had uncommitted files in digital-discriminant-twin. Doug: *"pause for a but. I'll let you know when
+the other session has the box free"*. On his word: commit, `--smoke` on the box, then the full run (about 5 minutes). What
 there is to start from is under Results.
 
 ## The account
@@ -211,9 +216,9 @@ A training pair is a photo and one metamer of it. The variants are mine.
   [17-3](../../data/33977-suite2p/33977-17-3-1-19-7/meta/trials)). Recorded trials exist for these photos only.
 - The photos are grey ImageNet photos, so any ImageNet photo cut the same way can be a training photo through the
   twin's prediction, with no recorded trial (mine). That is Doug's *"pretty large dataset of roundtrips through the
-  twin"*: pairs without limit in photos as well as in how a metamer is made. Whether `imagenet_v2_gray` is ImageNetV2
-  (a test set made apart from ImageNet's training images) is unchecked; it decides whether an eye trained on ImageNet
-  has seen our photos.
+  twin"*: pairs without limit in photos as well as in how a metamer is made. `imagenet_v2_gray` is the lab's second
+  ImageNet table, not ImageNetV2: the lab's code reads every photo from ILSVRC-2012's training set (checked
+  2026-12-14, [chapter 29](29-fine-tuning-the-lens.md)), so an eye trained on ImageNet has seen our photos.
 - The twin trained on the 4,900 ([chapter 22](22-the-training-pairs.md)). Only the 100 test and 100 validation
   photos are new to twin and network both (the validation photos only told the twin when to stop). The test photos
   are kept for looking.

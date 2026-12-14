@@ -213,6 +213,52 @@ twins ability to generate metamers for new images..."*.
   downloaded after agreeing to its terms with an account (image-net.org, or the gated copies on Hugging Face and
   Kaggle); that agreement is his or the lab's to make. The lab's servers are checked first, at his permission.
 - **The twin's round trip on new photos**, on the pipeline's twins: *"test this on the pipeline twins to see"*.
+- **The intermediates replace the noise** (*"do we like this as 1. an alternative to the image with noise because this
+  will give things very close to the regular image, and it is a way to generate tons of innovation"*): yes. A stretch
+  alone cannot make the metamer its photo, so each intermediate is the metamer warped part of the way and what the warp
+  leaves faded in part of the way, the shortest path's two costs (stretch and change of appearance). InDI's best
+  results leaned toward the degraded end, so intermediates are drawn more near the metamer than near the photo.
+- **Varied metamers by the VEI recipe** (*"we can use the VEI algorithm to vary metamers in the twin based on what the
+  twin finds similar to generate of a lot of novelty from a small set"*): chapter [12](12-veis-and-the-misinterpretation-metric.md)'s
+  varied metamers of one response. Ding et al.'s varied images add a term that pushes images with the same response
+  apart, instead of hoping random starts land apart: the twin's own sense of the same, the metamer class. The lab's
+  code (`cajal/microns-vei-2025`, already cited in the pipeline's `synthesis.cell_std`) is used, not ours.
+- **100,000 metamers is practical** (*"Are we getting to a place where 100,000 metamers is practical?"*): at the quick
+  path's measured 0.35 s a metamer, 5,000 photos × 4 starts × 5 knob settings is 100,000 metamers, about 10 hours on
+  the box before larger batches; intermediates cost one flow a pair and give any number.
+- **Photos chosen to complete ours** (*"choose extra images from imagenet based on them having properties that complete
+  our existing ones perhaps?"*): core-set selection (Sener & Savarese 2018, unread): add the candidate farthest from
+  everything already chosen, in the twin's predicted activity, so new photos bring kinds of metamer the lens has not
+  seen.
+- **A smaller ImageNet** (*"Does anyone have smaller versions of the imagenet dataset that aren't 150 GB?"*): ImageNet's
+  validation set, 50,000 full-size photos, about 6.3 GB, the same terms. Full size, so the lab's cut applies exactly;
+  never in the pretrained lens's training set, so new to it. The downsampled ImageNet (Chrabaszcz et al. 2017, 13 GB
+  at 64 × 64) squashes every photo to a square (*"Our resizing procedure changes the aspect ratio of images"*), so the
+  lab's 16:9 cut cannot be made from it.
+
+## Where our photos come from: the lab's code (read 2026-12-14)
+
+At Doug's permission (*"you can check on teh lab servers. I give permission"*), read-only listings and reads on
+jr-compute003 and jr-compute001 through the box (`lab.sh run`, not recorded as probes). The lab's stimulus code is
+`/mnt/lab/Github_repos/stimuli` (commit `679ec7c`, 2026-02-23): the config `matlab/+stimulus/+conf/imagenet_v2.m`
+and the table that makes the pictures, `python/stimulus/stimulus.py` (`StaticImage`, its `make` for
+`imagenet_v2_gray`).
+
+- **Our photos are ImageNet's training photos.** Each is read from `/mnt/scratch07/datasets/ILSVRC2012/train/
+  <class>/<id>.JPEG`. "v2" is the lab's name for its second ImageNet table, not Recht et al.'s ImageNetV2.
+- **The cut, exactly:** grey by OpenCV (`cv2.cvtColor(..., COLOR_BGR2GRAY)`); the largest centred 16:9 crop
+  (`factor = min(height//9, width//16)`, the crop `9·factor` by `16·factor` about the centre); resized by
+  `cv2.resize` at its default (bilinear) to 256 × 144. The twin's 36 × 64 frames are those block-averaged (Erin's
+  576 × 1024 frames by 16; that chain is checked byte for byte before new photos are cut).
+- **So the pretrained lens has seen our photos.** ImageNet64 is ImageNet's training set shrunk, so Guth et al.'s
+  model was trained on squashed 64 × 64 versions of all 5,100. At 1.28 million photos it is past the point where a
+  model copies its training photos (its own paper: 100,000 suffice), but "new to the lens" cannot be claimed of any
+  of them, the 200 held out from the twin included.
+- **The lab's ImageNet copy is not where the code says today.** `/mnt/scratch07` is an empty mount point on both
+  servers; no `ILSVRC*` or `*imagenet*` folder within two levels of the other mounts (only exports). Where scratch07
+  lives now is a question for the lab (Erin, or whoever keeps its storage).
+- **New photos are then exactly the lab's**: any ILSVRC-2012 photo through the same four lines gives a frame the twin
+  reads like its own. ImageNet itself, if not from the lab, is ours to download after agreeing to its terms.
 
 ## What the literature does
 
@@ -291,6 +337,15 @@ from its HTML; its appendix A to C.4 only through a summary.
   the noisy image, theirs is better on every score (CelebA deblurring PSNR 32.3 against 17.3), though Palette is a
   different kind of model, so this does not isolate how the condition enters.
 - Only linear problems; no statement of how much data is needed.
+- **Read in their code** (`nzilberstein/Anisotropic-energy-Model` at `cf9af1e`, 2026-05-08, `networks/networks_edm.py`),
+  at Doug's word (*"Okay read the code, not sure what you need it for but reading is good"*). The per-pixel noise map
+  goes through a sinusoidal embedding at each pixel and a small convolutional network
+  (`AnisotropicGammaEmbeddingNet`: a 3 × 3 convolution, residual blocks, a 1 × 1 convolution) to an embedding map. Each
+  UNet block maps it to gains (`affine_spatial`), resized bilinearly to the block's resolution, and multiplies after
+  the normalization, `silu(norm1(x) * (1 + params_spatial))`; with `adaptive_scale` a shift is added too. For a
+  frequency covariance the gains are averaged over the picture, one per channel. What it is for here: the machinery
+  of the per-pixel gain, if the metamer enters that way, with the metamer in place of the noise map and no shift, to
+  keep our model bias-free.
 
 ### What it means for this model (mine)
 
