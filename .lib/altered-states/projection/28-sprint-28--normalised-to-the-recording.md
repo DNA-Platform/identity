@@ -1,7 +1,7 @@
 # Sprint 28 — Normalised to the recording
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
-- **status:** `active` (2026-12-14): the pattern twin built, run and home (a sensible twin: see [Where things
+- **status:** `active` (2026-12-14, late): the focus moved to the 2-recording twin (see [Where things
   stand](#where-things-stand)); the pauses delivered; two literature reviews done; the next steps await his word.
 - **before it:** [Sprint 27](27-sprint-27--one-map-and-the-whole-recording.md), one map and the whole recording
   (kalman-for-suite2p.pdf Part 3).
@@ -52,6 +52,30 @@ they are, in the order recorded: **images before DOI**, **spontaneous before DOI
 - The pauses: *"Wait we have blanks in the training? Interesting. I think they have the grey screen on them"*; *"Are
   they consistent with the grey screen? Can we see the change in levels?"*.
 - The literature: *"Don't forget to review the literature"*.
+- Exploring (2026-12-14): *"Start exploring. The goal might be to see if we can capture a better twin using the
+  factorization. Use sinenorm for the activity vector"*; *"I think I want to know first if we can get a decent MEI +
+  metamer pair"*; *"Or even, to average across them in some way"*; *"I want to know if it could work with just pattern
+  and spread, and not level - because we have trouble knowing level"*; *"I would personally love a reason to include
+  level, but then see what the twin thinks about the same MEI or metamer at different levels. Maybe we even train it
+  with the same data across a range of levels to express uncertainty"*.
+- The physics: *"surely level and spread change predictably. How do spreads change? How do levels change? Are they
+  proportional? Do we expect them to be? What do we expect from the physics of light?"*.
+- The focus: *"I would focus on the 2-recording twin that uses both DOI- and DOI+ data, and save the DOI- twin with
+  three matched recordings for thinking about spontaneous metamers and LDA"*; *"we use 3-match recordings for
+  spontaneous analysis including the spontaneous metamers and LDA, and the two trial recordings for metamer analysis of
+  images between DOI- and DOI+"* (so the 2-recording twin has no blank).
+- The DOI twin: *"You will see the clearest metamers on the DOI+/- twins. We probably want to build the DOI twin, add
+  in the DOI signal just like we do the spread and level?"*; *"When you create DOI+ metamers, set DOI to 0, because we
+  want to see what the metamer looks like from the perspective of the brain. which didn't magically reconfigure itself
+  for DOI. We know that because the MEIs are the same when we create separate twins for DOI- and DOI+"*.
+- The names: *"What are the best terms for a and b? Gain, ___, pattern, DOI as inputs"*: gain and offset (the affine
+  model, Lin et al. 2015; Arandia-Romero et al. 2016).
+- The light: *"um are you not optically correcting?"*; *"You know the gain and offset change optically"*; *"If you
+  don't even try to correct, there is no point adding them. You said you see the change"*.
+- The scoring: *"this is your scoring system right? Like... find a better one?"*; and of the word I used for scoring
+  with each trial's own gain and offset: *"What is a leak?"*, *"I can't possibly believe that is accurate"*.
+- The research: *"Are you sure you are using quantifications of those things that are optimal? Have you researched
+  this? You know how to quantify things in the way that's best for learning?"*.
 
 ## The wild row
 
@@ -188,8 +212,8 @@ play on our recordings, an adversarial check, a specification), on the new corre
   after DOI.
 - Precedents: the state as constant input channels and synthesis at a held state (Franke 2022; Willeke 2022; our DOI
   neuron); pattern times a shared gain plus offset (Lin 2015; Stringer 2019; Goris 2014; Ma 2006); the multiplicative
-  modulator (Sinz 2018). Ours: the population's own magnitude fed back as input (a 1/744 leak), synthesis at a held
-  magnitude, the pattern as the target.
+  modulator (Sinz 2018). Ours: the population's own magnitude fed back as input (read from the same trial's
+  responses), synthesis at a held magnitude, the pattern as the target.
 
 Where a and b enter, three routes from the DOI architectures: two constant planes beside the image (the pattern may
 depend on them; built first); `a · image + b` as the extra channel (the magnitude as the image's contrast and
@@ -206,6 +230,35 @@ held values, with the scramble) on the box. One build, then the position.
 
 ## Where things stand
 
+- **2026-12-14, late: the focus is the 2-recording twin.** Two workflows run: wf_503ad89e-854 builds
+  `src/analyses/digital-discriminant-twin/pattern_doi_twin.py` (gain, offset and DOI as planes beside the image, the
+  pattern as the target; both image recordings, each on its own per-cell map; the pair's cells; no blank; gain and
+  offset from the light-corrected events of 33977-suite2p-baselined-light; metamers before and after DOI both read at
+  DOI 0; shared code moved into `src/analyses/spontaneous-metamers-v2/factorization.py`), to the brief in the session
+  scratchpad (doi-pattern-twin-brief.md, its CHANGES section on top); wf_71828f07-3ab researches the names, the
+  estimators of gain and offset, their encoding for learning and the scoring (CC_norm, Schoppe et al. 2016, the
+  candidate). After both: read the diff, apply the research, smoke here on 33977-suite2p-baselined, commit, launch on
+  the box with --check first.
+- **The physics (a3b695c3a, `src/analyses/spread-and-level`):** on the 1,177 cells in all four recordings, raw events,
+  each moment's spread is proportional to its level in every recording (log-log slopes 0.90-1.13; the level moves by
+  the active cells' amplitude, the share above zero barely moves); across DOI the cloud slides down the proportional
+  line by the light ruler's fall (images level x0.837, spread x0.870, light x0.820; pauses x0.832 against x0.820; rest
+  x0.964 against x0.914; the share active x1.00; spread over level x0.99-1.02). Spread is no safer than level: both
+  carry the light by one factor.
+- **The grid (`run-20261214-0201-factorization-grid`, finished, pushed, NOT yet closed** - the build's uncommitted
+  files are in the tree; close it with the stash protocol after the commit): the scorecard, the pattern score (median
+  per-trial Spearman across cells against the measured per-cell levels): the current twin 0.283; pattern 0-1 0.299,
+  -1-1 0.302, no planes 0.290, levels 0.296, raw-pattern 0.262 (no planes 0.255), pauses-100 0.296, pauses-all 0.292,
+  jitter 0.5 0.297 (its planes almost unread: channel read 0.995). FEVE 0.58-0.62 on the pattern targets (the levels
+  twin 0.745 on its own targets). Re-evoke of the seven test images about 0.72-0.73 at each image's own gain, the
+  current twin 0.724.
+- **Scored from the image alone** (the kept 0-1 twin's five seeds, here; `--fair` in f16e1d1de): gain and offset held
+  at the training median for every trial, the pattern score 0.279 (with each trial's own 0.299), FEVE 0.531 (0.600),
+  the ensemble's validation correlation 0.249 (0.276). On the common currency the factorized twin is level with the
+  current twin; the planes add nothing reliable. The averaged reading (the twin averaged over its gains and offsets)
+  is written, not yet run.
+- **The three-match twin is parked** for spontaneous metamers and LDA; its knob's run is held, its modes tested
+  (f16e1d1de: --recipes, --fair, --redraw, --planes a, --jitter-level).
 - **Delivered:** the audit of every discriminant across DOI; the wild row's account; the two literature reviews; the
   pauses (page and numbers); Part 3 of kalman-for-suite2p.pdf (Sprint 27).
 - **The pattern twin, delivered (2026-12-14, `run-20261213-2342-pattern-twin`, home at a3d672a71).** A sensible
@@ -247,3 +300,10 @@ held values, with the scramble) on the box. One build, then the position.
 - Naming recordings by their indices in prose.
 - Piling variables onto his three-term model; writing verdict words ("judgy").
 - The light variant's spontaneous bins read from the undivided dataset (fixed).
+- Calling the scoring of a twin with each trial's own gain and offset a "leak" (2026-12-14): Doug asked three times
+  what it meant and did not believe it. It is a conditional model scored with its condition; say "given the trial's
+  own state" against "from the image alone", with both numbers.
+- Offering the 2-recording twin a blank: the two image recordings are for image metamers between DOI- and DOI+.
+- Documenting modes in a docstring before writing them (--recipes, --fair, --redraw fell through to training until
+  the smoke tests caught it): read the code, not the summary.
+- Computing gain and offset on events with the light still in them, after measuring that the light moves both.
