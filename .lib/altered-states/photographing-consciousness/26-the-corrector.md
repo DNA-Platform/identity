@@ -12,10 +12,13 @@ Doug set the credit on 2026-12-11:
 > then training the model to remove noise. And that it would be like a downstream system. Everything else, the specifc
 > structure, the lens and eye metaphor, that is all mine FYI. I will be getting David's opinion on the results"*
 
-- David's: the diffusion method, and that it would be like a downstream system. He is a person Doug told about the
-  project, not the team's teammate David.
+- David's: the diffusion method, and that it would be like a downstream system. He is David Lipshutz, who works with
+  Doug (the box is his lab's), not the team's teammate David. On 2026-12-14 he added three things (below): try a
+  pretrained denoiser first, Toosi & Miller's Generative Inference, and Guth, Kadkhodaie & Simoncelli's denoiser
+  trained on ImageNet.
 - Doug's: everything else. The specific structure (a network trained to invert metamers at DOI- and run on DOI+, the
-  model of the drug, the round trip on new images, context like captions), and the lens and the eye.
+  model of the drug, the round trip on new images, context like captions), the lens and the eye, the art class, and
+  the large dataset of round trips.
 - Doug will be getting David's opinion on the results.
 
 What is marked mine is mine. Nothing here is the team's design.
@@ -70,6 +73,58 @@ the lens':
 My reading (mine): at DOI- the network learns what the passage through V1's activity and back does to a photo, and
 undoes it. It is never shown DOI, so what it shows after DOI and not before is his candidate.
 
+### The art class (2026-12-14)
+
+Doug wrote to David on 2026-12-14, of the striped beetle's metamers from the 2-recording twin, before and after DOI,
+read at DOI 0 ([the deck](../../../src/reports/two-recording-twin/two-recording-twin.pdf), slide 4):
+
+> *"I asked him if he could see the effect of DOI when looking at the metamers. He said he could. He said that DOI+
+> metamers 'held' the image much less often. DOI- metamers always hold the image. Holding the image means that the twin
+> can classify it correctly from among its peers, and the result is significant. A twin trained with all data still has
+> more trouble recognizing the images on DOI. That's a start*
+>
+> *But what I thought was most interesting is how self-evident it was to Claude that those two images represent an
+> instance of the image not being held. I see the beetle in both images. But he pushed me to really look at the shape
+> of each beetles carapace. In the DOI- case, the stripes run the right way. There is a sort of ridge and the stripes
+> move over it. In the second image, when I take a moment to really ask myself what topology the carapace would have to
+> have for this to be sensible, it's very hard to imagine. If I gave both of these as starting points to an art class,
+> and asked the students to fill in the rest of the beetle, they will do pretty well starting with the DOI- metamer. The
+> DOI+ one will probably help students produce something that looks a bit more like a Picasso (cubist).*
+>
+> *You suggested the idea of defining a network to represent a 'downstream' system capable of looking at this image. I
+> think of it like an eye with a lens that is capable of optically correcting the metamer so that it looks like the
+> original image. You mentioned that the diffusion networks frame that as a 'denoising' operation. That network would
+> be performing the work of the student in my art class."*
+
+The number under "holding" is [chapter 8](08-holding-the-image.md)'s, measured on the activity: a single test trial,
+read by the twin at DOI-, picks its own image out of the 100 in 93% of 992 trials before DOI and 74% of 971 after
+(chance 1%).
+
+Then, the same thread:
+
+> *"Do you think we could build a big training dataset of metamers and then training a diffusion network to denoise
+> them? I'm very interested in building something like that"*
+
+> *"I assume we'll need to find a way to compile a pretty large dataset of roundtrips through the twin before we can
+> train a network to invert the transform"*
+
+David's answers, in his words:
+
+- *"Id recommend trying to find a pretrained denoiser online first just to see how that works"*;
+- Toosi's [Generative Inference](https://toosi.github.io/research/generative-inference.html), quoting its page: it
+  *"accounts for both perceptual experiences and neural signatures across a spectrum of previously disparate
+  phenomena—from illusory contours to figure-ground segregation, brightness illusions, and even hallucination-like
+  pattern formation—all within systems capable of rapid object recognition"*;
+- he asked whether the mice saw ImageNet images. Doug: *"Yes, ImageNet images"*. The stimulus folders say so too
+  (`33977-12-1-1-19-7-GrayImageNet-...`, `imagenet_v2_gray`): grey ImageNet photos;
+- *"this repository has a denoiser trained on imagenet image"*:
+  [DualScoreMatching](https://github.com/FlorentinGuth/DualScoreMatching).
+
+My reading (mine): his new sentence places the lens in the eye, as what corrects the metamer, and makes the network
+the student: given the metamer, it fills in the rest. The art class has many students, so the network's answer is
+many drawings, not one. The diffusion method's sampling gives that: run from the same metamer with fresh noise, each
+run is one drawing.
+
 ### The system, in his terms
 
 Three parts are built:
@@ -85,8 +140,14 @@ His words, 2026-12-11:
 - the hope: *"that we can see artifacts because the lens wasn't built for these images"*;
 - *"our system - which represents the eye that looks at the neurons we have recorded from"*.
 
-My reading: parts 1 and 2 are the constant ones, and part 3 alone carries the drug. His sentences do not say whether
-the lens is part 1, part 2 or both, so I leave his lens and his eye unsplit and ask (Next).
+And 2026-12-14:
+
+- *"an eye with a lens that is capable of optically correcting the metamer so that it looks like the
+  original image"*; the network *"would be performing the work of the student in my art class"*.
+
+My reading: parts 1 and 2 are the constant ones, and part 3 alone carries the drug. His sentence of 2026-12-14 puts
+the lens in part 2, the network that corrects the metamer; I take that as the answer to my question of 2026-12-11
+unless he says otherwise.
 
 ### His paradigm, as steps
 
@@ -110,10 +171,12 @@ context: *"like the captions in GPT early Dalle"*.
 
 ## Where it stands
 
-**Status:** to do
+**Status:** to do, planned (2026-12-14)
 
 His first of several: *"We will explore things, but here is a first one"* (2026-12-10). Nothing is built and nothing
-has run. What there is to start from is under Results.
+has run. On 2026-12-14 Doug asked for a plan that starts from published systems and may then train our own; it is
+under Next, in four stages, the first David's advice: a pretrained denoiser on our metamers before any training. What
+there is to start from is under Results.
 
 ## The account
 
@@ -145,8 +208,12 @@ A training pair is a photo and one metamer of it. The variants are mine.
 
 - The repository has **5,100 photos**, one set shared by every dataset: 4,900 training, 100 validation, 100 test
   (counted 2026-12-11 in the trial tables, [12-1](../../data/33977-suite2p/33977-12-1-1-19-7/meta/trials) and
-  [17-3](../../data/33977-suite2p/33977-17-3-1-19-7/meta/trials)). Training pairs are without limit in how a metamer
-  is made, not in photos.
+  [17-3](../../data/33977-suite2p/33977-17-3-1-19-7/meta/trials)). Recorded trials exist for these photos only.
+- The photos are grey ImageNet photos, so any ImageNet photo cut the same way can be a training photo through the
+  twin's prediction, with no recorded trial (mine). That is Doug's *"pretty large dataset of roundtrips through the
+  twin"*: pairs without limit in photos as well as in how a metamer is made. Whether `imagenet_v2_gray` is ImageNetV2
+  (a test set made apart from ImageNet's training images) is unchecked; it decides whether an eye trained on ImageNet
+  has seen our photos.
 - The twin trained on the 4,900 ([chapter 22](22-the-training-pairs.md)). Only the 100 test and 100 validation
   photos are new to twin and network both (the validation photos only told the twin when to stop). The test photos
   are kept for looking.
@@ -182,9 +249,25 @@ The variants are mine, and none is the choice (*"We explore everything!!"*, 2026
 - Scored over the whole frame, or over the window the cells read: 680 of the frame's 2,304 pixels in the twin in use
   ([preview.json](../../../src/analyses/digital-discriminant-twin/artifacts/33977-suite2p-floor/preview/5-seeds-cuda-no-map-floor/preview.json)).
   Outside it a network can only draw what photos usually have.
-- Which twin is the DOI- twin ([chapter 10](10-the-reader.md)). If the lens includes the twin, his *"the lens wasn't
-  built for these images"* is exact only for a twin trained before DOI alone; the microscope's twin was trained on
-  both recordings and is held at DOI 0.
+- Which twin makes the round trips: ruled 2026-12-14. *"Let's use canonical twins in the pipeline for exploring. We
+  shouldn't get entangled with twin experiments"*; then *"I would use our best DOI+/- twin. It will probably be the
+  twin that's training now actually - with gain and offset separate, sinenormed pattern, and then we can use those
+  knobs to generate lots of metamers"*. So: the 2-recording twin with the sine-normed knobs
+  ([pattern_doi_twin.py](../../../src/analyses/digital-discriminant-twin/pattern_doi_twin.py) `--knobs sine`),
+  moved into its own analysis, [metamer-correction](../../../src/analyses/metamer-correction/.cover.md) (his name),
+  by name and never tuned there. The network is taught only on round trips read at DOI -1.
+- One twin does all the generation, and activity after DOI is read twice (Doug, 2026-12-14): *"We want one twin to do
+  all generation. Hence the DOI+/- twin, and when we want to test DOI metamers, we can generate metamers with DOI = 1,
+  which we expect inversion to work on because that gives the twin privildged access to correct any abberations
+  itself. And then DOI -1, which is the metamer seen through the lens of a brain not knowing how ot change its
+  representation to adapt to DOI"*. The same trial, the same eye, only the twin's DOI differs: at +1 the eye should
+  return the photo; at -1 what it draws is the candidate. This replaces the 2026-12-10 line below that the twin's
+  DOI input is never read with; that was said of an earlier twin's control.
+- Images, and no DOI+ in training (Doug, 2026-12-14): *"No we want to use metamers. We want to work with images"*;
+  *"training will see NO DOI+ data"*; *"We are simply trying to build a lens that can **see** the metamers for what
+  they are"*. Metamers in, drawings out, both read as images; no sampling through the twin, no checks on activity,
+  no separate model of the drug. (I had read the twin at DOI +1 as part 3, the model of the drug; he declined that
+  wording.)
 
 A diffusion model as the developer itself is chapter 21's P5.
 
@@ -200,6 +283,53 @@ their inversion, the recipe      0.549                  0.609
 
 My reading: nearer the photo in pixels was not nearer in what V1 does. His network is taught on pixels too, so its
 outputs get a check on the activity (below).
+
+### Published systems to start from
+
+David's advice is to see what a pretrained denoiser does with our metamers before training anything. What there is,
+with what has been read (all through a fetch of the web pages on 2026-12-14; none is in the library yet):
+
+- **Guth, Kadkhodaie & Simoncelli 2025**, "Learning normalized image densities via dual score matching", NeurIPS
+  (arXiv 2506.05310); the repository David sent. Read: the README and the abstract. Pretrained on ImageNet at
+  64 × 64, **grey** and colour, about 4 days on one H100 each. Given an image in [0, 1] and a noise variance t, it
+  returns the energy, the image's negative log likelihood in nats, and on request its gradients (the "data score"
+  and "noise score"). Checkpoints are in the repository; code BSD-3. Unread: the denoise call, the range of noise
+  levels, the architecture, and whether it takes sizes other than 64 × 64.
+- **Toosi & Miller 2025**, "Generative inference unifies feedback processing for learning and perception in natural
+  and artificial vision", bioRxiv 10.1101/2025.10.21.683535; the page David sent. Read: the page, the abstract, part
+  of the text, the README. A network trained to recognise ImageNet objects, made robust to adversarial noise, is run
+  backwards: the input is moved by the gradient of a recognition objective plus noise, kept near the input, and
+  iterated. They argue the gradient approximates the score of the images. Given random noise as input it makes
+  hallucination-like patterns: finer textures with feedback to early layers, object parts from deeper ones. Code MIT
+  ([Generative_Inference_Perception](https://github.com/toosi/Generative_Inference_Perception)), checkpoints on Google
+  Drive. Unread: its image size and the settings of its hallucination experiment.
+- **EGG's model** ([chapter 21](21-a-prior-on-the-developer.md)'s P5): an unconditional ImageNet diffusion model at
+  256 × 256 in colour, installed, its checkpoint not downloaded. Far from our 36 × 64 grey.
+
+How each serves his design (mine):
+
+- A denoiser is a score. The classical result (Miyasawa 1961; the one Kadkhodaie & Simoncelli 2021, chapter 21's P6,
+  build on; both unread here): at Gaussian noise of variance σ², the least-squares denoised image is
+  `y + σ² ∇ log p(y)`, p the density of noisy images. Shown a metamer as if it were a noisy photo,
+  Guth et al.'s model returns the average photo that could have given it at that noise: **the average student**. The
+  noise level we pretend is a knob, how far the student may move from the metamer.
+- Many students: noise the metamer to a chosen level and run a pretrained model's reverse steps from there, with
+  fresh noise each run. That is SDEdit (Meng et al. 2022, ICLR; unread, title as best known); Kadkhodaie & Simoncelli's
+  sampler does the same with any denoiser. No training of ours.
+- Toosi & Miller's is a second eye of another kind: its pull on a metamer is toward what it recognises as an object,
+  not toward what is probable as a photo. Their patterns from noise are a published neighbour of our spontaneous
+  metamers ([chapter 16](16-spontaneous-metamers.md)).
+- Guth et al.'s energy is also a feature of each picture on its own, from a published model: how probable it is as a
+  grey ImageNet photo. The red box of Doing Science allows such features; whether this one may be read on metamers
+  is his ruling.
+- Our own eye, later: the published form of "a diffusion network that denoises toward the photo, given the metamer"
+  is the conditional diffusion model for image-to-image tasks, where the network sees the noisy photo, the noise
+  level and the conditioning image as an extra channel, trained by the usual denoising loss (Saharia et al. 2022,
+  "Palette"; their SR3 for super-resolution, 2021; both unread, titles as best known). Sampling it is the art class
+  taught on our round trips. It can start from Guth et al.'s grey weights if the architecture allows.
+
+The fit: our metamers are 36 × 64 grey, the eye takes 64 × 64. How ImageNet's 64 × 64 set was cut, and how the
+mouse's photos were cut from ImageNet, decide whether to pad (with the screen's grey) or resize; read, not guessed.
 
 ### His model of the drug, as variants
 
@@ -236,9 +366,8 @@ About the first (mine):
 3. Findings are features of each output on its own, by Portilla & Simoncelli's statistics and the report's LDA in
    bits, held out ([chapter 7](07-what-the-distortion-is.md)). *"We don't correlate the metamers themselves or with
    the image but you can find features that might be measureable."* (2026-12-10)
-4. On the activity (mine): the twin's response to the metamer, to the output and to the photo, each against the
-   trial's own activity. It says how much of the trial the output still carries.
-5. Whether a number may say how like its photo an output is, is his ruling.
+4. As images only (Doug, 2026-12-14: *"We want to work with images"*): no check on the activity. Whether a number
+   may say how like its photo an output is, is his ruling.
 
 ### The spontaneous recordings: its test, and where the hallucination is
 
@@ -275,7 +404,7 @@ twenty passes (predictions, trials, draws, subsets)        98,000            abo
 
 Extrapolated from that one pace. The network's training and the model of the drug are unmeasured.
 
-### What David recommends we look into
+### What David recommended on 2026-12-11
 
 Doug, 2026-12-11:
 
@@ -311,6 +440,9 @@ Garon et al. 2026 (the library's abstract and Figure 1); synthesis.py; the docst
 [testchart.py](../../../src/analyses/digital-discriminant-twin/testchart.py) and
 [discriminant_twin.py](../../../src/analyses/digital-discriminant-twin/discriminant_twin.py); EGG's
 `gaussian_diffusion.py` and `unet.py`, installed at 357433e; chapters 9, 11, 15, 21 and 22.
+
+Read through a fetch of the web pages, 2026-12-14, not in the library: Guth, Kadkhodaie & Simoncelli 2025 (README,
+abstract); Toosi & Miller 2025 (the project page, abstract, part of the text, README).
 
 Being fetched, unread: Bansal et al. 2022 (cold diffusion); Pierzchlewicz et al. 2023 (energy guided diffusion);
 Kadkhodaie & Simoncelli 2021.
@@ -360,6 +492,10 @@ None yet.
 To start from:
 
 - the DOI- twin with the recipe, and the twin's own DOI input ([chapter 1](01-the-microscope.md));
+- the 2-recording twin, his design, with the seven test images' full metamers and every single repeat's metamer,
+  before and after DOI, read at DOI- on one grey axis (2026-12-14,
+  [the page](../../../src/analyses/digital-discriminant-twin/pages/33977-suite2p-baselined-vector-doi-gain-instantaneous.png));
+  the striped beetle of the art class is on it and on the deck's slide 4;
 - the kept instantaneous metamers of the 100 test images, 992 trials before DOI and 971 after, both read at DOI-
   ([instantaneous.npz](../../../src/analyses/digital-discriminant-twin/artifacts/33977-suite2p-floor/preview/5-seeds-cuda-no-map-floor/instantaneous.npz));
 - the round trip, run once on another twin (33977's twin before DOI, 548 cells, 2026-11-19): natural test images
@@ -382,21 +518,27 @@ It could not:
 - show, through a model of the drug that returns one activity for each, what DOI does apart from the image;
 - say which aberration is a hallucination: that is his to say.
 
-## Next
+## Next: the ladder, in metamer-correction
 
-In order of cost, none chosen over another:
+Doug, 2026-12-14, the plan: *"I am imagining generating a small dataset for pre-training, then larger and larger and
+seeing where we get. And then building our own diffusion model, and see if we can make a precise metamer
+correction"*; its aim, *"a lens that can **see** the metamers for what they are"*. It is built as its own analysis,
+[metamer-correction](../../../src/analyses/metamer-correction/.cover.md), whose cover holds the rungs, their sizes
+and his rulings. In brief:
 
-1. The round trip on the 100 test and 100 validation photos: 200 metamers, about 2.5 minutes on the box. His eye
-   first.
-2. The training pairs at DOI-: each training photo's prediction and recorded trial, about an hour each; then draws,
-   subsets and starts.
-3. Two networks, one taught on the twin's own predictions and one on the individual ones, each through the known
-   ends before any reading after DOI.
-4. The recorded DOI+ trials of the 100 test photos through each: their 971 metamers are kept.
-5. The model of the drug, then generated DOI activity for photos it never saw.
+0. The pretrained lens as it is (David's advice): Guth et al.'s grey ImageNet model through SDEdit, its known ends
+   first (above, What could break it), then the seven test images before and after DOI.
+1. Round trips at DOI -1 through his best DOI+/- twin, the knobs making many metamers of each photo: 1,000 pairs,
+   then 10,000, then 100,000, each a fine-tune of the pretrained lens with the metamer as an input started at zero.
+2. Our own diffusion model, trained from scratch at 36 × 64 grey on the largest set.
+3. After DOI: each activity as two metamers of the one twin, at DOI +1 (the lens should return the photo) and at
+   DOI -1 (the candidate). Then the spontaneous recordings (the test and the result above).
+
+Training sees no DOI+ data. Every rung ends at a page for his eye; nothing after DOI is read before the known ends
+pass. All of it on the box (an RTX 5080), by the run protocol.
 
 Questions for Doug:
 
-- Should the model of the drug also draw what DOI does that is not locked to the image?
-- May a number say how like its photo the network's output is?
-- Is the lens the network, the DOI- twin with the metamer recipe, or the two together?
+- May a number set a drawing against its photo, to draw the ladder as a curve? Until he rules, the ladder is pages.
+- May the lens's energy, how probable each metamer is as a grey ImageNet photo, be read as a feature of each metamer
+  on its own?
