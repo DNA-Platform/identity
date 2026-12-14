@@ -166,8 +166,8 @@ processing, 2 px for CaImAn and 1 px for Suite2P ([synthesis.py](../../../src/pi
 even test because we are biased to suite2p in the metamer calculation."* Chapter 5's
 `sweep.py --dataset 33328-caiman` stands down with it.
 
-Beyond our three mice: the [open-datasets report](../../reports/open-datasets--psychedelics-illusions-and-images-not-shown/.cover.md)
-lists other labs' psychedelic recordings. By its table none is a two-photon recording of V1 shown natural images
+Beyond our three mice: the [dataset chapters of The Paper Generator](../../the-paper-generator/.cover.md)
+list other labs' psychedelic recordings. By its table none is a two-photon recording of V1 shown natural images
 before and after the drug, so none can feed this chain as it stands.
 
 ### Which lens: the variants, on each dataset

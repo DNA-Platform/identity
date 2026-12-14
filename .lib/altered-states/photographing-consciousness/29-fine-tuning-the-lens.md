@@ -236,6 +236,50 @@ twins ability to generate metamers for new images..."*.
   at 64 × 64) squashes every photo to a square (*"Our resizing procedure changes the aspect ratio of images"*), so the
   lab's 16:9 cut cannot be made from it.
 
+## His trial subsets, and the 100,000 added up (2026-12-15)
+
+Doug, 2026-12-15: *"Oh thoughts on generating metamers - single trial versus full, and then sets drawn at random of 2,
+3, 4, 5...."*; then *"Can you add up the sorts of ideas we have come up with to get innovation? What does it look like
+to produce that 100,000 dataset. What is the best way to get there? Can we do it performantly"*.
+
+**What the recording before DOI holds** (33977, counted from the scan's trials): 4,873 training photos and 100
+validation photos, each shown once; 100 test photos shown 10 times (92) or 9 (8), 992 trials. Single trial against the
+full average exists for the test photos alone; every other photo has one trial. 4,938 photos are shown in both
+recordings.
+
+**The subsets, read (mine, to be checked):**
+
+- The set size is a noise level made of the mouse's own noise. The average of k trials keeps what they share; what
+  they do not shrinks, σ²/k in variance if trials vary independently (shared swings in gain do not, and the knobs carry
+  them). k from 1 to 10 is a diffusion schedule built from real noise: his "real metamers only" kept.
+- It is what the lens is shown after DOI: metamers of recorded activity, never of the twin's prediction. Trained on the
+  recorded ladder before DOI, the lens meets the ladder after DOI with DOI the one difference.
+- It is his 12-10 question as an instrument (*"hallucinations might be independent of the image so they average
+  out"*): a metamer keeps only the part of a trial's noise the twin can draw, and climbing k shows what averages away.
+- Made in full, not drawn: 2^10 − 1 = 1,023 subsets a photo with 10 repeats (10, 45, 120, 210, 252, 210, 120, 45, 10,
+  1), 511 with 9; 98,204 metamers for the 100 test photos.
+- Depth, not breadth: 100 photos. The single trials give breadth too, one on every photo.
+- A subset's knobs are measured on its averaged activity, the data that belongs to its metamer (his 12-14 rule).
+- Whole photos held out: half the test photos kept from everything in training (trials, subsets, predictions,
+  intermediates); their ladders after DOI are the lens's DOI test.
+
+**The sources of variety, added up:** breadth, distinct photos (our ~5,070 through the twin; ImageNet's validation
+photos chosen to complete ours); depth, metamers a photo (recorded single trials, 5,965; the test photos' subsets of 2
+to 10, ~97,000; knob settings; starts, grey, white and 1/f noise; VEIs); between, pairs a metamer (the deformation
+intermediates). Out: the stimulus start, which hands the lens its answer.
+
+**The first 100,000, from our own data:** rung 1, every recorded single trial before DOI and the twin's prediction for
+every photo, about 11,000, about an hour; rung 2, the test photos' subsets, about 97,000, about 9 hours; then knobs,
+starts and VEIs on every photo, and ImageNet once downloaded and the round trip has passed. At each rung two learning
+curves split by photo, one adding photos and one adding metamers a photo: which pays is the answer to *"we have to
+explore what kind of dataset we need"*.
+
+**The cost:** 0.35 s a metamer on the quick path (run-20261029-1641), 0.74 s as instantaneous makes the knob twin's
+single trials (run-20261210-0004); 100,000 is 10 to 20 hours on the box. Batch 64 already fills the card (128
+measured no faster), and the steps stay at the recipe's. The one piece to build is a thin wrapper giving each row of a
+batch its own start, knobs and target, so mixed batches run full. Predictions and intermediates cost little beside the
+metamers; 100,000 is 0.9 GB of images. The lab's cluster is for a million, at his and the lab's approval.
+
 ## Where our photos come from: the lab's code (read 2026-12-14)
 
 At Doug's permission (*"you can check on teh lab servers. I give permission"*), read-only listings and reads on
