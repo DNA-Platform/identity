@@ -61,7 +61,7 @@
 
 4.3 While the editor mode is on, only a cover, a synopsis and a table of contents read as a plain page. Every other chapter is wide, whether or not it keeps a file.
 
-4.4 Each is declared where it is true. The default and the first part are true of a manual, so they are on `$ReferenceManual`: [The Right Scope](02-the-right-scope.md#worked) 2.2. Which chapters read as a plain page is true of the editor in any book, so it is on `$Editor`.
+4.4 Each is declared where it is true. The default and the first part are true of a manual, so they are on `$ReferenceManual`: [The Right Scope](02-the-right-scope.md#worked) 2.2. Which chapters read as a plain page is true of the editor in any book, so it is on `$Editor`. Revised in direction on 2026-12-15, with 3.1 and 4.2: the editor view, the content tree and the opening are to be every book's, [The Right Scope](02-the-right-scope.md#worked) 2.2.
 
 4.5 What the two modes are is the manual's to state: [The Reference Manual](../../../reference/4-on-reference.tsx), section 4.
 
