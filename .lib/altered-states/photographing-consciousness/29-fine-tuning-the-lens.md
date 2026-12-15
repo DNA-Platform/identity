@@ -197,7 +197,7 @@ twins ability to generate metamers for new images..."*.
   metamer, so it can be run with and without and steered between; the naive lens does not need it.
 - **Nothing is averaged away.** *"the median of artwork? Median based on what? I would think we want everything
   produced because we will compare them. We want the DOI distortions so we don't want to throw away things in the
-  protocol"*. One metamer per start seed and knob setting, all kept; several drawings per metamer, all kept; compared
+  protocol"*. One metamer per start (the image the recipe begins from, not a seed of the twin) and knob setting, all kept; several drawings per metamer, all kept; compared
   as populations. Marigold's median is struck.
 - **Real metamers only.** *"metamers are so weird, I would think anything else we add in that isn't one might distort
   its ability. It will never get anything even kind of like a real image with regular noise"*. Training on photos with
@@ -279,6 +279,197 @@ single trials (run-20261210-0004); 100,000 is 10 to 20 hours on the box. Batch 6
 measured no faster), and the steps stay at the recipe's. The one piece to build is a thin wrapper giving each row of a
 batch its own start, knobs and target, so mixed batches run full. Predictions and intermediates cost little beside the
 metamers; 100,000 is 0.9 GB of images. The lab's cluster is for a million, at his and the lab's approval.
+
+**Averaging, questioned (2026-12-15, later).** Doug: *"What about the five seeds averaged. I'm not sure we even want
+that. Are we maybe losing distortion? Ways we can create metamers is to do the n choose k right? Not sure we want all
+of them but every metamer has many possibly combinations. Not crazy about the idea of averaging at all though, so we
+should think about that. Is this a good source of innovation?"* My position, then his answer: *"I'm doing a seed
+check. I don't think averaging is a very good isea"*. **The trial subsets are struck; the seeds wait on his check.**
+If the check finds the average erases something, all five seeds can still resolve one metamer without their outputs
+averaged: each seed's error summed, so the metamer must match the trial in every seed on its own, and no seed's
+over-response can cancel another's under-response (the adversarial-example literature compares fusing outputs and
+fusing losses; unread here, so ours until read). My position as it was:
+
+- **The seeds stay averaged.** One network trained five times on the same data: where the seeds agree the data put it,
+  where they disagree each network's own randomness did. DOI's distortion is in the target, which all five read; the
+  average removes only strokes one seed would draw from its own randomness. The lab's practice (`EnsembleModel`) and
+  his 11-05 rule (*"I store 5 core data ... we have to assume they do"*). Five single-seed metamers beside the
+  ensemble's is a check of the ensemble, never data for the lens.
+- **The trial subsets go** (above, struck if he agrees). The 1,023 averages are blends of ten real trials, no new
+  information; an average of two trials is a pattern the mouse never made (I called the subsets real; for k > 1 they
+  are built); averaging keeps what repeats share and drops what each trial adds, where an image-independent
+  hallucination would live; and the lens will be shown single trials. Subsets of seeds are averages too.
+- **Depth without averaging: many metamers of each single trial**, by starts or VEIs, each trial at its own measured
+  knobs: every target real, the variety the twin's blindness itself. 5,965 single trials before DOI × 16 starts is
+  about 95,000 metamers of about 5,070 photos, about 9 hours at 0.35 s.
+- **The catch:** the twin's prediction is an average too (a network trained on the Poisson loss predicts the mean
+  response), so ImageNet photos, with no trials, only get averaged targets. The knobs, read at values measured on real
+  trials, put back the shared swings in gain and floor, not each cell's own noise.
+
+**The seeds, his ruling (2026-12-15, later still).** Doug: *"many starts of a single triel? No, I thought making a
+metamer with many trials leaves 5 versions, one for each seed, and they get averaged"*; then *"I'm saying those should
+be considered independently, no matter how many trials, or we consider different subsets of seeds in the average"*.
+How the pipeline makes a metamer today (read in `metamer.generate._loaded` → `dt.load_twin`, and the lab's
+`mei.modules.EnsembleModel`): one image, one optimisation; at each of the 1,000 steps the five seeds each respond, their
+responses are averaged, and the average is matched to the target. Nothing is made five times. His ruling, my reading to
+his yes: **the seeds are made independently**, whatever the target - a metamer through each seed alone, five per
+target, all kept - **or through every subset of seeds** (2⁵ − 1 = 31: 5 single, 10 pairs, 10 threes, 5 fours, the
+five), each subset the lab's `EnsembleModel` over those seeds. Every seed is always made, so none stands alone for the
+twin (his 11-05 rule's worry); for this tool the seeds are read as examples, his ruling replacing that rule's "never
+read as five examples". The target stays a real trial: what varies is the reader, not the activity. The cost scales
+with the seeds run (estimate, to measure): five single-seed metamers about one five-seed metamer's time, 5,965 single
+trials about 35 minutes for 29,825 metamers; the 31 subsets 80 seed-passes a target, 16 times one five-seed metamer,
+about 9 hours for 184,915. Where the seeds' metamers agree, the recording put it; where they differ, a seed did: his
+seed check built into every target. A start is the image the recipe begins from (Cobos's grey blank), never a seed of
+the twin; whether noise starts stay, his 12-14 idea, is open.
+
+**His seed check, and many seeds (2026-12-15).** His page, the lemur's eye on floor-no-map-three-knobs-DOI--all-cells
+(the five seeds together, then each alone, the target the image's ten test trials averaged): *"Look, I see those as 5
+different metamers, and I see little reason to average them. In fact, they are different enough that one way to get
+innovation is simply to make a lot of seeds"*. So each seed's metamer is kept and none averaged; the subsets of seeds
+go with the averaging. A seed is the same network trained on the same data from another random start; that twin's
+five seeds score alike on validation (0.3815 to 0.3928, run-20261215-1343) yet draw different metamers, so the data
+does not choose between them. Deep ensembles read as draws of the networks the data allows (Wilson & Izmailov 2020,
+their interpretation; unread here): many seeds sample how far the data leaves the twin open, and a lens taught on all
+of them learns what every such twin is blind to, not one seed's habits. After DOI the same holds: what every seed's
+drawing shares is the recording's. Cost on the box: a seed trains in about a minute and a quarter (that run: 54 to 68
+epochs, about 0.02 minutes an epoch); a single-seed metamer about a fifth of a five-seed one (estimate, to measure).
+So 20 seeds are about 25 minutes to train, and every single trial before DOI through each, 5,965 × 20 ≈ 119,000
+metamers, about 2.3 hours: the 100,000 from real trials alone, nothing averaged.
+
+**No averaging at all (2026-12-15).** Doug: *"how do we handle multiple activity patterns? We don't average them do
+we? I don't think we want averaging at all"*; and *"I don't know if you can parallelize / vectorize the creation of
+the metamers on the GPU"*. Every activity pattern is its own target and every seed makes its own metamer of it: a photo
+shown ten times is ten targets, two hundred metamers at twenty seeds, all paired with that one photo; after DOI the
+same, compared as populations. Where averaging still hid, and what follows (mine, to his yes): trials and seeds,
+struck; the lens's one step, a mean, read by sampling; the twin's prediction for a photo with no trial, a mean
+response, so recorded trials only first (about 5,070 photos; twenty seeds make the 100,000) and ImageNet only if the
+learning curve over photos asks for it; the fade in the intermediates (mine, a blend of two images), dropped, the
+intermediates warps alone. On the card: the lab's `EnsembleModel` already runs its seeds one after another in every
+step and then averages; each seed given its own images and the average dropped, one backward updates every seed's
+metamers (each image's error its own), the same work a step for five times the metamers (5 × 64 images: 64 metamers a
+step averaged, 320 independent). More seeds widen the batch until the card's memory is full, then go in chunks as the
+pipeline packs it; PyTorch's model-ensembling pattern (`torch.func.stack_module_state` with `vmap`) is the fallback if
+the loop shows, untested with the Triton kernel. Across cards, seeds or trials split between the box and the cluster.
+
+How the metamers so far were averaged (his question: *"If you have 10 activity patterns and want to create a metamer,
+you average 50 metmers - 10 images x 5 seeds?"*), read in instantaneous.py and preview.py: never 50 metamers. A
+population metamer averages the image's test trials' activity patterns into one target, and their knobs into one
+setting (`population_targets`, `preview.metamers`), then makes one metamer through the five seeds, their responses
+averaged at every step: one metamer from 10 patterns and 5 seeds, all the averaging before the image exists. A
+single-trial metamer (instantaneous) is one a trial, the seeds averaged the same way; instantaneous's average page
+then averages an image's single-trial metamers pixel by pixel, a figure, the one place metamers themselves were
+averaged. For the lens: 10 patterns × 5 seeds is 50 metamers, all kept.
+
+**Averaged activity reconsidered, and twins that leave trials out (2026-12-15).** Doug: *"maybe I'll permit that
+averaging if we think average neural activity is reasonable, but then we have an N choose K effect there"*; *"We can
+also train many twins where we leave out different single trials right?"* Mine, to his yes:
+
+- Averaged activity is the twin's own kind of quantity: a twin trained on the Poisson loss predicts the mean response,
+  so a single trial carries noise no image can make the twin give, and the average of k trials holds less of it. The
+  single trial's metamer is the twin's best attempt to draw that noise as picture; the average's, less so. Both are
+  real readings; the ladder of k shows which part of a metamer the noise made. The k averages are still blends of the
+  photo's ten trials, so they add metamers, not information about the activity; the twin is not linear, so their
+  metamers are not blends of each other.
+- Not all 1,023: whole levels of k, each complete, never a draw. The ends and the first average first (k = 1, 2 and
+  all: 56 targets for a photo with ten repeats, about 5,520 for the 100 test photos, about 110,000 metamers at twenty
+  seeds), more levels if a curve over k asks. Only the test photos have repeats, so training weighs photos equally.
+- Twins trained on the training trials alone, and each training photo shown once: leaving out a single training trial
+  is leaving out a photo; the test repeats were never trained on. One photo of 4,873 left out changes a twin less than
+  its seed does (to measure), so a leave-one-out twin is another seed. Folds change more: ten twins (each with its
+  seeds), each trained without a tenth of the photos, give every photo a twin that never saw it, so every photo also
+  has an out-of-sample metamer, the case the round trip measures. Published: the jackknife (Quenouille, Tukey),
+  bagging (Breiman 1996); deep ensembles found random seeds alone better than bagging (Lakshminarayanan et al. 2017, as
+  I recall it; to read). Ten folds × five seeds is 50 twins, about an hour on the box.
+
+**The photos, counted (Doug: *"There are 4873 unique photos"*).** Before DOI, by image id and by pixels (no two ids
+share a picture): 4,873 training photos, each shown once, the twin's training set; 100 validation photos, once each;
+100 test photos, about ten times each; no photo in two tiers; 5,073 in all (the "about 5,070" above). The split that
+falls out (mine, to his yes): the lens trains on the 4,873 training photos' single trials, and the 200 photos the twin
+never trained on are the lens's held-out photos, one split for both. Then no averaged activity is trained on (only the
+test photos have repeats), and the ladder of k is read on held-out photos only. Twenty seeds × 4,873 single trials is
+97,460 metamers, the 100,000.
+
+Then Doug: *"Sure, but if we are willing to use single trial metamers, can't we get a single trial for each? We can
+leave them out"*. My reading, to his yes: every photo has single trials (5,965 on 5,073 photos, ten or so on each test
+photo), so nothing needs averaging anywhere, and two leave-outs do different work. Out of the twin (his fold twins):
+every photo's single trial also read by a twin that never saw it (the 200 never were; folds do it for the 4,873).
+Out of the lens: some photos must never be in its training, since 4,938 photos are shown in both recordings and a lens
+that learned a photo before DOI knows it after. The 100 test photos are the ones to leave out of the lens: the only
+photos with repeats in both recordings (992 single trials before, 971 after), the DOI test. The lens then trains on
+the 4,873 training and 100 validation photos' single trials, 4,973, about 99,460 metamers at twenty seeds.
+
+**His design: leave one out, every image (2026-12-15).** Doug: *"Yeah but we don't need repeats. We can leave one out
+of training. If I had infinite compute I would training on every image we have except one, and then use that one to
+make N metamers for N seeds. Why is this important? Don't we want metamers for lots of images?"* This replaces the
+test photos as the lens's only held-out set. Why leaving out matters, twice over:
+
+- **Out of the twin, so before and after DOI stand equal.** A twin that trained on a photo's trial before DOI has fit
+  that trial, noise included; it has never seen the trial after DOI. Without the leave-out, part of what differs
+  between a photo's metamers before and after is "trained on" against "new", not DOI. Left out, both trials are new
+  to the twin, and every image's N metamers show how the twin carries to a photo it never saw.
+- **Out of the lens, so it sees rather than recalls.** A lens that trained on a photo can draw it from memory whatever
+  the metamer shows, and after DOI that memory would cover the distortion.
+- **Neither needs repeats**: every photo has a single trial in each recording (4,938 photos in both), so every image is
+  in the DOI test, not 100.
+
+The finite version (mine, to his yes). The twin: K folds by photo, each fold's twin trained without its tenth (both
+recordings' trials of those photos, if the twin reads both), each with N seeds; every image's N metamers come from the
+fold that left it out. Ten folds are the usual stand-in for leave-one-out (Kohavi 1995 compared them; unread here);
+more folds come closer to his, at more cost. Exact leave-one-out is 5,073 twins × N seeds, about 88 days on the box at
+twenty seeds; ten folds × twenty seeds is 200 twins, about 4 hours, and every single trial before DOI through its
+fold's twenty seeds is 5,965 × 20 ≈ 119,000 metamers, about 2.3 hours (estimate). The lens: two halves by photo, made
+of whole folds (one to five, six to ten), each lens reading the other half's images, so every image, before DOI and
+after, is read by a lens that never trained on it; the two lenses drawing alike is Kadkhodaie's generalisation test.
+
+**His challenge: teach the lens the deformation? (2026-12-15).** Doug: *"We have a three-knob twin that is being built
+now. But here's my question for you and challenge to you. Do we want to use deformation to interpolate our metamers
+with the imagenet image? Do we want to help the network learn the deformation gradient that gets a metamer back to
+reality?"* The family is published: learning the velocity along a chosen path between two pictures is flow matching
+(Lipman et al. 2023; rectified flow, Liu et al. 2023; stochastic interpolants, Albergo & Vanden-Eijnden 2023), and a
+fixed degradation run backward is Cold Diffusion (Bansal et al. 2023) and InDI; the bridges from a degraded picture add
+noise to draw more than one answer (I²SB a stochastic bridge) (as I recall them; to read). My answer, reversing my yes
+of 12-14: **no, not in training; the deformation stays the eye that reads the lens.**
+
+1. **It is our measure.** Taught the deformation, the lens is graded by its own answer key.
+2. **It teaches corrections the data did not ask for, and DOI's distortion is the thing not to correct.** A lens
+   drilled to pull any warp back to its photo pulls DOI's warps back too: the double edge this chapter already names
+   for degrading the condition, and his own *"anything else we add in that isn't one might distort its ability"*.
+3. **A path is one answer.** A learned gradient from a metamer to reality reaches one photo from one metamer; where many
+   photos fit a metamer, training pulls it to their mean: averaging, hidden in the loss. The conditional lens puts the
+   noise on the photo's side, the diffusion model's own working variable, and the real metamer is the condition,
+   never noised: every run from a fresh noise is another drawing. (This is not the synthetic noise struck on 12-14,
+   which stood photos-plus-noise in for metamers.)
+4. **A warp cannot finish.** It moves pixels and cannot add what the twin is blind to; without the fade (dropped as an
+   average) the path ends at the warped metamer, not the photo.
+
+What would change it, a test: the round trip's two numbers. If a metamer differs from its photo mostly by displacement
+(how far large, what it leaves near a photo's own), a warp lens has something to learn and becomes a variant, judged
+by two-way identification, never by the deformation. If mostly by what a warp leaves, the path teaches little. The
+intermediates of 12-14 are held until then.
+
+His worry: *"I'm worried that we can't train this without examples. You can't just make a cartoon to reality
+transformer without providing examples of intermediaries can you?!?"* The diffusion model makes its own
+intermediates: each training pair (metamer m, photo x) is shown at a noise level t, the photo noised, `y = x + noise
+of variance t`, the network given (y, t, m) to give back x; across t, y runs from pure noise to the photo, every step
+between noise and reality, paired with the real metamer. Sampling walks down the same levels from noise, the metamer
+the map at every step: the lens never jumps from cartoon to photo. The published record trains from endpoints alone:
+SDEdit turns stroke paintings into realistic pictures with no pairs and no training, the prior only (Meng et al. 2022);
+ControlNet learns sketches, scribbles and edges to photographs from pairs alone, robust under 50,000 pairs and working
+at 1,000 (Zhang et al. 2023); pix2pix, Palette and SR3 likewise (pairs, no intermediates). The real risk is alignment:
+those conditions sit where their photo's edges sit, and a metamer's strokes are displaced, by how far the round trip
+measures (scribbles show ControlNet takes loose alignment). His worry is tested first and cheaply: SDEdit with the
+pretrained lens, no training, on the round trip's metamers (rung 1); then the fine-tune's learning curve. If endpoint
+pairs fail, his intermediates return as a variant.
+
+**Compute (Doug: *"We do have the right to use compute from the lab. I have permission. But we have to do it right.
+Why is David's computer too slow?"*).** David Lipshutz's box is not slow: its RTX 5080 (~56 TFLOPS fp32, maker's sheet) out-computes any one of the
+lab's cluster cards (3 V100 ~16, A40 ~37, L4 ~30), and batch 64 already fills it. It is one card, shared with the
+twins' training. The cluster adds cards side by side: a job a card in the namespace `doug` (the lab's
+`minion-mcl-gpu.yaml` pattern), no database and so no password, our environment as an image built from our lock in
+the lab's registry (asked of Ming first, a write to shared infrastructure), files under his folder only and removed
+after, the record committed; the quick path held by the pipeline's path check on each card (the V100 untested); his
+yes, with size, before each job. The first job measures one card.
 
 ## Where our photos come from: the lab's code (read 2026-12-14)
 
@@ -423,8 +614,8 @@ from its HTML; its appendix A to C.4 only through a summary.
 - **Degrading the condition is a double edge.** Blur or noise on the metamer in training makes the lens forgive
   distortion, which helps on single trials and could erase exactly what DOI does (chapter 26, *It erases*). It is a
   variant, judged by the planted patterns.
-- **Many students, then the average one.** Run the lens from several noises; the median is the precise answer, the
-  spread his art class.
+- **Many students, every one kept.** Run the lens from several noises; the spread is his art class. (The median that
+  stood here is struck: *"the median of artwork?"*, 2026-12-14, and no averaging, 2026-12-15.)
 
 ## How much data, and how we will know
 

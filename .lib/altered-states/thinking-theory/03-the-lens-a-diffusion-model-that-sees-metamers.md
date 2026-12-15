@@ -18,6 +18,9 @@
   metamer seen through the lens of a brain not knowing how ot change its representation to adapt to DOI"*
 - *"If we wanted to interpolate anything, wouldn't we use deformation to make intermediaries between metamers and
   images? Maybe that could create lotso f innovation to fill the distance space"*
+- *"We wouldn't be building this part of the tool if we felt that averaging would help. This tool is an admission that
+  we think metamers to images are highly nonlinear"* (2026-12-15, after *"I don't think averaging is a very good
+  isea"*)
 
 The design is Doug's; the diffusion method and "a downstream system" are David Lipshutz's.
 
@@ -56,7 +59,12 @@ from the second and not the first is the candidate.
    published). Doug's path is the metamer warped part of the way along its TV-L1 flow to the photo, with what the warp
    leaves faded in: the shortest path's two costs, stretch and change of appearance (metamorphosis, Trouvé & Younes
    2005). That it teaches the lens better than a blend, or at all: **Not solved.** Prior art for a deformation path in
-   bridge training: **Not checked.**
+   bridge training: **Not checked**; the family is flow matching along a chosen path and Cold Diffusion's fixed
+   degradations (named, unread). Held out of training since 2026-12-15 (his challenge; chapter 29 of Photographing
+   Consciousness): the deformation is the measure, so a lens taught it is graded by its own answer key; it teaches
+   corrections the data did not ask for, which would reach DOI's own warps; a deterministic path gives one photo per
+   metamer, their mean where many fit; a warp cannot add what the twin is blind to. Reopened only if the round trip
+   finds metamers differ from photos mostly by displacement.
 4. **The two readings isolate DOI.** The same trial, the same lens, only the twin's DOI differs, so what differs between
    the drawings is the twin's DOI and nothing of the lens (**Proved**, by construction, as a one-difference design). That
    the difference is the drug and not the 188 minutes between the recordings: **Not solved** (Photographing
@@ -71,7 +79,24 @@ from the second and not the first is the candidate.
    deformation (Doug's; Keil & Craig 2009's displacement and amplitude score is its precedent) and two-way
    identification in pixels and image-network features (Ozcelik & VanRullen 2023's panel), each passing known ends
    first. **Measured** in their fields; on metamers, **Not solved** until the known ends pass.
-7. **How much data.** By analogy only so far (items in the table); measured by the learning curve on nested subsets and
+7. **The premise: from metamer to image is highly nonlinear, so nothing is averaged.** Doug's (above): the lens is
+   built because no average would do its work. What follows:
+   - an average of metamers is not the metamer of an average, and the metamer of averaged trials is not what the trials'
+     own metamers share (**Proved**, wherever the twin is not linear: they are equal only if it is);
+   - the lens's one step is itself an average: the least-squares denoiser returns the mean of every photo the metamer
+     could have come from (Miyasawa, the table's first row, **Proved**). Where the map is many-to-one those photos
+     differ, and their mean is none of them (**Interpretation** for our metamers, to be seen). So the lens is read by
+     sampling, run back step by step to draw one photo at a time (item 5), never by its one-step output;
+   - in the plan: the trial subsets are struck (2026-12-15); the seeds are made independently and never averaged (Doug, after
+     his seed check: *"I see those as 5 different metamers, and I see little reason to average them. In fact, they
+     are different enough that one way to get innovation is simply to make a lot of seeds"*): a metamer through each
+     seed alone, many seeds, the target always a real trial and only the reader varied. Seeds that score alike yet draw
+     differently are networks the data allows equally (deep ensembles as draws of them: Wilson & Izmailov 2020,
+     **Interpretation**, theirs), so many seeds sample how far the data leaves the twin open (chapter 29 of
+     Photographing Consciousness, *His seed check*); the
+     twin's prediction for a photo with no trial is a mean response (a network trained on the Poisson loss predicts the
+     mean), so whether ImageNet's predicted metamers belong is his, open.
+8. **How much data.** By analogy only so far (items in the table); measured by the learning curve on nested subsets and
    by the two-halves test (two lenses on disjoint photos draw the same). **Not solved.**
 
 ## What would justify it
