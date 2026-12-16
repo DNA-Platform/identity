@@ -285,6 +285,27 @@ DOI; before any shown +0.0052); my reading by eye; the page in pages/checkpoints
   +0.0030. By eye as at C1's end - rung 1 teaches the photos from states that are nearly the photo, not the way there
   from a metamer. The photos never shown moved farther (0.1391 -> 0.1427): what the replay is for.
   anneal-2x-phase01-rung1-step002000-pairs.png
+- **Phase 2, replay, step 4,000 (22:32)**: validation 0.1410, training 0.1271, pairs 0.1430 / 0.2048; gap +0.0046, under
+  the baseline, so it ended at its 2,000-step minimum. By eye as before. The replay brought the never-shown photos back
+  only half way (0.1427 -> 0.1410). anneal-2x-phase02-replay-step004000-pairs.png
+- **Phase 3, rung 2 (a 0.55-0.75), step 6,000 (22:43)**: validation 0.1426, training 0.1231, pairs 0.1443 / 0.2093; gap
+  +0.0050. By eye as before: rungs 1-2 are more than half photo and do not reach the held-out pairs, read from their
+  metamers. anneal-2x-phase03-rung2-step006000-pairs.png
+- **Decided (22:35-22:43), and relaunched at phase 4 as run-20261216-2239-anneal-replay-validation (2e296ebe6)**:
+  1. *A replay lasts until the photos never shown are back* (`--replay-validation`): each rung pushed them away (0.1391
+     -> 0.1427, 0.1410 -> 0.1426) and a replay ended by the gap, blind to this before rung 5, brought them back half
+     way. Now a replay ends only when the gap rule holds and validation is within 0.001 of 0.1391 or stops improving,
+     else at 6,000 steps - his "bring its memorization down", read where it shows.
+  2. *The canonical demonstration at every phase end* (Doug, 22:35: *"We had an 18 image canonical demonstration of
+     performance. you haven't found a principled way to restore yet. Why not? If you don't have that, how can you
+     train? ... Are you expecting the blurrier ones to become clearer with more training? Have you started introducing
+     the test image metamers yet"*). The principled restoration is InDI's own iteration as trained - from the metamer, on
+     the training's grid of 0.05, told the level the training paired with each a, its path noise - and the 18 pictures
+     (six pairs: photo, held-out trial before DOI, trial after DOI) are made through it, fixed noise, at every phase end,
+     so a change between phases is the network's alone. My failure until now: five reads on every page (the one call,
+     two draws on a coarser grid, SDEdit), and the last session choosing among reads by a score.
+  3. Started from the first night run's network at 6,000 (its phase 3 end), at phase 4, the baselines carried (gap
+     +0.0052, validation 0.1391), level anneal2xc2.
 
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
