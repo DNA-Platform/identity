@@ -255,8 +255,49 @@ the 10K rubric; the card never shared with twin training; every launch coordinat
     draw each after-DOI trial, with 2594 the clean case beyond gain. Whose cut the gain is - DOI's, the microscope's
     falling light, the mouse's state - this lens cannot tell; the two photos' runs lost different gains (the lemur's
     x0.76, the sunglasses' x0.97) while both lost floor (about x0.8), so it is not one fall for the whole recording.
-  - Next, running (run-20261216-0959): the hardest fold (chapter 34, entry 14), the first two repeats shown held out
-    (2648, 2649, the lowest re-evoke), so the held-out floor is not the easiest pair's.
+- **The hardest fold (10:48, run-20261216-0959): the held-out floor is not the easy pair's.** The first two repeats
+  shown held out (2648, 2649: re-evoke 0.55 and 0.59, the lowest of the ten; the first fold's pair 0.63), the set made
+  again without them, the corrector trained the same (6,000 steps). The training's own trace, the held-out one call:
+  0.088 at step 668, 0.038 at 2,667, **0.022 at 6,000** (the first fold's easy pair: 0.019); the collapse alarm flat
+  at 0.31. The hardest DOI- trials come back as near as the easiest. The run's records stopped at their first write (a
+  name clash, fixed in a4f60feaf); its reads are made again from the saved model in run-20261216-1056, with the
+  floor-held plants and the first anomaly maps.
+- **The floor, held (11:22, run-20261216-1056): gain alone explains little; gain and floor most.** The plants and the
+  reverse plant made again with the floor knob held at the trial's own (it is the slow baseline; a gain does not move
+  it), and the reverse plant also read at DOI-'s gain and floor. Lemur, single trials, medians:
+
+  | | as made | one call | InDI |
+  |---|---|---|---|
+  | held-out DOI- | 0.111 | 0.021 | 0.018 |
+  | DOI+ at its own gain and floor | 0.203 | 0.107 | 0.098 |
+  | DOI+ at DOI-'s gain, its own floor | 0.196 | 0.080 | 0.060 |
+  | DOI+ at DOI-'s gain and floor | 0.161 | 0.039 | 0.020 |
+
+  - **A gain cut alone does little.** A held-out trial weakened to each DOI+ trial's own gain, its floor its own,
+    comes back to 0.028 (DOI+ 0.127 over the same nine trials, the held-out 0.021): 7% of the excess. The earlier
+    "gain match" scaled the floor too, and the floor did most of its work.
+  - **Read at DOI-'s gain and floor, 8 of 10 come back by InDI** (0.016-0.023, DOI-'s own spread 0.014-0.024);
+    **2588 (0.194) and 2590 (0.113) do not**, and the hard fold's corrector agrees (0.229, 0.149). By the one call
+    the median is 0.039 against the held-out's 0.021: 2 of 10 within DOI-'s spread.
+  - The sunglasses: gain alone changes nothing (0.046 -> 0.044); gain and floor bring DOI+ to 0.029, below the
+    held-out's 0.034. 4155's bridge dimming goes with the floor.
+  - Re-evoke rises when the floor is DOI-'s (2588 0.33 -> 0.43, 2594 0.35 -> 0.46): the twin draws the after-DOI
+    activity better at DOI-'s baseline.
+  - **The floor is about the size of the light's fall.** DOI+'s floor knob is x0.84 (lemur) and x0.80 (sunglasses) of
+    DOI-'s, the microscope's light x0.82 (chapter 15); the gain x0.76 and x0.97. The lens sees the knobs, not their
+    cause: DOI's, the light's, or the state's.
+- **The anomaly maps (11:22, run-20261216-1056), and their own test failed.** Each restoration's |restored - photo|
+  as z against the 18 held-out restorations, pixel by pixel in the cells' window; a picture's score the mean of its
+  top 5% of z; the bar the held-out maps' own largest, each left out in turn (lemur 7.9, hard fold 6.6, sunglasses
+  4.3).
+  - **The known answers fail:** the planted disc scores 1.5 (lemur), 2.7 (hard fold), 2.1 (sunglasses), all below the
+    bar; the planted 3 px warp 1.4, 1.6 and 4.5. The corrector erases a local plant into the held-out's own variation,
+    as it was built to. So these maps cannot see a local anomaly of that size.
+  - **DOI+ scores far above the bar anyway** (lemur 3.7 to 43 at its own gain). Read at DOI-'s gain and floor, the
+    lemur's above the bar are 2588, 2590, 2594, 2595 (first fold) and 2588, 2590, 2594 (the hard fold); the
+    sunglasses' 4150, 4151, 4155. 2588, 2590 and 2594 stand out in both folds.
+  - The lemur's three remaining folds run now (run-20261216-1134, about two hours), so each DOI+ trial gets a
+    cross-conformal p-value against all ten left-out DOI- trials.
 - **Done**: the metric proved as a ruler (chapter 30: halfway pictures placed halfway; each metamer's own photo first
   among 100 for 40-62% of floor-no-map's 992 single trials, and 56-80% of floor-no-map-three-knobs's 70, chance 1%);
   the core's probability passes its own test and cannot judge "looks right" for metamers; the twin settled

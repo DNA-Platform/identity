@@ -66,6 +66,28 @@ against the records (a workflow, wf_0b84261b-0c2).
   (re-evoke) are now the leads, beside the folds (entry 14, the hardest first, running) and a gain that differs from
   cell to cell (Michaiel et al. 2019 saw single-unit rates move both ways about an unchanged mean).
 
+## The hardest fold (2026-12-16, 10:48, run-20261216-0959)
+
+- **Entry 14's first branch:** the hard fold comes back near the held-out. With 2648 and 2649 held out (the lowest
+  re-evoke) and the corrector trained the same, the held-out one call ends at 0.022 (the easy pair's fold: 0.019).
+  So the lemur's DOI+ gap is not made by an easy held-out pair; whether DOI+ trials sit beyond all ten DOI- trials,
+  read across the folds, waits for the fold's reads (run-20261216-1056) and the other three folds.
+
+## The floor, held (2026-12-16, 11:22, run-20261216-1056)
+
+- **Entry 6 again, done right: a gain cut alone explains little** - 7% of the lemur's excess, the weakened held-out
+  trials keeping their own floor. The first plants scaled the floor with the activity, below every floor the twin saw,
+  and that made their remainder.
+- **The state the knobs carry explains most of it:** read at DOI-'s gain and floor, 8 of the lemur's 10 DOI+ trials
+  come back within DOI-'s own spread by InDI, in both folds; by the one call the median falls 0.107 -> 0.039 (held out
+  0.021). The sunglasses come back below their held-out (0.029 against 0.034).
+- **Beyond that state:** 2588 and 2590 by every read and both folds; 2594 by the one call and the maps.
+- **The floor is about the size of the light's fall** (DOI+ x0.84 and x0.80 of DOI-'s; the light x0.82, chapter 15).
+  Entry 6's "whatever lowered it" stands: DOI's change of baseline, the light, or the state; only a saline day or a
+  second channel separates them (chapter 15).
+- **The anomaly maps fail their own known answers** (the planted disc below the held-out's bar on every corrector):
+  the corrector erases a local plant, as designed. What DOI+ leaves after the state is read away is broad, not local.
+
 ## The synthesis
 
 I think most of the lemur's remainder is **what a lower-gain sample of the lemur looks like through this lens**. The after-DOI trials are drawn light and come back light, because the corrector never saw a light lemur. If so, the remainder is DOI's cut in response gain, with the microscope's falling light inside the same number. It is not yet a picture of anything else DOI changed.
