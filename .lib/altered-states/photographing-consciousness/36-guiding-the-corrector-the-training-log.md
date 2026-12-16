@@ -173,6 +173,11 @@ surprised it can't do something more interesting out of the box"*.
   6,000 it moved back (0.205) - no number speaks to separation in these rounds; only the pictures do.
 - **Step 6,000 (20:30)**: much as 3,000; the before-DOI draws keep their photos' layouts, the after-DOI draws empty
   where no image was held and committed where a changed one was; a faint grid texture in some draws (to watch).
+- **Step 12,000 (21:01; pages/checkpoints/roundC1-2x-conditioned-step012000-pairs.png)**: by eye nearly the 6,000
+  pictures - before DOI the same real parts (the mountain's sky over its ridge, the dog's upright body, the clock's pale
+  disc, the sunglasses' pale lower face); after DOI empty grey where no image was held, the clock's ringed disc and
+  4152's single dark lens where a changed one was; the control (the lemur 2597) the same striped patch both sides. The
+  grid in some draws not growing; SDEdit still speckle. C1 has stopped learning from the pool.
 - **The one call by step (light read)**: validation 0.1354 (0) -> 0.1371 (3,000) -> 0.1387 -> 0.1375 -> 0.1390 (12,000);
   training 0.127-0.130. Flat: the conditioning and the generative share move the draws, not the average.
 - **Stopped after its own 120 minutes (24,000 steps, about 22:10)**; C2 and C3 superseded by the annealing below.
@@ -185,15 +190,32 @@ surprised it can't do something more interesting out of the box"*.
   that we get the network to a place where it knows the images, but knows them as quantized by its representation
   primitives"*.
 - On more photos: *"I don't know if we neeed to go into imagenet ... can we just reuse our pool ... But do it as a
-  simulating annealing?"* The design, his: *"Bring the test images in first, but the ones that really look close to real
-  based on our interpolation. Then show a lot of repeat images the network has already seen to bring it's memorization
-  down. Then show ones that are closer to the metamers. Then bring memorization down. Then show both of those. Bring
-  down. Then show a new rung. Bring down. Then show all three"*; *"That's what seeing is like. I come back to the same
-  images in a loop. I live in a house"*.
-- **My take, given**: agreed. It is interleaved replay - complementary learning systems (McClelland, McNaughton &
-  O'Reilly 1995: a slow learner taught new items alone overwrites the old; taught them interleaved with replay of the
-  old, it absorbs them into its structure) - ordered as a curriculum (Bengio et al. 2009: easy first). One change to
-  his design: the cool-downs are as long as a thermometer says, not a fixed count.
+  simulating annealing?"* Then a thought, offered for judgment: *"Bring the test images in first, but the ones that
+  really look close to real based on our interpolation. Then show a lot of repeat images the network has already seen
+  to bring it's memorization down. Then show ones that are closer to the metamers. Then bring memorization down. Then
+  show both of those. Bring down. Then show a new rung. Bring down. Then show all three"*; *"That's what seeing is like.
+  I come back to the same images in a loop. I live in a house"*; and, closing it, *"OR rather, what is your take?"*.
+- **The take the session gave (20:58)**: "agreed", with one change (the cool-downs as long as a thermometer says), and
+  it built the list nearly to the letter. That was the yes-man answer he had named that afternoon; his list was a
+  question. Its footing stands: interleaving new items with replay of the old is how a slow learner takes them in
+  without overwriting (complementary learning systems: McClelland, McNaughton & O'Reilly 1995), ordered easy first
+  (Bengio et al. 2009).
+- **My take (21:20, after he asked whether I had read the list as his recommendation)**:
+  1. Right: the interleaving (the build mixes inside every batch, half test states and half the pool), and the timing -
+     C1 is flat from 6,000 to 12,000, so more steps on the same 4,873 photos will not buy the generalization he wanted
+     from 100K.
+  2. The replays do not bring memorization down; they keep the pool from being forgotten. Whether a trial's own memory
+     fades while its photo stays is what the gap is for, and the gap is blind to it until rung 5 shows the metamers.
+  3. The gap measures the wrong memorization. What he paused at 14:00 was a corrector that draws the photo whatever it
+     is given (DOI+ 4156, barely holding the face, back as the crisp photo). The check for that is chapter 32's own,
+     DOI- only: the 100 validation photos it never saw, restored - are they pulled toward the test photos it now knows?
+  4. The order of rungs will likely matter less than the dose (curricula help little in ordinary training, mainly when
+     the budget is short or labels noisy: Wu, Dyer & Neyshabur 2021); a result will not show the order was why.
+  5. It leaves his other goal (*"always generate a natural response, even if a dog ends up looking like a hand"*): the
+     draws are soft grey layouts, SDEdit speckle; the generative share goes only to noise 0.6, C3's 1.0 dropped.
+  Decided: the annealing starts as built; the pulled-toward-a-test-photo check is read from each phase's kept
+  checkpoint on the box without touching the run; if photos it never saw are pulled, the test share comes down; the
+  next round takes the generative share to 1.0.
 
 ### The annealing (run-20261216-2102-anneal-from-c1, queued behind C1)
 
