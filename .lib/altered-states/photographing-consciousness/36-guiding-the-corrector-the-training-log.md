@@ -352,6 +352,8 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
   identity by the principled read rose; I weigh the principled read and go on. By eye unchanged.
 - **Phase 5, rungs 1+2, step 11,000 (23:56)**: validation 0.1355, own first 0.53 / 0.28 / 0.43; gap -0.0007; training
   0.1241. By eye essentially unchanged (the mountain's sky perhaps a touch more textured).
+- **Phase 6, replay, step 14,000 (00:11)**: validation 0.1357, own first 0.53 / 0.30 / 0.43; gap -0.0007; ended after
+  3,000 steps (validation stopped improving). By eye unchanged.
 
 ### Next, for the morning: which of C1's three changes broke the draws
 
