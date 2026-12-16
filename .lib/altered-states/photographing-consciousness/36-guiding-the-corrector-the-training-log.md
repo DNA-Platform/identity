@@ -274,6 +274,18 @@ surprised it can't do something more interesting out of the box"*.
   4 steps), then the night. Each phase end writes the pairs page (`pages/corrector-across-anneal2xc-pairs-<step>.png` in
   the run's worktree); each is brought home as `pages/checkpoints/anneal-2x-phaseNN-<name>-stepNNNNNN-pairs.png`.
 
+### The night, phase by phase (run-20261216-2200-anneal-back-and-forth)
+
+Each line: the phase and what it showed; the one call's median distance to the photo (validation = the 100 photos never
+shown, training, the eight held-out pairs before / after DOI, n 8 each); the gap (held out - shown test trials before
+DOI; before any shown +0.0052); my reading by eye; the page in pages/checkpoints.
+
+- **Start (step 0 = C1's end)**: validation 0.1391, training 0.1280, pairs 0.1431 / 0.2052.
+- **Phase 1, rung 1 (a 0.8-0.95), step 2,000 (22:21)**: validation 0.1427, training 0.1268, pairs 0.1421 / 0.2092; gap
+  +0.0030. By eye as at C1's end - rung 1 teaches the photos from states that are nearly the photo, not the way there
+  from a metamer. The photos never shown moved farther (0.1391 -> 0.1427): what the replay is for.
+  anneal-2x-phase01-rung1-step002000-pairs.png
+
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
 - **Changes**:
