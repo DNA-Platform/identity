@@ -298,6 +298,40 @@ the 10K rubric; the card never shared with twin training; every launch coordinat
     sunglasses' 4150, 4151, 4155. 2588, 2590 and 2594 stand out in both folds.
   - The lemur's three remaining folds run now (run-20261216-1134, about two hours), so each DOI+ trial gets a
     cross-conformal p-value against all ten left-out DOI- trials.
+- **Paused by Doug: one image is not working (2026-12-16, about 14:00).** Of the sunglasses' trials page, where DOI+
+  4156, a metamer that barely holds the face, comes back as the crisp photo (0.042): *"Interesting but too memorized"*.
+  Then *"Listen, pause. This isn't working"*; *"We need more images"*; *"No, the one image isn't working"*. Chapter
+  33's first dispute come true: with one target the corrector draws the photo whatever it is given (Kadkhodaie et al.
+  2024: a denoiser copies up to ~100 photos and generalises at ~100,000). His next design: *"Clearly the system needs
+  to abstract. What if we check what metamers look like that were part of the twin training? If they look like
+  metamers, maybe we train exclusively with them, and then use all of the test images as test"*. So: the corrector
+  trains on metamers of the twin's training trials (4,873 photos before DOI, each shown once), after a look that
+  they are metamers like those of trials the twin never saw (the 100 validation photos' single trials, the 100 test
+  photos'); the test is every test photo's trials, before DOI and after. The re-read of the five folds at DOI-'s gain
+  and floor (run-20261216-1349) finished on the box and is not yet home.
+- **Metamers of trials the twin trained on look like metamers (run-20261216-1446, 14:50).** Twenty single trials
+  before DOI, evenly spaced through the 4,873, the five seeds together from the blank at their own knobs, beside the
+  seven test photos' first single trials made the same way: by eye the same kind of picture (the twin's strokes and
+  checker over the photo's layout, no photographic detail). The twin predicts its trained trials a little better
+  (median r 0.49 against 0.44; the test photos span 0.22-0.57); re-evoke 0.61 against 0.55. My call, on the prep
+  report's last slide: acceptable to train with. Doug's next: *"prepare to train with a similar training dataset except
+  just with metamers and the intermediaries. All test DOI- trials and all DOI+ trials will not be in"*; the
+  interpolation is again chapter 30's TV-L1 warp and dissolve.
+- **The set across photos, generating (run-20261216-1502, from 15:02).** Doug: *"Let's build that training set"*;
+  *"remember to generate the test images for DOI- and DOI+ as well, so everything is generated"*; and of the store,
+  *"You can get rid of these ones - we can't be hording 100,000 test images"* (the one-photo sets, 1.8 GB, deleted;
+  their records and pages stay in git). across.py, plan 2a117c0706e4: train 4,873 (each with 19 TV-L1 states to its
+  own photo, 97,460 pairs), validation 100, test DOI- 992, test DOI+ 971 (read at DOI 0); 5,073 photos; the five
+  seeds together, the blank, own knobs; about 0.5 s a metamer. corrector_across.py written: each metamer to its own
+  photo, the validation photos its check while training (and own photo first among the hundred), the test read
+  only at the end. Training waits on his go; a 20-step smoke first.
+- **The recipe, researched (15:40; chapter 35 to hold the research).** Fine-tune the whole network (PITI: pretrained
+  beats scratch more as data shrinks), Adam 2e-5 after 200 warm-up steps, batch 128, EMA 0.999, every read through
+  the EMA weights; the pool on the card (*"if it's not GPU optimized on the box it's a bug"*). His ruling on when to
+  stop: *"if an anomaly can be generalized from DOI- it is not an anomaly we want to detect ... if DOI- has anomalies
+  we aren't done training"* - train until unseen DOI- comes back; the planted disc describes, never stops. His three
+  hours (*"We have three hours. I want to try to get a DOI+ test together"*): 50 minutes of training, then a first
+  DOI+ look at the checkpoint the validation photos choose; DOI+ is not read before. Upsampling: later (his).
 - **Done**: the metric proved as a ruler (chapter 30: halfway pictures placed halfway; each metamer's own photo first
   among 100 for 40-62% of floor-no-map's 992 single trials, and 56-80% of floor-no-map-three-knobs's 70, chance 1%);
   the core's probability passes its own test and cannot judge "looks right" for metamers; the twin settled
