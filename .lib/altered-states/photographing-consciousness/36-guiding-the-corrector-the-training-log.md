@@ -346,6 +346,10 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
 - **Phase 3, rung 2 (a 0.55-0.75), step 6,000 (23:29)**: validation 0.1360, own first 0.53 / 0.28 / 0.42; gap -0.0022;
   training 0.1262. By eye unchanged. Rung 2 nudged the never-shown photos away (+0.0012); phase 4's replay must bring
   them back within 0.001 of 0.1343 before it ends.
+- **Phase 4, replay, step 9,000 (23:44)**: validation 0.1360 (0.1361 at 8,000), own first 0.53 / 0.27 / **0.44**; gap
+  -0.0015; training 0.1244. Ended after 3,000 steps because validation stopped improving, not because it came back. The
+  anchors part a little: the one call's distance on the never-shown photos sits 0.0017 above where it began while
+  identity by the principled read rose; I weigh the principled read and go on. By eye unchanged.
 
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
