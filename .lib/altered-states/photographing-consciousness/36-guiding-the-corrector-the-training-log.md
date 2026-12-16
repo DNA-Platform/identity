@@ -343,6 +343,9 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
   away (C1's: 0.1391 -> 0.1427).
 - **Phase 2, replay, step 4,000 (23:17)**: validation 0.1348 (back within 0.001), own first 0.53 / 0.28 / 0.41; gap
   -0.0012; ended at its 2,000-step minimum. By eye the same 18 pictures as the start, to the stroke.
+- **Phase 3, rung 2 (a 0.55-0.75), step 6,000 (23:29)**: validation 0.1360, own first 0.53 / 0.28 / 0.42; gap -0.0022;
+  training 0.1262. By eye unchanged. Rung 2 nudged the never-shown photos away (+0.0012); phase 4's replay must bring
+  them back within 0.001 of 0.1343 before it ends.
 
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
