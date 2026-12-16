@@ -367,6 +367,9 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
   the pictures sit between phases 6 and 7, the clock's rings still crisp. The sharpening is partly a transient of being
   shown the test states, and the replay brings it down; whether each cycle keeps a little more is the question for
   rungs 4 and 5.
+- **Phase 9, rungs 1+2+3, step 21,000 (00:49)**: validation 0.1376, own first 0.53 / 0.29 / 0.44; the gap -0.0015. By eye
+  the crispness is back, about as after rung 3 (the textured ridge, sharp beetle stripes, 2588's distinct light figure).
+  The cycle so far: each shown phase sharpens, each replay smooths part of it back; phase 10 tells whether more is kept.
 
 ### Next, for the morning: which of C1's three changes broke the draws
 
