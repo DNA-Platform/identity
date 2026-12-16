@@ -14,12 +14,25 @@ restore the unanomalous thing almost perfectly"*. Its research and its tests of 
 
 ## Where it stands
 
+**If Doug is away (his standing instruction, 2026-12-16, about 04:00):** *"IF I disappear, when the prep report is done
+and you have a report, transition to the 10K training metamers and get to work on this. I need you to keep working and
+efficiency is of the utmost importance because you habe about 10 hours"*. So, in order, without waiting: the prep
+report finished and graded against its rubric; then the 10K (dataset.py: 9,000 / 1,000 / DOI+), the detectors
+(padim.py; guth.py with the two-halves test and the after-DOI knob variant), the DOI+ maps, report 2 graded against
+the 10K rubric; the card never shared with twin training; every launch coordinated with the twin pipeline's session.
+
 - **Done**: the metric proved as a ruler (chapter 30: halfway pictures placed halfway; each metamer's own photo first
-  among 100 for 40-62% of 992 single trials, chance 1%); the core's probability passes its own test and cannot judge
-  "looks right" for metamers.
-- **Next**, report 1's preparatory tests: each seed's metamer alone; a space of metamers for the lemur and the
-  sunglasses. Waiting on Doug: which twin (below).
-- **Then**: the lemur's 100,000 metamers (the box), the detector, the DOI+ maps, the lens.
+  among 100 for 40-62% of floor-no-map's 992 single trials, and 56-80% of floor-no-map-three-knobs's 70, chance 1%);
+  the core's probability passes its own test and cannot judge "looks right" for metamers; the twin settled
+  (floor-no-map-three-knobs, now the pipeline's sixth); "corrected" defined (below).
+- **Running (2026-12-16, night), the prep's last piece**: the space between noise and the photo for one activity
+  vector, filled by natural selection, each seed alone, on the box's card: the lemur (run-20261216-0341-lemur-space),
+  the sunglasses (run-20261216-0348-sunglasses-space). It decides whether place reads as "corrected" by eye.
+- **Written, waiting on the prep and his go**: the training set's generator (9,000 / 1,000 / DOI+), the two detectors
+  (the per-position Gaussian; Guth's model fine-tuned), the one-launch driver; then toward 100,000, the DOI+ maps, the
+  lens.
+- **Researching (2026-12-16)**: Guth et al.'s model for a fine-tune on one photo's metamers; how diffusion anomaly
+  detectors build their normal sets and choose their noise level.
 
 ## What we are trying to do
 
@@ -160,6 +173,120 @@ continuity at the expens e of incompleteness"*; *"you need to do the test and cr
   held-out trial's 10,000.
 - **Tested first in the space**: chains beside the generations, for the lemur and the sunglasses, to see whether they
   draw continuous paths from noise to photo in the ruler's layout.
+
+**The morph interpolations, kept for later** (Doug, 2026-12-16: *"I think we should still add your interpolations if
+we need, just because they are driven by our distance metric in future training sessions, but we can be pure to start
+and just use that for distance"*): training starts on real metamers alone; the metric's morphs (chapter 30) are read as
+distance now and stay available as training material for a later session.
+
+**The bleed, controlled** (Doug, 2026-12-16: *"we need to control how much the image bleeds in. Maybe it should just be
+50/50 to start, which is the naive answer and we go from there"*): a hybrid starts from its first metamer blended with
+the far end by the share s, up (1 − s) M(z) + s x and down (1 − s) M(x) + s z; s = 0.5 first, one hybrid each way, and
+the two at 50/50 should meet if the recipe has one way between noise and photo.
+
+**What "corrected" means, before any training** (Doug, 2026-12-16: *"The goal is to proove a point with 10K to
+ourselves, if its in the right direction, try to get to 100K or whatever else we can get to in time. But if we don't
+believe in our ability to define "corrected" we won't have a clear lens to detect anomalies"*; and of the order, *"you
+aren't ready to build the dataset! We haven't finished prep yet"*, *"If we fuck up the training, we won't get
+something"*). Mine, to his yes: a picture of one activity has a place by the proved ruler, p = d(picture, the nearest
+noise metamer) / (d(picture, the nearest noise metamer) + d(picture, the photo metamer)), 0 a raw noise-start metamer,
+1 the photo-start metamer, the most corrected this activity allows (its distance to the photo the floor). Corrected:
+place near 1 and distance to the photo near the floor; how corrected: the place. Believed only if the prep shows place
+tracking how lemur-like the pictures look (the filled space's strip, cell 0 to 9, a steady approach to the lemur, every
+seed); then 10,000 proves the point if the held-out trial's noise-start metamers are carried near 1 and the DOI+ ones
+fall short, the shortfall the anomaly; then toward 100,000 in the time left.
+
+**The recipe and its path, the pipeline's** (Doug, 2026-12-16: *"FAST and correct. WE have developed a metamer recipe
+over time. We want to use the right one"*; *"why quick at all if most arent'"*; *"No averaging over seeds anymore
+right?"*). Every metamer is the pipeline's recipe, metamer.synthesis.cobos_batch as its cover states it (1,000 steps,
+SGD at 100 on the gradient blurred 1 px for Suite2P, each cell's error in its training standard deviation, the lab's
+featurevis driver), confirmed by the twin pipeline's session for the three-knob family; the starts are his rulings.
+The path is the pipeline's rule (make.py): the one the box's own check (checks.path) passed, the quick path's Triton
+kernel held to the fast path within 1.4e-3 of a pixel, else the fast path; the same pictures, only faster; 64 rows a
+batch, the size every sweep found fastest, a short batch padded to one shape. No metamer here averages the seeds: each
+is made through one seed alone; the pipeline's own metamers average them, by his separate ruling.
+
+**How the prep is graded, and what decides interpolation** (Doug, 2026-12-16: *"Give an ETA for when the report will
+be ready as well as a rubric for how you will grade the result. We need to deciee if we will need interpolation and and
+that might need to be driven by research into diffusion and anomaly detection and this network"*). Set before the
+results, for each photo (the lemur, then the sunglasses as its replication); each criterion pass, partial or fail:
+
+| | criterion | read by | pass |
+|---|---|---|---|
+| A | the way from noise to the photo reads as a steady approach to the photo | his eye on the strip, cell 0 to 9, each seed; the ruler's distance to the photo falling cell by cell | 4 of 5 seeds by eye, and the distance falling in every seed |
+| B | real metamers fill the way, the middle included | cells holding a metamer, per seed, of ten | 9 or 10 every seed; a hole in cells 3-7 is the sign below |
+| C | children move: no fixed point | a child's distance from its nearer parent over its parents' distance, first generation | 0.3 or more |
+| D | seeds differ at the noise end and agree near the photo | the spread of the seeds' metamers by the ruler, cell 0 against cell 9 | smaller at 9 |
+| E | metamers started near the photo look like the photo (his hope) | the photo-start metamer's distance to the photo against a noise-start one's | under half |
+
+What follows: A and B pass, then the training set is real metamers alone, pure, and interpolation waits. B fails with a
+hole in the middle (the recipe snaps to the noise-like or the photo-like end), then real metamers cannot populate the
+way and the morph intermediates go in, as the bridge's path. C fails, then more mutation, not interpolation. A fails,
+then the ruler does not define "corrected" and nothing is trained until it does. The research (Guth et al.'s model;
+diffusion anomaly detectors) is read against this before the call.
+
+**Guth's model, read for this fine-tune (2026-12-16; the three papers and the repo at c84182f).** No published work
+fine-tunes these models: every one is trained from scratch, so ours carries its own checks.
+- **Keep their objective and noise levels** (the denoising term plus the time-score term, added with no tradeoff;
+  noise variance log-uniform 1e-9 to 1e3, `noise.py`), the noise embedding's defaults (the checkpoint's
+  `embed_noise_level_in_range: false`), and d = 2,560 for our 40 x 64 frames (their `DatasetInfo` assumes square
+  images; `guth.py` computes its own loss with 2,560). No EMA, clipping or warm-up in the repo; Adam, 5e-4 theirs, our
+  5e-5 a fine-tune's choice.
+- **Memorisation is likely at 10^4 metamers of one photo** (Kadkhodaie et al. 2024: faces from scratch memorise at
+  10 and generalise near 10^5; our images are far less varied). Watch it: train against held-out denoising error at
+  each noise level (memorisation shows as train error falling at unit slope while held-out stays), and the two-halves
+  test - two fine-tunes on disjoint halves compared on held-out metamers; their disagreement is the floor below which
+  no anomaly score means anything.
+- **Score energy two-sided**, against the held-out trial's distribution: the log density favours smooth, low-contrast
+  pictures (their Fig. 4; A.3: *"out-of-distribution detection may be unreliable"*), so a smoother DOI+ metamer could
+  read as more probable; and check any score against contrast and stroke density before calling it anomaly.
+- **The lab's own restorer** is an alternative to the probability-flow ODE in `guth.py`: Kadkhodaie & Simoncelli
+  2021's Algorithm 1 (h0 = 0.01, beta between 0.01 and 1).
+- **Conditioning** (for the lens): one sentence in their Discussion, the losses and architecture unchanged; a
+  condition would enter as a gain through the noise embedding, keeping homogeneity (an inference; no code).
+
+**How diffusion anomaly detectors build their normal sets and choose their noise (read 2026-12-16;** AnoDDPM, Wyatt et
+al. 2022; Pinaya et al. 2022; AutoDDPM, Bercea et al. 2023; DDAD, Mousakhan et al. 2023; DiffusionAD, Zhang et al.
+2023; THOR, Bercea et al. 2024; pDDPM, Behrendt et al. 2023; Kascenas et al. 2023; Graham et al. 2023; SinDiffusion,
+SinDDM**).**
+- **Normal sets of a few hundred to 15,000**, little or no augmentation (DDAD: *"augmentation transformations may
+  masquerade as anomalies"*): none of ours.
+- **Every normal source the test comes from must be in training, or it reads as an anomaly** (THOR adds same-source
+  normals). For us: every seed, every start kind, every trial but the held-out one - and the knobs. **The DOI+
+  metamers are read at their own knobs, gain and floor about 16% below the normal trials'; a detector that never saw
+  those knob values flags the knob shift itself.** That is the case for his simple DOI features, the after-DOI knob
+  settings in the normal set (his call, deferred to what the prep shows).
+- **The restoration noise is swept, never assumed**: published starts run from sigma about 0.36 to 1.7 (steps
+  200-500 of 1,000); starts as low as ours (sigma 0.2) keep the anomaly (AutoDDPM's *"noise paradox"*: healthy
+  fidelity falls as the start rises, detection rises). `guth.py` now sweeps sigma 0.1-1.0, each level's held-out
+  restoration error first, each score a z-score against the held-out trial at its level, combined (Graham et al.).
+- **Thresholds at each position from held-out normals** (Pinaya: the 97.5th percentile at each position), never tuned
+  on anomalies; `padim.py` already reads each position against the held-out trial.
+- **Gaussian noise, not simplex** (THOR: *"Simplex noise proves unsuitable for general anomaly detection tasks"*).
+- **On interpolation**: the detectors restore through noise; none trains on intermediate pictures between the anomaly
+  and the normal. So the detector needs no interpolation; the lens (the bridge to the photo) is where the rubric's
+  hole-in-the-middle test decides it.
+- **One image, many variants**: a model that sees the whole image memorises it (SinDiffusion); no paper trains on many
+  metamers of one image.
+
+**How the 10K detector will be graded** (set 2026-12-16, before any result; Doug: *"Do research and prepare a rubric as
+it runs"*). For the lemur, each pass, partial or fail; what fails is written as a statement about the instrument at this
+rung, never about whether DOI acts (Nancy's chapter 9):
+
+| | criterion | read by | pass |
+|---|---|---|---|
+| 1 | it restores the normal almost perfectly | the held-out trial's denoising error at each noise level against the training trials' (the memorisation watch), and its restoration residual | held out within about a tenth of train |
+| 2 | its floor is known | the two-halves test: two fine-tunes on disjoint halves, their scores of the held-out trial compared | the halves agree; their disagreement is the floor |
+| 3 | DOI+ stands out beyond the floor | DOI+ metamers outside the held-out trial's own percentiles (two-sided for the energy; each noise level's z-score for the residual) | well beyond the 5% the held-out trial gives by construction, and beyond the floor |
+| 4 | the anomaly belongs to the activity | the DOI+ maps' share of variance between trials (ICC), against the held-out trial's between seeds | above it |
+| 5 | it is not the knob shift | the detector also taught after-DOI knob settings, beside the one without | most of the separation survives |
+| 6 | the seeds agree on where | each position's exceedance, seed by seed, for one DOI+ trial | the same places |
+| 7 | it finds what is planted | a distortion of known place and size put into held-out metamers | found at its place |
+| 8 | it is clarified, by eye | the restored lemur crisp where normal, the maps local rather than diffuse | his reading |
+
+What follows: 1-3 and 8 pass, then it goes to David; 1 fails, the normal is loose, more data or more seeds; 3 fails,
+the instrument does not resolve DOI's change at this rung, and the next rung is the answer; 5 fails, DOI's change in
+the picture is mostly its change of state (gain, floor), itself a description of how it acts.
 
 **How pictures are read**: as seen (each picture's own 1st-99th percentile stretch, then z-scored), not through the
 floor-twins report's focus (Doug, 2026-12-16: *"no everything we've done is an improvement"*).

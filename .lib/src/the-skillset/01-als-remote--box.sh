@@ -10,7 +10,7 @@
 #   bash $T pull [--discard]             the box's main := GitHub's main (= HEAD here, once pushed)
 #   bash $T launch <name> '<command>'    the run protocol: pull, branch, run detached, commit, push
 #   bash $T status [<branch>]            the runs on the box, or one run's state and log
-#   bash $T watch <branch> [minutes]     poll a run until it has pushed (run it in the background)
+#   bash $T watch <branch> [minutes]     poll a run until it has pushed, every minute by default (background)
 #   bash $T resume <branch>              start again, in its own worktree, a run that stopped without finishing (the
 #                                        box rebooted, the process was killed): its log kept as log-<n>.txt
 #   bash $T harvest <branch>             pull a finished run's branch here, into main (rebased if main moved)
@@ -233,7 +233,7 @@ nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader 2>/dev/
 # Polling: one line every <minutes> until the run's driver says it pushed (or failed to). Run it in
 # the background; it ends by itself, and its last line is the verdict.
 watch() {
-    local branch=${1:-} every=${2:-10} line
+    local branch=${1:-} every=${2:-1} line    # every minute by default (Doug, 2026-12-16)
     [ -n "$branch" ] || { echo "usage: watch <branch> [minutes]"; return 2; }
     while :; do
         line=$(box_script "cd ../$branch 2>/dev/null || { echo 'no such run'; exit 0; }
@@ -598,7 +598,7 @@ uv pip install -q --python .venv/bin/python --no-deps -r ../.tools/no-deps-$vari
         pull)      box_pull "${1:-}" ;;
         launch)    launch "${1:-}" "${2:-}" ;;
         status)    status "${1:-}" ;;
-        watch)     watch "${1:-}" "${2:-10}" ;;
+        watch)     watch "${1:-}" "${2:-1}" ;;
         resume)    resume "${1:-}" ;;
         harvest)   harvest "${1:-}" ;;
         close)     close "${1:-}" ;;
