@@ -180,7 +180,10 @@ surprised it can't do something more interesting out of the box"*.
   grid in some draws not growing; SDEdit still speckle. C1 has stopped learning from the pool.
 - **The one call by step (light read)**: validation 0.1354 (0) -> 0.1371 (3,000) -> 0.1387 -> 0.1375 -> 0.1390 (12,000);
   training 0.127-0.130. Flat: the conditioning and the generative share move the draws, not the average.
-- **Stopped after its own 120 minutes (24,000 steps, about 22:10)**; C2 and C3 superseded by the annealing below.
+- **Step 24,000, its end (22:06; pages/checkpoints/roundC1-2x-conditioned-step024000-pairs.png)**: by eye as at 12,000;
+  validation one call 0.1391; SDEdit at 0.5 blows out (its generative end trained only to 0.3). Stopped after its 120
+  minutes; C2 stopped as it began (22:06:18), C3 never ran - superseded by the annealing below. This page is the night's
+  baseline.
 
 ### Doug's direction after the meeting (20:50-21:00)
 
@@ -265,6 +268,8 @@ surprised it can't do something more interesting out of the box"*.
      C1's newest checkpoint that loads.
 - **Known and left as designed**: before rung 5 the shown trials' metamers are never trained, so the gap cannot see their
   memorisation and the early replays end at their 2,000-step minimum.
+- **The smoke passed (22:06-22:09, 3.1 minutes)**: rung 1, replay, rung 2, replay, each end gauged and read. **The
+  night began 22:09** from C1's 24,000: 792 shown, 15,840 states, 200 held out; the gap before any was shown +0.0052.
 - **Launched 22:01** from d521b06c8: waits for C1's end (24,000, about 22:06), stops C2 as it starts, a smoke (phases of
   4 steps), then the night. Each phase end writes the pairs page (`pages/corrector-across-anneal2xc-pairs-<step>.png` in
   the run's worktree); each is brought home as `pages/checkpoints/anneal-2x-phaseNN-<name>-stepNNNNNN-pairs.png`.
