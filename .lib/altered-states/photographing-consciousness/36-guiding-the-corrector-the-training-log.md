@@ -370,6 +370,26 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
 - **Phase 9, rungs 1+2+3, step 21,000 (00:49)**: validation 0.1376, own first 0.53 / 0.29 / 0.44; the gap -0.0015. By eye
   the crispness is back, about as after rung 3 (the textured ridge, sharp beetle stripes, 2588's distinct light figure).
   The cycle so far: each shown phase sharpens, each replay smooths part of it back; phase 10 tells whether more is kept.
+- **His direction (00:50-01:00)**: *"It's getting good! But we still haven't added enough so that our DOI- tests come out
+  photorealistic"*; *"You want to converge on some form of resolution in the DOI- tests"*; *"keep adding more in a two
+  steps forward, one step back fashion, until photorealism is there. It might need to be 1.5 steps forward, 1 step
+  back... I'm not sure how to get it to converge"*; *"You might drive it closer and closer to photorealism each time
+  instead of capping. As long as you go back down after"*; *"This is simulated annealing right? That's what I think I
+  am doing. It causes abstraction"*.
+  - The dose: a shown phase had given each test photo about 300 presentations (2,000 steps x 16 rows / 100 photos); the
+    one-photo corrector that drew its photo crisply had hundreds of thousands.
+  - My answer on annealing: in the strict sense (Kirkpatrick, Gelatt & Vecchi 1983) simulated annealing is an optimiser
+    that accepts worse moves with probability exp(-dE/T) as T falls; his schedule's published name is interleaved replay
+    (complementary learning systems: McClelland, McNaughton & O'Reilly 1995), and that theory is where "it causes
+    abstraction" comes from - the shared structure is learned, the item-specific fades (sleep replay builds schemata:
+    Lewis & Durrant 2011). Annealing's shape is the heat-cool cycle (re-annealing: Ingber 1989), and it converges only
+    if the temperature falls across cycles; here the temperature is the learning rate.
+  - **Built and launched as run-20261217-0059-anneal-forward-closer (26d803efb), at phase 11 from phase 10's end**:
+    a step forward shows the test states with three quarters of each batch and runs until the 200 held-out trials before
+    DOI stop coming closer to their photos by InDI as trained (checked every 1,000 steps after 2,000; safety limit
+    20,000); the step back runs until the never-shown photos are back and the gap closed; when a step forward gains less
+    than 0.0005, the rate cools x0.7 (floor 2e-6); every phase end logs the held-out distance, the rate, and how far the
+    canonical restorations moved since the last (convergence). Then back and forth until about 09:30.
 
 ### Next, for the morning: which of C1's three changes broke the draws
 
