@@ -468,6 +468,24 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
 - **Open, asked**: the published cooling also lowers the rate within each cooling and averages the troughs' weights (SWA,
   Izmailov et al. 2018). It waits on his word, because it averages weights (not pictures) and he has a "no averaging"
   rule.
+- **How do I know? (02:30-02:50)**: *"you really need to be sure you are measuring like as if you had eyes"*; *"How do you
+  know you understand what we need to have our anomaly detector? How do you know you can detect the possibilities"*.
+  - **The known anomaly**: the bright disc every checkpoint plants on the never-shown photos survived at about half its
+    strength all night (0.55 at the start, 0.54-0.59 through round 3's annealing, 0.53 halfway through the first growing
+    heat): nothing erased so far. But the heat teaches the test photos, so erasure would show there first. Built
+    `--disc-guard` (4f180009a): the same disc planted on the 200 held-out test trials before DOI at every check, and a
+    trough refused if it keeps less of the disc than the best trough, beyond 0.05. The takeover became
+    **run-20261217-0246-anneal-guarded** (run-20261217-0223-anneal-best stopped while it waited).
+  - **The first peak** (growing run, step 4,000, 02:43): gap +0.0157, the held-out trials no closer in the heat's second
+    half (0.1537 at 2,000 and 4,000). By eye before DOI a little crisper, the layouts unchanged; after DOI every anomaly
+    still there. Page: pages/checkpoints/anneal-grow-phase17-heat-all-rungs-step004000-figure.png.
+  - **The sharpness index against the eye**, on round 3's annealing figures (8 DOI- and 8 DOI+ held-out trials, each
+    restoration's index as a share of its photo's): 0.09 at the start, rising to 0.21 at rung 3's peak (16,000, where
+    the eye saw the first visible sharpening), falling to 0.17 after the replay (19,000, where the eye saw it take part
+    back), 0.19 at 24,000. It agrees on the two big moves; it rose from 0.13 to 0.19 (9,000-14,000) where my eye saw
+    nothing, and stayed at 0.17 at 21,000 where my eye saw the crispness back. So it guards against blur; it does not
+    replace the eye. Its level says the restorations hold about a fifth of their photos' sharpness. Those were my
+    readings by eye, not his.
 
 ### Next, for the morning: which of C1's three changes broke the draws
 
