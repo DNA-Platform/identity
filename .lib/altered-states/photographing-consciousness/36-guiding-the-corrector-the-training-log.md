@@ -390,6 +390,17 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
     20,000); the step back runs until the never-shown photos are back and the gap closed; when a step forward gains less
     than 0.0005, the rate cools x0.7 (floor 2e-6); every phase end logs the held-out distance, the rate, and how far the
     canonical restorations moved since the last (convergence). Then back and forth until about 09:30.
+  - **His correction (01:01-01:05)**: *"Well no, keep creating innovation if you can. You might start averaging in
+    different weights across trials involved? Playing slightly with the knobs as long as you do the edge analysis in the
+    prep report"*; *"I think replay is probably okay, but only if we have representations densely packed enough to
+    scramble each other"*; *"So innovation as a form of cooling is good, and simulating annealing is literally heating
+    and cooling"*. So the temperature is not the learning rate: heating is showing the test images, cooling is
+    densifying the space around each test photo with new, sensible variety and replaying, so that the representations
+    interfere and replay has to find what they share. Cooling by the rate came out before it ran: the takeover is
+    **run-20261217-0103-anneal-forward-closer-b** (forward until closer, back until memorisation is down, no cooling),
+    and the innovation is built next: (a) weighted averages of each test photo's shown trials in activity space, knobs
+    averaged with the same weights; (b) the knobs moved slightly around each trial's own; the edges of both looked at in
+    the prep report before anything trains on them; then the dense set joins the annealing's shown states.
 
 ### Next, for the morning: which of C1's three changes broke the draws
 
