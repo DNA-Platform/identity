@@ -332,6 +332,55 @@ the 10K rubric; the card never shared with twin training; every launch coordinat
   we aren't done training"* - train until unseen DOI- comes back; the planted disc describes, never stops. His three
   hours (*"We have three hours. I want to try to get a DOI+ test together"*): 50 minutes of training, then a first
   DOI+ look at the checkpoint the validation photos choose; DOI+ is not read before. Upsampling: later (his).
+- **The anchor (his, 15:35): the corrector turns up the resolution on what we already see.** *"We already see the
+  anomalies. This network is meant to turn up the resolution on what we can see by eye"*; and DOI+ read at every
+  check-in (*"test DOI+ metamers, especially ones with no held image. See if the results start to separate - DOI-
+  restored and DOI+ not"*; *"if can see evidence that it works for even ones that are held, that would be
+  amazing"*). So: DOI+ read at every checkpoint beside DOI-, never choosing; the test trials compared like for like
+  by one shared ruler of how far each started from its photo (held most, held least); and eight pairs followed, a
+  DOI- trial that holds and a DOI+ trial with an anomaly seen by eye (no image held: the lemur 2588, the mountain
+  5573; a pattern: the lemur 2597's stripes, the clock 3242's rings, the beetle 11's wavy stripes; changed: the
+  sunglasses 4152's white lower face and 4155's checkered glasses, the dog 150's streaks). A positive result: DOI-
+  becomes its photo while the DOI+ anomaly stays, drawn sharper on a near-photo.
+- **His idea, for later (15:58): the source of MEI patterns is the source of hallucination.** *"For the network to
+  generalize, there will be a sort of basis set for natural scenes, and with things like the Fourier transform or
+  wavelets for jpegs, even small changes lead to distortion"*; *"jpgs! Don't they have slightly psychedelic
+  distortions in certain cases?"*. Its published footing: generalising denoisers use geometry-adaptive harmonic bases
+  (Kadkhodaie et al. 2024), JPEG's coefficient errors ring and shimmer along edges, and the form constants are the
+  cortex's own unstable patterns (Ermentrout & Cowan 1979; Bressloff et al. 2001) - the clock pair's concentric rings.
+  My evaluation (asked: *"Please evaluate my thoughts so you can judge and make decisions"*): any code for images
+  under a budget errs in the shape of its basis - JPEG in cosines (ringing, mosquito noise, the basis showing through
+  as stripes and checkers; its DCT near the natural images' principal components, its quantisation set by human
+  visibility), the twin's metamers in MEI-like features, a generalising denoiser in contour-following ripples; so a
+  well-trained corrector should show DOI+'s remainder as ripples and halos along contours, and DOI- held out will
+  carry the same shape, weaker - DOI is what DOI+ carries beyond it. Decided: JPEG (quality 50, 20, 10) planted on the
+  validation metamers at every checkpoint, its surviving share beside the disc (corrector_across.JPEG).
+- **The loop (his, 15:52):** *"just keep iteratively training, generating more test images, testing on DOI- and DOI+
+  in intervals, innovating on the training dataset carefully, and pulling more test DOI- and DOI+ pairs in as you go,
+  but not too many"*. Rounds of training resumed from the kept state (corrector_across --level rounds --resume), one
+  innovation at a time between them, looked at first (each seed alone, then knobs near each trial's own); a few new
+  pairs a round. It stops when unseen DOI- stops coming closer across two rounds, or at his word.
+- **Round 1 at 4,000 steps (17:00; run-20261216-1637): it works, by his eye.** Doug: *"I see it working. The part of
+  the DOI- metamer restored looks like real parts of the target. It may only show the sunglasses, but those look
+  right"*; *"The DOI+ doesn't have that property"*. Looked at again, enlarged: before DOI the restorations draw real
+  parts of the photo in their places (the sunglasses 4242: the bright nose between the lenses, a lens each side, the
+  pale lower face; 4239 the nose and bridge; the mountain's horizon; the dog's white body); after DOI they draw parts
+  the photo does not have (4152: one dark lens with a streak dropping from it, no nose; 4155: a dark blob below the
+  band; the mountain: a dark blob in the sky). I had read it first as blur and numbers (validation 0.174 as made to
+  0.124; like for like DOI+ as DOI-) - his reading stands. Then his: *"Just do a small batch every big chunk of steps
+  with known DOI+ artifacts, so it's just a sanity check to guide training"*; *"please show me pictures. I NEED you to
+  not quantify this only. You need to look"*; and upsampling the network's picture for the artifacts (*"Maybe the
+  sunglasses one would already have done that if we upsampled in the network"*).
+- **A selective blur: "an eraser that leaves the most plausible real part" (his, 17:10).** Doug: *"Maybe it's just
+  blurring"*; *"It feels like it might be a selective blur"*; *"Like an eraser that leaves the most plausible real
+  part"*. Tested by eye (each metamer blurred as much as best matches its restoration, level and contrast fitted):
+  where it is only a blur, the restoration looks like the blurred metamer (the clock after DOI: its bright crescent is
+  the rings blurred; the mountain and beetle after DOI); where it is selective, the restoration is sharper than any
+  blur and what is sharp is a real part of the photo (the mountain's straight horizon, the sunglasses' nose between
+  the lenses, the dog's upright body, the lemur's dark surround) - and after DOI 4152 a single sharp lens, no nose.
+  Mine: this is the one call of a denoiser that generalises (Kadkhodaie et al. 2024: it keeps what fits natural
+  images along the picture's own geometry, erases the rest); so DOI's patterns themselves are erased, and the anomaly
+  shows in what is left. The draws (round 2) and the upsampled network test whether it can draw the patterns.
 - **Done**: the metric proved as a ruler (chapter 30: halfway pictures placed halfway; each metamer's own photo first
   among 100 for 40-62% of floor-no-map's 992 single trials, and 56-80% of floor-no-map-three-knobs's 70, chance 1%);
   the core's probability passes its own test and cannot judge "looks right" for metamers; the twin settled

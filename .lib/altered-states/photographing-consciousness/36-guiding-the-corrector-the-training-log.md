@@ -1,0 +1,173 @@
+# Guiding the corrector: the training log
+
+- **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
+
+---
+
+## Why this log
+
+Doug, 2026-12-16, 17:17: *"David said this uses engineering tricks, so I think you can guide it. Take notes somewhere, so
+we can abstract the process to see if we can get it in one shot if it works"*. Every round of training the corrector
+across photos, and every change between rounds, is an entry: what changed, why, its published source, what it did -
+by eye first (the eight pairs, [chapter 31](31-the-metamer-anomaly-detector.md)), then in numbers. The last section is
+the one-shot recipe as it stands: what we would run from the start, in one go, if the guided version works.
+
+The code: `src/analyses/metamer-anomaly-detection/corrector_across.py` (`lemur.py --steps corrector-across --level rounds`,
+`--resume` continues a round). The research behind the choices: [chapter 35](35-training-the-corrector-researched.md).
+
+## The fixed parts
+
+- **The set** (across.py, plan 2a117c0706e4): the twin's 4,873 training trials before DOI, a metamer each (the five
+  seeds together, Cobos's recipe from the grey blank, 1,000 steps, DOI 0, own knobs), and 19 TV-L1 warp-and-dissolve
+  states from each to its own photo (a = 0.05 ... 0.95): 97,460 pairs. Validation 100 photos (the decision set); test
+  100 photos, 992 trials before DOI and 971 after (never in training; eight pairs followed as the sanity check).
+- **The model**: Guth, Kadkhodaie & Simoncelli's grey ImageNet64 energy model (bias-free UNet), every weight trained;
+  frame 40 x 64 (the twin's 36 x 64, two grey rows above and below), one grey axis (the monitor's levels on 0-1).
+- **The loss**: InDI - the state in, its photo out, squared error; the state told the noise level typical of its a (the
+  training states' median distance to their photos).
+
+## The rounds
+
+### Round 1 (run-20261216-1637, from 16:40, 50 minutes)
+
+- **Settings**: Adam 2e-5 after 200 warm-up steps; batch 128; EMA 0.999 (every read through it); gradient clipped to 1;
+  TF32; the whole pool on the card. No noise on the path.
+- **Speed**: 0.30 s a step on the RTX 5080 (batch 64 had been 0.145: no gain in pictures a second from the larger
+  batch).
+- **Step 0** (the pretrained model, nothing learned): explodes on metamers at the told level (median distance 2.85;
+  the one-photo corrector's loss began at 85 for the same reason) - a wild floor, gone within hundreds of steps.
+- **Step 4,000 (20 minutes)**:
+  - By eye (Doug's reading, then mine): before DOI the restorations draw real parts of the photo in their places,
+    soft - the sunglasses' nose between the lenses, the mountain's horizon, the dog's white body, the lemur's dark
+    surround. After DOI they draw parts the photo does not have (4152: one dark lens with a streak, no nose) or grey
+    haze where the metamer held nothing. A selective blur, *"an eraser that leaves the most plausible real part"*
+    (his): sharper than any blur of the metamer where the part is real; the rings of the clock blurred away.
+  - Numbers: distance to its photo as made -> restored, validation 0.174 -> 0.124, training 0.169 -> 0.120 (no gap: not
+    memorising), test before DOI 0.172 -> 0.124. Like for like by how well each held its photo, DOI+ came back as DOI-
+    does (held most 0.097 against 0.101).
+- **Step 8,000 (41 minutes)**: the one call has plateaued - validation 0.126 (0.124 at 4,000), training 0.120. By eye
+  4,000 and 8,000 are nearly the same pictures (the dog's edges a little cleaner, the horizon a little firmer); DOI+
+  unchanged.
+- **What it taught**: the one call is the average of the photos a metamer could be, so it blurs by construction; the
+  structure that survives is the plausible part; without noise more steps only refine the average.
+- **The known answers, read (18:10, the curve page at step 4,000).** Three things the distance panel hides:
+  1. **The distance has stopped discriminating.** Train, validation, test before DOI and test after DOI all land at
+     0.12-0.13, and like for like the after-DOI trials come back as near their photos as the before-DOI ones (0.097
+     against 0.101). A picture pulled toward the mean photo is near every photo; the ruler reads where along the way,
+     never whether (chapter 30), so by the ruler there is no anomaly at this checkpoint. **Call that null.** What
+     separates after DOI from before is content, read by eye in the draws (the clock's ringed disc, the checker on the
+     glasses), never a number.
+  2. **Nearer, but less its own.** Own photo first among the 100 validation photos: 0.28 by the one call, 0.47 by the
+     draws, against about 0.6 for the metamers as made (chapter 31's plain difference on the test trials). The one
+     call moves a metamer toward *a* photo more than toward *its* photo; the draws hold its identity at the as-made
+     level and no better. This is the regression to the mean chapter 35 predicted, measured.
+  3. **A planted anomaly half survives**: the disc comes through at 0.35 (one call) and about 0.5 (draws). The
+     corrector erases about half of a known change at this stage; whatever it erases of DOI's change is erased by the
+     same amount. The curve is the instrument's description; it goes beside any DOI+ picture.
+  The reading changes the stop rule (below): distance alone is satisfied by a blur toward the mean photo, so the
+  stop-read on held-out DOI- is own photo first rising, with distance falling.
+
+### Round 2, changed before it ran: the 2x network with noise (run launched when round 1 pushed, about 17:50)
+
+Doug, 17:20-17:25: *"We don't want the blur. We want it to try to make something a bit more crisp even if it fails"*;
+*"push the network to produce something higher resolution"*; *"We want to see a more photograph-like target. Higher
+resolution - we feel like we see in WAY higher resolution than we actually do"*; *"This thing was trained already. I am
+surprised it can't do something more interesting out of the box"*.
+
+- **The target at 72 x 128** (imagenet_v2_gray-2x; block-averaged by 2 the files are the 1x photos exactly, checked again
+  at the run's start against the twin's own photos); every input upsampled x2 bicubic on the card (SR3's practice);
+  frame 80 x 128; batch 32; begun from round 1's network (`--level rounds2x --scale 2 --start-from rounds`).
+- **Noise on the path, 0.05** (InDI), the draws with the same noise.
+- **SDEdit** on the pairs at 0.3 and 0.5 (Meng et al. 2022; the model's own sampler, crisp by construction), and once
+  with the untouched pretrained model: what it does out of the box.
+- **The light read** every 3,000 steps; 55 minutes, then the pictures for the meeting.
+
+- **Launched** (run-20261216-1728, from 17:29) from round 1's kept checkpoint at 8,000 steps (round 1 stopped there: the
+  one call had plateaued). The 2x photos passed their known answer against the twin's own photos (largest difference
+  0.0000). Two bugs of mine cost ten minutes (a name shadowed twice).
+- **Out of the box** (the untouched pretrained model, SDEdit at 0.3 and 0.5): it does not turn metamers into photos; it
+  sharpens the metamer, the twin's strokes taken as image content, with grain. After DOI that renders the patterns
+  crisply - the clock's concentric rings as sharp rings, the sunglasses' checker as a sharp checker. A renderer of
+  patterns, not a corrector: the correction is our fine-tune's.
+- **Round 1's network read at 2x, before 2x training**: the noisy draws are already crisper than the one call (the
+  mountain before DOI: a jagged ridge under a bright sky); after DOI the draws keep the anomalies sharp. SDEdit from
+  the fine-tuned network is speckle (the fine-tune dulled its plain-noise denoising; the noise training should restore
+  it).
+
+- **2x step 3,000 (17:47; 0.3 s a step at batch 32)**: the one call still blurs (validation 0.135 -> 0.133); the noisy
+  draws do not - before DOI they draw edges and parts (the mountain's lit sky over a defined ridge, the dog's upright
+  body, the clock's textured disc, the nose between the lenses); after DOI they commit to the anomaly crisply (the
+  clock's arc around a ring-textured disc, 4152's sharp dark checker on the glasses, 4155's checkered band and two
+  blobs). SDEdit from the fine-tuned network is speckle (left out of the figure). Steering: judge by the draws; at 12,000
+  the showcase (three draws a pair on a grid twice as fine, large, bicubic) for the meeting.
+- **Doug on the frame of the work (17:40-17:47)**: the corrector is the brain's filling-in - *"We need it to interpolate.
+  We are effectively trying to build a microscope. But the metamer already had lost resolution. It was never
+  invertible. Changing the image size is just increasing the amount of air in the balloon"*; the guessing works because
+  photos come zoomed in and out (textures repeat across scales: Field 1987, Ruderman 1994, Glasner et al. 2009). So the
+  2x reads also measure fidelity at the activity's resolution (averaged down to 36 x 64): evidence there, the prior's
+  rendering beyond.
+
+- **The canonical figure (his, 17:52)**: *"Make the images simple ... Choose one representative of each (21 images? 7
+  real photos, 7 DOI- restored, 7 DOI+ restored) and make that the canonical thing to show David"*; *"We have to keep
+  training"*; *"No need for a deck, just produce images"*. The rule, fixed before any look: for each of the seven
+  standard test photos, the trial before DOI and the trial after DOI whose metamer as made is the median distance from
+  its photo at the activity's resolution - typical, chosen by the input alone; restored = the network's first draw
+  (corrector_across --read-only --showcase-at STEP --canonical). Made near the meeting, training resumed after.
+  **Fair as an exemplar on four conditions** (Doing Science: an example is a result if it is exemplary, with its
+  population beside it): the photo's population number beside each row (own photo first among the 100 for its
+  before-DOI trials and its after-DOI trials, restored); the first draw shown only after the draws are seen to agree on
+  the parts (round 2's draw 1 and draw 2 agree row by row at step 3,000); one grey axis, the monitor's range, as the
+  pairs pages; and a one-line reading per row in words, what the before-DOI restoration recovers of the photo and what
+  the after-DOI restoration draws that the photo lacks, never "anomaly" as a caption. Fairer, if there is time: the
+  after-DOI trial matched to the before-DOI trial on its as-made distance (the like-for-like of the numbers), so that
+  what remains between the two columns is DOI's change of content, not of amount. The 2x pictures carry two things:
+  what survives averaging down to 36 x 64 is evidence from the activity; the rest is the prior's rendering (his: "air
+  in the balloon"), and David is told which is which.
+
+- **2x step 6,000 (18:04) and the diagnosis**: the pictures much as at 3,000. The loss had been flat at about 0.017
+  since step 1,000 and the validation one call at 0.133; own photo first among the hundred 26% by the one call, 44% by
+  InDI, against 53% for the metamers as made - the network washes out what makes each picture itself. Mine: it trains
+  mostly on states near the photo (19 of every 20 pairs) but is read at the metamer (InDI weights the degraded end).
+
+### Round 3: the 2x network, half of every batch from the raw metamers (run-20261216-1806, from 18:07)
+
+- **Change**: `--metamer-share 0.5` (half of each batch drawn from the training metamers at a = 0), begun from the 2x
+  round's kept checkpoint at 6,000; everything else as round 2 (noise 0.05, batch 32, Adam 2e-5, EMA 0.999).
+- **The canonical read, steered on validation**: the DOI+ trial matched to the DOI- trial on how far each started from
+  its photo (so the rows differ in what DOI drew, not in how much image was lost); the told level (x0.5, 0.75, 1)
+  chosen by how often one draw of each validation metamer finds its own photo.
+- **My background reading (Doing Science against tonight's work)**: by the ruler there is no separation yet - like for
+  like DOI+ comes back as near its photo as DOI-, and a planted change survives about half; what separates DOI+ is
+  content read by eye in the draws. The stop rule tightened: stop when held-out DOI- stops coming closer AND own photo
+  first stops rising.
+
+### Round 2 as first planned (superseded): resumes round 1's state at 1x
+
+- **Changes**:
+  1. **Noise on the path, 0.05** (InDI's stochastic restoration; Delbracio & Milanfar 2023 found no noise blurred, best
+     0.015-0.06 where the input leaves the answer open). Doug: *"We don't want the blur. We want it to try to make
+     something a bit more crisp even if it fails"*.
+  2. **The light read** (Doug: *"a small batch every big chunk of steps with known DOI+ artifacts"*): the eight pairs,
+     the validation photos, 100 training metamers; no full test read.
+  3. **Three draws a pair** at every checkpoint (InDI's steps with fresh noise): sharp candidates beside the average.
+- **To watch**: do the draws commit to crisp pictures? Do the DOI- draws stay on real parts of the photo while the
+  DOI+ draws commit to parts the photo lacks?
+
+### Waiting
+
+- **Round 3: the 2x network** (Doug: *"push the network to produce something higher resolution"*): target the photos at
+  72 x 128 (on disk, imagenet_v2_gray-2x), the metamer and its states upsampled x2 on the card (SR3's practice), frame
+  80 x 128; about four times the pixels a step.
+- **More data**: each seed alone (24,365 more metamers, about an hour of the card), if the curve says the network is
+  starved for examples rather than steps.
+- **Learning rate**: up to 5e-5 (the published fine-tuning range) if the validation curve flattens.
+
+## The one-shot recipe, as it stands
+
+1. The set across photos as above (the twin's training trials, five seeds together, TV-L1 paths).
+2. Guth et al.'s model, full fine-tune, Adam 2e-5 with 200 warm-up steps, batch 128, EMA 0.999, clip 1.
+3. Noise on the path: 0.05 x (1 - a) (round 2 decides); the target at 2x (round 2 decides).
+4. Read by draws, not the one call; judge on the validation photos and the eight pairs; stop when the held-out
+   DOI- restorations stop coming closer **and** stop becoming more their own (own photo first among the 100, the read
+   a blur toward the mean photo cannot satisfy), with the planted disc's survival written beside both.
+5. Open: the resolution (1x or 2x), the seeds, the learning rate, the number of steps.
