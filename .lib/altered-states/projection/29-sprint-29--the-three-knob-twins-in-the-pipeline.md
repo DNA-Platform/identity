@@ -55,6 +55,10 @@ finish up MEIs. Don't run anything heavy. Write sprint notes on what is still to
      family's build be recorded without waiting on the existing twins. Until then the family's seeds load with
      `K.load_for_check`.
 1. **Close run-20261216-0340-three-knob-twins-33977** once it has pushed. The other session offered to do it.
+   - Its first close stopped on STORE.json rebase conflicts: metamer 34452-caiman and 34452-suite2p; receptive_field
+     33977-caiman, 33977-suite2p, 34452-caiman and 34452-suite2p. Main was left clean at 82c381a6c.
+   - The known way through: cherry-pick -X theirs, then sync (memory, hub-compute-and-runs).
+   - The metamer session will do it after Doug's lemur work.
    - Check its STORE.json changes. The run re-records every manifest from its worktree, and the worktree lacked
      34452's and 33328's family files, so the close may drop their entries.
    - Restore any lost entries from 8e39d21ed: `git show 8e39d21ed:src/pipelines/digital_twin/artifacts/<ds>/STORE.json`.
