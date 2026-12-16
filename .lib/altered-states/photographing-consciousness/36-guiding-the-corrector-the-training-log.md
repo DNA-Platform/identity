@@ -341,6 +341,8 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
 - **Phase 1, rung 1, step 2,000 (23:05)**: validation 0.1340; own first 0.53 / 0.28 / 0.43; gap +0.0003. By eye the same
   pictures: rung 1 does not reach the held-out trials. Unlike C1's lineage, rung 1 did not push the never-shown photos
   away (C1's: 0.1391 -> 0.1427).
+- **Phase 2, replay, step 4,000 (23:17)**: validation 0.1348 (back within 0.001), own first 0.53 / 0.28 / 0.41; gap
+  -0.0012; ended at its 2,000-step minimum. By eye the same 18 pictures as the start, to the stroke.
 
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
