@@ -141,6 +141,81 @@ surprised it can't do something more interesting out of the box"*.
   content read by eye in the draws. The stop rule tightened: stop when held-out DOI- stops coming closer AND own photo
   first stops rising.
 
+### Round 3's result and the evening's decisions (18:26-19:00)
+
+- **No visible change from the metamer share** (3,000 and 6,000 steps); own photo first 27%. Over all rounds the
+  network had about 20,000 steps (8,000 at 1x, 12,000 at 2x) and had stopped improving since round 1's 4,000 - the loss
+  flat from round 2's step 1,000. Doug: *"I am worried you are doing nothing"* - fair: steps were added without a test
+  that each change worked.
+- **The told-level test (run-20261216-1850)**: own photo first on the validation photos 27% (one call), 56% / 50% / 45%
+  (one draw told x0.5 / 0.75 / 1; the metamers as made 53%). At x0.5 the draw keeps most of its input (the metamer with
+  grain): identity and photo-likeness pull apart, so neither alone is the anchor - both are read together from now on.
+- **The figure for David**: five columns (the photo; before DOI as made, restored; after DOI as made, restored), six
+  photos, round 3's step 6,000, the first draw (pages/checkpoints/for-david-5-columns-round3-step006000.png).
+- **His direction for the night**: *"We will at least need 100K right?"*; *"You need to generate new training images as
+  you go ... aim for that photorealistic construction even with artifacts ... lifting it out of blur slowly"*; *"We
+  just need a LOT of generalization first"*; then the test photos' trials before DOI after 100K (*"we don't reconstruct
+  images of things we haven't seen to this degree"*; held-out two a photo, DOI+ never).
+- **The overnight chain (launched after the seeds, about 20:05)**: each seed alone in the pool (24,365 more metamers,
+  run-20261216-1853); the metamer as a second input (`--condition`, zero-initialised); the generative share 0.25 with
+  noise up to 0.3, then 0.6, then 1.0 (rounds C1 2 h, C2 2 h, C3 3 h, each resuming the last); a 20-step smoke first.
+  About 85,000 steps, 105,000 in all by morning.
+
+### Round C1: the metamer as a second input, the generative share to 0.3 (run-20261216-1952, from 19:56)
+
+- **Smoke passed** (20 steps); the pool with each seed alone 584,760 pairs, 3.6 GB; the card at 15.7 of 16 GB.
+- **Step 3,000 (20:13)**: before DOI the draws cleaner and more photo-like (the mountain's clean sky over its ridge, the
+  dog's sharp upright body, the clock's pale discs, the lemur's eye with a highlight); after DOI, where the metamer held
+  no image, the draws come back nearly empty grey (2588, the beetle, the dog) and where it held a changed image they
+  commit to the change (4152's single lens, the clock's crescent). The conditional samples still grainy - the generative
+  end has had 3,000 steps at low noise. CORRECTED (20:42): I called the one call's after-DOI move (0.201 -> 0.212) "the
+  first separation by a number"; in the light read the test medians are over the eight pairs' trials alone (n 8), and at
+  6,000 it moved back (0.205) - no number speaks to separation in these rounds; only the pictures do.
+- **Step 6,000 (20:30)**: much as 3,000; the before-DOI draws keep their photos' layouts, the after-DOI draws empty
+  where no image was held and committed where a changed one was; a faint grid texture in some draws (to watch).
+- **The one call by step (light read)**: validation 0.1354 (0) -> 0.1371 (3,000) -> 0.1387 -> 0.1375 -> 0.1390 (12,000);
+  training 0.127-0.130. Flat: the conditioning and the generative share move the draws, not the average.
+- **Stopped after its own 120 minutes (24,000 steps, about 22:10)**; C2 and C3 superseded by the annealing below.
+
+### Doug's direction after the meeting (20:50-21:00)
+
+- *"David thought it was cool."* Then: *"we need many many many more - hundreds of thousands ... what we want to show is
+  that we feel the network can always generate a natural response, even if a dog ends up looking like a hand. And then
+  we introduce the DOI- test data directly, and go back and forth with not those, those, so it can't memorize"*; *"So
+  that we get the network to a place where it knows the images, but knows them as quantized by its representation
+  primitives"*.
+- On more photos: *"I don't know if we neeed to go into imagenet ... can we just reuse our pool ... But do it as a
+  simulating annealing?"* The design, his: *"Bring the test images in first, but the ones that really look close to real
+  based on our interpolation. Then show a lot of repeat images the network has already seen to bring it's memorization
+  down. Then show ones that are closer to the metamers. Then bring memorization down. Then show both of those. Bring
+  down. Then show a new rung. Bring down. Then show all three"*; *"That's what seeing is like. I come back to the same
+  images in a loop. I live in a house"*.
+- **My take, given**: agreed. It is interleaved replay - complementary learning systems (McClelland, McNaughton &
+  O'Reilly 1995: a slow learner taught new items alone overwrites the old; taught them interleaved with replay of the
+  old, it absorbs them into its structure) - ordered as a curriculum (Bengio et al. 2009: easy first). One change to
+  his design: the cool-downs are as long as a thermometer says, not a fixed count.
+
+### The annealing (run-20261216-2102-anneal-from-c1, queued behind C1)
+
+- **Rungs** down each test trial's TV-L1 path to its photo: a 0.8-0.95 (nearly the photo), 0.55-0.75, 0.3-0.5,
+  0.05-0.25, then the metamer itself (a = 0).
+- **The schedule**, 18 phases: rung 1, replay, rung 2, replay, rungs 1+2, replay, rung 3, replay, rungs 1-3, replay,
+  rung 4, replay, rungs 1-4, replay, the metamers, replay, all five, replay.
+- **A shown phase**: 2,000 steps, half of each batch from the shown rungs' states, the rest the pool as in C1 (a quarter
+  of the batch raw metamers, a quarter the generative end, now to noise 0.6).
+- **A replay**: the pool alone, at least 2,000 steps, then checked every 1,000 and ended when the gap is back to what it
+  was before any test trial was shown, stops closing, or at 6,000 steps.
+- **The thermometer (the gap)**: held-out minus trained test trials before DOI, the one call's median distance to the
+  photo (EMA weights). Before anything is shown both are unseen, so their gap is the instrument's own; above it, the
+  network is remembering the shown trials rather than knowing their photos.
+- **Held out**: two trials before DOI a test photo (200), the eight pairs' own first - so the pairs pages stay a read of
+  trials never trained. **DOI+ never trains.** The other 792 trials before DOI are shown, with 15,048 path states.
+- **Begun from** C1's EMA weights at its last checkpoint; one smoke first (phases of 4 steps), then the schedule; at
+  184 steps a minute it takes about 3.5 to 7 hours by how long the replays run.
+- **To watch**: by eye, do the held-out DOI- restorations of the test photos gain real parts of the photo as their
+  photos' other trials are shown (the network knowing the photo), while the DOI+ restorations do not gain them where
+  no image was held? And does the gap fall back each replay?
+
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
 - **Changes**:
@@ -170,4 +245,6 @@ surprised it can't do something more interesting out of the box"*.
 4. Read by draws, not the one call; judge on the validation photos and the eight pairs; stop when the held-out
    DOI- restorations stop coming closer **and** stop becoming more their own (own photo first among the 100, the read
    a blur toward the mean photo cannot satisfy), with the planted disc's survival written beside both.
-5. Open: the resolution (1x or 2x), the seeds, the learning rate, the number of steps.
+5. Open: the resolution (2x so far), the seeds (in from C1), the learning rate, the number of steps (100K+), the metamer
+   as a second input and the generative curriculum (C1 kept both), then the test photos' DOI- trials last, by rungs
+   with replay between (the annealing decides how).
