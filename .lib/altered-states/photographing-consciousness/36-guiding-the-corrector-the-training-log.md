@@ -327,6 +327,21 @@ DOI; before any shown +0.0052); my reading by eye; the page in pages/checkpoints
   was never stopped and the new smoke ran out of the card's memory (22:49); stopped by its process id, relaunched 22:50.
   The C1-lineage annealing ran phases 1-3 (to 6,000) and phase 4 for minutes; its pages stay as the record.
 
+### The night from round 3's network, phase by phase (run-20261216-2250-anneal-from-round3-b)
+
+Each line: validation one call (the 100 photos never shown); own photo first among them, as made / one call / InDI; the
+gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints/anneal-r3-phaseNN-<name>-stepNNNNNN-
+{figure,pairs}.png.
+
+- **Start (round 3's network, rounds2xm@6000)**: validation 0.1343; own first 0.53 / 0.27 / 0.41; gap +0.0008. By eye
+  (InDI as trained): before DOI real parts of each photo - the lemur's face and eye in its dark surround, the mountain's
+  sky over its ridge, the beetle's striped body, the clock's rimmed face, the sunglasses' lower face, the dog's upright
+  body; after DOI what the photo lacks, crisply - 2588's light figure, the mountain broken into a dark blob, the
+  beetle's stripes lost, rings across the clock, a dark checkered band over the glasses, the dog's body broken.
+- **Phase 1, rung 1, step 2,000 (23:05)**: validation 0.1340; own first 0.53 / 0.28 / 0.43; gap +0.0003. By eye the same
+  pictures: rung 1 does not reach the held-out trials. Unlike C1's lineage, rung 1 did not push the never-shown photos
+  away (C1's: 0.1391 -> 0.1427).
+
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
 - **Changes**:
