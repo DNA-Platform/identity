@@ -487,6 +487,43 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
     replace the eye. Its level says the restorations hold about a fifth of their photos' sharpness. Those were my
     readings by eye, not his.
 
+### Photorealistic, not literal (03:00-03:55)
+
+- **His correction**: *"DOI- shouldn't be literally restored. If it is, you haven't generalized ... it needs to be
+  photorealistic in a trough"*; *"DOI+ should be photorealistic on the trough too. It should have converged, moving more
+  than DOI- upon cooling, but not so much more. You have to avoid memorization. Photorealistic and literal are very very
+  different. Chuck Close did not take a photo in his epic black and white self-portrait"*; *"your system should have an
+  anomaly detector that, among two photorealistic things, discriminates DOI- and DOI+ in some sense. That's a proof
+  against memorization"*; *"Is there a minimax argument? Both photorealistic, but easy to discriminate with LDA"*; *"You
+  being able to run something unattended and you needing me to answer questions are in opposition"*.
+  - Every trough rule until then asked for restorations closer to the photo: it rewarded the literal, which is
+    memorisation.
+  - **The minimax argument exists, in two pieces:**
+    - **Photorealistic cannot be literal:** a posterior draw sits at exactly twice the MMSE squared error (the
+      perception-distortion tradeoff, Blau & Michaeli 2018).
+    - **Fisher's LDA is the minimax linear rule under a shared covariance**, his `Cov[r|p] = C` (the Minimax Probability
+      Machine, Lanckriet et al. 2002), with worst-case accuracy at least k^2/(1+k^2), k = d'/2. A memoriser restores a
+      photo's DOI- and DOI+ trials alike, so d' = 0.
+- **The rule built (`--photoreal`, 9ca8229a7 and 54d59ad1b, level anneal2xm8)**: a trough must:
+  - be back, nearer the last trough's pictures than the peak's;
+  - leave DOI- and DOI+ at least as photographic as the best so far (sharpness index share, within 0.02);
+  - bring the gap back within 0.002 of before any showing;
+  - keep a held-out shrinkage LDA's d' between DOI- and DOI+ (each restoration minus its photo, in 8 x 8 blocks) within
+    two combined standard errors of the best.
+
+  DOI+ judges on every other test photo by id; the other half is untouched for the final test. A pre-flight by two
+  reviewers (wf_1382257c-0aa) caught a crash (the trace rebinding a name the LDA read), a slow drift of the guards, a
+  resume restarting the schedule and an Adam reset; all fixed before launch.
+- **The innovation is not a cooling.** From the growing run's first trough (anneal2xm4@6000), 3,000 steps of cooling at
+  half innovation (anneal2xm7, run-20261217-0310) raised the gap from +0.0119 to +0.0169 and moved the never-shown photos
+  away (0.1369 to 0.1397). Its mixtures' targets are the test photos, so it works as more heat. It is out of the coolings.
+- **The night run**: run-20261217-0343-photoreal-night-b, from round 3's annealing end (anneal2xm@24000, gap -0.0005),
+  phase 21, heats of all five rungs from 5,000 steps, pool-only coolings, 400 minutes. Both test runs passed (the resumed
+  one continued at phase 24 with its kept trough). At the start, held-out LDA tells DOI- from DOI+: **d' 0.49 +- 0.14
+  against a null of -0.06**; both restorations hold about 8% of their photos' sharpness index.
+- **For the morning**: the final DOI+ test (doi_plus_test) must read only the untouched half and rank DOI+ only against
+  held-out DOI- trials.
+
 ### Next, for the morning: which of C1's three changes broke the draws
 
 C1 added three things at once - each seed's metamers alone (83% of its pool), the metamer as a second input, and the
