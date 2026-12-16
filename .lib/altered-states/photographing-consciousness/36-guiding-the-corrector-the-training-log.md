@@ -307,6 +307,26 @@ DOI; before any shown +0.0052); my reading by eye; the page in pages/checkpoints
   3. Started from the first night run's network at 6,000 (its phase 3 end), at phase 4, the baselines carried (gap
      +0.0052, validation 0.1391), level anneal2xc2.
 
+### C1 broke the draws; the annealing restarted from round 3's network (22:45-22:51)
+
+- **Found** while answering his questions (22:35), by comparing like for like: the figure David saw was cropped from
+  round 3's pairs page at 3,000 (draw 1, InDI on the 0.1 grid), and on that same read tonight's network - C1's lineage -
+  draws grey, low-contrast versions: no lemur face, no beetle stripes, the clock a vague blob before DOI; after DOI the
+  clock's rings, 4152's checkered lens and 2588's light figure, all crisp in round 3, faded toward grey. The numbers
+  agree and are worse: **own photo first among the 100 never-shown validation photos by InDI, 0.47 (round 1), 0.44-0.45
+  (rounds 2-3), 0.15 -> 0.12 through C1** (9,000-24,000; the metamers as made 0.53). C1 (the metamer as a second input,
+  the generative share, each seed alone) cut the draws' identity by three quarters. Its log watched only the one call's
+  distance, which stayed flat; the column that fell was never read. My guess at the cause, untested: each seed's
+  metamers, which hold less of the image, were 83% of C1's pool.
+- **Decided**: his annealing from round 3's network (rounds2xm@6000, the one David saw) with round 3's recipe (2x, noise
+  0.05, half of each batch raw metamers; no metamer channel, no generative share, no single-seed metamers), his schedule
+  from rung 1, replays until the never-shown photos are back, the 18-picture demonstration at every phase end:
+  **run-20261216-2250-anneal-from-round3-b** (00eba59b6), level anneal2xm, 620 minutes. Its baselines: validation 0.1343,
+  the gap +0.0008 (C1's lineage: 0.1391, +0.0052).
+- **My error on the way**: the first relaunch's launcher gave pkill an -E flag it does not take, so the C1-lineage run
+  was never stopped and the new smoke ran out of the card's memory (22:49); stopped by its process id, relaunched 22:50.
+  The C1-lineage annealing ran phases 1-3 (to 6,000) and phase 4 for minutes; its pages stay as the record.
+
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
 - **Changes**:
