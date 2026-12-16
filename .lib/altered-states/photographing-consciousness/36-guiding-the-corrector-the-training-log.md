@@ -212,7 +212,7 @@ surprised it can't do something more interesting out of the box"*.
      the budget is short or labels noisy: Wu, Dyer & Neyshabur 2021); a result will not show the order was why.
   5. It leaves his other goal (*"always generate a natural response, even if a dog ends up looking like a hand"*): the
      draws are soft grey layouts, SDEdit speckle; the generative share goes only to noise 0.6, C3's 1.0 dropped.
-- **His answer (21:40)**: *"Please continue training"*; *"I want you to start working in my training paradigm"*. I had
+- **His answer (21:28)**: *"Please continue training"*; *"I want you to start working in my training paradigm"*. I had
   framed his list as a thought and set my take beside it as changes; it is his paradigm, and the work is done inside it.
   So: his schedule as given, then his "..." as he said it elsewhere - *"go back and forth with not those, those"* -
   every rung and the replay in turn until the time given runs out, the night ending on a replay
@@ -239,6 +239,35 @@ surprised it can't do something more interesting out of the box"*.
 - **To watch**: by eye, do the held-out DOI- restorations of the test photos gain real parts of the photo as their
   photos' other trials are shown (the network knowing the photo), while the DOI+ restorations do not gain them where
   no image was held? And does the gap fall back each replay?
+
+### The pre-flight and the relaunch (21:33-22:01): run-20261216-2200-anneal-back-and-forth
+
+- **Why a pre-flight**: the annealing runs unattended all night, so before it began four reviewers read the exact code
+  the box would run (2dabdb30e) and the box itself, each on one question, each checked by an adversarial verifier
+  (Doug, 21:38: *"really take care of context if you will be out here ... give accomplishable tasks and you do the
+  research to make sure you give everything needed. If things don't work, you decide"*).
+- **Sound, on the box's real catalogue**: 200 trials before DOI held out, two a test photo, the eight pairs' all among
+  them; 792 shown, 15,840 states (792 metamers and 19 TV-L1 states each: rungs 3,168 / 3,960 / 3,960 / 3,960 / 792);
+  every state trained toward its own photo, conditioned on its own metamer; no trial after DOI and no validation photo
+  anywhere in training; the gap's two sets what they claim; about 460 MiB to spare on the card.
+- **Fixed** (d521b06c8):
+  1. The shown half had overwritten the raw metamers' quarter of each batch, so shown phases trained almost nothing at
+     a = 0, where every read and the gap are taken (round 2's lesson). Now rows 0-7 the raw metamers, 8-23 the shown
+     states, 24-31 the generative end.
+  2. A shown set draws each of its rungs equally (*"Then show both of those"*); by count the metamers, one state a
+     trial, had been 5% of "all five".
+  3. His "..." (*"go back and forth with not those, those"*): after the 18 phases every rung and the replay in turn
+     until the time given, the night ending on a replay (`--back-and-forth --minutes 660`); the run had stopped after
+     phase 18, the card idle from about 02:00.
+  4. A run without `--anneal` died at its first step (`phase_start` unbound).
+  5. The launcher matches only the python processes (its patterns could have matched a check-in's grep, and then C2
+     would have trained beside the annealing), stops waiting if the overnight chain ends without C2, and starts from
+     C1's newest checkpoint that loads.
+- **Known and left as designed**: before rung 5 the shown trials' metamers are never trained, so the gap cannot see their
+  memorisation and the early replays end at their 2,000-step minimum.
+- **Launched 22:01** from d521b06c8: waits for C1's end (24,000, about 22:06), stops C2 as it starts, a smoke (phases of
+  4 steps), then the night. Each phase end writes the pairs page (`pages/corrector-across-anneal2xc-pairs-<step>.png` in
+  the run's worktree); each is brought home as `pages/checkpoints/anneal-2x-phaseNN-<name>-stepNNNNNN-pairs.png`.
 
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
