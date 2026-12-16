@@ -54,14 +54,13 @@ finish up MEIs. Don't run anything heavy. Write sprint notes on what is still to
    - The fix is Doug's call, since the existing twins stay: retrain that twin under its current config, or let the
      family's build be recorded without waiting on the existing twins. Until then the family's seeds load with
      `K.load_for_check`.
-1. **Close run-20261216-0340-three-knob-twins-33977** once it has pushed. The other session offered to do it.
-   - Its first close stopped on STORE.json rebase conflicts: metamer 34452-caiman and 34452-suite2p; receptive_field
-     33977-caiman, 33977-suite2p, 34452-caiman and 34452-suite2p. Main was left clean at 82c381a6c.
-   - The known way through: cherry-pick -X theirs, then sync (memory, hub-compute-and-runs).
-   - The metamer session will do it after Doug's lemur work.
-   - Check its STORE.json changes. The run re-records every manifest from its worktree, and the worktree lacked
-     34452's and 33328's family files, so the close may drop their entries.
-   - Restore any lost entries from 8e39d21ed: `git show 8e39d21ed:src/pipelines/digital_twin/artifacts/<ds>/STORE.json`.
+1. **Done: run-20261216-0340-three-knob-twins-33977 is closed**, merged by hand at 4f6ac7180 by the metamer
+   session; the box's main has pulled it.
+   - The twin pipeline's 33977-suite2p manifest took the run's version: the six family twins' 30 seeds, nothing
+     dropped. The other 26 STORE.json files kept main's (the run's were re-records only).
+   - 34452-suite2p's and 33328-suite2p's family entries (9 and 7, plus the "three-knobs" regenerate line) were
+     restored from 8e39d21ed after a close at 48a420d76 had dropped them.
+   - No build is recorded: item 0 is still Doug's call.
 2. **Never close run-20261216-0328-three-knob-twins-33977** (the failed first launch). Delete its branch and worktree:
    its STORE.json drops the family's entries.
 3. **Train 34452-suite2p's and 33328-suite2p's family.**

@@ -33,6 +33,73 @@ the 10K rubric; the card never shared with twin training; every launch coordinat
   run-20261216-0402 noisy. So `replicate.py` makes the report's metamers again, pixel for pixel, then each seed alone
   from the blank (run-20261216-0429-replicate-instantaneous). The space is rebuilt on it, with no pixel noise: the
   noise end is the recipe's own metamer; the photo end is the recipe from the photo; between them, bleeds of the two.
+- **Replicated (run-20261216-0429).** The five together made again through the pinned seeds reproduce the report's
+  kept single trials: the same trials, knobs and scale; the pixels within 0.018 before DOI and 0.032 after, a
+  picture's range being 9-14 (a batch of 20 here against 70 there, the likely cause). Each seed alone from the blank
+  draws a clean metamer of its own (pages/replicate-<image>-before.png).
+- **The space, graded (run-20261216-0438, the lemur and the sunglasses, 1,100 metamers each in 3 minutes).** The
+  rubric was rewritten for the bleed walks before their pages were seen. By the ruler, the up walk sits at a median
+  place of 0.28 from s 0.1 to 0.5, then climbs to 0.63 at s 0.9; the down walk sits at 0.75, then falls to 0.59. The
+  sunglasses replicate it (0.25 to 0.61; 0.74 to 0.58). Every walk re-evokes its trial as the ends do (0.645-0.648 for
+  the lemur). **By eye the walks collapse.** For one trial and one seed, the recipe draws nearly one picture from the
+  blank, from the photo, or from any bleed. The photo does not survive 1,000 steps inside the window; a faint trace of
+  its curve stays outside it. The ruler's spread is a spread of tiny distances: the median "how far" is 0.43 px.
+  Grades: A partial (the numbers rise, the eye barely sees it), B partial (0.28 to 0.75 filled, nothing nearer either
+  end), C two ways (the walks meet only near 0.6), E pass. **The variety of a photo's metamers is its trials x its
+  seeds, 50 pictures.** So the walks and restarts were dropped from the 10K before it ran: they would have made 50
+  pictures 200 times each. The sources of real variety are the knobs and more seeds; the knobs are tested first
+  (knobs.py, run-20261216-0447).
+- **The knobs make real variety (run-20261216-0447).** One trial read at 20 other trials' gain, floor and entropy
+  (10 before DOI, 10 after, evenly spaced) draws a different metamer at each state, in each seed's family: different
+  strokes and contrast, the same face. So the lemur's 10K is trials x seeds x knob states, every metamer the
+  recipe's own from the grey blank. Each trial before DOI, each seed, 200 states (its own, 99 trials' before DOI and
+  100 after): 9,000 train, the last trial's 1,000 the test. The DOI+ set: each trial after DOI, each seed, 20 of the
+  same states (1,000), the same composition as the test, so every comparison is like for like and a change of knobs
+  alone cannot read as the anomaly. **Launched 2026-12-16 about 04:51 with both detectors**
+  (run-20261216-0451-lemur-10k: dataset, then the patch Gaussian, then Guth's fine-tune; about 30 + 20 minutes).
+- **Paused by Doug, about 05:00, and rightly.** *"Wait you have a 10K run but we have no interpolation?"*; *"No point in
+  training if we don't have what we want. I need comprehension from you"*; *"The knobs don't look good either"*; *"If
+  there is no hope of distinguihing DOI- from + it is useless. I don't think you've even figured out the base metmer"*;
+  *"Yet you run 10K"*. The run was stopped (1,536 metamers kept in the store, unused). His principles, asked for and
+  answered:
+  - **The goal**: a really, really high success rate correcting DOI- to the photo; otherwise the anomaly drowns.
+  - **The gradient**: *"We have to guide the gradient smoothly to the right answer. That is the only way we will see
+    anomalies"*; about 80% of the set from the interpolation tied to our metric, chapter 30's TV-L1 warp and dissolve.
+  - **The base**: metamers characteristic of DOI-, holding the image where DOI+ does not, as the good report pages show.
+  - **Innovation**, about 20%: knobs near the real settings, seeds; each checked by eye at its extremes.
+  - **Activity**: averaging trials in activity space is allowed if the test holds; **hold out 2 trials** (alone and
+    their pair), train on every subset of the other 8.
+  - **First**: sample the space and its edges and confirm these are the metamers we want to correct.
+- **The proof of solid single trials (05:10).** On one grey axis (the monitor's whole range, as the vector-instantaneous
+  and focused pages draw), this twin's single trials before DOI hold the lemur (dark surround, the eye) and after DOI
+  most break (pages/one-axis-full-and-instantaneous.png, one-axis-seeds-22220.png). My own-range stretch had made them
+  look noisy. Base chosen: the five seeds together (cleanest; the seeds' own textures are nuisance the corrector would
+  have to strip); seeds alone as innovation; 10 seeds if 5 is not clean enough (he is open to both).
+- **The edges (run-20261216-0515-edges)**: dataset.py rebuilt to his design; `--edges` draws every axis's extremes on
+  one grey axis (trials averaged k = 1, 2, 4, 8; the held-out pair; DOI+ alone and in pairs; seeds alone; knobs at the
+  edges of the photo's own trials; TV-L1 morphs at 1/4, 1/2, 3/4) for his eye before the set is made.
+- **The edges, read (05:20).** Both photos: every k holds its image, clearer as k grows (k = 8 a clean lemur
+  metamer); the held-out pair holds like the training ones; DOI+ holds less (the lemur's singles go light and broken,
+  its pairs keep the face with bright distortions; the sunglasses' lower face blows white, the glasses checker); seeds
+  alone hold, with texture. Knob edges hold except two, which go: the lowest gain blows the sunglasses out (k = 1 and
+  8), the lowest floor washes the lemur at k = 1. So knobs move a quarter of the photo's own range either way. The
+  morphs are a smooth path (the face emerges by a = 0.5) with mild pixel grain in the intermediates.
+- **Do nothing first, and the instrument check it forced (05:35).** The pretrained model's restorations were
+  salt-and-pepper from sigma 0.36 up, the photo's own included. The check (guth.denoiser_check) cleared the model: one
+  call at sigma 0.2 leaves 0.0083 against sigma^2 0.04. My ODE was the fault: from sigma 0.36 the photo came back at
+  0.039 in 20 Euler steps, 0.016 in 20 Heun, 0.009 in 100 Euler. Restorations now take 100 steps.
+- **The corrector's design (05:45), the standard technique for his "guide the gradient smoothly to the right answer".**
+  A density fine-tune would restore a metamer to the metamers; his corrector restores it to the photo. InDI
+  (Delbracio & Milanfar 2023) trains on the states between the degraded picture and the clean one, the clean the
+  target, and restores in small steps: our states are each training metamer (a = 0) and its TV-L1 morph toward the
+  photo (a = 0.1 ... 0.9, the 80%), the target the photo, Guth's bias-free denoiser told sigma(a) = sigma0 (1 - a). A
+  bias-free network cannot draw the photo from nothing: it changes its input, so what it learned to remove goes and
+  what it never saw stays. Known answers on every read: the photo itself (stays), another photo's metamers (must not
+  become the lemur; if they do, the corrector draws one picture whatever it is given), a planted bright disc (must
+  survive). Levels, each read before the next (his "training tests at different levels as a smoke test"): smoke 20
+  steps, small 300, medium 2,000. The whole set (dataset.make): 255 training vectors' bases, their seeds alone, their
+  knobs a quarter-range each way, 3,060 training metamers with 27,540 morph states; the test and DOI+ with seeds.
+  Launched with the sets (run-20261216-0550-set-and-smoke).
 - **Done**: the metric proved as a ruler (chapter 30: halfway pictures placed halfway; each metamer's own photo first
   among 100 for 40-62% of floor-no-map's 992 single trials, and 56-80% of floor-no-map-three-knobs's 70, chance 1%);
   the core's probability passes its own test and cannot judge "looks right" for metamers; the twin settled
