@@ -190,16 +190,15 @@ surprised it can't do something more interesting out of the box"*.
   that we get the network to a place where it knows the images, but knows them as quantized by its representation
   primitives"*.
 - On more photos: *"I don't know if we neeed to go into imagenet ... can we just reuse our pool ... But do it as a
-  simulating annealing?"* Then a thought, offered for judgment: *"Bring the test images in first, but the ones that
-  really look close to real based on our interpolation. Then show a lot of repeat images the network has already seen
-  to bring it's memorization down. Then show ones that are closer to the metamers. Then bring memorization down. Then
-  show both of those. Bring down. Then show a new rung. Bring down. Then show all three"*; *"That's what seeing is like.
-  I come back to the same images in a loop. I live in a house"*; and, closing it, *"OR rather, what is your take?"*.
-- **The take the session gave (20:58)**: "agreed", with one change (the cool-downs as long as a thermometer says), and
-  it built the list nearly to the letter. That was the yes-man answer he had named that afternoon; his list was a
-  question. Its footing stands: interleaving new items with replay of the old is how a slow learner takes them in
-  without overwriting (complementary learning systems: McClelland, McNaughton & O'Reilly 1995), ordered easy first
-  (Bengio et al. 2009).
+  simulating annealing?"* Then his training paradigm: *"Bring the test images in first, but the ones that really look
+  close to real based on our interpolation. Then show a lot of repeat images the network has already seen to bring it's
+  memorization down. Then show ones that are closer to the metamers. Then bring memorization down. Then show both of
+  those. Bring down. Then show a new rung. Bring down. Then show all three ..."*; *"That's what seeing is like. I come
+  back to the same images in a loop. I live in a house"*; and *"OR rather, what is your take?"*.
+- **The take the session gave (20:58)**: agreed, with one change (the cool-downs as long as a thermometer says), and it
+  built the schedule nearly to the letter. Its footing: interleaving new items with replay of the old is how a slow
+  learner takes them in without overwriting (complementary learning systems: McClelland, McNaughton & O'Reilly 1995),
+  ordered easy first (Bengio et al. 2009).
 - **My take (21:20, after he asked whether I had read the list as his recommendation)**:
   1. Right: the interleaving (the build mixes inside every batch, half test states and half the pool), and the timing -
      C1 is flat from 6,000 to 12,000, so more steps on the same 4,873 photos will not buy the generalization he wanted
@@ -213,9 +212,12 @@ surprised it can't do something more interesting out of the box"*.
      the budget is short or labels noisy: Wu, Dyer & Neyshabur 2021); a result will not show the order was why.
   5. It leaves his other goal (*"always generate a natural response, even if a dog ends up looking like a hand"*): the
      draws are soft grey layouts, SDEdit speckle; the generative share goes only to noise 0.6, C3's 1.0 dropped.
-  Decided: the annealing starts as built; the pulled-toward-a-test-photo check is read from each phase's kept
-  checkpoint on the box without touching the run; if photos it never saw are pulled, the test share comes down; the
-  next round takes the generative share to 1.0.
+- **His answer (21:40)**: *"Please continue training"*; *"I want you to start working in my training paradigm"*. I had
+  framed his list as a thought and set my take beside it as changes; it is his paradigm, and the work is done inside it.
+  So: his schedule as given, then his "..." as he said it elsewhere - *"go back and forth with not those, those"* -
+  every rung and the replay in turn until the time given runs out, the night ending on a replay
+  (`--back-and-forth`). My points above stay what they are, readings of the instrument, never changes to his design;
+  the pulled-toward-a-test-photo read waits for the morning, from the kept checkpoints.
 
 ### The annealing (run-20261216-2102-anneal-from-c1, queued behind C1)
 
