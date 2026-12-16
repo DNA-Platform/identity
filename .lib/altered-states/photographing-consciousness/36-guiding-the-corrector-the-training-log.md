@@ -353,6 +353,21 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
 - **Phase 5, rungs 1+2, step 11,000 (23:56)**: validation 0.1355, own first 0.53 / 0.28 / 0.43; gap -0.0007; training
   0.1241. By eye essentially unchanged (the mountain's sky perhaps a touch more textured).
 
+### Next, for the morning: which of C1's three changes broke the draws
+
+C1 added three things at once - each seed's metamers alone (83% of its pool), the metamer as a second input, and the
+generative share (the photo under noise, his *"the network can always generate a natural response, even if a dog ends
+up looking like a hand"*) - and together they cut own photo first by InDI from 0.45 to 0.12. One change at a time
+(his *"innovating on the training dataset carefully"*), each a short run from round 3's network (rounds2xm@6000) with
+round 3's recipe plus that one change, read by the 18-picture demonstration through InDI as trained and by own photo
+first among the never-shown photos, at 3,000 and 6,000 steps (about 35 minutes each on the card):
+1. + each seed alone (`--with-seeds`);
+2. + the metamer as a second input (`--condition`);
+3. + the generative share (`--gen-share 0.25 --gen-max 0.3`).
+Whatever keeps identity near 0.45 while doing what it was for (photorealism for the generative share: SDEdit no longer
+speckle) goes into the annealing's next round; whatever breaks it stays out. Runs on the card after the night's run, or
+beside it only if the card has room (the night holds 13.3 of 16 GB).
+
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
 - **Changes**:
