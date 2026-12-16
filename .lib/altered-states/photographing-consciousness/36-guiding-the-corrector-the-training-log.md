@@ -350,6 +350,8 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
   -0.0015; training 0.1244. Ended after 3,000 steps because validation stopped improving, not because it came back. The
   anchors part a little: the one call's distance on the never-shown photos sits 0.0017 above where it began while
   identity by the principled read rose; I weigh the principled read and go on. By eye unchanged.
+- **Phase 5, rungs 1+2, step 11,000 (23:56)**: validation 0.1355, own first 0.53 / 0.28 / 0.43; gap -0.0007; training
+  0.1241. By eye essentially unchanged (the mountain's sky perhaps a touch more textured).
 
 ### Round 2 as first planned (superseded): resumes round 1's state at 1x
 
