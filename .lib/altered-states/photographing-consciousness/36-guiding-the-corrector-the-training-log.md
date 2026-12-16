@@ -354,6 +354,14 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
   0.1241. By eye essentially unchanged (the mountain's sky perhaps a touch more textured).
 - **Phase 6, replay, step 14,000 (00:11)**: validation 0.1357, own first 0.53 / 0.30 / 0.43; gap -0.0007; ended after
   3,000 steps (validation stopped improving). By eye unchanged.
+- **Phase 7, rung 3 (a 0.3-0.5), step 16,000 (00:22) - the first visible change**: validation 0.1353, own first 0.53 /
+  0.29 / 0.44; the gap +0.0009 (from -0.0007: the shown trials now restore a little better than the held-out ones, the
+  memorisation the next replay is for). By eye every restoration crisper, higher in contrast, finely textured where it
+  was smooth blur: before DOI the mountain's textured ridge under a cloud-bright sky, sharper beetle stripes, clock face,
+  lower face and dog's edges, the layouts unchanged; after DOI the anomalies sharpened with them - 2588's light figure
+  now a distinct small figure, the clock's rings crisper, the checkered band over the glasses textured. His anchor: the
+  resolution of what we already see goes up. Open: how much of the new texture is the photos' and how much the network's
+  grain - the next phases tell.
 
 ### Next, for the morning: which of C1's three changes broke the draws
 
