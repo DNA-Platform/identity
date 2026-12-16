@@ -21,6 +21,18 @@ report finished and graded against its rubric; then the 10K (dataset.py: 9,000 /
 (padim.py; guth.py with the two-halves test and the after-DOI knob variant), the DOI+ maps, report 2 graded against
 the 10K rubric; the card never shared with twin training; every launch coordinated with the twin pipeline's session.
 
+- **The correction of 2026-12-16, about 04:20, before anything else.** My space runs started each seed's metamers
+  from white noise at 1 image SD over the whole frame, and drew them in a contrast of my own. Doug: *"We have a five
+  seed twin right? Right now, we don't even have instantaneous metamers that look good. You aren't replciating those
+  from the reports"*; *"Noise should just be the metamer algorithm right?"*; *"You don't even know how to generate a
+  single trial metamer. You don't know how to display them. Your contrast is off for some reason"*. He was right on
+  every count. The recipe has started from the GREY BLANK since 2026-10-29 (Cobos's, as published; commit 2bade5d91).
+  The report's single trials (digital-discriminant-twin/instantaneous.py, floor-no-map-three-knobs, five seeds
+  together, own knobs; instantaneous-own-knobs.npz) are the standard, and the report's tile/grey functions are the
+  display. The white noise never leaves the parts the twin does not read, which made every noise-start metamer of
+  run-20261216-0402 noisy. So `replicate.py` makes the report's metamers again, pixel for pixel, then each seed alone
+  from the blank (run-20261216-0429-replicate-instantaneous). The space is rebuilt on it, with no pixel noise: the
+  noise end is the recipe's own metamer; the photo end is the recipe from the photo; between them, bleeds of the two.
 - **Done**: the metric proved as a ruler (chapter 30: halfway pictures placed halfway; each metamer's own photo first
   among 100 for 40-62% of floor-no-map's 992 single trials, and 56-80% of floor-no-map-three-knobs's 70, chance 1%);
   the core's probability passes its own test and cannot judge "looks right" for metamers; the twin settled

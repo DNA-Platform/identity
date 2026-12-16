@@ -44,6 +44,16 @@ finish up MEIs. Don't run anything heavy. Write sprint notes on what is still to
 
 **Still to do**
 
+0. **Run-20261216-0340 ended at 04:32 with exit 1, but all six family twins trained:** "packed 6 jobs in 51 min ...
+   none failed".
+   - Validation: DOI+/- 0.436–0.448; DOI- matched 0.412–0.428; DOI+ matched 0.424–0.439; three-match 0.395–0.401;
+     the all-cells twins are in its log.
+   - The conductor then stopped on an EXISTING twin: twin_33977-suite2p-pre_B_pre-and-spontaneous was "trained with no
+     spontaneous samples, where the pipeline now trains it with 100". So **NO BUILD RECORDED**, and the family has no
+     build.json section yet, which `K.load` needs.
+   - The fix is Doug's call, since the existing twins stay: retrain that twin under its current config, or let the
+     family's build be recorded without waiting on the existing twins. Until then the family's seeds load with
+     `K.load_for_check`.
 1. **Close run-20261216-0340-three-knob-twins-33977** once it has pushed. The other session offered to do it.
    - Check its STORE.json changes. The run re-records every manifest from its worktree, and the worktree lacked
      34452's and 33328's family files, so the close may drop their entries.
