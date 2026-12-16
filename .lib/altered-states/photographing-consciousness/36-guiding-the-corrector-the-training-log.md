@@ -402,6 +402,73 @@ gap; my reading of the 18-picture demonstration by eye. Pages: pages/checkpoints
     averaged with the same weights; (b) the knobs moved slightly around each trial's own; the edges of both looked at in
     the prep report before anything trains on them; then the dense set joins the annealing's shown states.
 
+### Heat to a peak, cool to a better trough (01:05-02:25)
+
+- **His rule (01:05-01:15)**: *"Heat the thing enough to get close to the DOI- photorealism. Cool enough to destroy that
+  though increase the photorealism from the last trough. Heat to get a little further in photorealism. Cool until you
+  see improvements in the photorealism that looks more like the last form"*; *"You need to see restorations go back to
+  being like the last trough but slightly more polished. You want to end on a trough. The trough being good enough is
+  the halting condition"*. Built as `--trough` (a6811e590): a cooling ends when the 200 held-out trials before DOI,
+  restored by InDI as trained, are nearer the last trough's pictures than the peak's and closer to their photos than
+  the last trough's; otherwise at its cap.
+- **The beetle (01:11)**: *"That beetle is a bad test beetle ... That beetle isn't held there"*. The figure's beetle is now
+  its held-out trial 13, which holds the striped shell. Its ten trials were first drawn on the wrong axis (*"your
+  contrast is off"*); that page is kept because he saw it, and redrawn on the screen's axis.
+- **The innovation (01:17-01:30)**: innovate.py makes new metamers from each test photo's shown trials only: weighted
+  averages in activity space (the mean, leave one out, 4:1 toward each trial, weights by re-evoke) and each trial with
+  one knob up and one down by a quarter of the photo's shown range, 3,468 in all. The edges (run-20261217-0118, prep
+  report slides 47-48): the mixtures are sensible metamers of their photos, often cleaner than one trial; the knob moves
+  are barely visible; nothing blows out. The set is generating in run-20261217-0128; the cooling loads it when it lands
+  (`--innovation`, half of each cooling batch).
+- **The first trough run (run-20261217-0112, anneal2xm3)**: the rung-4 heat over-specified: by 3,000 steps the gap rose to
+  +0.0120 and the held-out trials moved away, 0.1558 to 0.1627. His words then: *"Don't make it TOO hot, because the
+  metal will melt and it will take a lot of cooling"*; *"But make it hot enough that the blade becomes significantly
+  sharper"*; *"I imagine that the hot and cool steps will go up and up and up"*.
+- **The growing run (run-20261217-0149-anneal-growing-b, anneal2xm4)**: from anneal2xm@24000 at phase 17, heats of all
+  five rungs at three quarters of each batch, from 4,000 steps growing 25% a heat (at most 20,000), read every 2,000;
+  coolings by his rule, growing alike, at most twice the heat. How far (InDI as trained, median distance to the photos):
+  before any heat, DOI- 0.1558 and DOI+ 0.1863; at 2,000 steps of the first heat, 0.1537 and 0.1817.
+- **Photorealism without the target (01:40-02:25)**: his *"photorealism is like a natural 1/f ... with surprisingly compact
+  magnitude energy to phase complexity ... I bet something like that exists"* is global phase coherence, published as
+  the sharpness index (Blanchet, Moisan & Rougé 2008; Leclaire & Moisan 2015). Ported in phase_coherence.py
+  (cb350ff79), it reproduces the published values and falls with blur, grain and a faint grid in nearly every validation
+  photo. It is blind to contrast by construction. NIQE refitted on our grey photos, and the power spectrum
+  (photorealism.py, 59d88b295): the spectrum's height sees contrast; NIQE is noisier per picture. The trough rule also
+  asks the held-out restorations to stay as photographic as the last trough (within 0.02 of the photo's index), so the
+  troughs cannot ratchet toward a closer blur (6d71dc6c0).
+- **Letting it run (02:00-02:10)**: *"Is it automated enough for you to potentially halt and let it run? You'd have to
+  really trust your quantification and innovation generation"*. The steady phase is his *"oscillating DOI- at the same
+  level of photorealism (up and down equally) ... until it all converges somewhere"*: once the troughs stop improving,
+  the heat stops growing and each cooling lasts as long as the heat. The whole state is saved at every phase end, and a
+  stopped run resumes, up to three times.
+- **His functions are in the literature (02:15)**: he said *"I'm sure every function I am sketching for you is in the
+  literature in some form as a training heuristic"*, and they are:
+  - heats growing 25% a cycle: warm restarts' T_mult (SGDR, Loshchilov & Hutter 2017);
+  - hot enough but not melting: the learning-rate range test (Smith 2017);
+  - end on a trough, two steps forward and one back: best-so-far annealing (Boese & Kahng 1993) and Lookahead, titled
+    "k steps forward, 1 step back" (Zhang, Lucas, Hinton & Ba 2019);
+  - cemented in, not specific: memorisation giving way to generalisation in denoisers (Kadkhodaie, Guth, Simoncelli &
+    Mallat 2024);
+  - the innovation: manifold mixup (Verma et al. 2019);
+  - the heat's three quarters: data annealing (Llama 3, 2024) and Ibrahim et al. 2024's 75/25.
+
+  Not in print: the heat as a change of the data mix at a fixed rate with a cooling on the general pool alone, and his
+  stop rule. The full table: the scratchpad's sword-table.md, to become a chapter.
+- **The best trough kept (9e1a0ea79, anneal2xm6)**: the sweep found that the ratchet could slip, because a cooling that
+  hit its cap became the last trough anyway. The published rule (Prechelt 1998; Boese & Kahng 1993; the trust region's
+  rule, Conn, Gould & Toint 2000) is now built:
+  - a cooling without his trough is undone: the network goes back to the best trough, and the next heat is 1.25 times
+    shorter;
+  - a cooling that ends on his trough is kept, and the next heat is 1.25 times longer;
+  - a failed cooling after the shortest heat (2,000 steps) starts the steady phase.
+
+  The takeover **run-20261217-0223-anneal-best** waits for the growing run's first trough, smokes the new path and a
+  resume, then runs anneal2xm6 for 420 minutes from that trough. The steady takeover launched before it
+  (run-20261217-0211-anneal-steady) was stopped while it waited.
+- **Open, asked**: the published cooling also lowers the rate within each cooling and averages the troughs' weights (SWA,
+  Izmailov et al. 2018). It waits on his word, because it averages weights (not pictures) and he has a "no averaging"
+  rule.
+
 ### Next, for the morning: which of C1's three changes broke the draws
 
 C1 added three things at once - each seed's metamers alone (83% of its pool), the metamer as a second input, and the
