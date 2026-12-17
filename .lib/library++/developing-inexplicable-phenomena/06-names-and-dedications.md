@@ -3,7 +3,7 @@
 - **author:** [Arthur](../../../../.claude/library/..teamsmanship/..team/arthur/arthur-or-the-shape-of-everything/.cover.md)
 - **coauthor:** [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
 
-**keywords:** ContentTree · sidebar · name · proxy · dedication · hofstadtersBlack · #060709 · Gödel, Escher, Bach
+**keywords:** ContentTree · sidebar · the canonical · signifier · name · proxy · dedication · hofstadtersBlack · #060709 · Gödel, Escher, Bach
 
 ---
 
@@ -20,6 +20,8 @@
 1.4 A name he has not given is a PROXY, marked where he will read it: [The Form](../../../reference/4-on-reference.tsx) 3.5.
 
 1.5 In conversation the code is named by its own identifiers, `$Book` and `$ContentTree`, not by a paraphrase.
+
+1.6 The `$Square` is the library's canonical signifier, and where interaction is spoken of, in a chapter, a design or the room, it is called the canonical. Doug, 2026-12-17: *"call the square 'the canonical' as it is our canonical signifier"*. The class of thing it is, is the signifier, a mark that shows where a press will act; component and control are too general, by the same words: *"Component is too general. It can be a button or a toggle or whatever. Control too general"*. It is written in [On Squares](../../../reference/3.4-on-squares.tsx), a paragraph and not a chapter of its own, on his word that it *"probably doesn't require its own chapter"*.
 
 ## <a id="dedications"></a>2. Dedications
 
