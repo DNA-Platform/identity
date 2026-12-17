@@ -3,7 +3,7 @@
 - **author:** [Arthur](../../../../.claude/library/..teamsmanship/..team/arthur/arthur-or-the-shape-of-everything/.cover.md)
 - **coauthor:** [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
 
-**keywords:** ContentTree · sidebar · the canonical · signifier · name · proxy · dedication · hofstadtersBlack · #060709 · Gödel, Escher, Bach
+**keywords:** ContentTree · sidebar · the canonical · signifier · interactive · compound name · look · name · proxy · dedication · hofstadtersBlack · #060709 · Gödel, Escher, Bach
 
 ---
 
@@ -21,7 +21,9 @@
 
 1.5 In conversation the code is named by its own identifiers, `$Book` and `$ContentTree`, not by a paraphrase.
 
-1.6 The `$Square` is the library's canonical signifier, and where interaction is spoken of, in a chapter, a design or the room, it is called the canonical. Doug, 2026-12-17: *"call the square 'the canonical' as it is our canonical signifier"*. The class of thing it is, is the signifier, a mark that shows where a press will act; component and control are too general, by the same words: *"Component is too general. It can be a button or a toggle or whatever. Control too general"*. It is written in [On Squares](../../../reference/3.4-on-squares.tsx), a paragraph and not a chapter of its own, on his word that it *"probably doesn't require its own chapter"*.
+1.6 The `$CanonicalInteractive` is the library's canonical signifier, and where interaction is spoken of, in a chapter, a design or the room, it is called the canonical. Doug, 2026-12-17: *"call the square 'the canonical' as it is our canonical signifier"*. Its family is `$Interactive`, what a reader presses; component and control are too general, by his words the same day: *"Component is too general. It can be a button or a toggle or whatever. Control too general"*. The class takes two words, since the package's Chapter already answers `canonical` and wears `pd-canonical`, and on 2026-12-18 he ruled the compound: *"You need to move away from single words. You have the Fold Interaction and the Fold Interactive. It's time to know when something is a type"*. So a type said of a writing by a reader is an Interaction and the control that says it is an Interactive. The family is written in [On Interactives](../../../reference/3.4-on-interactives.tsx), the title his choice.
+
+1.7 A thing is never named for how it looks, since a theme may draw it otherwise and the name would then be false. Doug, 2026-12-17, of a class named for the ribbon a bookmark is drawn as: *"Why can't it just be the ribbon? Or how about the Bookmark? That can be the name for the control. It looks like a ribbon. But wouldn't a different theme change that possibly? Please check your lexicon for literals like that where you name things for how something looks in an abstraction that might not keep it constant. You want to tend the garden of your abstraction"*. The look has its name in the theme, where a look is allowed one; the square is the canonical, and every square of the library wears `pd-canonical-interactive`.
 
 ## <a id="dedications"></a>2. Dedications
 
