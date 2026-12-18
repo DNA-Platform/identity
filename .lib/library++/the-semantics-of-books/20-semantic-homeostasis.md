@@ -12,7 +12,9 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 | The form | What it names |
 |---|---|
 | a self-evident yet inexplicable metaphysical phenomenon | a conscious experience, his definition after Chalmers and in homage to Newton |
-| perspective; first-person, second person and third person perspective; third person objective | where everything starts, an identity possessing one |
+| perspective | a place from which explanations are made, an orientation from which they make sense |
+| the locus of explanation; the first-person perspective | the self, and the language of its explanation |
+| first-person, second person and third person perspective; third person objective | the perspectives, an identity possessing one |
 | a semantic reference frame | where several perspectives come together to choose a canonical lexicon and build a shared language |
 | identifies, qualifies, relates, justifies, explains | what one does within a perspective |
 | the explanatory gap | where explaining, within a perspective, runs out |
@@ -29,6 +31,7 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 
 ## Internalized: the chain as definitions
 
+0. A perspective is a place from which explanations are made, an orientation from which they make sense. The locus of explanation is the self, and the language of that explanation is the first-person perspective. Doug, correcting a synthesis that had made a perspective what a self can explain: *"a perspective is a place from which explanations are made. It is an orientation from which perspectives make sense. The locus of explanation is the self and the language of that explanation is the first-person perspective"*.
 1. A conscious experience is a self-evident yet inexplicable metaphysical phenomenon.
 2. Self-evident to a self, which collects evidence and makes inferences.
 3. The evidence such a phenomenon provides is a change in perspective.
