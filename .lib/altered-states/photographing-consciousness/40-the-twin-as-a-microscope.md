@@ -61,6 +61,24 @@ before (*"But we don't have angles"*; *"you can't choose it without knowing the 
   picture proposed: the ring (the remembered impression in the middle, eight pushes at one angle around it, opposite
   ones opposite, one seed a page); something should slide as the eye goes round.
 
+### Fourier ptychography, back (proposed 2026-12-19; Doug asked: *"What about the fourier pychtography now?"*)
+
+He liked it on the 18th and stopped it because we had no angles. A push's angle supplies them. I think it now fits better
+than RELION (my position, his ruling pending):
+
+- **Flat, with phase.** Its result is one larger picture with a brightness and a phase at every place, not a cube. It
+  recovers the phase from the overlap between views, so no 3D map has to supply it for a separate hologram.
+- **Opposite lights.** For small changes, the part two opposite views share is the object's brightness and the part that
+  flips sign is its phase (my derivation from the weak-object form; the differential phase contrast papers of Tian &
+  Waller use it, abstracts read). So the photo would land in the brightness and the pushes in the phase.
+- **At most 2x.** The gain is (lens angle + light angle) / lens angle. A view in which the photo itself still shows is
+  lit from inside the lens's own angle; anything finer needs dark-field views, which our pushes are not.
+- **The untested link, sharper:** light from an angle shades a picture like a relief lit from one side, so one relief
+  must explain every push. Arbitrary pushes will not; the misfit says so. A known object first.
+- **Code:** PtyLab (Loetgering et al. 2023; Python, GPU; academic, non-commercial), `operationMode="FPM"`: images and the
+  lights' positions in, started from the upsampled mean image. Not installed. Views overlapping by 60% or more: about
+  twenty pushes for 2x (my estimate: the photo, an inner ring, an outer ring).
+
 ## The technique, in plain words
 
 1. **The views.** Many VEIs of the remembered impression: pictures that the twin reads as the impression (each within
