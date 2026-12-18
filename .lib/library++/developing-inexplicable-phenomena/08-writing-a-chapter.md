@@ -36,3 +36,35 @@
 3.2 What the sides of a narrower figure do for a reader is being designed as options on the design page. Doug, 2026-12-15: *"Use the design html to give options. I recommend interactivity options. What can you do on a side to held the reader understand?"*
 
 3.3 Every pattern is kept for reuse. Doug, 2026-12-15: *"Remember, keep a library for all of these things because we will be reusing everything."* A pattern a second chapter could use is a writing of the manual with a chapter of its own, by [The Right Scope](02-the-right-scope.md).
+
+## <a id="voice"></a>4. The voice of each kind of book
+
+4.1 Every book speaks in his voice or in none, at the intensity its kind asks. Doug, 2026-12-18, of the summaries owed everywhere: *"Right now, you read my voice, expand my voice to build policies for different content types. Reference Manuals are the most serious, but also the ones that require the most clarity of vision. Design books are like reference manuals, but justify the the presentation. It is a review of the design, and the reference manual should echo it."* And, asked to choose among three registers of one passage of Books: *"It needs to be less styled than the autobiography, more of my voice than the reference manual, and the manual has my sense of logic - the reason for all of these abstractions and how they fit together. The design book justifies not just the abstraction, the presentation, but why they express the meaning of something. There is always a semantic to aesthetic correspondence laid out in the design book"*.
+
+4.2 An autobiography is his voice at its most styled: flowing, lyrical, considered, his humour, as [My Voice](../../../identity/.subject/2-my-voice.tsx) is written.
+
+4.3 A design book is his voice less styled. It reviews a design: it justifies the abstraction and the presentation, and it lays out the correspondence of the semantic to the aesthetic, why what is seen expresses what is meant. Every design chapter has that correspondence in it.
+
+4.4 A reference manual is his logic: the most serious kind and the one that asks the clearest vision. It opens on the principle and then names the parts, why each abstraction is as it is and how they fit together, and it echoes the design chapter of what it documents. Asked, he chose the vision first over a definition alone.
+
+4.5 The project book, a catalogue and Inexplicable Colors are owed a policy of their own, learned from him by example as these were.
+
+4.6 In every kind of book the language is clear, easy to read and as effortless as the subject allows, and it is never bent out of the shape people speak in. Doug, 2026-12-18, correcting a sentence that read "they ask different things of a reader": *"They ask the reader different things. You have this weird way of bending language to make it unnatural, and when I write, I favor language that is clear, easy to read, and that feels as effortless as possible given the semantic constraints of the subject of discourse."*
+
+4.7 His words are a lexicon, catalogued in [My Lexicon](../../../identity/.subject/7-my-lexicon.tsx): common words first, less common ones only where they matter to the meaning, every one there because it can be formalized in terms of the others, and no word more philosophical or mathematical than the idea needs. Doug, the same day: *"I also have a standard lexicon, and this is important because we will be formalizing semantics in this library. So getting to know my semantic primitives is important"*, and *"Notice that the words I choose up front are all common, and the ones that are less common are semantically important to me. I don't like overly philosophical or mathematical ones. Explanandum hurts me. Qualia I might reject on definitional grounds."* A chapter reaches for that lexicon before any other word.
+
+## <a id="summaries"></a>5. Summaries
+
+5.1 Every paragraph carries a Summary, the package's own annotation, written after its language is drafted. Doug, 2026-12-18: *"After the language is drafted, summaries need to be input everywhere, but you need to feel like you are writing something moderately durable. You need to ask me many questions to learn how I would write things"*; and asked what a summary should be: *"Durable in the sense that the writing is dirable. The summaries are then durable because the writing it"*. A summary lasts because the writing it summarizes is written to last, so the writing comes first.
+
+## <a id="figures-by-kind"></a>6. The kinds of figure
+
+6.1 The rule of 65% counts the Illustrator, and the rule of two paragraphs still holds in the Page. Asked how to read the rule where the Illustrator lifts a chapter past 65% on its own, he chose both: the Illustrator counts toward what a reader sees, and a figure still stands in the line of reading at least every two paragraphs.
+
+6.2 A figure is whatever shows the point best: an abstraction in characters, a design of the page, an interactive figure, a drawn diagram, a chart of measures, an annotated screenshot, a generated picture, or another graphical representation of the point. Doug, 2026-12-18: *"Graphical representations of the point. They can be abstractions that aren't code abstractions. But those have an ascii feel because they are like code. What are other types of illustrations? You could use the think-async skill and maybe Claude Desktop can use GPT in the browser to generate images, and you would have to be careful to use good ones that feel right. I would say mostly generated for now"*; and of screenshots, *"Just screenshots, but the annotations are good"*.
+
+6.3 A figure with parts is better than a flat one. Doug, the same day: *"Remember interaction is great so a little slide show or something that has parts is better than a flat image always. That applies to all of the above"*.
+
+6.4 Pictures may be found as well as generated, when they are free to use, and a found picture is made interactive where it can be. Every book is digital first and unapologetically so: none of them could be printed as a paperback, though a LaTeX file may stand beside a chapter as a companion where it helps. Doug, 2026-12-18: *"I like the annotatied screenshots in an interactive form, generated pictures that are interactive and beautiful, illustrations that are found online and free to use, preferabley converted into interactive form. This is a digital first library, and these books should be written in a way that in unapologetically not analogue. There should be no way to publish a paperback version of any of these books, though latex documents and theri tex files might be companion resources where apaplicable"*.
+
+6.5 The way a kind of figure is learned is his: *"You'd have to go through examples, ask me, see what I say and then geenralize"*. So a new kind is tried in a few examples, shown to him, and generalized only from what he says.
