@@ -79,42 +79,103 @@ constraints; he corrected that (*"Do you see that you are not trying to comprehe
 - **Averaging** *"only when justified by the math, and we are in deeply nonlinear territory"*.
 - **Phase, opposites cancelling**, was *"a suggestion for how to comprehend it"*, an analogy to what the VEIs represent.
 
-**What I had missed (mine):** every microscope I brought recovers detail that is already in its views (back projection,
-RELION, ptychography, pixel super-resolution: Bishara, Su, Coskun & Ozcan 2010). Here the detail is not in the photo; it has
-to be supplied. They answer another question, however large their pictures.
+**A correction (Doug, 2026-12-19).** I wrote that a microscope only recovers detail in its views, and that here the detail
+is in no view. *"no! The VEIs are in fact pictures, impressions, from different angles"*. He is right: a VEI is the twin's own
+picture, so what it holds beyond the photo is what the twin supplies, and recovering it from the views is microscopy.
+
+**The hard constraint (Doug, 2026-12-19).** The picture is to be a candidate for Nature's photograph of the year, and
+*"they will need this to be a real photograph from a microscope"*; a wave reconstruction is *"a quantum processing step, a
+digital computation which is also fine"*. What follows (mine):
+
+- The light is real: a two-photon microscope filmed these cells. So one trial's **recorded** activity has to be the
+  exposure; a picture made from the twin's expected answer alone holds no light.
+- The caption says what it is: reconstructed computationally from a two-photon recording.
+- **Guth's denoiser stays out of this picture.** It is a network trained on photos, from the work on diffusion models;
+  Nature said in 2023 it would not run photographs made wholly or partly with generative AI (search summary; its policy
+  pages are behind a sign-in, unread). Springer Nature's guidance (read): non-generative tools that *"manipulate, combine or
+  enhance existing images"* are disclosed in the caption and reviewed case by case. Ask the editors before relying on it.
+- Showing the views to the animal under the microscope, as the paper showed its VEIs, would make every view an exposure.
 
 **The older drawings of hallucinations** ([The Altered Cortex 6](../the-altered-cortex/06-generating-the-hallucination.md))
 are not to be used for this (Doug, 2026-12-19: *"I wouldn't use my old experiments drawing hallucinations"*).
 
-### The wave account (Doug's option, 2026-12-19; the mapping is mine, untested)
+### The wavefunction, derived (2026-12-19; the idea his, the derivation mine from published parts, untested on the twin)
 
-*"We also have the option of just phrasing this in QM terms and modeling wavefunction collapse. Waves have natural
-periodicity and will fill things in ... we'd need a strong mapping for the parts. It would need to be a very formal account
-of specifying a wavefunction including complex amplitudes"*.
+Doug: *"the VEIs are in fact phase shifted approximately. This is a reall metaphor"*; *"use the fourier transform to figure
+out how the MEI changed the picture on average and what vector it, approximately changed. It might be in 2D + contrast
+space"*; *"an image telling another image what values are likely at other pixels, weighted by how different the
+[evoked response] is from the original impression"*.
 
-| quantum mechanics | here | how strong |
-|---|---|---|
-| the state, psi(u) = A(u) exp(i phi(u)), norm 1 | the picture: grey + contrast x Re psi(u), u a place on the screen | exact: every picture has one ([the analytic signal](../thinking-theory/02-a-twin-that-runs-on-analytic-signals.md)) |
-| changing psi's phase everywhere changes no probability | the pictures a phase-blind cell cannot tell apart, the simplest of what VEIs show | exact for such a cell |
-| a measurement, E_c = sum_k w_ck \|g_ck><g_ck\|, w >= 0 | a cell: its patterns g_ck, each a complex wave (the pattern and its quarter-shift) | the energy model of complex cells (Adelson & Bergen 1985); **unmeasured for our twin** |
-| the Born rule, f_c = <psi\|E_c\|psi> | the cell's expected answer | the same |
-| collapse on one outcome, psi -> sqrt(E_c) psi, made norm 1 | one answer moves the picture toward that cell's patterns | Lueders' rule |
-| collapse on a whole record r: R = sum_c (r_c / f_c(psi)) E_c, psi -> R psi, made norm 1, repeated | one trial's activity, all cells at once | maximum-likelihood state tomography (Hradil; Rehacek; Lvovsky; abstracts only). A diluted step, (1 + tR)/(1 + t), is the one shown to converge |
-| a mixture, rho = sum_s p_s \|psi_s><psi_s\| | the five seeds | the only averaging this mathematics permits: between alternatives, after squaring, never inside one state |
+**The views, adapted from the paper.** Ding et al. start twenty copies at one cell's MEI and push them apart while that cell
+keeps 85% of its answer. Ours start at the remembered impression x0, the whole population answers, and each view y_j may
+change the answer by a chosen angle.
 
-- **Why it fills in:** E_c psi = sum_k w_ck g_ck <g_ck\|psi>. Where the photo holds a trace of a pattern, the whole wave is
-  drawn, starting at the phase the photo already has there, and it runs on past where the trace stopped. So the starting
-  phase is not an unknown. A patch with no contrast stays blank unless a wave reaches it from beside.
-- **The control:** if the trial equals the expected answer and the cells' measurements sum to one, R = 1 and the photo
-  comes back untouched.
-- **A simple cell**, which does read phase, needs the grey in its pattern: \|a + <g\|psi>\|^2 holds the term 2a Re<g\|psi>,
-  the reference wave of a hologram.
-- **Three things not settled.** (1) Whether our twin's answers have the Born form; suppression is the likely break, since
-  E_c cannot be negative. Measurable: the share of each cell's answer to held-out photos that the form reproduces. (2) Finer
-  texture: the twin's waves drawn large are smooth. Detail under zoom needs the same patterns at half, a quarter, an eighth
-  of their size, and no recording measured those. His photo principles would set them (energy falling as 1/f; phase turning
-  smoothly from scale to scale); that the animal's patterns repeat across scale stays an assumption. (3) The cells do not
-  cover the screen, so their measurements do not sum to one.
+**Step 1. Probability gives a vector.** P(r | y) is the twin's law of one trial's activity r for a picture y. Its square root
+has length 1 (the squares sum to 1), so every picture is a direction:
+
+    <x0|y> = sum_r sqrt( P(r|x0) P(r|y) ) = cos(angle)
+
+That is his weight, how different the evoked response is. Published: Bhattacharyya; Brody & Hughston 1997 (gr-qc/9701051,
+*"By taking a square root we can map each density function to a point on the unit sphere"*). It is real and never negative:
+nothing can cancel yet.
+
+**Step 2. Small pushes have a geometry.** For pushes d and e of the picture, (d, e) = (1/4) d' F e, with F the twin's Fisher
+information about the picture, and the angle of a push is sqrt((d, d)).
+
+**Step 3. His phase shift makes it complex.** Let J turn every wave in a push by a quarter cycle; J J = -1. If the twin
+answers a push and its quarter turn alike, (Jd, Je) = (d, e), then
+
+    <d|e> = (d, e) - i (d, Je)
+
+is a complex inner product, J is the i, and opposite views can cancel. Brody & Hughston, section 1: *"The specialisation to
+quantum theory requires an extra ingredient, namely, a complex structure"*; section 8, the same two conditions. So the
+premise of the whole construction is the one he read off the paper. There: a few cells' VEIs are the MEI at other phases; in
+many more, part of the field takes shifted crops of one texture and the rest is fixed. A shift by s turns a wave k by k.s,
+so a crop is a phase turn at every frequency. The fixed part does not turn: it is the reference a hologram needs.
+
+**Step 4. The vector of each view.** In a window, the ratio of Fourier transforms:
+
+    Y_j(k) / X0(k) = (1 + c_j) exp( i (phi_j - k.s_j) )
+
+The slope of the phase is the shift s_j (2D), the size is the contrast c_j: his three numbers. The phase at k = 0 is a fourth,
+phi_j: a turn without a move. Published code, in our .venv: scikit-image's `phase_cross_correlation` (subpixel).
+
+**Step 5. The wavefunction.**
+
+    psi(v) = sum_j <v|y_j> <y_j|x0>
+
+<v|y_j> is what view j says the value at place v is, its move and turn undone; <y_j|x0> is how near its evoked response is to
+the impression's. His sentence, term by term; in quantum mechanics, the impression written in a set of other states. Two
+opposite views of equal weight multiply each wave by 2 cos(k.s): waves four shifts long cancel, which is his *"In opposite
+directions things cancel completely at that distance creating a frequenct"*.
+
+**It is ptychography.** "Ptychography of pure quantum states" (Scientific Reports 2019, read,
+https://doi.org/10.1038/s41598-019-52415-y) rebuilds a wavefunction with the microscope's algorithm. Thibault & Menzel 2013
+(Nature 494, 68; abstract) is the mixed-state version.
+
+| ptychography | here |
+|---|---|
+| the probe moved over the sample in overlapping places | the views, each at its shift s_j |
+| the detector keeps each wave's size and loses its phase | the cells: a phase-blind cell's activity is the squared size |
+| keep the estimate's phase, take the detector's size, go to the next place, repeat | the same loop |
+| the object, with amplitude and phase, wider and finer than one view | psi, the big picture |
+
+Code: PtyLab (academic, non-commercial), PtyPy (carries a patent notice); neither installed.
+
+**Already measured (the airplane, five seeds).** A wave packet slid by s overlaps itself by exp(-sigma^2 s^2 / 2). Taking
+sigma from the quarter-pixel slide alone (0.51 radians a pixel, one wave in about 12 pixels):
+
+| slide, pixels | 0.25 | 0.5 | 1 | 2 | 4 |
+|---|---|---|---|---|---|
+| measured angle | 7.2 | 14.6 | 27.7 | 50.6 | 78.1 |
+| packet's | (7.2) | 14.4 | 28.4 | 53.2 | 82.6 |
+
+The small slides would agree for any smooth overlap; only 2 and 4 pixels say anything, and they are near.
+
+**Not nailed down.** (1) Step 3's premise on our twin: push, quarter-turned push, same angle and 90 degrees apart? Forward
+passes only, not run. (2) Step 5 uses two rulers, pixels in <v|y_j> and activity in <y_j|x0>. They are one only through F, and
+the views must cover the space (their projectors sum to 1); the ptychographic loop solves for this instead of assuming it.
+(3) Whether one impression's views fit one larger picture: rebuild from all but one and predict the one left out.
 
 ## The technique, in plain words
 
