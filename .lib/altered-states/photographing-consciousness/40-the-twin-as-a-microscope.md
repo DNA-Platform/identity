@@ -61,36 +61,60 @@ before (*"But we don't have angles"*; *"you can't choose it without knowing the 
   picture proposed: the ring (the remembered impression in the middle, eight pushes at one angle around it, opposite
   ones opposite, one seed a page); something should slide as the eye goes round.
 
-### Every constraint, and what each method breaks (2026-12-19)
+### The idea, and why each part of it follows (Doug, 2026-12-19)
 
-Doug, when I called Fourier ptychography a better fit and then gave it a limit of 2x: *"This is not a flexible constraint
-problem"*. One broken constraint and a method is out.
+*"we're trying to get something to hallucinate normally ... Filling in textures and patterns from prior knowledge and the
+source of that is the twin"*; *"the higher resolution the image, the more we can zoom in and see those patterns"*.
 
-**His, fixed:** (1) one flat picture; (2) much bigger, 2x and 10x; (3) the photo from afar, patterns on it when zoomed in;
-(4) the patterns the twin's, not the method's; (5) nothing averaged; (6) phase: opposites cancel at the twin's distance
-and leave a frequency; (7) the views are small pushes, each with an angle; (8) no unknown left open; (9) microscopy,
-published, with existing code; (10) each seed separate, Guth last, with and without; (11) one trial per training photo on
-each side of DOI, and test photos too.
+Seeing is already filling in: the eye supplies little and what the animal has learned supplies the rest. The twin, given a
+photo, is to do the same, and whatever is added must come from it. I had written his reasons down as eleven fixed
+constraints; he corrected that (*"Do you see that you are not trying to comprehend?"*). What each one is:
 
-| method | breaks |
-|---|---|
-| strict VEIs as views | 7: the answer does not change, so no angle |
-| back projection as run on 2026-12-18 | 4: its own grid; 5: five seeds merged |
-| RELION | 1: a cube; 6: its weights only add |
-| Fourier ptychography (PtyLab) | 2: at most double the views' detail when every view shows the photo (gain = 1 + light angle / lens angle, and the photo shows only inside the lens's angle) |
-| the stereogram (OLAS) | 8: where each fringe starts is not known without a height |
-| pixel super-resolution | none found |
+- **A picture** is not a rule of ours. Nothing here has stereo vision, so anything but a picture *"is not to represnt what
+  an animal is experiencing"*. A solid map was never a candidate.
+- **The size** has a reason: at 36 x 64 there is no room for anything filled in to show.
+- **Patterns are the hypothesis**, not a requirement on the method. Size is what lets it be tested; a method that stops at
+  2x makes the test impossible.
+- **The standard** is *"inspired by what the brain does something analogous to"*. Microscopy serves that.
+- **Averaging** *"only when justified by the math, and we are in deeply nonlinear territory"*.
+- **Phase, opposites cancelling**, was *"a suggestion for how to comprehend it"*, an analogy to what the VEIs represent.
 
-**Pixel super-resolution** (Bishara, Su, Coskun & Ozcan 2010, read: a moved light shifts each small picture by a
-fraction of a pixel; 36 pictures at sixths of a pixel make one hologram on a grid six times finer, with phase). It is his
-fly. Size = the square root of the number of pictures: 100 for 10x. Each push sits at the position its angle names (one
-pixel of slide = 28 degrees on the airplane, so positions within half a pixel are within 14 degrees, where opposites are
-still opposite). Opposite pushes sit on opposite sides: from afar they cancel into the photo, up close they leave a
-frequency. To leave no unknown (mine): the answer asked for at each position is the twin's own answer to the photo slid
-there, and the picture, as with a VEI, the one that changes most while giving it.
+**What I had missed (mine):** every microscope I brought recovers detail that is already in its views (back projection,
+RELION, ptychography, pixel super-resolution: Bishara, Su, Coskun & Ozcan 2010). Here the detail is not in the photo; it has
+to be supplied. They answer another question, however large their pictures.
 
-**Unsettled:** whether pushes that small can be seen (a made-up 10 degree push could not, by my eye); and a control with
-no push must return the enlarged photo without the method's grid.
+**The older drawings of hallucinations** ([The Altered Cortex 6](../the-altered-cortex/06-generating-the-hallucination.md))
+are not to be used for this (Doug, 2026-12-19: *"I wouldn't use my old experiments drawing hallucinations"*).
+
+### The wave account (Doug's option, 2026-12-19; the mapping is mine, untested)
+
+*"We also have the option of just phrasing this in QM terms and modeling wavefunction collapse. Waves have natural
+periodicity and will fill things in ... we'd need a strong mapping for the parts. It would need to be a very formal account
+of specifying a wavefunction including complex amplitudes"*.
+
+| quantum mechanics | here | how strong |
+|---|---|---|
+| the state, psi(u) = A(u) exp(i phi(u)), norm 1 | the picture: grey + contrast x Re psi(u), u a place on the screen | exact: every picture has one ([the analytic signal](../thinking-theory/02-a-twin-that-runs-on-analytic-signals.md)) |
+| changing psi's phase everywhere changes no probability | the pictures a phase-blind cell cannot tell apart, the simplest of what VEIs show | exact for such a cell |
+| a measurement, E_c = sum_k w_ck \|g_ck><g_ck\|, w >= 0 | a cell: its patterns g_ck, each a complex wave (the pattern and its quarter-shift) | the energy model of complex cells (Adelson & Bergen 1985); **unmeasured for our twin** |
+| the Born rule, f_c = <psi\|E_c\|psi> | the cell's expected answer | the same |
+| collapse on one outcome, psi -> sqrt(E_c) psi, made norm 1 | one answer moves the picture toward that cell's patterns | Lueders' rule |
+| collapse on a whole record r: R = sum_c (r_c / f_c(psi)) E_c, psi -> R psi, made norm 1, repeated | one trial's activity, all cells at once | maximum-likelihood state tomography (Hradil; Rehacek; Lvovsky; abstracts only). A diluted step, (1 + tR)/(1 + t), is the one shown to converge |
+| a mixture, rho = sum_s p_s \|psi_s><psi_s\| | the five seeds | the only averaging this mathematics permits: between alternatives, after squaring, never inside one state |
+
+- **Why it fills in:** E_c psi = sum_k w_ck g_ck <g_ck\|psi>. Where the photo holds a trace of a pattern, the whole wave is
+  drawn, starting at the phase the photo already has there, and it runs on past where the trace stopped. So the starting
+  phase is not an unknown. A patch with no contrast stays blank unless a wave reaches it from beside.
+- **The control:** if the trial equals the expected answer and the cells' measurements sum to one, R = 1 and the photo
+  comes back untouched.
+- **A simple cell**, which does read phase, needs the grey in its pattern: \|a + <g\|psi>\|^2 holds the term 2a Re<g\|psi>,
+  the reference wave of a hologram.
+- **Three things not settled.** (1) Whether our twin's answers have the Born form; suppression is the likely break, since
+  E_c cannot be negative. Measurable: the share of each cell's answer to held-out photos that the form reproduces. (2) Finer
+  texture: the twin's waves drawn large are smooth. Detail under zoom needs the same patterns at half, a quarter, an eighth
+  of their size, and no recording measured those. His photo principles would set them (energy falling as 1/f; phase turning
+  smoothly from scale to scale); that the animal's patterns repeat across scale stays an assumption. (3) The cells do not
+  cover the screen, so their measurements do not sum to one.
 
 ## The technique, in plain words
 
