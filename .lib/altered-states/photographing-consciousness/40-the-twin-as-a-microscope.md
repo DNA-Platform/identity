@@ -1,4 +1,4 @@
-# The twin as a microscope: a proposal
+# The Remembered Impression: the twin as a microscope
 
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
 
@@ -12,78 +12,179 @@ completely at that distance creating a frequenct no? And at angles, they are som
 precise analogy"*; *"I want it to be from microscopy. That is a given. We are building a camera right? We are zooming in.
 It is a microscope. So the cryo-EM works"*; *"We don't want you writing it. We want you getting code from academic
 publications"*; *"you can't choose it without knowing the solution to the unknown. If we can't know, how can we say its
-the right one"*; *"Come up with a proposal with all unknowns solved - options if you are unsure"*.
+the right one"*; *"Come up with a proposal with all unknowns solved"*; *"Remember Guth correction as a last step"*;
+*"imagine that a photo is composed of a basis set. Think wavelets while picturing MEIs ... Are we, can you agree,
+jittering the phase of those components? ... But I'm not sure the 3D reconstruction is the right enpoint"*.
 
-The object: **the remembered impression**, a trained trial's metamer at DOI 0 started from the image, one per seed (his
-name: *"memorized in training, and the impression involves experience because it starts from the image as if in front
-of the viewer"*).
+**The name** is his: *The Remembered Impression*, after Edelman's *The Remembered Present: A Biological Theory of
+Consciousness* (1989). **The remembered impression** is a trained trial's metamer at DOI 0, started from the image the
+trial showed, read by one seed: *"memorized in training, and the impression involves experience because it starts from
+the image as if in front of the viewer"*. The analysis: [the-remembered-impression](../../../src/analyses/the-remembered-impression/.cover.md);
+its reports: [reports/the-remembered-impression](../../../src/reports/the-remembered-impression/.cover.md).
 
 ## Where it stands
 
-**Status:** proposed, not built (2026-12-18). Facts checked for it: the box (RTX 5080, 16 GB; 24 cores, 60 GB; gcc 13;
-no CUDA toolkit, cmake, MPI or FFTW; TIFF and PNG present without headers; Docker present but closed to our user); the
-code (RELION 5.0.1, 2025-09-22, GPL-2.0, github.com/3dem/relion; the VEI paper's code, github.com/cajal/microns-vei-2025
-at add59cca9a3e, MIT, read; featurevis's `Similarity` and `gradient_ascent` already in our environment); the unit of
-the radius (one single trial's misfit before DOI, the metamer error, median 0.68, quartiles 0.50 to 1.00, 140 trials).
-Before it, the fly's-eye control at DOI 0 (`mri.py --upsample 0`): back projection alone, the twin's say a tenth of it.
+**Status:** proposed; RELION being built (2026-12-18, evening). Checked for it: the box (RTX 5080, 16 GB; 24 cores,
+60 GB; gcc 13; no CUDA toolkit, cmake, MPI or FFTW; TIFF and PNG without headers; Docker closed to our user), so RELION
+5.0.1 is built for the CPU under `.tools/relion` with everything it lacks built in place
+([install_relion.sh](../../../src/analyses/the-remembered-impression/install_relion.sh)); the VEI paper's code, read
+(`cajal/microns-vei-2025` at add59cca9a3e, MIT); the unit of the radius, one single trial's misfit before DOI (the
+metamer error, median 0.68, quartiles 0.50 to 1.00, 140 trials). Before it: the fly's-eye control at DOI 0, back
+projection alone, the twin's say a tenth of the algorithm's (`mri.py --upsample 0`).
 
-## The algorithm: RELION's, as published
+## The technique, in plain words
 
-Scheres 2012 (J. Struct. Biol. 180:519): each particle image keeps a probability over every orientation and shift; the
-map is rebuilt from every particle placed at every orientation, weighted by that probability; iterated, each particle's
-probability concentrates on one orientation. The split into two independent halves gives the resolution that is
-supported (where their agreement, the Fourier shell correlation, falls to 0.143). His wavefunction and collapse are this
-update: before the map is known each view is spread over all placements; iterating collapses it onto its place.
+1. **The views.** Many VEIs of the remembered impression: pictures that the twin reads as the impression (each within
+   a radius of its answer), pushed as far apart as that allows. Each is a different state the twin accepts.
+2. **The microscope.** A published reconstruction treats the VEIs as a microscope's views of one object at unknown
+   placements: every view keeps a probability over all placements, the object is rebuilt from every view at every
+   placement weighted by that probability, and iterating concentrates each view on its place. Before the object is
+   known each view is spread over all placements at once; iterating collapses it (his wavefunction and collapse).
+3. **The check.** The views split into two halves, each rebuilt alone: what both halves agree on is supported, the rest
+   is not (the Fourier shell correlation at 0.143). And first, a known object through the same pipeline must come back.
+4. **The last step.** Guth's denoiser on the result, shown with and without.
 
-## The proposal, every unknown given a value
+## The reading: the photo as patterns with phase
+
+A photo can be written as a sum of patterns, each at a scale, an orientation and a place, each with an amplitude and a
+phase (a complex wavelet basis: the steerable pyramid, Simoncelli & Freeman 1995; Portilla & Simoncelli 2000). A
+pattern's phase is where its stripes sit inside it; shifting the phase by an angle slides the pattern sideways by that
+fraction of its wavelength (the Fourier shift theorem, locally). Units that respond to a pattern's energy and not its
+phase let it slide (the energy model of complex cells, Adelson & Bergen 1985). The VEIs found a bipartite field (Ding
+et al. 2026): a fixed, low-frequency subfield and a shift-tolerant, high-frequency texture subfield. In this reading
+**the VEIs jitter the phases of the fine patterns and leave the coarse ones locked**: his "jittering the phase of those
+components", with the qualification that the jitter is selective by scale and place. Sliding each pattern its own amount
+is not a rigid object turning, which is why a 3D reconstruction may not be the right end point.
+
+## The plan, every unknown given a value
 
 | step | value | why |
 |---|---|---|
 | seed | seed 0 alone | his "one seed" |
 | photo | the airplane, image 23105, trained trial 1149 before DOI | the canonical figure's photo |
-| particles | VEIs of the remembered impression, made at 2x (72 x 128) | the detector's super-resolution mode: half-pixel sampling, the field's one 2x |
-| what a VEI must satisfy | each of its four half-pixel views (EPFL LCAV's blur and subsampling, as in `--upsample`) read by the seed at DOI 0 within radius rho of the impression's own view's answer | the twin in charge |
-| radius rho | 0.68: one single trial's misfit | a guess as consistent with the impression as a real trial is |
-| VEI code | `cajal/microns-vei-2025` `deis_reconfigured.py`: hinge (no reward inside rho), `Similarity` (negative Euclidean, pixel space) on the set and the impression, `gradient_ascent`, blurred gradient | the paper's objective, the MEI replaced by the impression |
-| diversity weight | swept on the first batch; the largest that keeps every guess inside rho; then fixed | the paper's selection rule (`DEIGoodRun`, "largest_weight") |
+| views | VEIs of the remembered impression, made at 2x (72 x 128) | the detector's super-resolution mode, the field's one 2x |
+| what a VEI satisfies | each of its four half-pixel views (EPFL LCAV's blur and subsampling, as in `--upsample`) read by the seed at DOI 0 within radius rho of the impression's own view's answer | the twin in charge |
+| radius rho | 0.68: one single trial's misfit | a view as consistent with the impression as a real trial |
+| VEI code | `deis_reconfigured.py`: hinge (no reward inside rho), featurevis `Similarity` (negative Euclidean, pixels) on the set and the impression, `gradient_ascent`, blurred gradient | the paper's objective, the MEI replaced by the impression |
+| diversity weight | swept on the first batch, the largest keeping every view inside rho, then fixed | the paper's rule (`DEIGoodRun`, "largest_weight") |
 | start | the impression enlarged 2x (cubic) plus a little noise, seeded per batch | the paper starts from the MEI plus noise |
-| count | 5,000 particles, batches of 100 | cryo-EM works from thousands; about 15 to 40 minutes on the card |
-| box | 160 x 160 pixels, the picture centred, surround the screen's grey | RELION masks a circle: the whole 72 x 128 rectangle fits inside a 150-pixel mask |
-| pixel size | 1.0 (arbitrary units) | resolution then reads in pixels of the 2x grid |
-| microscope blur | none (no CTF): the twin's blur is already in each VEI | an electron lens is not in our camera |
-| noise | Gaussian, signal-to-noise 1 per pixel | RELION's normalisation needs a noisy background; real cryo-EM is noisier (0.1) |
-| RELION steps | 3D initial model (C1, no symmetry), then 3D auto-refine with split halves, then post-processing with a soft mask | the standard path |
-| build | RELION 5.0.1 for CPU, in user space under `.tools/relion` (cmake from pip, libtiff and FFTW built in place, no MPI, 24 threads) | nothing on the box's system changes |
-| products | the 3D map and its two halves (MRC); the resolution curve; every particle's three angles and shift (STAR) | RELION's own outputs |
-| known answer first | the same pipeline on views made from a known 3D object (simulated projections at hidden angles, through the same box, noise and size) must return the object and its angles | if it cannot, nothing it says about VEIs counts |
+| count | 5,000 views, batches of 100 | cryo-EM works from thousands |
+| box | 160 x 160, the picture centred, surround the screen's grey | the whole rectangle fits inside a 150-pixel mask |
+| pixel size | 1.0 (arbitrary) | resolution reads in pixels of the 2x grid |
+| microscope blur | none (no CTF) | the twin's blur is in each view |
+| noise | Gaussian, signal-to-noise 1 per pixel | RELION's normalisation needs a noisy background |
+| reconstruction | 2D classification first; 3D initial model and auto-refine (C1, split halves) after | 2D is cryo-EM's own intermediate step |
+| last step | Guth's denoiser, with and without | his |
+| known answer | a known object's views at hidden placements through the same pipeline | if it fails, nothing about the VEIs counts |
 
-## Options where I am unsure
+## Options
 
-1. **Build.** (a) *Recommended:* CPU, user space, no system change, about 30 minutes to build, slower runs. (b) With
-   sudo: apt for cmake, MPI, FFTW, TIFF and a CUDA toolkit for the 5080 (12.8 or later): faster, but it changes the
-   box, and RELION on the new Blackwell cards is untested. (c) ASPIRE (Singer's group, pip, a separate environment):
-   no build, but a different algorithm (common lines, not the marginalising update above).
-2. **Three dimensions or two.** (a) *Recommended:* 3D, the new dimension. Its risk: every VEI shows the same scene from
-   the same side, so RELION may give them all nearly one orientation (cryo-EM's preferred-orientation problem), and the
-   map would be smeared in depth. It shows in the angle plot and in the directional resolution (3DFSC, Tan et al.
-   2017). (b) 2D classification: aligns the VEIs in the plane and gives classes on the 2x grid; nearer to zooming,
-   less new.
-3. **Radius.** 0.68 (*recommended*), 0.2 or 0.07: smaller keeps guesses nearer the impression.
-4. **Noise.** Signal-to-noise 1 (*recommended*), noise only in the surround, or cryo-EM's 0.1.
-5. **Count.** 5,000 (*recommended*), 2,000 or 10,000.
-
-## What would be shown
-
-One figure each, the shape of a tab:
-1. 24 of the particles, as they go in.
-2. The map: its three central slices and its projections from six directions.
-3. The resolution curve of the two halves.
-4. The particles' orientations.
+1. **Build.** (a) *Chosen:* CPU, in place, no system change. (b) Sudo and a CUDA toolkit: faster, changes the box,
+   untested on the 5080. (c) ASPIRE (pip): no build, a different algorithm (common lines).
+2. **The end point.** (a) **2D classification** (RELION): each view aligned by one rotation and one shift, then grouped;
+   classes on the 2x grid and every view's shift. One shift for the whole picture is one phase shift for all patterns
+   together. (b) **A phase map** (steerable pyramid, plenoptic): for every pattern, its amplitude and phase across the
+   views; which patterns are locked (the fixed subfield) and which slide (the texture), and how far each may slide in
+   pixels. A measurement, in his reading exactly. (c) **Zoom by phase:** one finer scale of the pyramid built from the
+   coarser ones, its phases consistent across scales (local phase coherence, Wang & Simoncelli 2004) and with the views'
+   phase spread, then the picture rebuilt at 2x. (d) **3D** (RELION initial model and auto-refine). Used as a test: if
+   the views differ by patterns sliding, 3D must fail in a known way (all views at one orientation, the map smeared in
+   depth, resolution unequal by direction: 3DFSC, Tan et al. 2017); if it succeeds with agreeing halves, the twin's
+   tolerance has the structure of a turning object, which would be a finding.
+3. **Radius** 0.68 (chosen), 0.2 or 0.07. **Noise** signal-to-noise 1 (chosen), the surround only, or 0.1. **Count**
+   5,000 (chosen), 2,000 or 10,000.
 
 ## What it can and cannot say
 
-- It makes something bigger in kind: an object of one more dimension whose views are the VEIs, at the 2x grid.
-- It does not make a 10x flat picture: cryo-EM's resolution stops at two pixels of its grid.
-- What the two halves agree on is supported by the VEIs; the rest is not.
-- The map is the particles placed at their orientations, weighted by probability: a combination of the VEIs, each in
-  its own place.
+- 2D and phase: where each pattern of the impression may slide, and a 2x picture whose fine patterns carry the twin's
+  allowed phases.
+- 3D: an object of one more dimension whose views are the VEIs, at the 2x grid; or, by failing, evidence that the views
+  are slides, not turns.
+- Not a 10x flat picture: cryo-EM's resolution stops at two pixels of its grid.
+- The reconstructions place each view at its place weighted by probability: a combination of views, each in its own
+  place.
+
+## The catalogue
+
+### Papers, by what they are for here
+
+**Seeing more than the sampling allows**
+- Irani & Peleg 1991, *Improving resolution by image registration* (CVGIP 53:231): iterated back projection, many
+  shifted low-resolution views into one higher-resolution image. Ported for the control.
+- Vandewalle, Süsstrunk & Vetterli (EPFL LCAV, 2003-2007): the *superresolution* package, `iteratedbackprojection.m`
+  (read in the mirror github.com/AlgorithmHub/example_sr, GPL v2). Ported line for line.
+- Juusola et al. 2017, *Microsaccadic sampling of moving image information provides Drosophila hyperacute vision*
+  (eLife 6:e26117): flies see over four times finer than their photoreceptor spacing. His intuition.
+- Ratnam et al. 2017 (J. Vision); Anderson, Ratnam, Roorda & Olshausen 2020, *High-acuity vision from retinal image
+  motion* (J. Vision 20(7):34): human fixational drift and finer acuity.
+- Gustafsson 2000 (J. Microscopy): structured illumination microscopy, 2x beyond the diffraction limit from shifted
+  patterns.
+- Betzig et al. 2006 (Science); Rust, Bates & Zhuang 2006 (Nature Methods): localisation microscopy, 10x and more with a
+  sparsity prior.
+- Tipping & Bishop 2003 (NIPS 15); Pickup, Capel, Roberts & Zisserman 2006 (NIPS 19) and 2007, *Overcoming registration
+  uncertainty in image super-resolution: maximize or marginalize?* (EURASIP JASP): super-resolution with unknown shifts;
+  integrating over them wins. No code found.
+
+**Phase, holograms and many views of one object**
+- Gabor 1948 (Nature): holography, phase stored as fringes.
+- Gerchberg & Saxton 1972 (Optik): phase retrieval by alternating projections.
+- Wetzstein, Lanman, Hirsch & Raskar 2012 (SIGGRAPH), tensor displays: one surface showing a different image to each
+  angle.
+- Zheng, Horstmeyer & Yang 2013, *Wide-field, high-resolution Fourier ptychographic microscopy* (Nature Photonics
+  7:739); Ou, Horstmeyer, Yang & Zheng 2013 (Optics Letters): low-resolution images at known angles stitched into one
+  high-resolution image with phase. Needs the angles; we have none.
+- Maiden & Rodenburg 2009 (Ultramicroscopy): ePIE, ptychography's iterative engine.
+- Loetgering et al. 2023, *PtyLab.m/py/jl* (Optics Express 31:13763; github.com/PtyLab, academic licence): ptychography
+  code.
+- Scheres 2012, *RELION: Implementation of a Bayesian approach to cryo-EM structure determination* (J. Struct. Biol.
+  180:519), and Scheres 2012 (J. Mol. Biol.): orientations integrated over, split halves, Fourier shell correlation.
+  **The algorithm chosen.**
+- Loh & Elser 2009 (Phys. Rev. E 80:026705): EMC, expand-maximize-compress, single molecules at unknown orientations;
+  Ayyer, Lan, Elser & Loh 2016 (J. Appl. Cryst. 49:1320), Dragonfly; AyyerLab's CuPADMAN (GPU).
+- Tan et al. 2017 (Nature Methods): 3DFSC, resolution by direction.
+- Singer and colleagues, ASPIRE (Princeton): common-lines reconstruction in Python.
+- Hradil 1997 (Phys. Rev. A); Řeháček, Hradil & Ježek 2000; Řeháček et al. 2007; Lvovsky 2004: quantum state
+  tomography by maximum likelihood, one state from measurements in many bases.
+
+**The twin's own geometry**
+- Ding et al. 2026, *Functional bipartite invariance in mouse primary visual cortex receptive fields* (Nature
+  Neuroscience): VEIs; code github.com/cajal/microns-vei-2025 (MIT), `staticnet_invariance/deis_reconfigured.py`.
+- Cobos et al. 2022 (bioRxiv): the twin inverted to its own resolution, the metamer recipe we use.
+- Walker et al. 2019 (Nature Neuroscience): the inception loop, the only measurement that can pick among metamers.
+- Berardino, Ballé, Laparra & Simoncelli 2017 (NIPS): eigen-distortions, a model's most and least noticeable changes
+  (its Fisher information).
+- Adelson & Bergen 1985 (JOSA A): the energy model; amplitude without phase.
+- Simoncelli & Freeman 1995 (ICIP); Portilla & Simoncelli 2000 (IJCV): the steerable pyramid, patterns with phase.
+- Wang & Simoncelli 2004 (NIPS): local phase coherence across scales and the perception of sharpness.
+- Wadhwa, Rubinstein, Durand & Freeman 2013 (SIGGRAPH); Meyer et al. 2015 (CVPR): moving content by shifting the
+  pyramid's phases.
+
+**Priors, inference and memory**
+- Guth, Kadkhodaie & Simoncelli 2025 (arXiv 2506.05310): the grey ImageNet64 denoiser, the last step.
+- Kadkhodaie & Simoncelli 2021 (NeurIPS): sampling from a denoiser's prior.
+- Blau & Michaeli 2018 (CVPR): the perception-distortion trade-off.
+- Hinton 2002 (Neural Computation): products of experts, the seeds combined.
+- Krige 1951; Matheron 1963: kriging, interpolation from a measured covariance.
+- Helmholtz; Rao & Ballard 1999 (Nature Neuroscience); Kersten, Mamassian & Yuille 2004 (Annual Review of
+  Psychology): perception as inference.
+- Hopfield 1982 (PNAS): recall as pattern completion.
+- Edelman 1989, *The Remembered Present*: the name.
+- Babcock 1953; Liang, Williams & Miller 1997 (JOSA A): adaptive optics and the guide star (the glasses, paused).
+
+**Found on the way, for the patterned images and the LDA**
+- Lin, Wang & Yang 1997 (Pattern Recognition Letters 18:433); Chetverikov 2000 (Image and Vision Computing 18:975):
+  regularity from the autocorrelation.
+- Belhumeur, Hespanha & Kriegman 1997 (IEEE PAMI): Fisherfaces, LDA for few samples.
+- Koles 1991: common spatial patterns.
+
+### Packages
+
+- **RELION 5.0.1** (github.com/3dem/relion, GPL-2.0): the reconstruction; built for the CPU under `.tools/relion`.
+- Its build needs: cmake (from pip), OpenMPI 5.0.6, libtiff 4.7.0 (both built in place), FFTW and TBB (RELION's own).
+- **featurevis** (`nnvision.legacy.featurevis`, from github.com/cajal/featurevis): `gradient_ascent`, `Similarity`,
+  `GaussianBlur`; the VEI and metamer machinery.
+- **The VEI code** (github.com/cajal/microns-vei-2025, MIT): the objective, read; its pieces are featurevis's.
+- **Guth's DualScoreMatching** (github.com/FlorentinGuth/DualScoreMatching, commit c84182f): the denoiser.
+- **plenoptic** (Simoncelli lab): the steerable pyramid, for the phase map.
+- **SciPy** (`ndimage.zoom`, `correlate`, `gaussian_filter`), **NumPy**, **scikit-learn 1.9.0**, **Matplotlib**.
+- Read and not used: anupbagale/iterative-sr (MIT; needs OpenCV, absent), PtyLab (academic licence).
