@@ -6,7 +6,15 @@
 
 ---
 
-## <a id="where"></a>Where things stand: 18 December, Interactive Reading going live across the library
+## <a id="where-pass"></a>Where things stand: 18 December, evening, the second pass and then Books
+
+**His assignment, verbatim:** *"Okay get down some version of that somewhere, and back to the task. Do a second pass at this library, adhereing to the 65%, two paragrph constraint, using my voice in a contextually accurate way, and then moving back to Books to nail down the form in which we explain the design of our most essential definition for what it means to be a book in this library, from a design perspective"*. And of that form: *"But we design abstractions as much as presentations and visualizations, so a design is a rather abstract specification because we specify abstractions!"*, kept as clause 4.3.1 of Writing a Chapter.
+
+**Down, as he asked:** his account of consciousness stands in [Vision](../../../identity/.subject/6-vision.tsx), after the librarian, in four sections framed as a self-portrait, its formal phrases in his exact words and called out in italics, each a Word that says its own Emphasis. Its forms and his corrections are kept in [Semantic Homeostasis](../the-semantics-of-books/20-semantic-homeostasis.md). Nowhere else in the library, on his word, kept as clause 4.3.2.
+
+**A defect found on the way, and the form that fixed it:** `<Emphasis>` written inside a paragraph italicized the whole paragraph and drew none of its own words, because a Format adds its container to the writing it is said of. A phrase is emphasized by making it a writing: `<Word><Emphasis />phrase</Word>`. The checks had read 33 italics and passed; the photograph showed the words missing.
+
+## <a id="where"></a>Where things stood: 18 December, Interactive Reading going live across the library
 
 **All four slices are built and committed:** the Canonical Interactive and its family in On Interactives, a Margin said of every writing by every Book, the note's canonical at the end of the last line, and Doug's Annotation Blue Light and Dark in the theme. [Interactive Reading goes live](#round) says what was built and measured, and what Codex left. Next: the `interactions` atom with the Highlight and Summary Interactions.
 

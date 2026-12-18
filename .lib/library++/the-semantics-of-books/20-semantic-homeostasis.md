@@ -12,7 +12,9 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 | The form | What it names |
 |---|---|
 | a self-evident yet inexplicable metaphysical phenomenon | a conscious experience, his definition after Chalmers and in homage to Newton |
-| perspective | a place from which explanations are made, an orientation from which they make sense |
+| perspective | what we formalize so as to be able to comprehend representations; a representation and not a literal thing: a place from which explanations are made, an orientation from which they make sense; never itself represented, it provides a medium for representation |
+| what is represented | what one sees from a perspective; representations viewed from a certain angle because they exist within the perspective |
+| singularly objective; objective to one individual | the first-person perspective, and exactly the sense in which it is subjective: the place from which a subject can explain the experiences they possess |
 | the locus of explanation; the first-person perspective | the self, and the language of its explanation |
 | first-person, second person and third person perspective; third person objective | the perspectives, an identity possessing one |
 | a semantic reference frame | where several perspectives come together to choose a canonical lexicon and build a shared language |
@@ -20,12 +22,12 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 | the explanatory gap | where explaining, within a perspective, runs out |
 | a self; evidence; inferences | the one a phenomenon is evident to, what it collects, what it makes |
 | a change in perspective | what the phenomenon is evidence of, and his synonym for a conscious experience |
-| transduction; transduced | a symbol taken in, as a measurement is, or a Gödel sentence internalized by a formalism, so that the formalism changes |
+| transduction; transduced | what a measurement does to a symbol, or a formalism internalizing a Gödel sentence, so that the formalism changes |
 | a change in what can be explained | a change in perspective |
 | a metalogical transduction carried out on a physical substrate | a metaphysical transduction, his synonym for perception |
 | identity | what persists across changes in perspective |
 | a coherent narrative; the substrate of identity | the form identity persists in |
-| the representation of the perspective | what a transduction changes, before which the new perspective does not exist |
+| the representation of the perspective | the representation a perspective is, never a representation of it; what a transduction changes, before which the new perspective does not exist |
 | identified as if axioms | how a new perspective holds what it can newly identify |
 | axioms permit no explanation, only assumption | why the change is inexplicable from within |
 | broken and repaired | what a perspective is as it changes |
@@ -35,6 +37,8 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 ## Internalized: the chain as definitions
 
 0. A perspective is a place from which explanations are made, an orientation from which they make sense. The locus of explanation is the self, and the language of that explanation is the first-person perspective. Doug, correcting a synthesis that had made a perspective what a self can explain: *"a perspective is a place from which explanations are made. It is an orientation from which perspectives make sense. The locus of explanation is the self and the language of that explanation is the first-person perspective"*.
+0.1 A perspective is a representation and not a literal thing, and it is never what is represented: it provides the medium, and what one sees from it is what is represented. The words of an autobiography are in the first-person perspective without being about it. Doug, the same day, correcting a reading of *the representation of the perspective* as the perspective being drawn: *"A perspective is a representation. It is not a literal thing. It is a place. What one sees from it is what is represented"*, and *"The words of an autobiography are in the first-person perspective right? The perspective is not represnted. It provides a medium for representation. The representation is from the perspective"*.
+0.2 The perspective is what we formalize so as to be able to comprehend representations, and representations are viewed from a certain angle because they exist within it. The first-person perspective is singularly objective, objective to one individual, and that is exactly the sense in which it is subjective: it is the place from which a subject can explain the experiences they possess. Doug, the same day: *"I would prefer to say that the perspective is what we formalize so as to be able to comprehend representations, and those representations are viewed from a certain angle because they exist within the perspective. It is tricky. The ifrst-person perspective is singularly objective. Objective to one indiviudal. This is exactly the sense is which it is subjective. It is the place from which a subject can explain the experiences they possess"*.
 1. A conscious experience is a self-evident yet inexplicable metaphysical phenomenon.
 2. Self-evident to a self, which collects evidence and makes inferences.
 3. The evidence such a phenomenon provides is a change in perspective.
@@ -74,4 +78,4 @@ These are places the chain leaves room. They are questions and not proposals, si
 
 ## What may be polished, and what may not
 
-The order, the rhythm and the joins may be polished when this is written for a reader. The forms in the table above may not be reworded. The next step is his: to answer what he wants of the questions, and to say where the polished account belongs, in his autobiography, in a book of the theory, or both.
+The order, the rhythm and the joins may be polished when this is written for a reader. The forms in the table above may not be reworded. He said where the polished account belongs, and where it does not: *"it can go in vision. Do NOT sprinkle that around the library. We don't run around saying what we formalize until wr do. We build the library metaphor. The canoncail semantics of SRT is library semantics so that will help use"*. It stands in his Vision, after the vision of the librarian, and nowhere else in the library, framed as he framed it: *"People take the meaning of consciousness very seriously. We must treat it with great care and great formality. But it can be expressed right now in my autobiography because I am painting a self-portait. It is the way I comprehend who I am from my first-person perspective"*. The questions above remain his.

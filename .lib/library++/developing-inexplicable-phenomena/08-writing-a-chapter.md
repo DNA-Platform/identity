@@ -45,6 +45,10 @@
 
 4.3 A design book is his voice less styled. It reviews a design: it justifies the abstraction and the presentation, and it lays out the correspondence of the semantic to the aesthetic, why what is seen expresses what is meant. Every design chapter has that correspondence in it.
 
+4.3.1 A design is a rather abstract specification, because what it specifies is abstractions as much as presentations and visualizations: a design chapter draws what a thing holds and says as well as how it looks. Doug, 2026-12-18, of the form in which Books explains what it means to be a book: *"But we design abstractions as much as presentations and visualizations, so a design is a rather abstract specification because we specify abstractions!"*
+
+4.3.2 What the library formalizes is never said around the library before it is formalized. The library speaks its own metaphor, letters to libraries, and the account of consciousness stands only in his Vision, as a self-portrait. Doug, 2026-12-18: *"hopefully that provides some meaning and it can go in vision. Do NOT sprinkle that around the library. We don't run around saying what we formalize until wr do. We build the library metaphor. The canoncail semantics of SRT is library semantics so that will help use"*, and *"it can be expressed right now in my autobiography because I am painting a self-portait. It is the way I comprehend who I am from my first-person perspective"*.
+
 4.4 A reference manual is his logic: the most serious kind and the one that asks the clearest vision. It opens on the principle and then names the parts, why each abstraction is as it is and how they fit together, and it echoes the design chapter of what it documents. Asked, he chose the vision first over a definition alone.
 
 4.5 The project book, a catalogue and Inexplicable Colors are owed a policy of their own, learned from him by example as these were.
