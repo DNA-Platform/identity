@@ -24,7 +24,9 @@ its reports: [reports/the-remembered-impression](../../../src/reports/the-rememb
 
 ## Where it stands
 
-**Status:** proposed; RELION being built (2026-12-18, evening). Checked for it: the box (RTX 5080, 16 GB; 24 cores,
+**Status:** proposed; RELION 5.0.1 installed on the box (2026-12-18, evening: CPU, 123 programs, after two
+stops for missing headers, libtiff's and libpng's, both then built in place; cmake from Kitware's release because the
+box's Python cannot make an environment). Checked for it: the box (RTX 5080, 16 GB; 24 cores,
 60 GB; gcc 13; no CUDA toolkit, cmake, MPI or FFTW; TIFF and PNG without headers; Docker closed to our user), so RELION
 5.0.1 is built for the CPU under `.tools/relion` with everything it lacks built in place
 ([install_relion.sh](../../../src/analyses/the-remembered-impression/install_relion.sh)); the VEI paper's code, read
