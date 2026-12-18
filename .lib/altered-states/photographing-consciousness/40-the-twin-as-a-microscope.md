@@ -34,6 +34,33 @@ box's Python cannot make an environment). Checked for it: the box (RTX 5080, 16 
 metamer error, median 0.68, quartiles 0.50 to 1.00, 140 trials). Before it: the fly's-eye control at DOI 0, back
 projection alone, the twin's say a tenth of the algorithm's (`mri.py --upsample 0`).
 
+## The angle of a push (Doug, 2026-12-19; the current plan, supersedes the VEIs below)
+
+*"the VEI should be chosen to be perturbations - and the change in the activity can represent a probability that might be
+able to be interpreted as a distance that would correspond to an angle"*. It answers his own question of the evening
+before (*"But we don't have angles"*; *"you can't choose it without knowing the solution to the unknown"*).
+
+- **Why pushes and not strict VEIs:** a VEI keeps the twin's answer, so its distance is zero and it has no angle. A push
+  the twin notices is a new measurement and has one.
+- **The chain:** answers f to the picture and g to the pushed one; the overlap of the two single-trial activities (the
+  Bhattacharyya coefficient); angle = arccos(overlap). With bell-shaped scatter and d the change in units of it,
+  p = exp(-d^2/2), overlap = exp(-d^2/8) = p^(1/4), angle near d/2 when small. For quantum states the statistical
+  distance is the Hilbert-space angle (Wootters 1981, abstract read): the published link between his probability,
+  his distance and his superposition.
+- **What I added:** a probability cannot tell a push from its opposite; the direction of the change in activity must be
+  kept with it. So a view has two angles, how far (the tilt) and which way (around the photo).
+- **In microscopy already:** Coifman, Shkolnisky, Sigworth & Singer 2008 (read): views at unknown angles, the distances
+  between them made into probability-like weights, each view's angle read from the weights' first two eigenvectors, then
+  the standard reconstruction. Their distance is between pictures; his is in the twin's answer. `relion_reconstruct`
+  takes pictures with their angles (a STAR file) and can weight each (`--fom_weighting`), so the twin supplies what
+  RELION would have had to guess.
+- **Measured on our twin:** [angle_of_a_push.py](../../../src/analyses/the-remembered-impression/angle_of_a_push.py);
+  the numbers and the page are in
+  [the thread of Doug's insights](../../../src/analyses/the-remembered-impression/the-thread-of-dougs-insights.md).
+- **Untested, and everything rests on it:** that an angle in the activity acts as a view's angle in the picture. First
+  picture proposed: the ring (the remembered impression in the middle, eight pushes at one angle around it, opposite
+  ones opposite, one seed a page); something should slide as the eye goes round.
+
 ## The technique, in plain words
 
 1. **The views.** Many VEIs of the remembered impression: pictures that the twin reads as the impression (each within
@@ -80,7 +107,8 @@ one image that has a lot more detail than the light collected by our retina"*.
   repeated. The mouse's own history differs: it saw each test photo ten times before DOI and ten after.
 - **How cryo-EM samples:** many copies land at random, each is photographed once and faintly, nobody poses them, and how
   often a view turns up is data.
-- **Proposed (mine): the trials are the particles.** On every trial the mouse's activity departed from what the twin
+- **REFUTED the same evening** (Doug: *"But we only have one trial per image"*; and a departure lent from another photo
+  is not this trial's own pattern). Kept so that it is not proposed again: **the trials are the particles (mine).** On every trial the mouse's activity departed from what the twin
   expected. The photo's expected answer with one recorded departure is one impression, made into a picture from the
   photo: 4,873 departures before DOI, 4,768 after, none invented and none pushed. It assumes a departure recorded on one
   photo could have happened on another. The check is a test photo's own ten trials, which need no borrowing.
