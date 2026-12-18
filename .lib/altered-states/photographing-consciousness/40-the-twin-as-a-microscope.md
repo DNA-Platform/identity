@@ -46,6 +46,44 @@ projection alone, the twin's say a tenth of the algorithm's (`mri.py --upsample 
    is not (the Fourier shell correlation at 0.143). And first, a known object through the same pipeline must come back.
 4. **The last step.** Guth's denoiser on the result, shown with and without.
 
+**A correction (2026-12-18, mine).** Step 2's weights are probabilities: never negative, and they only add. Nothing
+cancels there. Waves with phase, which do cancel, enter only in the hologram below. I had told Doug the two were one
+thing; they are two steps.
+
+## After the map: the hologram (proposed)
+
+Doug, 2026-12-18: *"Don't I want to see the 2D interpretation of this 3D image? Might we need a hologram? Not
+inspiration - literally might the math of holograms be the next processing step?"* Yes, literally. A hologram is the
+flat record of a solid object: the object's wave O on a plane, recorded against a reference wave R,
+`H = |O + R|^2 = |O|^2 + |R|^2 + 2 |O| |R| cos(phase of O - phase of R)`. One flat picture; each angle gives back a
+view; magnified, it is fringes (Gabor 1948; the tilted reference, Leith & Upatnieks 1962).
+
+- **Ours or the twin's:** the wavelength, the distance and the reference's tilt are our choices, and they set the
+  fringes' spacing. Only how the fringes bend comes from the map. Shown always beside the same hologram of a featureless
+  object, so that our fringes are not read as the twin's.
+- **It adds no information** to the map, and it inherits the map's failure if 3D fails.
+- **Without the solid object:** the steerable pyramid already gives a flat picture with an amplitude and a phase for
+  every pattern, none of it from an optical choice. The fallback, and the first to run.
+- **Code:** odak (Aksit, Kavakli and colleagues, UCL; pip; angular-spectrum propagation); OpenHolo's Python package
+  (point clouds). Neither installed.
+
+## Seeds against VEIs (proposed change to the plan)
+
+Doug, 2026-12-18: *"I'm also wondering if we want more seeds. Don't they provide a lot of novelty? Might they not be
+better than many VEIs? Not sure how to compose them"*. They are two kinds of novelty: VEIs show how far one seed's
+tolerance reaches; seeds show which tolerances are the data's and which are one network's accident.
+
+- **The one-seed plan has a flaw (mine).** Split one seed's VEIs into two halves and both halves share its blind spots,
+  so they agree on its accidents and the resolution curve passes them as supported.
+- **The repair: halves split by seed.** Seeds 0 and 1 against 2 and 3, or every such split of the five. RELION takes a
+  given split (`rlnRandomSubset` in the particle file; `exp_model.cpp`, `divideParticlesInRandomHalves`, draws its own
+  only when none is given).
+- **Three ways to compose them:** *pool* (each seed makes its own VEIs, all go in as views, the split by seed);
+  *agree* (one VEI must satisfy every seed: the intersection, fewer and safer); *together* (the seeds' activity
+  averaged, as the VEI paper's ensemble and our metamers do). Never an average of pictures.
+- **What we have seen:** at DOI 1, in all seven images, the ten metamers grouped by the trial and not by the seed. Seeds
+  differ, but less than the trial's state does. How far their blind directions differ is not measured.
+
 ## The reading: the photo as patterns with phase
 
 A photo can be written as a sum of patterns, each at a scale, an orientation and a place, each with an amplitude and a
@@ -178,6 +216,13 @@ is not a rigid object turning, which is why a 3D reconstruction may not be the r
   regularity from the autocorrelation.
 - Belhumeur, Hespanha & Kriegman 1997 (IEEE PAMI): Fisherfaces, LDA for few samples.
 - Koles 1991: common spatial patterns.
+
+**Added with the hologram and the seeds** (the first three from memory, to be read before use)
+- Leith & Upatnieks 1962 (JOSA): the tilted reference wave.
+- Lakshminarayanan, Pritzel & Blundell 2017 (NIPS): deep ensembles, separately started networks as a measure of what
+  the data leave open.
+- Fort, Hu & Lakshminarayanan 2019: separately started networks differ more than perturbations around one of them.
+- odak (github.com/kaanaksit/odak); OpenHolo for Python (github.com/robin9804/openholo_py, a mirror).
 
 ### Packages
 
