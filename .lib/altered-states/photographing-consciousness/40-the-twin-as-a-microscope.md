@@ -61,23 +61,36 @@ before (*"But we don't have angles"*; *"you can't choose it without knowing the 
   picture proposed: the ring (the remembered impression in the middle, eight pushes at one angle around it, opposite
   ones opposite, one seed a page); something should slide as the eye goes round.
 
-### Fourier ptychography, back (proposed 2026-12-19; Doug asked: *"What about the fourier pychtography now?"*)
+### Every constraint, and what each method breaks (2026-12-19)
 
-He liked it on the 18th and stopped it because we had no angles. A push's angle supplies them. I think it now fits better
-than RELION (my position, his ruling pending):
+Doug, when I called Fourier ptychography a better fit and then gave it a limit of 2x: *"This is not a flexible constraint
+problem"*. One broken constraint and a method is out.
 
-- **Flat, with phase.** Its result is one larger picture with a brightness and a phase at every place, not a cube. It
-  recovers the phase from the overlap between views, so no 3D map has to supply it for a separate hologram.
-- **Opposite lights.** For small changes, the part two opposite views share is the object's brightness and the part that
-  flips sign is its phase (my derivation from the weak-object form; the differential phase contrast papers of Tian &
-  Waller use it, abstracts read). So the photo would land in the brightness and the pushes in the phase.
-- **At most 2x.** The gain is (lens angle + light angle) / lens angle. A view in which the photo itself still shows is
-  lit from inside the lens's own angle; anything finer needs dark-field views, which our pushes are not.
-- **The untested link, sharper:** light from an angle shades a picture like a relief lit from one side, so one relief
-  must explain every push. Arbitrary pushes will not; the misfit says so. A known object first.
-- **Code:** PtyLab (Loetgering et al. 2023; Python, GPU; academic, non-commercial), `operationMode="FPM"`: images and the
-  lights' positions in, started from the upsampled mean image. Not installed. Views overlapping by 60% or more: about
-  twenty pushes for 2x (my estimate: the photo, an inner ring, an outer ring).
+**His, fixed:** (1) one flat picture; (2) much bigger, 2x and 10x; (3) the photo from afar, patterns on it when zoomed in;
+(4) the patterns the twin's, not the method's; (5) nothing averaged; (6) phase: opposites cancel at the twin's distance
+and leave a frequency; (7) the views are small pushes, each with an angle; (8) no unknown left open; (9) microscopy,
+published, with existing code; (10) each seed separate, Guth last, with and without; (11) one trial per training photo on
+each side of DOI, and test photos too.
+
+| method | breaks |
+|---|---|
+| strict VEIs as views | 7: the answer does not change, so no angle |
+| back projection as run on 2026-12-18 | 4: its own grid; 5: five seeds merged |
+| RELION | 1: a cube; 6: its weights only add |
+| Fourier ptychography (PtyLab) | 2: at most double the views' detail when every view shows the photo (gain = 1 + light angle / lens angle, and the photo shows only inside the lens's angle) |
+| the stereogram (OLAS) | 8: where each fringe starts is not known without a height |
+| pixel super-resolution | none found |
+
+**Pixel super-resolution** (Bishara, Su, Coskun & Ozcan 2010, read: a moved light shifts each small picture by a
+fraction of a pixel; 36 pictures at sixths of a pixel make one hologram on a grid six times finer, with phase). It is his
+fly. Size = the square root of the number of pictures: 100 for 10x. Each push sits at the position its angle names (one
+pixel of slide = 28 degrees on the airplane, so positions within half a pixel are within 14 degrees, where opposites are
+still opposite). Opposite pushes sit on opposite sides: from afar they cancel into the photo, up close they leave a
+frequency. To leave no unknown (mine): the answer asked for at each position is the twin's own answer to the photo slid
+there, and the picture, as with a VEI, the one that changes most while giving it.
+
+**Unsettled:** whether pushes that small can be seen (a made-up 10 degree push could not, by my eye); and a control with
+no push must return the enlarged photo without the method's grid.
 
 ## The technique, in plain words
 
