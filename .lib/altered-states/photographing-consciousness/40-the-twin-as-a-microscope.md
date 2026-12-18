@@ -67,6 +67,28 @@ view; magnified, it is fringes (Gabor 1948; the tilted reference, Leith & Upatni
 - **Code:** odak (Aksit, Kavakli and colleagues, UCL; pip; angular-spectrum propagation); OpenHolo's Python package
   (point clouds). Neither installed.
 
+## An experience, and how its impressions are sampled (2026-12-18; supersedes the VEI recipe in the plan's table)
+
+Doug: *"I wanted to use VEIs by inspiration, not literally. Maybe we want to give them a slight push, but we should be
+choosing images to use in the EM microscopy technique based on how the experiment samples"*; *"we are building an
+experience not a memory. The semantics of memory are because we are using an image in the training. We can repeat this
+on a test image to generate a new experience versus a familiar or a repreat experience"*; *"We fill in almost all
+detail ... We are building a familiar expreience - from a memory with many impressions over time, all assembled into
+one image that has a lot more detail than the light collected by our retina"*.
+
+- **The big image is an experience**, familiar (a training photo), new (a test photo the twin never trained on) or
+  repeated. The mouse's own history differs: it saw each test photo ten times before DOI and ten after.
+- **How cryo-EM samples:** many copies land at random, each is photographed once and faintly, nobody poses them, and how
+  often a view turns up is data.
+- **Proposed (mine): the trials are the particles.** On every trial the mouse's activity departed from what the twin
+  expected. The photo's expected answer with one recorded departure is one impression, made into a picture from the
+  photo: 4,873 departures before DOI, 4,768 after, none invented and none pushed. It assumes a departure recorded on one
+  photo could have happened on another. The check is a test photo's own ten trials, which need no borrowing.
+- **The slight push** is the microscopist's tilt of the stage, used when every particle lands the same way up (Tan et
+  al. 2017): added only if the impressions leave directions unvisited.
+- **Open:** departures give many impressions, not finer detail. That comes from other photos the twin has learned, seen
+  closer, and from Guth.
+
 ## Where the stack comes from, and how it folds into one big image (2026-12-18, researched, not built)
 
 Doug: the 3D map *"lacks a unique interpretation ... They represent lots of different interpretations aggregated into a
