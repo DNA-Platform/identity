@@ -67,6 +67,42 @@ view; magnified, it is fringes (Gabor 1948; the tilted reference, Leith & Upatni
 - **Code:** odak (Aksit, Kavakli and colleagues, UCL; pip; angular-spectrum propagation); OpenHolo's Python package
   (point clouds). Neither installed.
 
+## Where the stack comes from, and how it folds into one big image (2026-12-18, researched, not built)
+
+Doug: the 3D map *"lacks a unique interpretation ... They represent lots of different interpretations aggregated into a
+single hypothesis ... Doesn't a hologram solve the problem of providing a unified 2D interpretation of a coherent set
+of 3D images?"*; *"we could construct many images by going down the stack in many different angles and they all give you
+different images ... How do we fold that up into one BIG image?"*. A slice or a projection of the map, which is what
+this chapter had planned to show, is not an image of anything.
+
+**The stack's height is how freely a pattern slides.** RELION never sees height; it gives each view a turn. Turned by
+an angle f, a point at height z lands at `x' = x cos f - z sin f` (Abookasis & Rosen 2003, their Eq. 1). So a pattern
+that slides more as the view turns is placed higher, and a locked pattern stays in the middle plane. In the bipartite
+field the fixed subfield would lie flat and the texture would stand off it (my inference). I had told Doug there was
+nothing in 3D here and the height would be made up; withdrawn, with a condition:
+
+- **The condition:** the patterns must slide together, two turns a view accounting for all of them. If each slides on
+  its own, the height is made up.
+- **The test, before RELION:** the table of slides, views by patterns, and how few numbers a view it needs (the rank
+  argument of Tomasi & Kanade 1992). On a made-up stack one number a view explains 86% of the slides; the same slides
+  shuffled pattern by pattern, 8%; and slide per turn gives back each pattern's height (r 0.998).
+- **The limit:** from small unknown turns a height is known only up to a stretch (Belhumeur, Kriegman & Yuille 1999,
+  the bas-relief ambiguity).
+
+**Three published folds:**
+
+| fold | a place in the big image holds | seen whole |
+|---|---|---|
+| integral photograph (Lippmann 1908) | a small tile of every view of that place | the impression, in facets; no waves |
+| overlap-add stereogram, OLAS (Padmanaban, Peng & Wetzstein 2019) | every view of that place as a fringe, its direction and spacing the view's angle (`u = sin(angle) / wavelength`) | the impression; fringes close up |
+| Fourier hologram (Abookasis & Rosen 2003) | one whole view, as one complex number | not a picture until it is lit |
+
+**Chosen to propose: OLAS.** It is the inverse of the short-time Fourier transform, the local patterns-with-phase
+picture of this chapter. Views alone do not fix the fringes' phase (the paper calls the inversion ill-posed); the height
+does (`exp(i k z (1 - cos angle))` in the authors' code). **That is what RELION is for here:** it supplies the height, and
+`relion_project` makes the evenly spaced views. Code: github.com/computational-imaging/olas, MATLAB, academic use. The
+big image's size, the range of angles and the wavelength are ours to set.
+
 ## Seeds against VEIs (proposed change to the plan)
 
 Doug, 2026-12-18: *"I'm also wondering if we want more seeds. Don't they provide a lot of novelty? Might they not be
@@ -216,6 +252,18 @@ is not a rigid object turning, which is why a 3D reconstruction may not be the r
   regularity from the autocorrelation.
 - Belhumeur, Hespanha & Kriegman 1997 (IEEE PAMI): Fisherfaces, LDA for few samples.
 - Koles 1991: common spatial patterns.
+
+**The stack and the fold** (the first two read in part; the rest from search or memory)
+- Padmanaban, Peng & Wetzstein 2019, *Holographic near-eye displays based on overlap-add stereograms* (ACM TOG
+  38(6):214).
+- Abookasis & Rosen 2003, *Computer-generated holograms of three-dimensional objects synthesized from their multiple
+  angular viewpoints* (JOSA A 20:1537).
+- Lippmann 1908: integral photography.
+- Tomasi & Kanade 1992 (IJCV 9:137): shape and motion from the rank of the slides.
+- Belhumeur, Kriegman & Yuille 1999 (IJCV 35:33): the bas-relief ambiguity.
+- Punjani & Fleet 2021: 3D variability analysis, for views that are not one rigid object (in cryoSPARC, not open).
+- Powell & Stetson 1965 (JOSA): holographic interferometry, a thing recorded against its own earlier state.
+- Longuet-Higgins 1968 (Nature); Gabor 1969 (IBM J. Res. Dev.): holograms as a model of recall.
 
 **Added with the hologram and the seeds** (the first three from memory, to be read before use)
 - Leith & Upatnieks 1962 (JOSA): the tilted reference wave.
