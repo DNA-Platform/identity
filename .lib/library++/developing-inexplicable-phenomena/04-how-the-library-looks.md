@@ -49,7 +49,7 @@
 
 3.8 The file tree is the wide view's. On the table of contents' own page, the book view, the same contents are drawn as a table of contents: each part with its chapters indented under it, no arrows, no squares, no files, no head. Doug: *"One is a file list and one tree is not. You can probably make a component, but it might need different styles. A file trtee doesn't fit in a table of contents."*
 
-3.9 The classes are `$ContentTree`, `$Branch`, `$Leaf`, `$PageLeaf`, `$Turn` and `$PartNavigation` in [the reference manual's code](../../../reference/2.4.2-on-content-trees~code.tsx), and `$Fold` and `$Toggle` in [the parts' code](../../../reference/1.4-on-parts~code.tsx). The manual specifies them: [The Reference Manual](../../../reference/4-on-reference.tsx), section 5, and [The Parts](../../../reference/1.4-on-parts.tsx), section 4. The tree is a manual's and is said by `$ReferenceManual`: [The Right Scope](02-the-right-scope.md#worked) 2.1.
+3.9 The classes are `$ContentTree`, `$Branch`, `$Leaf`, `$PageLeaf`, `$Turn` and `$PartNavigation` in [the reference manual's code](../../../reference/2.4.2-on-content-catalogues~code.tsx), and `$Fold` and `$Toggle` in [the parts' code](../../../reference/1.4-on-parts~code.tsx). The manual specifies them: [The Reference Manual](../../../reference/4-on-reference.tsx), section 5, and [The Parts](../../../reference/1.4-on-parts.tsx), section 4. The tree is a manual's and is said by `$ReferenceManual`: [The Right Scope](02-the-right-scope.md#worked) 2.1.
 
 3.10 While a book is editing, only the open chapter and the table of contents are drawn: [The Book](../../../reference/2-on-books.tsx) 2.6. The measurement is in [Working Fast and Proving a Change](05-working-fast-and-proving-a-change.md#prove-once) 3.7.
 
