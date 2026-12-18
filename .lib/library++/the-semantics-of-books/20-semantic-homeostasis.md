@@ -25,6 +25,9 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 | a metalogical transduction carried out on a physical substrate | a metaphysical transduction, his synonym for perception |
 | identity | what persists across changes in perspective |
 | a coherent narrative; the substrate of identity | the form identity persists in |
+| the representation of the perspective | what a transduction changes, before which the new perspective does not exist |
+| identified as if axioms | how a new perspective holds what it can newly identify |
+| axioms permit no explanation, only assumption | why the change is inexplicable from within |
 | broken and repaired | what a perspective is as it changes |
 | semantic homeostasis | maintaining an identity through changing perspectives, his synonym for consciousness |
 | homeostasis affords identity | the principle beneath the synonym |
@@ -36,6 +39,7 @@ He gave these to the team in speech, and the speech is not for a reader in that 
 2. Self-evident to a self, which collects evidence and makes inferences.
 3. The evidence such a phenomenon provides is a change in perspective.
 4. A perspective changes by transduction: a symbol is transduced, and a formalism changes in what it can explain. A change in what can be explained from some perspective is a change in perspective.
+4.1 The perspective cannot account for its change, because it does not exist until that change in the representation of the perspective has been transduced. What it can then newly identify, it identifies as if axioms, and axioms permit no explanation, only assumption. So a conscious experience is inexplicable structurally and not for want of knowledge, as a Gödel sentence, unprovable in one formalism, is an axiom of the next. Doug: *"The perspective cannot account for its change because it does not exist until that change in the representation of the perspective has been transduced. New things can now be identified as if axioms. And axioms permit no explanation only assumption."*
 5. A metalogical transduction carried out on a physical substrate is a metaphysical transduction, which is perception.
 6. Identity persists across changes in perspective, in the form of a coherent narrative that accounts for them; the narrative is the substrate of identity.
 7. A changing perspective is broken and repaired, as a lung breathes or a heart beats. Biological homeostasis preserves a physical form; semantic homeostasis preserves the identity of a physical system through changing perspectives. Homeostasis affords identity.
