@@ -10,6 +10,33 @@ you quantify their angle in terms of what the VEI authors used as metrics. And t
 reports/photographing-experience titled various-impressions. Link to your theory paper, present the algorithm and keep the paper up to date
 and then show examples to characterize the variety - the set of impressions generated and how they are quantified"*.
 
+## What Doug asked for, 2026-12-19, 17:00 to 17:30 (the list to work from)
+
+Read [the analogy](../photographing-consciousness/40-the-twin-as-a-microscope.md#the-analogy) first. Doug: *"assemble into a todo list and do it after you finish your current context
+building tasks so when you change it is with the correct framework in mind"*.
+
+**Understanding**
+- [x] *"Say that back to me and explain it in five paragraphs ... write that down in photographing consciousness"*; *"read it frequently"*.
+- [x] *"Put in memory to refresh your context with this analogy from your own notes, the book chapter, the theory paper and the slides"*.
+
+**Twins and networks**
+- [x] *"make sure to use the right one! The one with DOI as an input"*: it is; the airplane is among the trials it learned from, in both recordings.
+- [ ] *"The network needs to have the airplane"*: `familiar` (run-20261219-1713-familiar-network).
+- [x] *"Keep the other network so we can do a new experience too"*: `as-shown-longer`, two copies.
+- [ ] *"Make 10 seeds even"* (run-20261219-1718-ten-seeds).
+- [x] *"Have code to generate the exact twin in the analysis folder so we have it as a reference"*: `the_twin.py`; every plane, answer and starting weight identical.
+
+**The slides**
+- [x] *"'Sharp where the eye attends' = say 'The Experience of Photorealism'"*.
+- [x] *"one or two good examples of those on one slide, and then maybe half that number to show more. Don't use that first one"*; *"calibrate for a medium sized desktop screen"*.
+- [x] *"Same for the next slide with the blue circles. Show less, and make the blue a little less transparent"*.
+- [x] Natural spots: *"keep that, add a slide above that is the same but with the best of them and less to be able to see ... keek the whole one in the next slide and mark is as detailed"*.
+- [x] *"consider spreading out text slides a bit more with illustration examples where you think the info is important"*.
+- [x] No "has to come from memory": *"we are simulating the experience of looking at the plane"*.
+
+**Then**
+- [ ] The airplane with the network that knows it; then the new experience; *"Let's ultimately do both and compare"*.
+
 ## What the collection is (Doug, 2026-12-19, as the sprint began)
 
 *"start a new sprint, and write down notes about keeping the theory paper in sync with the report, exploring various metamers and how they
