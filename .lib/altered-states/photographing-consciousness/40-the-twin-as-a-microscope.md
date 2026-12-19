@@ -30,6 +30,12 @@ experience, and it has to be large because its detail is finer than any one look
 subject is leaving the lens cap on, and leaving the airplane out of the network turns something familiar into a stranger. *"What do you need to do to stop
 treating this as an experiment and start seeing it as a photograph."* So before each step I ask: what is the mouse looking at, and does it know it?
 
+**What is right** (Doug, 2026-12-19, late). *"Right is what the twin says. We are photographing a high resolution experience of reality, not reality itself."* *"We are trying to photograph what seeing
+like this mouse looks like, and the 'twin' is literally the mouses twin."* The airplane on the screen is where every look starts; it is not the answer sheet. A texture the twin adds that the screen never had is
+not an error: it is what the photograph is for. The only thing that can be wrong is our reading of the twin. His anchor for the instrument: *"Valid microscopy under an interpretation of the twin that is
+isomorphic."* What I take faithful and isomorphic to mean is in [Sprint 31's anchors](../projection/31-sprint-31--wave-function-photography.md). I had written, as a worry, that agreement between two techniques
+*"doesn't make the twin right"*. *"Nancy, you kill me."*
+
 **A new experience, later.** *"Keep the other network so we can do a new experience too. Let's ultimately do both and compare."* The network taught the airplane
 is `familiar`; the one that never saw it is `as-shown-longer`.
 
@@ -77,7 +83,7 @@ getting a high res photo and see what's filled in"*; *"it needs a careful use of
 appropriately and adapting ... a very large number of them to the wave equation ... careful to be formal"*.
 
 **What it does.** One impression is the light. Each doubling of it keeps the light exactly (every small pixel stays the
-mean of the 2 x 2 it covers) and leaves only the detail open. What fills the detail is a law learned from the
+mean of the 2 x 2 it covers) and leaves only the detail open. *(Corrected 2026-12-19, late: this section marks its prints against the photograph on the screen and calls that "the true detail". That is the wrong standard. See [What is right](#the-analogy). The numbers are kept as a record of what that network does, not as a score of an experience.)* What fills the detail is a law learned from the
 photographs as they stood on the animal's screen, 144 x 256, of which the twin's 36 x 64 frames are the exact block
 means. So the first two doublings have a true answer, and any print can be marked against it.
 
@@ -94,7 +100,7 @@ equation's own form (the slope of log psi), without drawing them one at a time.
 | the lens before it | .52 | .89 |
 | **this lens** | **.59** | **.98** |
 
-The airplane, never shown to it, holds together: body, nose, wings, tail. Its engines and wheels are invented. *(This network had
+The airplane, never shown to it, holds together: body, nose, wings, tail. Its engines and wheels are the network's own. *(This network had
 not been taught the airplane, so it is not the familiar experience; see [the analogy](#the-analogy).)*
 
 **Whether the activity has a say.** The same photograph was held and only the activity changed. To the eye the trial's own
@@ -106,8 +112,7 @@ compared metamers pixel by pixel. Withdrawn 2026-12-19: never correlate a metame
 twin is the source of what is filled in. It is an upsampled impression, not a photograph of a familiar experience.
 
 **Open, and his to rule on:** whether a network taught on the world's photographs may shape the detail, or the animal's
-own 4,629 alone; whether one settled print is the experience, or what all the prints share. Past 144 x 256 nothing
-measured says what the detail should be, and the law is reused there on the assumption that photographs look alike
+own 4,629 alone; whether one settled print is the experience, or what all the prints share. Past 144 x 256 the light gives nothing, so the detail is whatever fills it in; the law is reused there on the assumption that photographs look alike
 across scale.
 
 Code and every attempt before it: [the-remembered-impression](../../../src/analyses/the-remembered-impression/.cover.md),
