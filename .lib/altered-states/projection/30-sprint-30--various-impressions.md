@@ -20,7 +20,7 @@ that"*.
 
 - **The collection is the object.** Not any one picture in it, and not their average. It stands for what is built while something is being
   experienced: attending, small movements, the same thing from different angles.
-- **It has no name yet.** Doug will name it with me. Until then: *the collection of impressions*. No name of mine goes in the report or the paper.
+- **Its name is a perspective.** Doug, 2026-12-19: *"Yes call the collection a perspectove"*.
 - Microsaccades are his picture of the process. No recorded eye position is used anywhere.
 
 ## Notes to work by
@@ -89,7 +89,7 @@ Simoncelli 2025's UNet, taught from nothing on 4,629 of the photographs the anim
 
 ## Seed 0's perspective, built by attending (2026-12-19)
 
-Doug: *"Yes please. Build a perspective of impressions"*. His word for the collection here is **a perspective**; used as such from now on, his to change.
+Doug: *"Yes please. Build a perspective of impressions"*. The collection is **a perspective**, his name for it.
 
 **The algorithm** ([perspective.py](../../../src/analyses/the-remembered-impression/perspective.py)): from the impression, follow the gradient that raises the
 answers (square roots) of the cells looking at one place (Gaussian, 3 pixels), a small step at a time, no noise. 48 places spread over where this seed's own
