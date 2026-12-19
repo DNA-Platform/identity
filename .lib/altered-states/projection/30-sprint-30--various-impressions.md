@@ -178,8 +178,27 @@ than usual the cells answer there ([saliency.py](../../../src/analyses/the-remem
 - **For the airplane it is a small change:** 0.65 to 1.11 of usual, 6% of the probability moved, the lower 16 rows from 40% to 45%. 28.7 patterns in the answers (28.3 without).
 - The pictures: [thirty](../../../src/analyses/the-remembered-impression/pages/attending-salient-seed-0-patterns.png), the first thirty that go 30 degrees or farther, nothing drawn on them.
 
-**Colours off the pictures** (Doug): *"The colors in the photos are less interesting than just seeing the pattern. We can see the location by the pattern"*. The ringed slide is out of
-the deck; the link to the moving picture is on the plain one.
+**The rings** (Doug): *"No we need the ringed slife, though perhaps the rings could be lighter and transparent so that we can see the pattern behind"*. I had taken the slide out; it is
+back, with lighter rings. The moving picture is named on it, beside the PDF.
+
+## What controls attention, the natural spots, and the tail by hand (2026-12-19, seed 0; halted for Doug)
+
+Doug: *"We really want to nail down what is you controlling attention ... and I really really want you to nail down how to sample this to capture the natural spots of attention"*;
+*"to capture the perspective, we need to use what the twin naturally predicts as what the mouse would attent to because this is a photo of the mouse's experience"*;
+*"I'm pretty sure we will need thousands of samples to do this. And I also need you to be able to express something like the density corresponding to each of those ... which would
+assign a positive number everywhere but represents what is in focus"*; *"see if you can by hand assemble a high resolution image of the tail with those images"*.
+
+All in the [report](../../../src/reports/photographing-experience/various-impressions.pdf), slides 7 to 16, and the
+[derivation](../../theory/attending-to-a-place/attending-to-a-place.pdf), equations 15 to 18.
+
+- **My settings** (window, directions, waves) move at most 4% of the attention. **The recording** fixes 86% of it: where the cells look.
+- **One moment, one place:** the highest peak of a moment's answers over their usual is attended (after Li 2002). Contrast rank 57 +- 2, control 50 +- 2. 46% is any photograph's.
+  The mouse's recorded trials: 54 +- 2 against 49 +- 3, not sure. On the airplane it attends to the right, where the wing and the trees meet, and seldom to the tail.
+- **Wrong turn:** without the word peak, the rim of the recorded region (14% of the places) took 72% of the attention.
+- **The density** is the window squared. Averages: plain gives the impression back; weighed by density the changes stay but two sets of 2,048 agree only 0.29. None is finer than the pixels.
+- **Micro-steps work, on a known answer:** 0.23 to 0.38 (4,096 looks), 0.48 (65,536), 0.51 (a million; the ceiling). No micro-step: 0.22 to 0.24 always.
+- **The climb's step size hardly matters:** 5 to 320 steps end within 3% of each other (median).
+- **Missing:** in an experience the fine picture has to come from memory.
 
 **His question, *"Whare are your anchors right now before you halt?"*:** his words; the first impression; the maths' own prediction; a control; his eye. **The missing one:** what
 tells a real impression from the network's own texture. Some of the finest draws look like checkerboards.
