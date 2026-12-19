@@ -129,6 +129,20 @@ Seed 0, the airplane. The mathematics is in [the theory paper](../../theory/the-
 | How far apart can two places be tied? | About 16 of the twin's pixels, then below the control | Same script. .29 at 1 pixel, .08 at 4, .019 at 8, .003 at 14; control .001. |
 | What does jittered phase look like? | Alone at each place: waves wash out. Alike over 8 to 72 pixels: halos, ripples, painterly edges | [phase_jitter_page.py](../../../src/analyses/the-remembered-impression/phase_jitter_page.py). No twin in it. My reading; Doug's eye stands. |
 
+### Steps 1 and 2, run (2026-12-19, 21:35; halted for Doug)
+
+[scanned.py](../../../src/analyses/the-remembered-impression/scanned.py), [two_readings.py](../../../src/analyses/the-remembered-impression/two_readings.py); pictures `pages/wave-function-photography/two-readings-*.png`. Seed 0, the tail, windows of 16 pixels, waves of 1% of the range.
+
+- **The check passes.** Ptychography, from strengths alone, returns the phase the wavelets kept: 0.02 to 0.03 radians RMS (allowed: 0.45), in deepinv and in Pty-Chi, for one look, a thousand and a hundred thousand. Overlap 0.88.
+- **The control fails, as it must:** no overlap, 1.6 to 1.7 radians.
+- **Both agree with the gradient** to 4 to 7%.
+- **The first run failed, and why.** At a thousand looks the scan was off by 107%. A wave of finite height adds an error of its own, the same in every look, so it grows as the number of looks and the push only as its square root (the first of the last concerns, met at once).
+  Two cures, both work: waves of 0.2% (off 6%), or each look read against the usual look, `sum((r - n f0) log f)` (off 4%). The second is mine; its slope is the same gradient.
+- **Waves of 4% fail** (off 36% for one look), as *What the twin gives* said they would.
+- **Overlap 0.69 is not enough here:** each library fails on some case, even given the gradient's own strengths. 0.88 is used.
+- **The star does not come back as a star.** What the looks ask for is the star as the twin feels it: bars and blobs at the star's place, not spokes. Both readings show the same thing. To my eye; Doug's stands. So reading the push is not yet a picture:
+  the picture needs the climb (the looks' likeliest picture), and the star must be judged there.
+
 ## The plan, one step at a time, each shown before the next
 
 1. **The test target, and the overlapping dataset.** At the tail: places overlapped by 69% or more, every wave of the grid, 16 phases, heights of 1% and 4%; the same with a faint star laid over the scene. One file, read by both paths.
