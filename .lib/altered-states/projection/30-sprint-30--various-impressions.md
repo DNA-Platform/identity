@@ -48,6 +48,45 @@ that"*.
 At the report. Then we look at it together. Not in this sprint: adding the drafts as waves, any upsampling, any network taught on them, Guth,
 DOI. (*"no more long runs"*, the same day.)
 
+## The idea of the report (Doug, 2026-12-19)
+
+*"I think we have a familiar first impression, and then the process of attending builds an onbjective perspective by collecting various impressions from
+many angles. They are then trandsuced into a single coherent repersentation that we call an experience. Please write that down as one of the early slides
+of the report. FOlish spelling and grammar but leave phrasing. We can polish it later"*. Said in answer to *"What I think: use attending"*.
+
+## Keep the diffusion network (Doug, 2026-12-19)
+
+*"In the sprint, please note to save your diffusion network. I realize that it was what David recommended, and we shouldn't discount it. It's
+architecture might provide the perspective we need to combine impressions, and it really might be a good last step, as is, to polish the image
+because it is build from the images the mouse has soon. And the plane doesn't need to be out of the network because we are doing familiar
+experiences and the plane is small."*
+
+**Two possible uses, both his:** its architecture, to combine the impressions; and the network as it is, as a last step that polishes the image.
+Neither is started, and neither is part of this sprint's work.
+
+**The network:** [as_shown.py](../../../src/analyses/the-remembered-impression/as_shown.py), the teaching named `as-shown-longer`. Guth, Kadkhodaie &
+Simoncelli 2025's UNet, taught from nothing on 4,629 of the photographs the animal was shown.
+
+- **Sizes:** it is given a picture of 36 x 64, the twin's own size and so a metamer's, and fills in 72 x 128; a second network goes on to 144 x 256, the
+  size the photographs had on the screen. Beyond that the second is used again, on an assumption.
+- **It was taught on the photographs, not on metamers.** An earlier one, `impressions-steady`, was taught on the metamers themselves, one for each
+  trained trial, each started from its photograph, at 36 x 64
+  ([learned_memories.py](../../../src/analyses/the-remembered-impression/learned_memories.py)). Those metamers were made with the five seeds together, not
+  each seed alone. It is kept too.
+- **What it does with what it is given:** it holds every pixel exactly (as the mean of the 2 x 2 it becomes) and adds detail between. So as it is it
+  would keep an impression's ripples, not smooth them.
+- **The airplane:** left out of `as-shown-longer`, in the teaching of `impressions-steady`. By his word it may be in; putting it in the first takes a new
+  teaching.
+
+**Where it is kept:** on the box, `~/doug/altered-states/.tools/remembered-laws/`; and a second copy on Doug's machine,
+`library/data/the-remembered-impression-networks/.tools/remembered-laws/` (neither is in git). SHA-256 begins:
+
+| File | SHA-256 |
+|---|---|
+| `as-shown-longer-72.pt` | `d0fbb881b66c7e5c` |
+| `as-shown-longer-144.pt` | `9669781dce7e9b03` |
+| `impressions-steady.pt` | `c2ce325f7c49fe5e` |
+
 ## Where things stand (2026-12-19, the exploring done; halted for Doug)
 
 His scope for this run: *"study the VEI code, ask yourself what they are doing ... Have an answer for different ways we can pull out the various
