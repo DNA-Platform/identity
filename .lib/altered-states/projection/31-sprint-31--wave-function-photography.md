@@ -4,7 +4,7 @@
 
 ---
 
-Read [the analogy](../photographing-consciousness/40-the-twin-as-a-microscope.md#the-analogy) first. Comes from [Sprint 30](30-sprint-30--various-impressions.md).
+**Before every step:** [the analogy](../photographing-consciousness/40-the-twin-as-a-microscope.md#the-analogy), then [the anchors](#the-anchors-2026-12-19-read-before-every-step). Comes from [Sprint 30](30-sprint-30--various-impressions.md).
 
 ## The goal (Doug, 2026-12-19)
 
@@ -16,59 +16,91 @@ compare. Also, run both through your lasts nights denoiser too."* Then: *"But th
 
 ## The anchors (2026-12-19; read before every step)
 
-Doug: *"Can you write down the anchors for this sprint? I'd like to give you some leeway to explore, but I need to know that you understand the goal, purpose and that you have voiced your concerns. We need to
-actually use these techniques correctly. There is no way to increase resoltuion if we misapply a technology and you are adapting these systems in an exotic way. That is what is exciting, but we need strong
-anchors to ground ourself in what an answer looks like"*.
+Doug: *"write down your reasoning for the anchors, show me that you can reason inside of them and not just memorize them, givem e one last set of conerns and let's go"*. This replaces the list of that afternoon, which still had a cell in it.
 
-### Purpose and goal
+**What we are making.** A photograph of the seeing of the airplane. The mouse is looking at it and knows it. Two large pictures from one set of looks, one by wavelets and one by ptychography, compared; then each with the denoiser beside it.
 
-- **Purpose:** a photograph of the seeing of the airplane. The mouse is looking at it and knows it. Light and memory act in the same look; the looks become one large coherent picture.
-- **Goal:** two large pictures from one set of looks, one by wavelets and one by ptychography, compared; the denoiser last and optional.
-- **Resolution serves that.** Doug: *"high resoltuon is not the goal. Photorealism is"*; and now, without it there is no large picture. The twin's own marks, such as the weave, are wanted. They are never counted as resolution.
+### 1. Start from the airplane
 
-### Seven anchors
+It is a photograph, so the thing is in front of the camera. Start from its first impression.
 
-1. **The subject.** Every picture starts from the first impression, with the airplane in view. One seed. Nothing has to be guessed or hidden.
-2. **The technique as published.** Before the twin's data go into a library, name the specimen, the window, the places, the waves and the counts, and say which number of ours is each one. If one is missing, we are not doing
-   ptychography, and we say so.
-3. **A test target first.** Microscopes are tested on a pattern everyone knows (a Siemens star). We lay a faint one over the scene, pass it through the twin and the whole method, and read off the finest spokes that come back in the right place.
-   The airplane is never the test; the target is.
-4. **Read the twin only where reading is right.** Phases only from changes of about 1% of the range or less; strengths only where a cell's answer is at the same level at every phase. Checked at every place used.
-5. **The same looks for both.** Same file, number of looks, spot, seed, size and grey scale. Otherwise the comparison says nothing.
-6. **Whose detail is it?** Each picture is kept in three states: what was in the light (144 x 256), what the looks added, what the denoiser added. Beside it, the same method with no looks.
-7. **The denoiser is last,** and nothing before it is chosen by how its result looks.
+The mathematics needs the same start. A small wave has a phase only if there is something to compare it with, as a hologram needs a reference beam. Here the reference is the airplane already in view. Start from grey and the phase has nothing to be measured against.
+*So the first impression is the constraint Doug asked about, and not only the first frame.*
+
+### 2. Ask the whole twin, never a cell
+
+*"I have never and won't ever ask for anything cell-by cell ... You shouldn't impose independence"*. The mouse sees an airplane, not what one cell prefers. What is tied together is tied in the answers as a whole, and cutting them up throws away just that.
+
+So there are only two questions we ask, both of everything at once: how far do the answers move, and does this look become more or less likely?
+
+### 3. Ask at several distances
+
+Can a texture here be tied to a pattern far away? Measured: yes, up to about 16 of the twin's pixels, a quarter of the picture. Beyond that there is nothing in one look.
+
+But 16 pixels is a different stretch of the airplane at each distance. Stepping back brings the tail and the nose within one reach; stepping closer puts 16 pixels across one edge. So distance is how we ask about far ties, and not only how we get detail.
+
+### 4. Let the gradient choose
+
+*"is the gradient the expression of that itself"*: yes. Over many looks the pushes are spread along the principal components of the whole picture's changes, each as often as the twin feels it. We do not pick directions, and we do not need to compute them.
+
+A picture has 2,304 directions at this size and the twin feels 908, but about 29 carry most of the pushes. The weak ones do get visited, seldom. Their certainty grows as the square root of the looks.
+
+### 5. Expect a patterned picture
+
+This follows from 4. If a few dozen patterns carry most pushes, a very large picture will be made largely of them: *"a very very patterned image"*, *"textured impressionism"*. So texture is not a failure, and I do not clean it away.
+
+It also means that I cannot tell by looking whether a texture is the mouse's view or our mistake. That is why 7 exists. And *"If there are none, then we can't force them"*.
+
+### 6. Give the technique exactly what it expects
+
+| Ptychography's word | Ours |
+|---|---|
+| The specimen | what a look asks to change, over the whole picture (its push) |
+| The window, the places, the waves | ours to set: one window size, places overlapping by 69% or more, every wave of the grid |
+| The counts | add the wave, turn it round its phase, and see how much the look's probability swings. The swing, squared |
+
+One look is one wave, and so is the sum of many looks: a single specimen, as the libraries want. Keep the phase of the swing and it is the wavelets' reading. Throw it away and ptychography has to find it again. **One dataset, two readings, and we already hold the phase ptychography should return.**
+
+The wave must be small, 1% of the range, or the twin no longer answers in proportion.
+
+### 7. Test on something known
+
+A faint star target, laid over the scene and passed through the whole chain. The finest spokes that come back in the right place are the resolution. The airplane is never the test.
+
+### 8. Size from the microscopy; the denoiser only denoises
+
+*"I think we want the image size not from the denoiser but from microscopy technique and the denoiser denoises"*. So the same number of pixels goes in and comes out. If the denoiser did the enlarging, the detail would be its own.
+
+It should perhaps not know the airplane: *"because we are modeling memory in other ways!"* The memory is in the twin. A denoiser that knew the airplane would put the memory in twice, and we could not say which one we were looking at. The candidate is `as-shown-longer`.
+His hope is that it will *"clarify the textures added and not remove them"*. Both pictures are always shown.
 
 ### What an answer looks like
 
-Fixed now, before any result. **The resolution is the finest wave that passes the first three.**
+Fixed before any result.
 
-| Check | Passes if | It must fail here (control) |
+| Check | Passes if | Must fail (control) |
 |---|---|---|
-| The test target | its spokes come back, phase within 1/14 of a wave RMS (Marechal) | no overlap; no looks |
-| Two halves of the looks, nothing shared | Fourier ring correlation above 0.143 (Rosenthal & Henderson 2003) | the cells shuffled |
-| Wavelets against ptychography | same size and phase where both can read, within the two halves' own spread | one path given other looks |
-| One cell's filter | predicts that cell's answers to pictures not used, better than its gradient does | a filter found without overlap |
-| A close-up | the target passes at the closer distance as it did at the first | the close-up put back in the wrong place |
-| Photorealism | Doug's eye | - |
+| The two readings | ptychography returns the phase the wavelets kept, within 1/14 of a wave RMS (Marechal) | windows that do not overlap |
+| The star | its spokes come back in place, to the same 1/14 | no looks; answers shuffled among the whole population |
+| Two halves of the looks | Fourier ring correlation above 0.143 (Rosenthal & Henderson 2003) | the same halves, shuffled |
+| A step closer | the star passes there as it did before | the close-up put back in the wrong place |
+| Photorealism, and the texture | Doug's eye | - |
 
-### My concerns
+### The last concerns
 
-1. **The light stops at 144 x 256.** Past that nothing on the screen can confirm a detail. It is the twin's and the denoiser's: part of the experience, but not resolution of the airplane.
-2. **Stepping closer may leave familiarity behind.** The airplane was in the training; a close-up of its tail was not. Is the mouse still looking at something it knows? This is a question about the framework, for Doug, and the twin's
-   answers alone cannot settle it.
-3. **Two halves can agree and both be wrong.** They share the twin, the start and the prior. Averaged noise has given back the very picture it was started from (Henderson 2013). So the target and the controls decide, not the halves alone.
-4. **The exotic step is mine:** using ptychography on a cell's filter instead of on a picture. The sum is the published one; the use is new, as far as I know. The evidence so far is all the cells added together, not one cell. A cell that is silenced by a wave gives a negative
-   strength, which no library accepts.
-5. **The wave function is a description, not a claim about the cortex.** Born's rule gives our probabilities. Drawing one outcome makes a detail definite, not more accurate. Waves that vary together are tied; we have not shown entanglement.
-6. **The denoiser can hide a failure.** With no looks at all it already gives a clean, soft airplane. Two denoised pictures may look alike whatever the techniques did.
-7. **The counts of looks are the least possible.** With every wave unknown at once the finer ones cost far more.
-8. **Me.** Today I told Doug a result from an unfair control, and took it back an hour later. So a control is judged before its result is reported.
+1. **Looks add up mistakes too.** Chance shrinks as looks are added. An error of the twin's does not: it comes back in every look. The weave did exactly that. So more looks make the twin's view certain, not the airplane.
+2. **The two readings share the same looks.** If they agree, we have read the twin correctly. It does not show that the twin is right.
+3. **The twin assumes some independence itself.** It was trained to give each count its own chance, given the picture. What the cells do together beyond the picture is not in it. We add no more of this, but we cannot take it out.
+4. **Stepping closer rests on generalization.** A close-up of the tail was never in the training. If the twin knows something general about straight lines, the star passes there. If not, we get its patterns and no line, and I will say so.
+5. **There is no high-resolution denoiser yet.** Ours learned on 144 rows, where a fine texture looks like noise. It may remove what we want clarified. It has not been tried at 2,304 x 4,096.
+6. **The average over all looks does not fit the software.** It is a mixture of specimens; Pty-Chi takes mixtures of beams only. So I give it one look, or a sum of looks, and adapt nothing by hand.
+7. **Me.** I went back to cells after being told not to, and I reported a result from an unfair control. Before each step: is the mouse looking at the airplane, is the whole twin being asked, and would the control fail?
 
-### The leeway I take, and where I stop
+### The leeway, and where I stop
 
-- **Free to explore:** steps 1 to 4 of the plan, at the tail, seed 0: windows, overlap, heights, which published algorithm. Runs on the box, under about 15 minutes each.
-- **Stop and show:** when a check fails, when its control passes, or when the two tail pictures exist.
-- **Ask first:** the two large pictures; any longer run; another seed; training anything; a method that is not published; any change to what the mouse is looking at.
+- **Free:** the tail, seed 0, published algorithms, runs on the box under about 15 minutes.
+- **Stop and show:** a check fails, a control passes, or the two tail pictures exist.
+- **Ask first:** the large pictures, longer runs, another seed, training anything, an unpublished method, any change to what the mouse looks at.
 
 ## Where things stand (2026-12-19, evening)
 
@@ -90,16 +122,20 @@ Seed 0, the airplane. The mathematics is in [the theory paper](../../theory/the-
 2. Looking longer from one distance will not give a large picture. Waves of about 4 of the twin's pixels are within reach. Finer ones must be brought there by stepping closer.
 3. One dataset can serve both: at every place, every wave, at small heights (the wavelets' path) and larger ones (the ptychography path).
 
-**The gap still open:** the twin gives each *cell's* strengths against the waves, not the *picture's*. My proposal, not yet tried or discussed: scan the cells by ptychography, get each cell's filter with its phases, then see the picture through
-known filters.
+| Asked since | Answer | How we know |
+|---|---|---|
+| Are the pushes principal components? | Yes: spread along them, each as often as the twin feels it | Exact. 20,000 drawn pushes agree within 2.3% over the first 50. |
+| How big is the space? | 908 directions of 2,304 felt; 1 / 10 / 50 / 100 carry 11 / 48 / 84 / 94% | [whole_twin_page.py](../../../src/analyses/the-remembered-impression/whole_twin_page.py) |
+| How far apart can two places be tied? | About 16 of the twin's pixels, then below the control | Same script. .29 at 1 pixel, .08 at 4, .019 at 8, .003 at 14; control .001. |
+| What does jittered phase look like? | Alone at each place: waves wash out. Alike over 8 to 72 pixels: halos, ripples, painterly edges | [phase_jitter_page.py](../../../src/analyses/the-remembered-impression/phase_jitter_page.py). No twin in it. My reading; Doug's eye stands. |
 
 ## The plan, one step at a time, each shown before the next
 
 1. **The test target, and the overlapping dataset.** At the tail: places overlapped by 69% or more, every wave of the grid, 16 phases, heights of 1% and 4%; the same with a faint star laid over the scene. One file, read by both paths.
-2. **One cell by ptychography.** Does its filter come back, and does it predict answers to pictures that were not used?
+2. **The two readings of one set of looks.** Does ptychography return the phase that the wavelets kept?
 3. **The tail, both ways,** from that one dataset: the target, then the two halves, then the two pictures.
 4. **Step closer:** does the target still pass on a close-up? Everything large rests on this. Shown before step 5.
-5. **Two large pictures,** 2,304 x 4,096, then each through the denoiser. Four pictures, one a file. Doug's word first.
+5. **Two large pictures,** 2,304 x 4,096, the size from the microscopy. Then each through the denoiser, at the same size. Four pictures, one a file. Doug's word first.
 6. **Two reports,** one for each technique: what it needs to be given, how we read the twin, its picture.
 
 **It stops** at any step that fails. Not in it: the other seeds, DOI, a new experience, hand-written substitutes for published software.
@@ -113,7 +149,7 @@ known filters.
 
 - I told Doug that far from the tail the twin itself helps to settle it. The control was unfair: its changes were spread over the whole view. With a fair one the twin adds nothing; overlap does it all
   ([settling_page.py](../../../src/analyses/the-remembered-impression/settling_page.py)).
-- A wavelet for each cell, when Doug meant wavelets for a spot (Sprint 30).
+- A wavelet for each cell, when Doug meant wavelets for a spot (Sprint 30). Then ptychography on each cell's filter: *"I have never and won't ever ask for anything cell-by cell"*. Out of the plan, the anchors and the paper.
 
 ## Doug's words on the two paths
 
@@ -137,6 +173,6 @@ An environment of its own on the box, `~/doug/altered-states/.tools/wave-functio
 
 ## Carried over from Sprint 30
 
-- The report *generalization-from-familiarity*, on the network taught only on the session's photographs. Doug asked for it as the next sprint before this one, and has not withdrawn it.
+- The report *generalization-from-familiarity*, on the network taught only on the session's photographs. Doug, 2026-12-19: it needs to be written up eventually, *"next sprint perhaps"*.
 - The network on each impression, or only at the end: *"That is a great experiment to run too"*. Since then: *"as a last step only"*, for these pictures.
 - The new experience, with the network that never saw the airplane, to compare. The other seeds, and the measures of Ding et al. 2026 across them. A full account of the sampling: every free setting, and who decides it.

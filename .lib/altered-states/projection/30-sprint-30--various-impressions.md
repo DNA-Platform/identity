@@ -10,6 +10,8 @@ you quantify their angle in terms of what the VEI authors used as metrics. And t
 reports/photographing-experience titled various-impressions. Link to your theory paper, present the algorithm and keep the paper up to date
 and then show examples to characterize the variety - the set of impressions generated and how they are quantified"*.
 
+**Doug's verdict (2026-12-19):** *"I would say the last sprint was cery successful. We explored what I wanted to explore."* Still owed from it: a report on the diffusion network, *"next sprint perhaps"*.
+
 ## Where things stand: CLOSED 2026-12-19
 
 Doug: *"So let's create the next sprint. Do you have the plane in current report and have it run through the demoiser thus far? That can be where we end. But upsample it with the
