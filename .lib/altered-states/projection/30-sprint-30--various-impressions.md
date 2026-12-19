@@ -54,6 +54,21 @@ DOI. (*"no more long runs"*, the same day.)
 many angles. They are then trandsuced into a single coherent repersentation that we call an experience. Please write that down as one of the early slides
 of the report. FOlish spelling and grammar but leave phrasing. We can polish it later"*. Said in answer to *"What I think: use attending"*.
 
+## The next sprint: generalization-from-familiarity (Doug, 2026-12-19)
+
+*"next sprint you will write a report on your diffusion network from last night, showing the airplane and ahmburger images that I have open and explaining how
+you made the diffusion network using only the images that we have in the training session. That is important in my opinion. Call that report
+'generalization-from-familiarity'"*.
+
+- **The pictures he had open:** [the airplane's impression, upsampled](../../../src/analyses/the-remembered-impression/pages/one-at-a-time/airplane-3-impression-upsampled.png)
+  (36 x 64 to 576 x 1024), [the hamburger, upsampled](../../../src/analyses/the-remembered-impression/pages/one-at-a-time/burger-3-upsampled.png) (72 x 128 to
+  144 x 256), and [one moment as it settles](../../../src/analyses/the-remembered-impression/pages/upsampled-impression-moment.png). Beside them in the same folder:
+  what each was given, the smooth enlargement as the control, and the photograph.
+- **The network:** `as-shown-longer`, below. It learned from 4,629 photographs of the training session and nothing else: no ImageNet weights, no other
+  pictures. It had seen neither the hamburger nor the airplane, so both are generalization from what is familiar.
+- **To say plainly in it:** past 144 x 256 nothing shown can teach it; the airplane's wheels and engines are invented. And he wants the airplane in the
+  training set from now on, so a network taught with it is a second one, beside this.
+
 ## Keep the diffusion network (Doug, 2026-12-19)
 
 *"In the sprint, please note to save your diffusion network. I realize that it was what David recommended, and we shouldn't discount it. It's
@@ -75,8 +90,8 @@ Simoncelli 2025's UNet, taught from nothing on 4,629 of the photographs the anim
   each seed alone. It is kept too.
 - **What it does with what it is given:** it holds every pixel exactly (as the mean of the 2 x 2 it becomes) and adds detail between. So as it is it
   would keep an impression's ripples, not smooth them.
-- **The airplane:** left out of `as-shown-longer`, in the teaching of `impressions-steady`. By his word it may be in; putting it in the first takes a new
-  teaching.
+- **The airplane:** left out of `as-shown-longer`, in the teaching of `impressions-steady`. It should be in: *"REmember the airplane should be in the training
+  set"* (Doug, 2026-12-19). The twin's training has it. The first network needs a new teaching with it before it is used.
 
 **Where it is kept:** on the box, `~/doug/altered-states/.tools/remembered-laws/`; and a second copy on Doug's machine,
 `library/data/the-remembered-impression-networks/.tools/remembered-laws/` (neither is in git). SHA-256 begins:
@@ -130,6 +145,46 @@ would be unbelievable"*. Of the moving picture: *"this moving is great!"* (slide
 - **The sampling proposed:** the cells are drawn in proportion to their activity on that one trial, each against its own usual activity; one cell attended at a
   time. Many cells look at one place and each wants something else there, so there are many impressions a place, more where the activity is high.
 - **What would show it is real:** the same cells, other photographs: the places attended must move with the picture. If they stay, it is only where the cells look.
+
+## Attending, sampled (2026-12-19, seed 0; halted for Doug)
+
+Doug: *"we need many many samples that represent attending to a location. We need to capture variety and we need to sample it right"*; *"I like this, document it.
+But I don't know how you are sampling it ... we should have that be something that falls out. If you choose the location, there should be a sort of falloff in
+probability when it is used in the QM and diffusion context. We need to sample each location, across scales and in many directions. Better to have those
+somehow determined by the twin"*.
+
+**The derivation:** [attending-to-a-place](../../theory/attending-to-a-place/attending-to-a-place.pdf). In words:
+
+1. Another moment: an answer the same cells might have given to the same impression (Poisson).
+2. Its push on the picture is the score, what a diffusion model follows. Each cell pulls along its own gradient.
+3. Attention takes the part of the push at one place, scale and direction, with Born's rule for the probability. The falloff is the window.
+4. The picture climbs toward that moment through what is attended; how far is drawn from the angle's own probability.
+
+**What my first way got wrong:** it added the cells at a place together and raised them all, so it gave one impression a place.
+
+**Measured** ([attending.py](../../../src/analyses/the-remembered-impression/attending.py)): 28 different patterns in the answers from 1,024 draws, 29 predicted, 7 the
+first way. The places drawn match the exact probability as well as fair draws do. Half the probability is in waves of about 3 pixels, a third in 6.
+
+**Saliency:** the place moves with the picture (half to 1.7 times its usual, 100 photographs), but toward the quiet parts: rank correlation with the photograph's own
+contrast -0.44 +- 0.03, control 0.01 +- 0.03. The same sign for every contrast window tried (1 to 5 pixels) and for edges. It is where the twin is easiest to
+move.
+
+**More where it is interesting** (Doug: *"ultimately we want our sample to be biased by saliancy ... we have the tools to sample changes everywhere and also sample more in
+places the twin things is most interesting"*). Li 2002: the strength of V1's answers is itself the saliency map. So a place's probability is multiplied by how much more
+than usual the cells answer there ([saliency.py](../../../src/analyses/the-remembered-impression/saliency.py), `attending.py 0 salient`).
+
+- It moves toward the contrast: +0.33 +- 0.03, 82 of 100 photographs, control -0.04. The mouse's own recorded activity, one trial each: +0.22, 76 of 100, control -0.04.
+- The twin's map and the recorded one agree at 0.65 (93 of 100, control -0.06), but the twin was trained on those trials.
+- **For the airplane it is a small change:** 0.65 to 1.11 of usual, 6% of the probability moved, the lower 16 rows from 40% to 45%. 28.7 patterns in the answers (28.3 without).
+- The pictures: [thirty](../../../src/analyses/the-remembered-impression/pages/attending-salient-seed-0-patterns.png), the first thirty that go 30 degrees or farther, nothing drawn on them.
+
+**Colours off the pictures** (Doug): *"The colors in the photos are less interesting than just seeing the pattern. We can see the location by the pattern"*. The ringed slide is out of
+the deck; the link to the moving picture is on the plain one.
+
+**His question, *"Whare are your anchors right now before you halt?"*:** his words; the first impression; the maths' own prediction; a control; his eye. **The missing one:** what
+tells a real impression from the network's own texture. Some of the finest draws look like checkerboards.
+
+**Not run:** the other seeds, the diffusion network's score added to the push.
 
 ## Where things stand (2026-12-19, the exploring done; halted for Doug)
 
