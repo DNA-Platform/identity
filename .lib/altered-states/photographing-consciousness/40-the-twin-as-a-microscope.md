@@ -4,6 +4,35 @@
 
 ---
 
+## The analogy
+
+Read this first, and often. Doug, 2026-12-19: *"What does remembered mean? What is impression? Memory is that the image was in the training. Impresion means
+it is a metamer starting with the object of attention (which is the subject matter of the photograph). Say that back to me and explain it in five
+paragraphs so you internalzie and then write that down in photographing consciousness in the chaper for this, and read it frequently."* What I said back:
+
+**The subject.** A photograph has a subject, and ours is the airplane. The mouse is looking at it. It is in front of the animal now, light is coming off it,
+and it is the object of attention. What we want to photograph is not the airplane, and not the cortex, but the seeing of the airplane.
+
+**Remembered.** The airplane was in the training. The twin learned this animal's answers to it, along with thousands of other pictures, so the one who is
+looking already knows it. "Remembered" does not mean the plane is gone and being called back to mind. It describes the looker: this is familiar. That is why
+everything that takes part in the seeing, the twin and the diffusion network alike, has to have learned the airplane too.
+
+**Impression.** An impression is a metamer that starts from the airplane itself. Starting there is what makes it an impression *of* the airplane: the thing
+presses, and it leaves a mark. The mark is not the thing. It is a different picture that the cells answer the way they did in that one moment, made while the
+airplane stays in view. Start from a blank instead and you get eyes closed, which is something else.
+
+**The remembered impression, and the experience.** Put together, it is something familiar, met now. Light and memory work at once: the light holds the scene,
+and what was learned fills in what the light cannot carry. Then attention moves. Each look gives another impression, sharp where it attended and soft
+elsewhere, and together they are a perspective. They become one coherent picture with more in it than any single look brought. That picture is the
+experience, and it has to be large because its detail is finer than any one look.
+
+**Where I kept going wrong.** I treated the airplane as an answer to be hidden and then guessed at. That is how you test a model. In a photograph, hiding the
+subject is leaving the lens cap on, and leaving the airplane out of the network turns something familiar into a stranger. *"What do you need to do to stop
+treating this as an experiment and start seeing it as a photograph."* So before each step I ask: what is the mouse looking at, and does it know it?
+
+**A new experience, later.** *"Keep the other network so we can do a new experience too. Let's ultimately do both and compare."* The network taught the airplane
+is `familiar`; the one that never saw it is `as-shown-longer`.
+
 ## Whose idea
 
 Doug's, 2026-12-18. *"Hyperacuity from small eye movements - this was the intuition that occured to me"*; *"I want to see
@@ -65,7 +94,8 @@ equation's own form (the slope of log psi), without drawing them one at a time.
 | the lens before it | .52 | .89 |
 | **this lens** | **.59** | **.98** |
 
-The airplane, never shown to it, holds together: body, nose, wings, tail. Its engines and wheels are invented.
+The airplane, never shown to it, holds together: body, nose, wings, tail. Its engines and wheels are invented. *(This network had
+not been taught the airplane, so it is not the familiar experience; see [the analogy](#the-analogy).)*
 
 **Whether the activity has a say.** The same photograph was held and only the activity changed. To the eye the trial's own
 activity leaves the airplane as it was, and a trial recorded at another photograph darkens or bleaches it. The detail hardly

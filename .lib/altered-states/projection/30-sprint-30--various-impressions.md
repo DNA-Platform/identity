@@ -91,7 +91,7 @@ Simoncelli 2025's UNet, taught from nothing on 4,629 of the photographs the anim
 - **What it does with what it is given:** it holds every pixel exactly (as the mean of the 2 x 2 it becomes) and adds detail between. So as it is it
   would keep an impression's ripples, not smooth them.
 - **The airplane:** left out of `as-shown-longer`, in the teaching of `impressions-steady`. It should be in: *"REmember the airplane should be in the training
-  set"* (Doug, 2026-12-19). The twin's training has it. The first network needs a new teaching with it before it is used.
+  set"* (Doug, 2026-12-19). The twin's training has it. `familiar` is the first network taught with it; `as-shown-longer` is kept for a new experience.
 
 **Where it is kept:** on the box, `~/doug/altered-states/.tools/remembered-laws/`; and a second copy on Doug's machine,
 `library/data/the-remembered-impression-networks/.tools/remembered-laws/` (neither is in git). SHA-256 begins:
@@ -196,9 +196,12 @@ All in the [report](../../../src/reports/photographing-experience/various-impres
   The mouse's recorded trials: 54 +- 2 against 49 +- 3, not sure. On the airplane it attends to the right, where the wing and the trees meet, and seldom to the tail.
 - **Wrong turn:** without the word peak, the rim of the recorded region (14% of the places) took 72% of the attention.
 - **The density** is the window squared. Averages: plain gives the impression back; weighed by density the changes stay but two sets of 2,048 agree only 0.29. None is finer than the pixels.
-- **Micro-steps work, on a known answer:** 0.23 to 0.38 (4,096 looks), 0.48 (65,536), 0.51 (a million; the ceiling). No micro-step: 0.22 to 0.24 always.
+- **Micro-steps work, looking at the airplane itself:** 0.23 to 0.38 (4,096 looks), 0.48 (65,536), 0.51 (a million; the ceiling). No micro-step: 0.22 to 0.24 always.
 - **The climb's step size hardly matters:** 5 to 320 steps end within 3% of each other (median).
-- **Missing:** in an experience the fine picture has to come from memory.
+- **Corrected by Doug:** I wrote that the fine picture has to come from memory. *"no, we are simulating the experience of looking at the plane"*. The airplane is there, and familiar:
+  the looks bring the detail and what was learned fills in with them. See [the analogy](../photographing-consciousness/40-the-twin-as-a-microscope.md#the-analogy).
+- **Two networks, both kept** (Doug: *"Keep the other network so we can do a new experience too. Let's ultimately do both and compare"*): `familiar`, taught the airplane;
+  `as-shown-longer`, never shown it.
 
 **His question, *"Whare are your anchors right now before you halt?"*:** his words; the first impression; the maths' own prediction; a control; his eye. **The missing one:** what
 tells a real impression from the network's own texture. Some of the finest draws look like checkerboards.
