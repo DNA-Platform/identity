@@ -24,7 +24,12 @@ its reports: [reports/the-remembered-impression](../../../src/reports/the-rememb
 
 ## Where it stands
 
-**Status:** proposed; RELION 5.0.1 installed on the box (2026-12-18, evening: CPU, 123 programs, after two
+**Status, 2026-12-19:** building. The process is modelled, its premises are measured on the twin, and the first
+print that holds together as a photograph is made ([the lens](#the-lens-that-makes-the-print-2026-12-19) below). The
+theory paper is [The Remembered Impression](../../theory/the-remembered-impression/main.tex). What is below in this
+section is the state of the evening before, kept for RELION, which is parked.
+
+**2026-12-18, the evening:** RELION 5.0.1 installed on the box (2026-12-18, evening: CPU, 123 programs, after two
 stops for missing headers, libtiff's and libpng's, both then built in place; cmake from Kitware's release because the
 box's Python cannot make an environment). Checked for it: the box (RTX 5080, 16 GB; 24 cores,
 60 GB; gcc 13; no CUDA toolkit, cmake, MPI or FFTW; TIFF and PNG without headers; Docker closed to our user), so RELION
@@ -34,7 +39,49 @@ box's Python cannot make an environment). Checked for it: the box (RTX 5080, 16 
 metamer error, median 0.68, quartiles 0.50 to 1.00, 140 trials). Before it: the fly's-eye control at DOI 0, back
 projection alone, the twin's say a tenth of the algorithm's (`mri.py --upsample 0`).
 
-## The angle of a push (Doug, 2026-12-19; the current plan, supersedes the VEIs below)
+## The lens that makes the print (2026-12-19)
+
+His, 2026-12-19: *"Did you capture how to compute the VEI-like metamers from image (impressions) so we can actually build
+this form of lens to focus something in much higher resolution due to the upsampling powers of memory?"*; *"we need the
+actual computation to build this image. I want very very high res photos. Think nature submission. WE will start by just
+getting a high res photo and see what's filled in"*; *"it needs a careful use of sampling impressions. weighting them
+appropriately and adapting ... a very large number of them to the wave equation ... careful to be formal"*.
+
+**What it does.** One impression is the light. Each doubling of it keeps the light exactly (every small pixel stays the
+mean of the 2 x 2 it covers) and leaves only the detail open. What fills the detail is a law learned from the
+photographs as they stood on the animal's screen, 144 x 256, of which the twin's 36 x 64 frames are the exact block
+means. So the first two doublings have a true answer, and any print can be marked against it.
+
+**How the many drafts come in.** Miyasawa's identity: the slope of the log of the summed, spread-out drafts is their
+weighted mean less the place it is taken from. A network taught by squared error returns that mean, so one pass weighs
+every draft there is, each by its own probability. That is his very large number of impressions, weighted, in the wave
+equation's own form (the slope of log psi), without drawing them one at a time.
+
+**What it earns**, on 48 photographs kept out of the teaching, against the true detail:
+
+| | r with the true detail | strength of the detail |
+|---|---|---|
+| smooth enlargement, to 72 x 128 | .56 | .57 |
+| the lens before it | .52 | .89 |
+| **this lens** | **.59** | **.98** |
+
+The airplane, never shown to it, holds together: body, nose, wings, tail. Its engines and wheels are invented.
+
+**Whether the moment has a say.** The same photograph was held and only the activity changed. The trial's own activity
+bends the impression by 4% of its range; another trial's activity bends it by 12%, and further in 47 of 48 photographs,
+both for photographs the twin learned and for photographs it never met. The same activity with its cells shuffled bends
+it by 8 to 9%. So the scene and its own activity agree, and the print carries the moment **in its light**. In its fine
+detail the moment has hardly any say yet: the lens fills detail in from what the animal was shown, not from its cells.
+
+**Open, and his to rule on:** whether a network taught on the world's photographs may shape the detail, or the animal's
+own 4,629 alone; whether one settled print is the experience, or what all the prints share. Past 144 x 256 nothing
+measured says what the detail should be, and the law is reused there on the assumption that photographs look alike
+across scale.
+
+Code and every attempt before it: [the-remembered-impression](../../../src/analyses/the-remembered-impression/.cover.md),
+*The lens*.
+
+## The angle of a push (Doug, 2026-12-19; supersedes the VEIs below)
 
 *"the VEI should be chosen to be perturbations - and the change in the activity can represent a probability that might be
 able to be interpreted as a distance that would correspond to an angle"*. It answers his own question of the evening
@@ -412,6 +459,20 @@ is not a rigid object turning, which is why a 3D reconstruction may not be the r
 - Hopfield 1982 (PNAS): recall as pattern completion.
 - Edelman 1989, *The Remembered Present*: the name.
 - Babcock 1953; Liang, Williams & Miller 1997 (JOSA A): adaptive optics and the guide star (the glasses, paused).
+
+**The lens: a photograph's law, scale by scale**
+- Miyasawa 1961 (Bull. Inst. Internat. Statist. 38:181); Kadkhodaie & Simoncelli 2020 (arXiv 2007.13640, eq. 3): the
+  best denoised estimate is the noisy picture plus the variance times the slope of the log density.
+- Guth, Coste, De Bortoli & Mallat 2022, *Wavelet score-based generative modeling* (arXiv 2208.05003): the law of a
+  picture written as the law of its details given the next coarser picture, scale after scale. **The form used.**
+- Kadkhodaie, Guth, Mallat & Simoncelli 2023 (ICLR, arXiv 2303.02984): the same with a network per scale given the
+  clean coarse picture, its details local; super-resolution shown.
+- Karras, Aittala, Aila & Laine 2022 (NeurIPS): the network's scalings by noise level, and settling with a little new
+  noise at each step.
+- Zdeborova & Krzakala 2016 (Advances in Physics, arXiv 1511.02476): the Nishimori condition; when the law is right,
+  two prints from one light agree with each other as much as each agrees with the truth.
+- Prusky, West & Douglas 2000 (Vision Research 40:2201): a C57BL/6 mouse sees to about 0.5 cycles a degree, what
+  72 x 128 pixels on this screen can hold.
 
 **Found on the way, for the patterned images and the LDA**
 - Lin, Wang & Yang 1997 (Pattern Recognition Letters 18:433); Chetverikov 2000 (Image and Vision Computing 18:975):
