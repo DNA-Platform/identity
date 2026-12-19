@@ -23,8 +23,8 @@ building tasks so when you change it is with the correct framework in mind"*.
 - [x] *"make sure to use the right one! The one with DOI as an input"*: it is; the airplane is among the trials it learned from, in both recordings.
 - [ ] *"The network needs to have the airplane"*: `familiar` (run-20261219-1713-familiar-network).
 - [x] *"Keep the other network so we can do a new experience too"*: `as-shown-longer`, two copies.
-- [ ] *"Make 10 seeds even"* (run-20261219-1718-ten-seeds).
-- [x] *"Have code to generate the exact twin in the analysis folder so we have it as a reference"*: `the_twin.py`; every plane, answer and starting weight identical.
+- [x] *"Make 10 seeds even"*: run-20261219-1718-ten-seeds; seeds 5 to 9 predict as well as 0 to 4 (validation .443 to .453 against .441 to .455). Not yet used: each needs its own perspective.
+- [x] *"Have code to generate the exact twin in the analysis folder so we have it as a reference"*: `the_twin.py`; every plane, answer and starting weight identical. Seed 0 taught again answers like the pinned one (median correlation .998 a cell); the weights are not identical, as the lab's trainer warns for a GPU.
 
 **The slides**
 - [x] *"'Sharp where the eye attends' = say 'The Experience of Photorealism'"*.
