@@ -10,6 +10,29 @@ you quantify their angle in terms of what the VEI authors used as metrics. And t
 reports/photographing-experience titled various-impressions. Link to your theory paper, present the algorithm and keep the paper up to date
 and then show examples to characterize the variety - the set of impressions generated and how they are quantified"*.
 
+## Where things stand: CLOSED 2026-12-19
+
+Doug: *"So let's create the next sprint. Do you have the plane in current report and have it run through the demoiser thus far? That can be where we end. But upsample it with the
+denoiser if possible"*; *"And call the sprint done right?"*. Next: [Sprint 31, Wave Function Photography](31-sprint-31--wave-function-photography.md).
+
+**Delivered:** the report [various-impressions](../../../src/reports/photographing-experience/various-impressions.pdf), ending on the airplane after the denoiser; the papers
+[The Remembered Impression](../../theory/the-remembered-impression/main.tex) and [attending-to-a-place](../../theory/attending-to-a-place/attending-to-a-place.pdf).
+
+**Learned**, seed 0, the airplane:
+
+- **Attending gives the variety.** One moment, one place: the twin says where, we say how many.
+- **Detail finer than the twin's pixels comes only with micro-steps**, looking at the airplane itself, and takes tens of thousands of looks.
+- **The weave on the tail is the twin's.** Smaller steps leave it; a perfect camera, through the same code, has none. The twin hardly answers to fine slanted lines.
+- **The twin's own wave at the tail is two gratings at right angles**, each with two parts a quarter cycle apart. The real parts are the twin's; the second parts we made by moving
+  them on a quarter cycle.
+- **The network belongs at the end.** With noise of 10% of the range added and removed, the airplane changes by 1.5% and the weave stays.
+
+**Not done, against what was asked:** five populations (one seed was explored; ten twins are trained); the measures of Ding et al. 2026 across populations; whether a population is its
+seed's own; the new experience. All carried to Sprint 31.
+
+**Wrong turns:** the network put inside the sampling (he moved it to the end); the weave blamed on square pixels; a wavelet built with its real part upright and its imaginary part level
+(Doug: *"the direction of the grating should rotate 90 degrees"*); one wavelet a cell when he meant wavelets for a spot; patterns described before he had seen them.
+
 ## What Doug asked for, 2026-12-19, 17:00 to 17:30 (the list to work from)
 
 Read [the analogy](../photographing-consciousness/40-the-twin-as-a-microscope.md#the-analogy) first. Doug: *"assemble into a todo list and do it after you finish your current context
@@ -21,7 +44,7 @@ building tasks so when you change it is with the correct framework in mind"*.
 
 **Twins and networks**
 - [x] *"make sure to use the right one! The one with DOI as an input"*: it is; the airplane is among the trials it learned from, in both recordings.
-- [ ] *"The network needs to have the airplane"*: `familiar` (run-20261219-1713-familiar-network).
+- [x] *"The network needs to have the airplane"*: `familiar` (run-20261219-1713-familiar-network).
 - [x] *"Keep the other network so we can do a new experience too"*: `as-shown-longer`, two copies.
 - [x] *"Make 10 seeds even"*: run-20261219-1718-ten-seeds; seeds 5 to 9 predict as well as 0 to 4 (validation .443 to .453 against .441 to .455). Not yet used: each needs its own perspective.
 - [x] *"Have code to generate the exact twin in the analysis folder so we have it as a reference"*: `the_twin.py`; every plane, answer and starting weight identical. Seed 0 taught again answers like the pinned one (median correlation .998 a cell); the weights are not identical, as the lab's trainer warns for a GPU.
@@ -35,7 +58,8 @@ building tasks so when you change it is with the correct framework in mind"*.
 - [x] No "has to come from memory": *"we are simulating the experience of looking at the plane"*.
 
 **Then**
-- [ ] The airplane with the network that knows it; then the new experience; *"Let's ultimately do both and compare"*.
+- [x] The airplane with the network that knows it.
+- [ ] Then the new experience; *"Let's ultimately do both and compare"*. Carried to [Sprint 31](31-sprint-31--wave-function-photography.md).
 
 ## What the collection is (Doug, 2026-12-19, as the sprint began)
 
@@ -235,7 +259,7 @@ tells a real impression from the network's own texture. Some of the finest draws
 
 **Not run:** the other seeds, the diffusion network's score added to the push.
 
-## Where things stand (2026-12-19, the exploring done; halted for Doug)
+## The first exploring: ways to a variety (2026-12-19, halted for Doug)
 
 His scope for this run: *"study the VEI code, ask yourself what they are doing ... Have an answer for different ways we can pull out the various
 impressions"*; *"Use VEI literally, as inspiration, and ask your self about my moving an image through space changed by gradient in a way that is
