@@ -87,6 +87,33 @@ Simoncelli 2025's UNet, taught from nothing on 4,629 of the photographs the anim
 | `as-shown-longer-144.pt` | `9669781dce7e9b03` |
 | `impressions-steady.pt` | `c2ce325f7c49fe5e` |
 
+## Seed 0's perspective, built by attending (2026-12-19)
+
+Doug: *"Yes please. Build a perspective of impressions"*. His word for the collection here is **a perspective**; used as such from now on, his to change.
+
+**The algorithm** ([perspective.py](../../../src/analyses/the-remembered-impression/perspective.py)): from the impression, follow the gradient that raises the
+answers (square roots) of the cells looking at one place (Gaussian, 3 pixels), a small step at a time, no noise. 48 places spread over where this seed's own
+cells look. Each walk is kept at 15, 32, 45, 60 and 75 degrees by the cells' answers: 239 impressions (the leftmost place never reached 75).
+
+**The control:** the same walks, each place's cells swapped for others that look anywhere.
+
+| At 60 degrees | Attending | Control |
+|---|---|---|
+| the change within 8 pixels of the place (9% of the picture), median | 81% | 22% |
+| from the place to the centre of the change, median | 1.6 pixels | 11 pixels |
+| likeness of two impressions' answers, mean | 0.09 | 0.58 |
+| different patterns in the answers | 6.7 | 5.3 |
+| different patterns on the page | 5.4 | 8.9 |
+
+- **What is seen** (mine, tentative): at the airplane, its body darkens and the sky at its edge lightens; in open sky, ripples and stripes. The control makes
+  ripples right of the tail wherever it was meant to attend.
+- **About 12 places already give the variety in the answers** (6, 12, 24, 48 places: 4.7, 6.7, 7.0, 6.7 patterns). More places add where, not new kinds.
+- **Two weak places:** the leftmost one, where few cells look, changes most (6% of the range at 60 degrees) and looks overdone. The cells look mostly from the
+  nose rightward, so the left of the scene is hardly attended.
+- **Still open:** by the paper's law of light these pictures are nearly impossible; whether the sky's stripes are the network's own; the other four seeds.
+
+Pictures: `pages/perspective-seed-0-60-degrees.png`, its `-control`, and `pages/one-at-a-time/perspective-seed-0-*`.
+
 ## Where things stand (2026-12-19, the exploring done; halted for Doug)
 
 His scope for this run: *"study the VEI code, ask yourself what they are doing ... Have an answer for different ways we can pull out the various
