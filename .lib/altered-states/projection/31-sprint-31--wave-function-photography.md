@@ -130,6 +130,30 @@ Seed 0, the airplane. The mathematics is in [the theory paper](../../theory/the-
 - **What this check is, and is not.** It shows the libraries can be given the twin's numbers and return what the twin says, with the control failing. Its specimen is one look's push at ONE impression. Doug: *"if it doesn't take many images, why do you think it fits?"*
   The many images there were the 187 overlapping places. They should be the many impressions; that is the next step.
 
+### Many impressions, a different one each time (2026-12-19, 22:10; halted for Doug)
+
+His idea: *"do we need to be creating many impressions? Maybe use a different impression each time, always starting from the actual image. The noise should give more resolution"*.
+
+**What I did.** 256 moments of the twin looking at the airplane, each with its own chance (r ~ Poisson). Each moment's impression climbed from the actual image, the airplane held (kappa 0.3). Then both readings: the phase kept, and
+ptychography from the strengths alone (275 overlapping places, the strengths averaged over the impressions). Control: the airplane with changes of the same size, not made by the twin.
+[many_impressions.py](../../../src/analyses/the-remembered-impression/many_impressions.py), [many_readings.py](../../../src/analyses/the-remembered-impression/many_readings.py),
+[what_varies_page.py](../../../src/analyses/the-remembered-impression/what_varies_page.py); pictures `pages/wave-function-photography/many-impressions-*.png`.
+
+- **An impression** changes the airplane by 4% of the range (2 to 9); two are 6% apart. What differs between them is broad shading: about 5 changes count, the first (39%) the brightness of the whole picture.
+- **Together they give the airplane back,** nearly: their average differs from it by 1.7% of the range. Ptychography from strengths alone gives that same average, to 0.15%. Nothing finer, nothing more textured.
+- **What they add in common** (two halves of 128 that share nothing): a little darker all over, darkest at the right where the wing meets the trees, lighter under the airplane. The halves agree 0.45 to 0.87 at every wave length; one impression against
+  another 0.13 to 0.62; the control 0 to 0.4.
+- **The control is not at zero.** A pixel near white can only get darker, whoever changes it. So part of the agreement at fine waves is the screen's limit. How much: not known.
+- **Does another impression let the twin feel what it does not feel at one?** Hardly. For upright bars of 4 pixels at the tail the phase it feels least is the same at every impression (0.06 of the best, at one and over 32). For level bars somewhat (0.30 to 0.39).
+- **So the chance of a moment, at one distance, gives no more resolution.** Micro-steps did (Sprint 30): there the noise was in where the picture falls.
+
+**Unsure, to tell Doug:**
+1. Whether "the noise" he meant is the moment's chance (what I used), the place the picture falls, or attention.
+2. One of two impressions checked against Newton's steps came out 19% apart with the same likelihood: the top is flat in some directions, so an impression is not fully fixed by its moment.
+3. Pty-Chi left a mark of its own (1.6% of the range) on single pictures that deepinv did not; the pictures use deepinv.
+4. My first agreement curve was wrong (0.95 everywhere): an overall shift in brightness, cut off at the edge of the scan, makes any halves agree. Brightness is now taken out and the edge softened, as microscopists do.
+5. **The fork.** The average keeps only the small part the impressions share. What they do not share, the broad shading, is also the twin's. A single picture that holds both is a draw, and no draft is ever picked. His to decide.
+
 ## The plan, one step at a time, each shown before the next
 
 1. **The test target, and the overlapping dataset.** At the tail: places overlapped by 69% or more, every wave of the grid, 16 phases, heights of 1% and 4%; the same with a faint star laid over the scene. One file, read by both paths.
