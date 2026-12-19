@@ -67,11 +67,13 @@ equation's own form (the slope of log psi), without drawing them one at a time.
 
 The airplane, never shown to it, holds together: body, nose, wings, tail. Its engines and wheels are invented.
 
-**Whether the moment has a say.** The same photograph was held and only the activity changed. The trial's own activity
-bends the impression by 4% of its range; another trial's activity bends it by 12%, and further in 47 of 48 photographs,
-both for photographs the twin learned and for photographs it never met. The same activity with its cells shuffled bends
-it by 8 to 9%. So the scene and its own activity agree, and the print carries the moment **in its light**. In its fine
-detail the moment has hardly any say yet: the lens fills detail in from what the animal was shown, not from its cells.
+**Whether the activity has a say.** The same photograph was held and only the activity changed. To the eye the trial's own
+activity leaves the airplane as it was, and a trial recorded at another photograph darkens or bleaches it. The detail hardly
+changes: it is filled in from the photographs the animal was shown, **not from the twin**. (Percentages once stood here that
+compared metamers pixel by pixel. Withdrawn 2026-12-19: never correlate a metamer.)
+
+**So this is not yet his lens.** It upsamples one remembered impression. The drafts are not in it, and his rule is that the
+twin is the source of what is filled in. It is an upsampled impression, not a photograph of a familiar experience.
 
 **Open, and his to rule on:** whether a network taught on the world's photographs may shape the detail, or the animal's
 own 4,629 alone; whether one settled print is the experience, or what all the prints share. Past 144 x 256 nothing
