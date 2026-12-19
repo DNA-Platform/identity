@@ -38,6 +38,7 @@
 | **render** | since [Sprint 109](../projection/114-sprint-109--dougs-importer.md), only the pages whose books changed: a page is stale when its book's digest, its references' addresses or the binder's own rendering code are not what it was drawn at, or its kept markup is gone; stale pages are drawn in children, each given at most the rendering's `budget` of chapter source and `parallel` of them at once — [below](#children) — and every other page is written again onto the new shell from the markup the last bind kept — [below](#kept); a drawn page collects its own styles, written to one file named by its content under `sheets/` and linked from the page's head ([Sprint 95, U8](../projection/100-sprint-95--pages-formats-and-words.md#u8)) — [below](#render) | *a page whose book does not draw* |
 | **proof** | reads every page back the way a browser will build it — [below](#proof) | *markup the parser rewrites; a link to nowhere* |
 | **record** | writes the manifest, each page's book, digest, references, binder, sheet and markup among it, removes what the source no longer writes, and strikes the markup kept for a page that no longer stands | |
+| **test** | since 2026-12-20, serves the library as it stands and runs every resource whose name ends in `tests`, for the books that changed since theirs last passed: [below](#tests) | *a broken promise; at the inventory, a file of tests whose type nothing in `.pubconfig` runs* |
 
 ***`resolve` runs BEFORE `specify`, and that order is the inversion at the bottom of the sprint.*** *A book used to be named by what a RUNNING book answered, so every book had to be loaded before any could be addressed; a name is a thing the source says, and the catalogue reads it in milliseconds with nothing loaded.*
 
@@ -172,6 +173,43 @@
 ***The record keeps what proved, since [Sprint 118](../projection/123-sprint-118--gates-before-the-render.md#u3), 2026-10-29.*** *On the night Sprint 117 lost a render of 3,204 s to three headings, the proof refused one page and the record, which ran after it, never ran, so the manifest was the night before's and the next bind drew every page again. Now the proof, when it refuses, records every page it passed as drawn and leaves a refused page unrecorded, so the next bind draws that page alone; the bind is refused all the same until the page is mended. The record task and the proof share one function, `recorded`, and `.test/gates.regression.ts` binds a galley with a link nothing answers: refused, the manifest holding every page but that one; bound again, one page drawn and the rest kept; mended, green.*
 
 ***And a heading's id is claimed at the catalogue, since [Sprint 118](../projection/123-sprint-118--gates-before-the-render.md#u4).*** *A heading is not a spot, so its id, made from its words at the draw by the one slug the addresses use, was seen first by the proof, three times, the last after 3,204 s of render, [Solutions 107](../solutions/107-the-heading-worn-twice-on-one-page.md). Now the source reader says which element each prose run stands in, the structure keeps each chapter's headings, and the wellformed pass claims `/book/#slug` for each beside the titles' and the anchors' under the same-address rule it already had, so a heading that repeats its chapter's title, another heading of the book or a mention's id is refused in the catalogue's first second with both places named and nothing drawn; a heading that holds a form is left to the passes that read forms, since a place is a spot already. The proof keeps its check as the last gate. The same galley promise binds a heading that repeats its chapter's title: refused at the catalogue, no render line; renamed, green.* ***Narrowed the same evening, after the first full bind.*** *The draw gives no id to a heading the address book's Opaque strips, every heading of an opaque section but its first, and the conversation says Opaque of each message, so the claim as first written refused 32 conversations that had bound green, 320 clashes the proof had never seen, in 34 s. The structure keeps a heading only where the draw is the package's own: the heading, its section, every element above them and every element beside it in the section imported from the package, read from the file's imports and from the elements the reader now keeps by their start with their parent and their children; a heading in or beside a library's word is the proof's, which the gates galley promises with a heading beside the library's catchword, passed by the catalogue, drawn, and refused by the proof with the id worn twice.*
+
+## <a id="tests"></a>The tests a book carries
+
+**A resource whose name ends in `tests` is run.** Doug, 2026-12-20: *"there has to be configuration on how to run things. Perhaps there is a convention for the files? "tests" at the end of a resource name in the right language, and then that thing is run? The binder doesn't know what an appendix is."*
+
+**The convention** is one function, `isTests` in [`inventory/filenames.ts`](../../package/.binding/inventory/filenames.ts), asked of a resource's identifier, so the binder looks for a name and never for a chapter:
+
+- `o2-the-tests-of-this-book~tests.mjs` and `1-the-argument~navigator-tests.py` are run.
+- `~contests.mjs` and `~tests-reader.mjs` are not, nor is a resource whose chapter's own name ends in the word.
+- A file of tests is listed in its chapter like any resource, or it is `UNUSED-FILE`, so nothing runs that a reader cannot see.
+
+**The configuration** is the section `testing` of `.pubconfig`, with one field. The type of the file chooses the command, the file is given to it last, and a library that names `runners` names them all:
+
+```json
+"testing": { "runners": { ".mjs": "node", ".ts": "node --import tsx", ".py": "python" } }
+```
+
+The first two are the default. A type nothing runs is `NO-RUNNER`, refused at the inventory, before anything is built. The command is split at its spaces and opened without a shell, so on Windows it names a program and not a `.cmd`: `node --import tsx`, never `npx tsx`.
+
+A copy of the binder syncs before its `.pubconfig` names this section, since an older binder refuses a section it does not read, and refuses it in the sync too.
+
+**What a file of tests is told, and what it answers.**
+
+| | |
+|---|---|
+| `BINDING_ADDRESS` | where the library is being served to it, ending in a slash |
+| its working folder | the binding, so a runner finds what the binding finds |
+| its exit code | zero when every promise is kept |
+| its last line | what it says of itself, quoted by the bind when it passes and by the fault when it does not; when it fails, everything it printed is shown |
+
+**When it runs.** Last, after the record. A book is tested when its digest, taken with the binder's own, is not the one its tests last passed at, which is kept as `tested` beside the book in `.graph.json`. A book that failed keeps none and is tested again by the next bind. `fresh` tests every book. A broken promise refuses the bind with `BROKEN-PROMISE` and an exit code of 1. By then the pages are written and recorded, so nothing is drawn twice once the promise is kept. Any bind may name the phase: `npm run bind -- configure inventory test design` tests one book and builds nothing.
+
+**What serves it.** [`testing/test.ts`](../../package/.binding/testing/test.ts) is a process of its own for two reasons. A build leaves its process in production, and a server opened there would serve React's production build. And it keeps its own cache of the packages, `node_modules/.vite/testing`, so it never replaces the one an open workbench is serving from. It takes any free port and watches nothing, so an edit during a run does not reload the page under a test. It serves the source and not the built site, so what is promised is the library as written, whichever tasks the bind ran.
+
+**Measured 2026-12-20** on the design book, 119 promises in eight tests, each reading the page in a browser: 274.8 s through the binder, the same four and a half minutes as by hand; 0.1 s when the book has not changed. The first run of all took 448.5 s and the reason was not found: the first load costs the same on an empty cache as on a full one, 5.4 s and 5.7 s.
+
+Promised by [`testing/testing.test.ts`](../../package/.binding/testing/testing.test.ts) and, over a real library, [`.test/testing.regression.ts`](../../package/.binding/.test/testing.regression.ts). Names that are ours, for Doug to change: `test`, `testing`, `runners`, `BINDING_ADDRESS`, `NO-RUNNER`, `BROKEN-PROMISE`.
 
 ## <a id="test-library"></a>The test library, and the three types of test
 
