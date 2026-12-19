@@ -114,6 +114,23 @@ cells look. Each walk is kept at 15, 32, 45, 60 and 75 degrees by the cells' ans
 
 Pictures: `pages/perspective-seed-0-60-degrees.png`, its `-control`, and `pages/one-at-a-time/perspective-seed-0-*`.
 
+## Many impressions a place, and saliency (Doug, 2026-12-19; an idea, nothing run)
+
+*"how does attention at a place work? That is very interesting but is it epiphenomenal or did you make it do that? It's very cool and the substrate of
+texture for upsampling. WE need many of those per location, though we don't want to force it. Saliency might be in there if sampled correctly. And then we'd
+get more detail in places that are most interesting. If that was a justifiable phenomenon of the process of generating a perspective of impressions, that
+would be unbelievable"*. Of the moving picture: *"this moving is great!"* (slide 3 of the report).
+
+- **What was made to happen:** I chose the 48 places and which cells to raise at each. That the change lands there follows from it. **What was not:** what the
+  change looks like, and which places take a small change and which a large one.
+- **With no place chosen, saved pictures of seed 0, the airplane:** the change lands where the cells look (rank correlation over the screen 0.88 to 0.96). With that
+  taken out, it does not favour the parts of the picture with contrast (-0.04 to -0.51). So the gradient alone has shown no saliency. One image only.
+- **A published reason to let the activity choose:** Li 2002, *A saliency map in primary visual cortex* (doi 10.1016/s1364-6613(00)01817-9): V1 responds more at
+  more salient places. It is a proposal, modelled on human visual search, not on the mouse.
+- **The sampling proposed:** the cells are drawn in proportion to their activity on that one trial, each against its own usual activity; one cell attended at a
+  time. Many cells look at one place and each wants something else there, so there are many impressions a place, more where the activity is high.
+- **What would show it is real:** the same cells, other photographs: the places attended must move with the picture. If they stay, it is only where the cells look.
+
 ## Where things stand (2026-12-19, the exploring done; halted for Doug)
 
 His scope for this run: *"study the VEI code, ask yourself what they are doing ... Have an answer for different ways we can pull out the various
