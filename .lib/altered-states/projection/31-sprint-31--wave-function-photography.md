@@ -6,6 +6,14 @@
 
 **Before every step:** [the analogy](../photographing-consciousness/40-the-twin-as-a-microscope.md#the-analogy), then [the anchors](#the-anchors-2026-12-19-late-read-before-every-step). Comes from [Sprint 30](30-sprint-30--various-impressions.md).
 
+**CLOSED 2026-12-20.** Doug: *"We can pause wavelets, you can edit and close the sprint and let's do a hologram sprint. Let's call it 'impressionistic holography'"*. Next: [Sprint 32](32-sprint-32--impressionistic-holography.md).
+
+**What it leaves**
+- Ptychography reads the twin correctly, from one look: the phase comes back from strengths alone, and the control fails. It goes into the report.
+- The two large pictures were not made. Many impressions of one unmoved picture gave the airplane back and nothing finer.
+- Changing the view (tilt, a step closer) did help, with the same number of looks: [the falls](#the-falls-2026-12-20).
+- Wavelets are paused, not dropped: a four-step hologram is the same reading, with four phases.
+
 ## The goal (Doug, 2026-12-19)
 
 *"We are going to explore these two paths, see if we can create an overlapping dataset for them to use, explore resolution, formally justify how we read the twin (research, serious math,
@@ -154,7 +162,54 @@ ptychography from the strengths alone (275 overlapping places, the strengths ave
 4. My first agreement curve was wrong (0.95 everywhere): an overall shift in brightness, cut off at the edge of the scan, makes any halves agree. Brightness is now taken out and the edge softened, as microscopists do.
 5. **The fork.** The average keeps only the small part the impressions share. What they do not share, the broad shading, is also the twin's. A single picture that holds both is a draw, and no draft is ever picked. His to decide.
 
-## The plan, one step at a time, each shown before the next
+### Who paints (2026-12-20; halted for Doug)
+
+- **The painted airplane** (`doubled-impressions-steady`), which Doug loves (*"Totally worthy of being called a study in the artistic sense"*), was made large by a denoiser taught on the impressions. The twin is not in the enlarging, and the
+  impressions hold almost nothing of it: about 0.2% of the range in waves under 4 pixels, where the airplane has 6%. [How it was made](../../../src/analyses/the-remembered-impression/pages/how-it-was-painted/four-systems.png).
+- **Why 256 impressions gave the airplane back:** one question asked 256 times. More of the same would change their average by about 0.25% of the range. A million looks were 16 different pictures.
+- **Doug:** *"the painter needs to be the mouse! Or the mouse' cortex!"*; *"Build a denoiser out of the neural activity and now you have something"*. Controls stay in the metaphor: what the mouse could do, not a shuffled array.
+- **Written, NOT run:** [looking.py](../../../src/analyses/the-remembered-impression/looking.py), the twin's gradient of the large picture beside the impressions' denoiser at every step. The wrong painter; the looking step can be kept.
+- **On the shelf, his:** bootstrap, each denoiser taught on the pictures of the round before, so that *"The mouse will be more in there"*.
+
+### The falls (2026-12-20)
+
+Doug: *"Have it fall through the gradient, make a ton of variations sampled with noise that adds some entropy ... and then use that set to reconstruct microscopy style"*. [falling.py](../../../src/analyses/the-remembered-impression/falling.py),
+64 falls of each of four kinds, the twin alone, no denoiser; pictures `pages/falling/`. Seed 0.
+
+- **Head still,** 30,000 looks: the tail soft and bent, with the weave. **Tilting by up to 45 degrees and stepping closer,** the same looks: the tail straight and sharper, most of the weave gone. My reading by eye; Doug: *"I was impressed by those two images"*.
+- A fall changes the start by 0.8 to 2.1% of the range; 0.5 to 1.0% is its own. I called that "too alike". Wrong ruler: it is measured in pixels, not by what the twin can tell apart. Corrected in Sprint 32.
+- I also wrote that the falls were *"mostly recovering the photograph, not seeing what the mouse adds"*. Doug: *"You should recover the photograph if it's in the neural activity"*. Corrected in [Sprint 32's commitments](32-sprint-32--impressionistic-holography.md#what-i-commit-to).
+- **The denoiser in neural activity** ([cortex_denoiser.py](../../../src/analyses/the-remembered-impression/cortex_denoiser.py)) ran and is home. Doug: *"I don't think that is a great idea"*. Not built on; its pictures were never judged.
+
+### Two readings, doubled (2026-12-20, 23:50; halted for Doug)
+
+Doug, of my line that the denoiser had only learned to double a picture: *"Doubking is fine for the denoiser. Do you have anything to show?"* So the sprint's last step, at 16 times: the two readings of the airplane
+from 256 impressions, each without and with the denoiser.
+
+[two_readings_doubled.py](../../../src/analyses/the-remembered-impression/two_readings_doubled.py), run `run-20261220-2338-two-readings-doubled`, 5 minutes, seed 0, the box's GPU. Pictures, one a file at 576 x 1024:
+[two-readings-doubled](../../../src/analyses/the-remembered-impression/pages/two-readings-doubled/).
+
+- **The denoiser:** `impressions-steady`, the one that painted the airplane he loves, by `doubling.py`'s fill, four times, the same noise for every picture. **Unsure:** whether he meant this one or the networks taught on the
+  photographs as shown (`familiar`, `as-shown-longer`), the ones that learned on 144 rows.
+- **The check:** the first impression, painted here, is `sixteen_times.py`'s painter alone to 0.6 grey levels of 255.
+- **The rim:** the scan's places did not reach the outermost 5.7% of the pixels. There each reading is given the picture its strengths came from.
+
+| What went in | Apart from the actual image, going in | The paintings, apart | What the denoiser filled in, apart |
+|---|---|---|---|
+| All the impressions, by ptychography | 1.66 | 1.67 | 0.21 |
+| All the impressions, the phase kept (their plain average) | 1.74 | 1.76 | 0.22 |
+| One impression | 6.66 | 6.74 | 1.02 |
+| Another impression | 4.06 | 4.16 | 0.91 |
+| The two techniques, against each other | 0.14 | 0.15 | 0.05 |
+
+Percent of the range, RMS. The denoiser fills in 6.6 to 6.8% of the range finer than the impression's pixel, in every picture; every 16 x 16 holds what went in (7e-7).
+
+- **The two techniques give one large picture,** without the denoiser and with it.
+- **The detail is the denoiser's.** Given the same noise it paints nearly the same detail whatever goes in: 0.2% of the range between the actual image and all the impressions, of 6.7% filled in. From one impression to another, about 1%.
+- By eye (tentative): each is the painted airplane. From all the impressions the sky right of the tail is a little darker. From one impression there are thin level streaks in that sky, and the top of the right wing is smeared.
+- **Not done:** the tail by close-ups; 32 times; the other denoisers.
+
+## The plan, as it stood (superseded by Sprint 32)
 
 1. **The test target, and the overlapping dataset.** At the tail: places overlapped by 69% or more, every wave of the grid, 16 phases, heights of 1% and 4%; the same with a faint star laid over the scene. One file, read by both paths.
 2. **The two readings of one set of looks.** Does ptychography return the phase that the wavelets kept?
