@@ -77,7 +77,8 @@ Run alone, the books' suite keeps 119 of 119 in eight tests, in four and a half 
 - **The site has its own folder,** `library/.public/.public`, so the deploy publishes it whole, and the deploy and the release both watch it alone.
 - **What is said in public** was rewritten because it had stopped being true: the README, whose links led to books no longer on the site, the citation and the Zenodo description. The README and the citation had given 10.5281/zenodo.15389666, the conference submission of 2025; they give the concept DOI now, 10.5281/zenodo.24544268. In his project book the synopsis says the place was taken and counts seven books, *The Work Ahead* loses the line that promised it, and the sprint's chapter says the day. All of it is ghostwritten and his to correct.
 - **Verified:** full bind exit 0 in 312 s, 134 keys, 1,324 writings specified, 7 pages drawn and 8 read back; 119 of 119 promises in 296 s; every book of the built site opened in a browser without an error.
-- **What it costs a reader:** every address of the first library, `/arithmetic-notebook/` among them, answers 404 once the new site is up.
+- **Released:** commit `8b2c2bd3` started both workflows by itself, both succeeded, and Zenodo minted 10.5281/zenodo.25445751 for `v2026.12.20-8b2c2bd`, the second version under the same concept DOI. The published site was then walked, seven books and the front, every page clean.
+- **What it costs a reader:** every address of the first library, `/arithmetic-notebook/` among them, answers 404 now.
 
 ## <a id="where"></a>Where things stood: 18 December, Interactive Reading going live across the library
 
