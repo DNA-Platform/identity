@@ -217,6 +217,20 @@
 | **`$view` and `$$view` are not written** | *A second or third drawing selected by a look. **A class that must draw two ways is two classes***, or one `print` given different content |
 | ***a conditional in a `view()` is ordinary*** | **Explicitly allowed.** *Five stand in `src` — `$Writing`, `$Composition`, `$Title`, `$Ref`, `$Reference` — and they are the reason a perspective mechanism is not needed, not a debt* |
 
+> ***LIFTED FOR THE SECOND VIEW, 2026-12-04.*** **Doug, asked whether the rule should stand against drawing every book a second way, as data, through a look: "Yes, this in fact was the use case I invented that for :)"**
+>
+> ***This is the condition the ruling named arriving, not an exception to it.*** *The 2026-09-09 wording was "I will use that when I need it. For now, NO perspectives," and chemistry's own record of the feature says the same thing from the other side — [The Composition of Looks](../../../../../library/chemistry/.public/.lib/particle/09-the-composition-of-perspectives.md#what-it-is-for) carries his word at the retro, "we are implementing this in preparation for choosing the default view… now we can have multiple default views," and names the library framework as where it would be spent.*
+>
+> **What is lifted is narrow.** *A writing may declare a second look for the data view, and a container may choose it. Everything else stands: a `view()` that branches is still the ordinary way to draw two ways, and a look is still not reached for where a conditional or a second class does the job.*
+>
+> **Why the alternative in the table does not serve here, countably.** *"A class that must draw two ways is two classes" is the right answer for one or two classes. The data view is every writing in the library drawn a second way, and the package holds **44 annotation subclasses alone**, so the alternative is seventy-odd second classes for one mode, each of which would then have to be said of the writing in place of the first.*
+>
+> ***AND IT IS DEFINITIONAL, WHICH IS WHAT MAKES IT CHEAP.*** **Doug, the same day: "Truly, two different views of the same underlying object. Something that is meant to be endemic and definitional to the whole class hierarchy."** *So both drawings are declared on `$Writing` and every writing answers both by inheritance, a subclass overriding whichever it says differently. Two things follow, and both answer worries written down an hour earlier in this room.*
+>
+> *The **shared vocabulary** chemistry's chapter calls still-ahead does not bite here. Its case was `'compact'` on two classes with nothing in common; everything here is-a `$Writing`, which names the look once.*
+>
+> *And **no coordinator is wanted**. A look is per particle, so the question had been what says "everything below me, at this look" — and the answer is that **a drawing decides how it draws its own parts**. The book drawing draws its children in the book drawing and the data drawing draws its children in the data drawing, so one write of `$look` on the book propagates by construction.*
+
 ### <a id="styling"></a>Styling
 
 | | it rules | dated to |
