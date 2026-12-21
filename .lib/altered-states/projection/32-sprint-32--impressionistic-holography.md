@@ -371,3 +371,22 @@ My readings of the pictures (tentative; his eye stands):
 2. A smooth in-between rule (cubic) for the generated activity, to see the plaid's lines at every place go and what stays.
 3. The twin taught on the photographs at 72 x 128 or 144 x 256, then every cell at every place of that: the only step here that brings new detail from the mouse.
 4. Why the stipple flows: the same climb from two more starts at 576 x 1024, and its direction field drawn.
+
+## New and seen (2026-12-21; shown to Doug)
+
+**Asked.** Doug, of scales tiled on attention: *"we might even want to train a twin with all but one of the test images, so they are all seen, yet the test image we use is new. Let's try that as the twin and use the lemur"*; *"Remember that we use the regular metamer for this. Let's do new lemor and airplane"*; of the lemur's trials, *"take the one closest to the average in Euclidean distance"*. His whole design and his other ideas of the day are in [His ideas to explore](../photographing-consciousness/41-his-ideas-to-explore.md), entry 10.
+
+**Done.** Run `run-20261221-1550-new-and-seen`, three minutes. Pictures `pages/new-and-seen/`, six, 576 x 1024, one a file.
+- **The twin** floor-no-map-three-knobs-lemur-new, seed 0 ([the_twin_lemur_new.py](../../../src/analyses/the-remembered-impression/the_twin_lemur_new.py)): floor-no-map-three-knobs in everything, and it also learns from every trial of 99 test photographs; the lemur's eye (10 trials a recording) it never sees. 11,584 trials learned from; validation correlation 0.451 (floor-no-map-three-knobs seed 0: 0.447).
+- **The trials.** The lemur's eye before DOI: trial 2653, the nearest of its ten to their average (distance in the twin's units, mine). The airplane before DOI: trial 1149, learned from.
+- **The regular metamer** of each, the report's recipe unchanged ([new_and_seen.py](../../../src/analyses/the-remembered-impression/new_and_seen.py)).
+
+| | The lemur's eye, new | The airplane, seen |
+|---|---|---|
+| Error left by the regular metamer | 0.78 | 0.43 |
+| Error of the photograph itself | 0.99 | 0.54 |
+| Metamer's pixels beyond the screen's black or white | 16.0% | 13.8% |
+
+**Read.** The regular metamer of a recorded trial is not exact (1 is a cell's whole spread), and nothing in the recipe keeps a pixel on the screen. Both bear on his *"I think we want the single trial metamer to be an exact metamer and we use that as a hard constraint"*.
+
+**Next, his:** the rule that combines the scales (his question; my answer is in entry 10). **Approved by him, next:** the MEIs by twin and painter (entry 8).

@@ -8,7 +8,7 @@ Doug, 2026-12-21, after reading the captions of the papers' pictures: *"Please c
 hallucination so we can explore them"*.
 
 Each entry holds **his words**, then my reading (marked mine), the precedent with its picture, what we already have,
-the smallest step, and what needs his word. Nothing here has been run on his say yet. Teaching any network needs his
+the smallest step, and what needs his word. What has been started on his word is under *Where it stands*. Teaching any network needs his
 word. The papers were read by background readers and by me from their figures, not opened in full; where I add a
 paper from memory it is marked.
 
@@ -17,8 +17,10 @@ The pictures are in `src/analyses/the-remembered-impression/pages/precedents/`. 
 
 ## Where it stands
 
-2026-12-21. Ten ideas catalogued, none started. His to pick. My two to start with, both with nothing taught:
-[6a](#6-a-pixel-probability-metamer) and [10](#10-zooming-with-one-twin-metamers-stitched).
+2026-12-21, later. Eleven ideas. He answered the first catalogue the same day; his answers are under each entry as
+**His answer**. Started on his word: the twin that never saw the lemur and the pair's regular metamers (entry 10,
+run-20261221-1550-new-and-seen), and a reader on the papers of entries 6 and 11. Approved and next: the MEIs by twin
+and painter (entry 8). Not started: everything else.
 
 | # | Idea | Teaching needed | Status |
 |---|---|---|---|
@@ -29,9 +31,10 @@ The pictures are in `src/analyses/the-remembered-impression/pages/precedents/`. 
 | 5 | One small picture, several different enlargements | no | open |
 | 6 | A pixel probability metamer | no for 6a; yes for 6b, 6c | open |
 | 7 | Along the line from closest to most real-looking | no | open |
-| 8 | Pictures by the twin and the painter together | no | one run in Sprint 32 |
+| 8 | Pictures by the twin and the painter together | no | approved 12-21; next |
 | 9 | Reading the twin | no for 9a; yes for 9b | open |
-| 10 | Zooming with one twin, metamers stitched | no | parts built 12-19 |
+| 10 | Scales with one twin, tiled on attention, combined | one twin, his word given | first step running |
+| 11 | Probability amplitudes that generate metamers, and combine the scales | - | being read |
 
 ## 1. An upsampling that converts uncertainty into texture
 
@@ -102,6 +105,38 @@ great idea"* and that its pictures were never judged.
 **His to choose:** what goes in (pixels, answers, channels); which noise; what it is taught on (the impressions, the
 photographs the mouse saw); who judges (pixels, the twin).
 
+**His answer,** of form a: *"I like it would be cool and important to train this on the regular metamers. Is the
+metamer a real metamer? I think we want the single trial metamer to be an exact metamer and we use that as a hard
+constraint to express plausible experience. I like the idea that we express the metamer probabilistically if
+possible. Convince me that the metamer calculation is right. What optima for a metamer is it using? Are there other
+options? Is it supposed to simulate cognition in some way"*.
+
+**The regular metamer as it runs** (read 12-21 from
+[synthesis.py](../../../src/pipelines/metamer/synthesis.py), `cobos_batch`; Cobos et al. 2022's recipe): a blank grey
+start; the error is the twin's answers against the trial's, squared, each cell in its spread; 1,000 steps of size 100
+down the gradient blurred by 1 pixel; no noise; judged by whether the picture drives the cells as the trial did.
+- **Not exact.** It stops at 1,000 steps. Even for a target the twin can reach exactly (its own answer to a
+  photograph) the error left is 0.0005 to 0.0024, each cell off by 2 to 5% of its spread
+  (`cortex-denoiser-seed-0.json`). A recorded trial has chance no picture produces, so zero cannot be reached:
+  measured 12-21 on two recorded trials, the error left is 0.43 and 0.78 (`new-and-seen-seed-0.json`).
+- **Not bounded by the screen.** Nothing keeps a pixel between the monitor's black and white: 14 and 16% of the two
+  metamers' pixels lie outside it (the same run).
+- **Smoothed.** The blurred gradient is a smoothing. For a linear model the recipe ends on the least error and, among
+  pictures of the same error, the one nearest grey with fine waves counted as far (standard; roughly so for ours).
+  What the twin does not feel stays grey.
+- **Other options in print:** the start (grey, noise, the photograph) decides what fills what the twin does not feel;
+  the error (squared, or the twin's Poisson likelihood); the stop (a count, or exact to a tolerance); a draw and not
+  a climb.
+- **Not a simulation of cognition.** It is an inversion. A draw has a published reading as cognition (from memory:
+  perception as inference; activity as samples, Fiser et al. 2010); a climb has none.
+
+**An exact metamer, my reading (mine, for him to correct):** two steps. The trial's nearest activity that the twin
+can produce; then every picture that gives exactly that activity, his hard constraint. Sampling inside such a set is
+in print (Bruna & Mallat 2019; Graham & Storkey 2017, from memory, being checked).
+
+**My caution on teaching from regular metamers:** they are smooth and grey where the twin is silent, so the denoiser
+would learn a smooth world. Exact metamers from noise starts would give it grain, and many a trial.
+
 ## 5. One small picture, several different enlargements
 
 **His words,** of Bahat & Michaeli 2020
@@ -132,6 +167,16 @@ idea. Can we build a pixel probability metamer? Or fine tune the network so it c
   smaller picture (van den Oord et al. 2016; Dahl et al. 2017). Teaching.
 - **6c. Fine-tune the twin.** A new head on the twin's core that gives a probability for a hidden pixel from its
   surroundings (Krull et al. 2019; Laine et al. 2019, from memory). Teaching. It is also a form of idea 4.
+
+**His answer,** of 6a: *"let's think about this. And yeah, I want that grain, I think. We probably don't want
+smoothing if we are tyying to minimize interpretation. We want the simplest algorithms. Remember correlations between
+outcomes. This is important to get the most probable. Research how this might happen. It seems like it would be a
+different kind of metamer and it might even be a wavefunction, and we solve for amplitudes."* (It continues in
+entry 11.)
+
+**Correlations between outcomes** (from memory, being checked): drawing each pixel given all the others gives the
+joint probability with its correlations (Geman & Geman 1984). The jointly most probable picture is not each pixel's
+most probable value; the same paper reaches it by cooling the draw slowly.
 
 ## 7. Along the line from closest to most real-looking
 
@@ -167,6 +212,9 @@ twin of another build (their "Cross" panels: 1.14 and 1.10 times).
   push was never varied.
 - An atlas: the MEIs of our 1,074 cells made by our twin and our painter. It would show the textures the two can
   draw. Their lower rows are lattices, grids and dotted hexagons.
+
+**His answer:** *"I think we should run this experiment as a part of research, just to see what it is for science
+reasons"*. Approved. Beside it, the paper's own control: plain steps on the pixels.
 
 ## 9. Reading the twin
 
@@ -211,8 +259,77 @@ a part again. The twin is only ever used at the size it was taught, which the bi
 **Precedent** (from memory): a picture built from glimpses at several zooms (Larochelle & Hinton 2010; Mnih et al.
 2014); overlapping views joined by agreement (ptychography).
 
-**Smallest step:** two levels. The airplane whole and its four quarters, each quarter enlarged to 36 x 64 and read;
-five regular metamers; the four close-ups stitched to 72 x 128 and shown at 16 times. Nothing taught.
+**Smallest step (mine, refused):** two levels, the airplane whole and its four quarters.
+
+**His answer:** *"No I don't want the zoom at two levels. I would start with scales on my upsampler - but tile
+centered on the attentional cloud in some way so that, for instance, the face of the lemur is covered at the next
+scale, and do that recursively. But how do we combine them? How did the painter do it? What is the simplest way? It
+probably involves the denoiser? Imaging we denoise each scale. The top level has the most cohesive view, but the
+least detail. Things will be placed wrong but have the feel. The other scales will be more accurate, but less
+cohesive, and presumably they will have some sort of seam. We would probably want a few scales ti get a big image.
+At least 4 doublings. And we do want to use an image in the test. Ah we might even want to train a twin with all but
+one of the test images, so they are all seen, yet the test image we use is new. Let's try that as the twin and use
+the lemur. How do we choose which one we want to use? Maybe look at the neural activity for each test image, average
+them, and just take the one closest to the average in Euclidean distance. Remember that we use the regular metamer
+for this. Let's do new lemor and airplane. We'll have one trained that is new but past ones have been seen before.
+And we'll have one where the literal activity has been seen before by the network. Good pair"*.
+
+**The design as he gave it:**
+- Scales on his upsampler, each next scale a tile centred on the attentional cloud, so the lemur's face is covered
+  at the next scale; recursively; at least 4 doublings.
+- A test image. A twin taught every test image but one: **floor-no-map-three-knobs-lemur-new**
+  ([the_twin_lemur_new.py](../../../src/analyses/the-remembered-impression/the_twin_lemur_new.py)).
+- The pair: the lemur's eye, new to that twin; the airplane, whose very trial it learned from.
+- The lemur's trial: the one nearest the average of its trials (my reading of "which one": which trial).
+- The regular metamer throughout.
+
+**How the scales are combined: open, his question.** What I answered:
+- How the painter did it: the coarse picture is held exactly, every 2 x 2 of the finer one has the coarse pixel as
+  its mean, and the painter draws the rest in windows slid over the picture, so there are no seams.
+- The simplest for tiles is the same rule with no painter: each tile adds only what is finer than the level above
+  it, band by band across a seam (Burt & Adelson 1983, from memory, being checked).
+- His own picture of it: denoise each scale; the top is cohesive with the least detail, the others more accurate
+  with seams.
+
+**My disagreement, said once:** an enlarged part is smooth and the regular recipe smooths again, so I expect real
+detail for two doublings (the photograph is 144 x 256) and none in the last two. To be run as he says and looked at.
+
+**First step, done 12-21** (run-20261221-1550-new-and-seen;
+[new_and_seen.py](../../../src/analyses/the-remembered-impression/new_and_seen.py)): the twin taught on 11,584 trials,
+the lemur's 10 trials in each recording never seen, validation correlation 0.4507. The lemur's trial used is 2653,
+the nearest of its ten to their average. The six pictures, 576 x 1024, are in
+`src/analyses/the-remembered-impression/pages/new-and-seen/`.
+
+| | The lemur's eye, new | The airplane, seen |
+|---|---|---|
+| Error left by the regular metamer | 0.78 | 0.43 |
+| Error of the photograph itself | 0.99 | 0.54 |
+| Metamer's pixels beyond the screen's black or white | 16.0% | 13.8% |
+
+The error is the mean over cells of the squared difference, each cell in its spread; 1 is a cell's whole spread.
+
+## 11. Probability amplitudes that generate metamers, and combine the scales
+
+**His words:** *"It seems like it would be a different kind of metamer and it might even be a wavefunction, and we
+solve for amplitudes. Is there any research that might help us produce such a probability amplitude metamer? It's
+interesting, The max probability would be related to the modulus and the phase would control the distribution and
+then we can do a most probable with variations at the phase level"*. And: *"We have the exploration into probability
+and probability ampltides that generate metamers. This can be a tool to combine images at different scales? So that
+could relate the two projects. This will require research to find relevant results that might help us generate the
+amplitudes. We need to feel like we are doing the right thing. It might help to solve for a probability metamer too,
+because this might help us understand something in the middle. What is our form of phase? In my mind, diffraction
+will end up being a texture, and this will be easy to upsample using microscopy techniques probably... Not sure"*.
+
+**What I answered (from memory; a reader is checking each paper and fetching its picture):**
+- Networks that hold a probability as a squared amplitude and draw pixel by pixel exist (Han et al. 2018; Sharir et
+  al. 2020). Their phase is fitted and means nothing about cortex.
+- **A form of phase that is ours (my proposal):** the phase of the picture's own waves. A cell that answers to a
+  wave's strength and not its phase (Adelson & Bergen 1985) fixes the modulus and leaves the phase free. That is his
+  sentence: the modulus holds what is most probable, the phase varies. Texture models are this (Portilla &
+  Simoncelli 2000), and solving phases from moduli is microscopy's own problem (phase retrieval; ptychography joins
+  overlapping views by solving phases until they agree), which is how it could combine the scales.
+- **Unknown and first to measure:** how blind our 1,074 cells are to the phase of a wave.
+- The middle step he names, a probability metamer, is entry 6a.
 
 ## His earlier ideas, where they live
 
