@@ -486,6 +486,43 @@ frame: cryo-EM's movie mode, drift estimated per frame before the frames build o
 
 **Order, his:** after Sprint 33's denoiser and his simulated scales.
 
+## 14. Bigger inputs and outputs: the upsampling in the network, seeds as inputs, the N x M mosaic (2026-12-21, night)
+
+**His framing:** *"We are creating more sophisticated networks with bigger inputs and outputs."*
+
+**His words, in order:** *"Can you upsample the noisy metamer? That way we can make the target big!!! Maybe upsample with
+noise! And then adding simulated zoom to the denoiser would be like making it scale invariant"*. *"I want the upsampling
+to be in the denoiser. We are doing noisy to noisy so no reason we can't make bigger."* *"Can you find a modification of
+Guth to upsampling? ... we might learn ways to get different types of artifacts"*. *"Knobs that make different types of
+artifacts are intersting. Maybe, if it upsamples in powers of two, you can just add the actual pixels of the smaller
+metamer as the target yer the thing learns to somehow upsample too. Is there such a thing as the target having a blank
+that is read as empty, meaning not a value the network reproduces?"* *"A target identity, like zero. The existence of
+the absence of value built into the architecture of the neural net, which necessarily would cause interpolation"*.
+*"What about an upsampler which takes N inputs, one from each seed, and has one big target, the result from one held out
+seed. Double one of the seeds so you can have a hold out. Have the inputs randomized so there's no correlation between
+input and seed. Does this make a sensible denoiser"*. *"N x M input, with N * M seeds. And then the output as the size of
+the concatenated size of all of them. And you can architect that as if they are independent in some way, or just treat
+them as the input to the denoiser!"*
+
+**What I make of them (his to correct):** each answers where a bigger picture's new pixels come from. From random noise
+(the upsample with noise); from the network's architecture (the knobs, each way up its own artifact); from nothing (the
+blank target: the network is never told, the interpolation is its own); from the other seeds' agreement (a held-out
+seed the target: Noise2Noise across seeds, his consensus taught); and from every seed's own interpretation, each kept at
+its own place (the mosaic). The mosaic is the only one with no averaging anywhere, and it meets his test for an
+enlargement ([entry 1](#1-an-upsampling-that-converts-uncertainty-into-texture)): where the seeds agree it is flat, where
+they disagree it has fine texture, so its detail changes with the twin's uncertainty and is the twin's (the spread of
+independently taught networks as their uncertainty is standard: deep ensembles, Lakshminarayanan, Pritzel & Blundell
+2017).
+
+**Precedent:** Shi et al. 2016, the sub-pixel layer: r squared channels shuffled into a picture r times bigger
+([figure 1](../../../src/analyses/the-remembered-impression/pages/precedents/6g-shi-2016-figure-1.png)); Wronski et al. 2019, a burst of frames offset by fractions of a pixel merged
+onto a finer grid ([figure 4](../../../src/analyses/the-remembered-impression/pages/precedents/6f-wronski-2019-figure-4.png)). Where his differs: our seeds sample the same places, so
+the finer grid holds their disagreement, not finer sampling. The blank target: Noise2Void's loss at chosen pixels only
+([figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/6b-krull-2019-figure-3.png)); a transposed convolution is zero insertion
+([Dumoulin & Visin, figure 4.5](../../../src/analyses/the-remembered-impression/pages/precedents/6a-dumoulin-2016-figure-4-5.png)).
+
+**Taken up** in Sprint 33, parts 10 and 15 to 17 of [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.

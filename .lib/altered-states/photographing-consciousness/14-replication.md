@@ -30,6 +30,11 @@ My reading (mine until he confirms it):
 
 ## Where it stands
 
+**From the lab, 2026-12-21.** Jacob Reimer's two suggestions for the paper (the
+[cover](.cover.md#the-papers-critical-path-jacob-reimer-2026-12-21)) widen this chapter: replication across mice is one
+kind of consistency; **metamers from two visual areas of the same mouse, alike**, is the one he names as the strongest
+evidence. Which areas these mice were recorded in is a question for Erin.
+
 **Status:** waiting on Doug
 
 Nothing has run. 33328 is in our data only in the lab's CaImAn processing. On 2026-10-29 we ran the lab's own Suite2P
