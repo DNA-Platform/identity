@@ -450,6 +450,42 @@ test set. We can try this in subsequent experiments"*.
 "probabilistic denoising". The work is in
 [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).
 
+## 13. A long exposure of the blank screen, the twin fine-tuned as it proceeds (2026-12-21)
+
+**His words:** *"A question to answer when you get a chance with some research. What does fine tuning mean? I am
+interested in dynamic fine tuning of the twin as part of photographing experience. But I am not sure what cognitive
+process it might represent. How does it different from just continuing training a network with a new dataset?"*
+After my first answer: *"WE are taking a photo of one trial. It is not a photo otherwise. You didn't fix the training
+set in your interpretations so your interpretations are meaningless. You can only interpret something relative to teh
+data"*; *"And they are constrained by taking a photo"*; *"I'm talking about dynamic fine tuning within a photo"*; *"In
+the process of capturing the picture. It might now have a use but it might"*. Then: *"No I don't think you have fine
+tuning yet within a dataset. We'd probably have to do it with the spontaneous data, though a hypothetical photo with
+the 10 test images might work. So maybe we can switch to a network that takes a picture of the blank screen. Since
+the mouse is still for the whole thing, we are effectively collecting light for one continuous image. There can be
+dynamic fine tuning of the twin as we proceed through that. Maybe we can find a way to use all the neural data, not
+just the overlapping data"*.
+
+**My reading (his to correct):** the spontaneous recording is many frames of one scene, the middle-grey screen. One
+picture is solved so that it agrees with every moment at once (as ptychography's one object agrees with every view;
+nothing averaged), while a small change of the twin for each moment drifts smoothly through the recording: the
+picture is what is seen, the twin's change is the seer's state. The lemur's ten trials are the same shape, ten frames
+of one scene, on data we have. A photo inside one recording needs only that recording's cells, not the matched ones;
+a cell seen only with the grey screen has no readout learned from photographs, and whether the exposure can teach it
+anything is to be tested.
+
+**Relative to the data:** his third twin (DOI-, three-recording match) learned 100 spontaneous samples as the grey
+screen, so an exposure through it takes those for granted.
+
+**Precedent:** within a photo, the instrument recovered with the image: Ou, Zheng & Yang 2014 (Optics Express,
+doi:10.1364/OE.22.004960),
+[figure 1](../../../src/analyses/the-remembered-impression/pages/precedents/4e-ou-2014-figure-1.png) and
+[figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/4f-ou-2014-figure-3.png): Fourier
+ptychography solving for the sample and the microscope's own aberrations together. Within an exposure, frame by
+frame: cryo-EM's movie mode, drift estimated per frame before the frames build one image (MotionCor2, Zheng et al.
+2017; dose weighting, Grant & Grigorieff 2015; from memory, not yet opened).
+
+**Order, his:** after Sprint 33's denoiser and his simulated scales.
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.
