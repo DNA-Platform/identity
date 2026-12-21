@@ -437,6 +437,15 @@ canonical out. At test, the canonical goes through.
 smoothing off, from blank and from white, 1/f and binary noise at four contrasts, two draws, 1,000 and 10,000 steps,
 on the new lemur and the seen airplane under floor-no-map-three-knobs-lemur-new. The forms and contrasts are mine.
 
+**His system, said while it was being made:** *"Remember that the system we generate will take a train or test image
+as input (that is the input) generate the blank metamer behind the scenes, run through the canonical denoiser and
+ideally return something like a metamer of the input but with interesting features. It likely won't look real at
+all! Let's innovate. It is an interesting metamer generation process"*.
+
+**His next step for the zoom:** *"The zoom might just be the way to add more training to the canoncial denoiser to get
+scales. Generate neural activity with the twin and then make more training images in the normal way, enlarging the
+test set. We can try this in subsequent experiments"*.
+
 **Taken up as Sprint 33, "Canonical Denoising"**, with a zoom enlarger inspired by the painter; his next sprint is
 "probabilistic denoising". The work is in
 [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).

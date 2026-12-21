@@ -100,10 +100,13 @@
 ## Steps
 
 1. Make the set: [canonical_set.py](../../../src/analyses/the-remembered-impression/canonical_set.py). For every trial before DOI the twin learned from, a canonical and four others; the lemur's ten trials apart.
-2. Teach the two networks and pass pictures through them: [canonical_denoiser.py](../../../src/analyses/the-remembered-impression/canonical_denoiser.py). The airplane's trial, the lemur's ten, eight kept out, eight learned from.
+2. Teach the network and pass pictures through it: [canonical_denoiser.py](../../../src/analyses/the-remembered-impression/canonical_denoiser.py). The airplane's trial, the lemur's ten, eight kept out, eight learned from. Drawn by [canonical_denoiser_page.py](../../../src/analyses/the-remembered-impression/canonical_denoiser_page.py).
 3. Look, and show him.
-4. The zoom enlarger, first form.
-5. Look, and show him.
+4. **The metamer process**, his system: *"the system we generate will take a train or test image as input (that is the input) generate the blank metamer behind the scenes, run through the canonical denoiser and ideally return something like a metamer of the input but with interesting features. It likely won't look real at all! Let's innovate. It is an interesting metamer generation process"*. [canonical_metamers.py](../../../src/analyses/the-remembered-impression/canonical_metamers.py): the twin's proof of the denoiser's output (the recipe's own error at the trial's moment, the canonical's error the mark), and OURS, rounds of the denoiser and steps back toward the activity (after plug-and-play priors, Venkatakrishnan, Bouman & Wohlberg 2013; regularization by denoising, Romano, Elad & Milanfar 2017; Kadkhodaie & Simoncelli 2021).
+5. The zoom enlarger, the painter's act without a blend: [canonical_zoom.py](../../../src/analyses/the-remembered-impression/canonical_zoom.py), drawn by [canonical_zoom_page.py](../../../src/analyses/the-remembered-impression/canonical_zoom_page.py). Each pixel to 2 x 2, the whole picture through the denoiser once, four times. The twin in every doubling waits for his choice of a way without a blend.
+6. Look, and show him.
+
+**For later experiments, his:** *"The zoom might just be the way to add more training to the canoncial denoiser to get scales. Generate neural activity with the twin and then make more training images in the normal way, enlarging the test set. We can try this in subsequent experiments"*. My reading, his to correct: pieces of photographs at several zooms, their activity from the twin, each one's canonical and others made the normal way, and the denoiser taught on them too, so it learns what canonicals hold at finer scales.
 
 ## Where things stand
 
