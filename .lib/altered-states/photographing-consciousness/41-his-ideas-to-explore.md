@@ -532,6 +532,43 @@ option and maybe more honest"*.
 
 **Taken up** in Sprint 33, parts 10 and 15 to 21 of [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).
 
+## 15. Perception as an upsampling that makes up texture: the null upsample, every seed in, one picture out (2026-12-22)
+
+His words, in the order he said them, after the report on the first denoisers (all taught on one seed's set):
+
+*"Basically everything in the report was wrong. This means you just trained the network badly. If we have to try again, try
+close to the average of the neural activity as the canonical, with randomness as a function of distance for this first pass.
+Replace what is in there with teh corresponding figures because I like the analysis, it just had no opportunity to
+generalize across seeds"*.
+
+*"yeah we want much bigger images, not doubled. Just upsample by turning eqch pixel into four equivalent ones. How did I
+not think of this. That is the null upsample. You can square the size that way right?"*
+
+*"YOU ARE NOT DENOISING!! WE ARE USING THAT AS A TECHNIQUE TO STUDY THE PERCEPTUAL ARTIFACTS WE MIGHT FIND! We know
+that we won't get a perfect image. You do know that perception is like an upsampling procedure that tricks us into thinking
+there is resolution where there is not. It makes up textures. What sorts of techniques might force the network to make up
+textures?? Put some research into it"*.
+
+*"Big needs to be bug guys. I want to see artifacts from different methds and I want to see images mostly made of them. No
+smoothing. Smoothing is failure. Think of the painted airplane. Stare at it and see why I love it"*.
+
+*"are you sure??? Make sure the edges of the blocks are not overlapping. You can make big images that are off by a lot. Make
+that the upsampling."*; *"I gave you the null upsampling, just turn pixels into 2x2 blocks. But you can decide to do that
+differently to get shifted pictures"*.
+
+*"So read my last threemessages together, stare at the airplane, and give me a non-smoothing upsampled canonical denoiser. I
+set you to Fable to get some innovation but please be clear about the goal. We are photographing experience not reality. And
+experiences seem WAY more detailed than the reality of the photons. They have a whole extra dimension!"*
+
+*"Also, we need to generalize across seeds. Why not take all the seeds as input and produce one output? Can we generalize
+Guth for that?"*; *"No point in having a bunch of outputs. In the training, you can figure out the best thing to do. I would
+say just choose the target using the method of choice and double one of the inputs"*; *"Need no bias on which seed is doubled
+and where the doubles sit in the input"*.
+
+**Taken up** in Sprint 33, parts 22 to 25 of [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md): the
+canonical painter. The first big pictures made of the painter's own marks at every scale are the mountain and the lemur
+held at 8 x 8 (`src/analyses/the-remembered-impression/pages/canonical-painter-held-8/`).
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.
