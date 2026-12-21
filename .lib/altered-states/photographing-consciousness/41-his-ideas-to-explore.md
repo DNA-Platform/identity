@@ -178,6 +178,21 @@ entry 11.)
 joint probability with its correlations (Geman & Geman 1984). The jointly most probable picture is not each pixel's
 most probable value; the same paper reaches it by cooling the draw slowly.
 
+**His answer, 2026-12-21:** *"okay but the cooling is a free parameter. I am open to this as an alternative to the
+complex probabilities, but I still want to know the best way for things to combine with the process of zooming in"*.
+And: *"If you have most probable pixels and you don't have a most-probable image as a sample from those values, you
+didn't really sample from the distribution exactly did you?"*
+
+**What the papers say (read 12-21):**
+- Geman & Geman 1984 name the cooling as their own weakness: "The major practical weakness… we cannot truly follow
+  the schedule". Their Theorem A needs no cooling: sweeps of pixel draws converge to an exact sample. Cooling is only
+  for the one most probable picture.
+- Besag 1986: each pixel takes its most probable value given the rest, in turn, until nothing changes. No cooling. A
+  most probable picture near the start, not the global one.
+- Pillow, Ahmadian & Paninski 2011 do not sample; they find the most probable stimulus and a Gaussian around it. The
+  samplers are in Ahmadian, Pillow & Paninski 2011, which warns that pixel-at-a-time draws move very slowly when
+  pixels are strongly tied. Their guarantee needs a log-concave posterior, which a deep twin does not give.
+
 ## 7. Along the line from closest to most real-looking
 
 **His words,** of Blau & Michaeli 2018
@@ -308,6 +323,21 @@ the nearest of its ten to their average. The six pictures, 576 x 1024, are in
 
 The error is the mean over cells of the squared difference, each cell in its spread; 1 is a cell's whole spread.
 
+**His answers, 2026-12-21.** Of my reading that "which one" meant which of the lemur's trials: *"correct"*. Of joining
+tiles band by band (Burt & Adelson 1983): *"this wouldn't work. I expect the metamer to be very different because the
+zoomed in page would have to be by retinotopy and the metamer can have a lot of distortion. It's not clear how to
+stitch them. We have to think"*. Of the pair's metamers: *"we obviously will have to trust the higher resolution
+metamers more. Have to think about that."* Of my prediction that the last two doublings would hold no detail: *"you
+forever are trying to take a picture of the photo and not the experience… That nothing might literally be the thing I
+want mixed in."* The prediction is withdrawn.
+
+**A thought of mine, offered 12-21, not run:** never stitch finished pictures. One big picture; each view (the whole,
+each tile at each scale) is one factor, the twin's probability of that view's activity. A finer view puts all 1,074
+cells on a quarter of the area, so it says more there, with no weight chosen. This is the structure of Fourier
+ptychography (Zheng, Horstmeyer & Yang 2013: one object solved so that every overlapping view agrees, about 65%
+overlap; [picture](../../../src/analyses/the-remembered-impression/pages/precedents/3h-zheng-2013-figure-1.png)).
+MultiDiffusion (Bar-Tal et al. 2023) reconciles overlapping views at every step of a denoiser.
+
 ## 11. Probability amplitudes that generate metamers, and combine the scales
 
 **His words:** *"It seems like it would be a different kind of metamer and it might even be a wavefunction, and we
@@ -330,6 +360,58 @@ will end up being a texture, and this will be easy to upsample using microscopy 
   overlapping views by solving phases until they agree), which is how it could combine the scales.
 - **Unknown and first to measure:** how blind our 1,074 cells are to the phase of a wave.
 - The middle step he names, a probability metamer, is entry 6a.
+
+**The reading, done 12-21** (each paper opened; ten pictures saved as `3a` to `3j` in
+`src/analyses/the-remembered-impression/pages/precedents/`):
+- **Nothing found** that treats a metamer, or a stimulus posterior from an encoding model, as a probability amplitude.
+- **Phase does nothing while the picture is read one way.** Cheng, Chen & Wang 2018: "phase information which is
+  however irrelevant to probabilistic modeling of the dataset". Hibat-Allah et al. 2020: "sampling from the square of
+  the amplitudes is unaffected". Han 2018's wavefunction is real. Glasser et al. 2019: complex numbers buy
+  compactness. In the physics papers the phase is set by an operator that mixes configurations (my inference).
+- **His sentence, 12-21:** *"Isn't phase just a way of keeping track or correlations between pixels with some kind of
+  locality?"* The published local form: Portilla & Simoncelli 2000's cross-scale phase statistics, which "distinguish
+  edges from lines" and carry shading
+  ([figure 8](../../../src/analyses/the-remembered-impression/pages/precedents/3d-portilla-2000-figure-8.png));
+  Zhang & Mallat 2021's phase covariances, which close the bubbles a modulus-only model leaves open. **So Portilla &
+  Simoncelli do not leave phase wholly free** (a correction to what I wrote above): only the absolute phase is random.
+- Mallat, Zhang & Rochette 2020: "a rectifier then acts as a filter on the phase". The twin's units are of that kind.
+- Adelson & Bergen 1985 is motion energy in space-time, not still pictures. For mouse V1: Niell & Stryker 2008 find a
+  bimodal F1/F0; Ding et al. 2026 place V1 cells between simple and complex.
+- Nelson's form (1966, 1967): the score climbs the distribution, and the phase is the potential of a flow along it.
+  Explicit for physical wavefunctions (Orlova et al. 2023); no paper found for a denoiser of pictures.
+- Scale invariance (Field 1987; Ruderman & Bialek 1994) is shown for coarse-graining, which is stepping back. It is
+  not a statement about an enlarged crop.
+
+## 12. Noisy metamers, and a denoiser taught on them (2026-12-21)
+
+**His words:** *"I like the idea of noise started metamers, almost as if starting from the noise one sees with eyes
+closed, the grain might get removed in the denoise process. Noisy image to noisy metamer is a kind of interesting
+denoising task. I wonder what happens. More of a curiouslity but I would like to see it"*. *"Perhaps you create noisy
+metamers with different noise starts, you don't have something?"* *"Want to see noisy metamers. We need the simpler
+algorithm."* *"The noisy metamer would be from blank, no smoothing. We can compare to ones with different amounts of
+noise in all its form - different contrasts too"*.
+
+**His denoiser:** *"What about this as our denoiser. Get neural activity for an image, and generate our noisy metamer
+from blank with lots of steps. Does this produce a sensible noisy image? And do nots of starts from different abounts
+of noise. Think of the blank as canonical noise. Train that denoiser. And then for a test trial, generate the blank
+noisy metamer and run it through the denoiser. Does this correct something in an epiphenomenal way? It may seem weird
+to run the noisy metamer through starting with blank, but the idea is that they are all noise, we chose a canonical
+one. Something like that"*.
+
+**Precedent:** gradient descent from white noise as a sampler of the pictures that satisfy a set of constraints
+(Bruna & Mallat 2019,
+[figure 5](../../../src/analyses/the-remembered-impression/pages/precedents/3c-bruna-2019-figure-5.png); Mallat,
+Zhang & Rochette 2020: "a gradient descent… will reconstruct different signals for different Gaussian white noise
+initializations"). Their warning: the draws land in the right set, not evenly over it.
+
+**My reading of the denoiser (his to correct):** for each trained trial the canonical picture is the noisy metamer
+from blank; the others are the same trial's metamers from noise starts. Taught: a noise start's metamer in, the
+canonical out. At test, the canonical goes through.
+
+**First step, run 12-21:**
+[noisy_metamers.py](../../../src/analyses/the-remembered-impression/noisy_metamers.py): the regular recipe with its
+smoothing off, from blank and from white, 1/f and binary noise at four contrasts, two draws, 1,000 and 10,000 steps,
+on the new lemur and the seen airplane under floor-no-map-three-knobs-lemur-new. The forms and contrasts are mine.
 
 ## His earlier ideas, where they live
 
