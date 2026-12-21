@@ -36,6 +36,17 @@ and painter (entry 8). Not started: everything else.
 | 10 | Scales with one twin, tiled on attention, combined | one twin, his word given | first step running |
 | 11 | Probability amplitudes that generate metamers, and combine the scales | - | being read |
 
+## 0. His working model (2026-12-21)
+
+*"We study hallucination. I am loosly exploring a working model where hallucinations represent the amplification of
+normal perceptual distortions at much finer scales"*. Said while the canonical denoiser was being made, with: *"I want
+this to be like single interpretations. I see no analogue to averaging"* and *"[artifacts] are fine if they are a step
+in the direction of biophysical meaning… We are taking a picture of an experience and building tools to help. We are
+not restoring a picture"*.
+
+**What it asks of every tool here:** the finest scales are where to look, so no tool may smooth them away; whatever a
+tool leaves at a fine scale is judged by the twin, never by the photograph.
+
 ## 1. An upsampling that converts uncertainty into texture
 
 **His words:** *"We are looking for a way of upsampling that converts uncertainty into texture ... I don't know why
