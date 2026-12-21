@@ -26,8 +26,8 @@ he has seen them.
 
 ## Where it stands
 
-2026-12-21. Five readings are done (entries 1 to 5), each by a background reader with its read-status marked; I have
-not opened the papers myself. Two tasks are running: a reading on whether LLM techniques translate, and
+2026-12-21. Six readings are done (entries 1 to 5 and 7), each by a background reader with its read-status marked; I
+have not opened the papers myself. One task is running:
 [precedents.py](../../../src/analyses/the-remembered-impression/precedents.py), which fetches the papers' own figures
 into `pages/precedents/`.
 
@@ -241,4 +241,45 @@ directions to first order, so at least 1,230 are unfelt.
   the first layer's near blindness to the finest waves.
 - **LLMs** (my view, from memory, the reading pending): close for the painter, which draws, not for the twin, which
   never draws. Our impressions are the single most probable picture, the case that in text comes out flat (Holtzman
-  et al. 2020).
+  et al. 2020). Corrected in two places by entry 7.
+
+### 7. Are LLMs close enough that techniques translate? (2026-12-21)
+
+**Asked** by Doug: *"Are LLMs close enough so that techniques might translate?"* **Done:** a background reading, each
+source's read-status marked. **Seen:** close in three places, and in each an image paper shows the same thing.
+
+- **Drawing against the most probable answer.** Holtzman et al. 2020 (arXiv 1904.09751; full): maximising gives
+  "bland, incoherent, or ... repetitive loops"; pure sampling is "incoherent"; the result is drawing with the
+  unreliable tail cut. Dahl, Norouzi & Shlens 2017 (arXiv 1702.00783; full): 8 x 8 to 32 x 32 drawn pixel by pixel;
+  "Greedy decoding (tau = 0) results in poor quality samples that are overly smooth"; temperature 1.0 gives "undesired
+  high frequency content", 0.8 to 0.9 is best. Blau & Michaeli 2018 is the theorem.
+- **Hallucination, the word.** Baker & Kanade 2000 (doi 10.1109/AFGR.2000.840616, and "Limits on super-resolution
+  and how to break them", CVPR 2000; both read in full): "The additional pixels are, in effect, hallucinated"; "No
+  new information has been added"; "beyond a magnification of around 8-16 (in each direction), the reconstruction
+  constraints barely provide any new information". Ji et al. 2023 (arXiv 2202.03629; first third), footnote 2: the
+  term "first appeared in Computer Vision (CV) in Baker and Kanade (2000) and carried more positive meanings".
+- **Features as overlapping directions.** Elhage et al. 2022 (arXiv 2209.10652; full): "more features than
+  dimensions"; interference "requires nonlinear filtering"; early InceptionV1 units are mostly one feature each.
+  Gorton 2024 (arXiv 2406.03662; full): sparse autoencoders on a convolutional early-vision network. Klindt et al.
+  2023 (arXiv 2310.11431; full): mixed directions of recorded cells, macaque IT.
+- **Coarse to fine by drawing.** Tian et al. 2024 (arXiv 2404.02905), Esser et al. 2021 (arXiv 2012.09841): every
+  instance learned its fine scales from large pictures.
+- **Cortex models that draw:** only Neuroformer (Antoniades et al. 2023, arXiv 2311.00136), which draws spikes, not
+  pictures.
+
+**Not close:** temperature and top-p need a categorical output, which neither our painter (a Gaussian denoiser) nor
+the twin has; superposition's interference is the overlap of real directions, with no phase, and nothing found in
+print connects it to diffraction.
+
+**Corrections to what I told him:** a plain draw is not what gives texture, a draw with the tail cut is; and the
+paper expects the least superposition in early vision layers, so it is not an evident way to read the core's 64
+channels (the readout, 1,074 cells on 64 channels, has that geometry by the paper's definition: the reader's
+inference, unpublished).
+
+**Not found:** a paper joining Holtzman's result to Blau & Michaeli's; a sparse autoencoder on a twin of visual
+cortex; steering applied to recordings or a twin; next-scale drawing conditioned on cortex activity; a paper arguing
+that language techniques fail for early vision (nearest: Joseph et al. 2025, arXiv 2504.19475).
+
+**What it leads to:** Pierzchlewicz et al. 2023 is the precedent for Sprint 32's painter with the twin inside (the
+twin's gradient added at each of the painter's steps); they show 2.56 times, with predicted, not recorded,
+responses. Baker & Kanade's limit says where the detail comes from at 16 and 32 times: a memory.
