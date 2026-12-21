@@ -521,7 +521,16 @@ the finer grid holds their disagreement, not finer sampling. The blank target: N
 ([figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/6b-krull-2019-figure-3.png)); a transposed convolution is zero insertion
 ([Dumoulin & Visin, figure 4.5](../../../src/analyses/the-remembered-impression/pages/precedents/6a-dumoulin-2016-figure-4-5.png)).
 
-**Taken up** in Sprint 33, parts 10 and 15 to 17 of [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).
+**The next morning (2026-12-22):** *"We could chanhe how we choose the canonical. Find the one that looks most like the
+average as the canonical. You only use the average."* *"If we have a lot of seeds, I would have randomness in the metamer
+chosen as canonical, and not be afraid to reuse the same data with a different canonical, choosing based on distance from
+the average as somehow related to a probability that favors being close to the average but also gives novely"*. *"What
+about my N x M one to one big image that has the same dimensions. So I guess it would be a square number of seens. I like
+that one for some reason. Doe sa denoiser care about order?"* *"I wonder how much pixel order matters in the input! But if
+it does, what about a 3D input of options to a 2D input that has the same number of pixels as the 3D! That's a good second
+option and maybe more honest"*.
+
+**Taken up** in Sprint 33, parts 10 and 15 to 21 of [the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).
 
 ## His earlier ideas, where they live
 
