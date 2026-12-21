@@ -398,6 +398,19 @@ noisy metamer and run it through the denoiser. Does this correct something in an
 to run the noisy metamer through starting with blank, but the idea is that they are all noise, we chose a canonical
 one. Something like that"*.
 
+**His name for it, and what he expects:** *"I would call it canonical denoising. Choose one noisy thing as the
+target, have a bunch of other versions of the noise, and see if it can accidentally learn the non-noise structure just
+because the network can't generate the noise precisely"*. *"Do you see how I want the noise removal to be
+epiphenomenal."* Later the same day: *"Is there a name for this noisy to noisy mapping? IT is more like a universal
+generalizer. It finds the generalization across a universe of noisy examples, or at least that's what I expect it will
+do. It is like a microscopy technique"*.
+
+**The name in the literature:** Noise2Noise (Lehtinen et al. 2018), and in microscopy cryo-CARE (Buchholz et al. 2019)
+and Topaz-Denoise (Bepler et al. 2020): cryo-EM movie frames split into even and odd halves, one half taught to become
+the other. Topaz's is taught across thousands of micrographs from many microscopes, their "general" model, the
+nearest to his "universal". Where his differs: their target is fresh noise each time; his is one fixed noisy picture,
+the canonical. I found no name for that.
+
 **Precedent:** gradient descent from white noise as a sampler of the pictures that satisfy a set of constraints
 (Bruna & Mallat 2019,
 [figure 5](../../../src/analyses/the-remembered-impression/pages/precedents/3c-bruna-2019-figure-5.png); Mallat,
@@ -412,6 +425,10 @@ canonical out. At test, the canonical goes through.
 [noisy_metamers.py](../../../src/analyses/the-remembered-impression/noisy_metamers.py): the regular recipe with its
 smoothing off, from blank and from white, 1/f and binary noise at four contrasts, two draws, 1,000 and 10,000 steps,
 on the new lemur and the seen airplane under floor-no-map-three-knobs-lemur-new. The forms and contrasts are mine.
+
+**Taken up as Sprint 33, "Canonical Denoising"**, with a zoom enlarger inspired by the painter; his next sprint is
+"probabilistic denoising". The work is in
+[the sprint's chapter](../projection/33-sprint-33--canonical-denoising.md).
 
 ## His earlier ideas, where they live
 
