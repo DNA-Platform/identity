@@ -72,15 +72,13 @@ Built by `reports/imaginary-representation/report/distinct-effects-deck.py` from
 | 9 | patterns changed: eight images |
 | 10 | featureless images changed: 24 of the 105 most featureless, all on the screen's grey (46 of the 105), the least like other images' changes first (doi_kinds' alikeness), the sheet he saw |
 | 11 | fine texture added at DOI+=1, every image |
-| 12 | fine texture added on the featureless parts of each image |
-| 13 | fine texture added in the most featureless images |
+| 12 | fine texture added in the most featureless images |
 
-Pages 11 to 13 are `doi_knob_slides.stacked`: the two distributions above the change, on one scale across whose frame holds every drawn bin. The side-by-side form centred each axis and cut the red tail. The very most featureless images carry the most of the default image (alikeness about 0.12 to 0.15 on the grey ones; every image 0.075): a pair of blobs on the left with a curved band under them.
+The slide of each image's featureless parts came out: *"There seems to be two featureless figures. We don't want that. The second looks better. Get rid of the one smushed on teh x-axis"*. Pages 11 and 12 are `doi_knob_slides.stacked`: the two distributions above the change, on one scale across whose frame holds every drawn bin. The side-by-side form centred each axis and cut the red tail. The very most featureless images carry the most of the default image (alikeness about 0.12 to 0.15 on the grey ones; every image 0.075): a pair of blobs on the left with a curved band under them.
 
 Put to him and not yet answered:
 
-1. Page 13 says "about the same amount added, starting from less", not "strengthened" (the numbers below).
-2. Page 12 is my guess at a fourth fine-texture slide. He wrote *"I came up with four slides"* and never listed them.
+1. Page 12 says "about the same amount added, starting from less", not "strengthened" (the numbers below).
 
 ### Fine texture and the featureless (1,054 training images, records `doi-knob-pipeline-population`, `doi-featureless-pipeline-population`)
 
