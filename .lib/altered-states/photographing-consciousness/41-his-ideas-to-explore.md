@@ -714,6 +714,13 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   self-evident one) more conducive? We have freedom as the default. Is there a freedome based option? Are we putting freedom in the model as needed?"*;
   of stopping metamers: *"Should metamers be stopped at max reinvoke or something? However they are graded, do we go up to 1000 and choose the best?"*.
   Answered in [chapter 42](42-metamer-microscopy-the-design.md#freedom-in-the-model).
+- **The hold, the weave, no choice of target, his:** *"of course that's better. I was thinking that was what the null does. What does it mean to leave
+  them free?"*; *"Another way to do the target - do a random weave. Take the 25 and associate them randomly. That will create a crazy upsample. Just an
+  idea. For you to evaluate and explain the effect to me based on research. Is that a form of noise? That could be the upsample. All 25? That would be
+  very elegant"*; *"I'm okay with the 5x5 hold or the no target random weave. They feel like two opposite sides. One has more freedom, the other has
+  noise in place but is more self-evident in that there is no choice of target at all!"*; *"Ranking? I think we do away with that but maybe we can to
+  tests where seeds are fixed versus random ... If they truly represent different kinds of features, maybe its good to knwo where they are"*; *"Where
+  the network left off seems like the self-evident one?"*. In the code; evaluated in [chapter 42](42-metamer-microscopy-the-design.md#his-questions-of-2026-12-22-night-and-my-answers).
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).

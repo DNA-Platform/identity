@@ -18,9 +18,9 @@ as a consensus mechanism can increase the resolution of a metamer"*.
 
 ## Where it stands
 
-**2026-12-22, night.** Written, never run. Waiting on the other session to finish on the box (his: *"We are finishing
-something up first in the other session"*), then his word to run. Five seeds of the twin exist; 30 are planned.
-Decisions open to him are [at the end](#open-his-to-decide).
+**2026-12-22, night, later.** Written, never run. Waiting on the other session to finish on the box (his: *"We are
+finishing something up first in the other session"*), then his word to run. Five seeds of the twin exist; 30 are
+planned. Decisions open to him are [at the end](#open-his-to-decide).
 
 ## The goal
 
@@ -43,15 +43,14 @@ concerned that you don't know what internal is"*.
 - The network never sees the photograph; it sees metamers made from neural activity. That is what *"uses the actual
   image nowhere"* means.
 - **Synthesized neural activity is fair data,** made by the canonical mouse.
-- The line I must draw is the one already in memory: what came through the activity, against what I put there (the
-  start, a prior, the network).
+- The line I must draw: what came through the activity, against what I put there (the start, a prior, the network).
 
 ## Features, in order
 
 1. **Seeds.** The twin `floor-no-map-three-knobs-lemur-new`, 1,074 cells, taught with 30 seeds (his number to set; 5
-   exist). Each seed is tested by how well the other seeds' twins read its metamers as the recorded neural activity. The
-   best 26 are kept: 25 go in and 1 is the target. The next best is the judge. The rest are thrown away (his: *"Select
-   for good seeds"*).
+   exist).
+   - Each seed is tested by how well the other seeds' twins read its metamers as the recorded neural activity.
+   - The best 26 are kept, the next best is the judge, and the rest are thrown away (his: *"Select for good seeds"*).
 2. **Views.** Every trial has two:
    - **The whole photograph,** with its recorded neural activity.
    - **One zoomed view,** with its neural activity simulated by the twin, all seeds' predictions together.
@@ -62,24 +61,40 @@ concerned that you don't know what internal is"*.
    - Laid out by the R3 sequence; nothing is drawn by chance.
 3. **Metamers.** Every kept seed's twin makes its metamer of every view by his simplest technique: from blank grey, no
    smoothing, 1,000 steps (`cobos_batch`). It runs on the quick path, checked against the plain path first.
-4. **The reinvoke (his word).** Every metamer is read back by the other kept seeds' twins at the trial's moment. Its
-   error from the view's neural activity is measured by the error the metamers are made with. The best of a view is the
-   target. The other 25 go in **best first** (his: ordered, the metric never passed in).
-5. **The network.** Its input is the 25 metamers, each null-upsampled 5 times (every pixel a 5 x 5 block, nothing
-   blended). Its output is one 180 x 320 picture in one pass: as many pixels out as in.
+4. **The reinvoke (his word).** Every metamer is read back by the other kept seeds' twins at the trial's moment, and its
+   error from the view's neural activity is measured by the error the metamers are made with. It selects the seeds and
+   picks the view's best for the `best` arm; by default it chooses nothing in training (his: *"Ranking? I think we do
+   away with that"*).
+5. **The network.** Its input is 25 metamers, each null-upsampled 5 times (every pixel a 5 x 5 block, nothing blended),
+   in a fresh random order each example (his shuffle). Its output is one 180 x 320 picture in one pass: as many pixels
+   out as in.
 6. **The loss.** Two parts, equal at the first step:
-   - **Toward the target:** the best metamer's blocks, moved -2 to 2 pixels every way (his half pixel). The error is
-     squared at first and turns toward the most probable value by the end (Noise2Noise's annealed L0).
-   - **The twin's part:** the picture is unwoven into its 25 small pictures. Each is read by a different input seed's
-     twin at the trial's moment, and compared with the view's neural activity.
-7. **Two stages** (his: *"decide that the train is all real data and you fine tune the other scales"*):
+   - **Toward the target, held by its means:**
+     - The target is one kept seed's metamer, drawn at random each example; the other 25 go in. No target is chosen.
+     - Each of its 36 x 64 pixels is compared with the mean of the picture's 5 x 5 pixels over it, moved -2 to 2 pixels
+       every way (his half pixel).
+     - The other 24 numbers of every block are left free.
+     - The error is squared at first and turns toward the most probable value (Noise2Noise's annealed L0).
+   - **The twin's part:** the picture is unwoven into its 25 small pictures, one for each place in a block. Each is read
+     by a different input seed's twin at the trial's moment and compared with the view's neural activity. So the
+     twin's part decides exactly the numbers the hold leaves free.
+7. **Two stages, one schedule** (his: *"decide that the train is all real data and you fine tune the other scales"*;
+   *"Where the network left off seems like the self-evident one?"*):
    - **Stage 1, the training:** from nothing, the whole photograph alone, recorded activity.
-   - **Stage 2, the fine-tuning:** from stage 1, with half of every batch whole and the rest zoomed. The frozen stage-1
-     network is beside it, and every whole picture is held near what stage 1 made (the anchor).
+   - **Stage 2, the fine-tuning:** it starts where stage 1 left off: its weights, its rate, Adam's memory and the
+     anneal. Half of every batch is whole and the rest zoomed. The frozen stage-1 network is beside it, and every whole
+     picture is held near what stage 1 made (the anchor).
+   - **One schedule over both stages:** the rate is halved 10 times over twice stage 1's steps.
+     - It falls from 5 x 10^-4 to 3.1 x 10^-5 in stage 1, and from 1.6 x 10^-5 to about 10^-6 in stage 2.
+     - Halved 10 times within stage 1 alone, stage 1 would end at 1/512 of its start, and stage 2, starting there,
+       would barely move.
+     - The anneal is shared the same way: stage 1 ends at absolute error (the median), and stage 2 goes on to the most
+       probable value. Fine-tuning never restarts at squared error, which would pull the pictures back toward smooth.
 8. **Looked at by eye.** The rubric:
    - At 0, 5, 10, 25, 50 and 100% of each stage, the pictures of the seven test photographs are saved, mountain and
      lemur first.
-   - Each is saved again with its inputs moved one pixel. What stays on the pixels' grid is the network's own mark.
+   - Each is saved again with its inputs moved one pixel; what stays on the pixels' grid is the network's own mark.
+   - At these checks the 25 best seeds go in, the weakest kept one out (the view's best out for the `best` arm).
 9. **Judged afterwards** by the judge, a twin kept out of everything (Feather et al. 2023).
 10. **Kept out of training:** the seven test photographs, every 20th trial, and the lemur's ten trials.
 
@@ -95,7 +110,7 @@ from nothing (his: Guth's network, *"everything stays in the experiment"*). Two 
   - The copies are joined by the strongest of every feature before the last block, which runs once.
   - No order of the seeds can change its picture.
 - **The stack:** the 25 seeds are the input layers of one UNet. It is the arm he has seen texture from, and the only
-  one that can use an order.
+  one an order can change: the shuffle by default, `fixed` and `ranked` as tests.
 
 Cost, estimated from Sprint 33's rate and not yet measured, 10,000 steps:
 
@@ -109,116 +124,142 @@ Cost, estimated from Sprint 33's rate and not yet measured, 10,000 steps:
 ## What is good
 
 - The network never sees the photograph. Its target is a metamer, and the twins judge (right is what the twin says).
-- No picture is ever averaged: one target, the strongest feature as the join, a loss that ends at the most probable
-  value.
+- No target is chosen, and no picture is ever averaged. A target drawn anew teaches what the seeds share, ending at the
+  most probable value; the join takes the strongest feature.
+- **The target holds only what it proves** (2,304 numbers). The twin's part decides the rest, one small picture for
+  each place in a block.
 - **As many pixels out as in:** 25 x 36 x 64 = 180 x 320.
-- Real neural activity first, then the zoom, interleaved with the whole, without resampling.
-- One measure, the reinvoke, picks the target and orders the inputs. Proposed: it also guards the fine-tuning.
+- Real neural activity first, then the zoom, interleaved with the whole, without resampling. One schedule, so the
+  fine-tuning starts where the training left off.
 - Checks are built in: the rubric, the moved inputs, the judge, and his check that every seed is the best sometimes.
 
 ## Concerns (mine)
 
 1. **Nothing has run.** Each part is published; the combination is new.
-2. **The target is blocks.** Every pixel of the picture is held to the target's 5 x 5 blocks. Detail finer than the
-   twin's pixel comes only from the twin's part of the loss and the zoom, so the pictures may come out smooth or blocky.
-   A fix is proposed [below](#freedom-in-the-model).
-3. **Copying.** In order, the second best sits first and is the input nearest the target; the stack may learn to copy
-   it. Proposed: random order as the default ([below](#freedom-in-the-model)).
-4. **The output is finer than the screen.** 180 rows against the screen's 144, and the zoom stops at the screen's own
+2. **What the twin does not constrain, the network decides.** Inside the blocks the hold is silent. Where the twin
+   reads weakly (the edges of the field), the network's own habit fills in. The rubric's moved inputs and the arm
+   without the twin show it.
+3. **The output is finer than the screen.** 180 rows against the screen's 144, and the zoom stops at the screen's own
    pixel. The finest detail comes from the network's one rule, never from a training view.
-5. **Simulated neural activity is the twin's mean answer,** without the trial-to-trial variability that recorded
-   activity has. Whether that changes the metamers' texture is test 1. *(This is not a concern about the photograph:
-   see [what is internal](#what-is-internal-his-ruling-2026-12-22-night).)*
-6. **The choice can be biased.** A seed whose own twin is the harshest reader is never read by it, and wins too often.
-   His check watches for this; ranks within each reader would remove it.
-7. **The pixel anchor resists new texture.** Proposed: the anchor through the twin ([below](#freedom-in-the-model)).
+4. **Simulated neural activity is the twin's mean answer,** without the trial-to-trial variability that recorded
+   activity has. Whether that changes the metamers' texture is test 1. *(Not a concern about the photograph: see
+   [what is internal](#what-is-internal-his-ruling-2026-12-22-night).)*
+5. **Seed selection can be biased.** A seed whose own twin is the harshest reader is never read by it. His check
+   watches; ranks within each reader would remove it.
+6. **The pixel anchor resists new texture.** The anchor through the twin is proposed [below](#freedom-in-the-model).
+7. **Stage 1 ends at the median, not the most probable value,** because the anneal is shared with stage 2. The
+   stage-1 pictures are therefore a little nearer the seeds' middle than a stage 1 annealed alone.
 
 ## His questions of 2026-12-22, night, and my answers
 
 **Should metamers stop at the best reinvoke, not at 1,000 steps?**
 - I do not know how the other twins' reading of a metamer moves over its 1,000 steps. Its own twin's error keeps
-  falling. The others' might flatten, or turn up as the metamer takes on its own twin's quirks.
+  falling; the others' might flatten, or turn up as the metamer takes on its own twin's quirks.
 - **It is cheap to find out:** save each metamer at a few steps (100, 200, 400, 700, 1,000) and have the other twins
-  read them. Reading costs little beside making.
-- If the others read it best before 1,000, stopping there is self-evident: stop where the twins that did not make it
-  read it best. The readers are then used twice (to stop and to choose), so the judge stays out of both.
+  read them.
+- If the others read it best before 1,000, stop there: where the twins that did not make it read it best. The judge
+  stays out of both stopping and choosing.
 - Until the curve is seen, 1,000 steps stays: his simplest technique.
 
 **Is the reinvoke right? How should a metamer be ranked?**
-- Yes in kind: a metamer is ranked by how well twins that did not make it read it as the trial's recorded neural
-  activity, by the error the metamers are made with. Feather et al. 2023 judge a model's metamers by other models.
-- **One fix:** rank within each reader first, then combine the ranks. Readers differ in how harsh they are, and each
-  has its own misfit to the recording. Within one reader both are the same for every candidate, so ranks remove them.
-  It is computed already (`best_by_rank`) and steers nothing yet.
-- **No calibration is needed for ranking.** Under the twin's law (every cell alone, variance 1 in these units) this
-  error is the twin's distinction, squared and uncalibrated, so the order is the same. Bits are only for the report.
+- Yes in kind: by how well twins that did not make it read it as the trial's recorded neural activity, by the error the
+  metamers are made with (Feather et al. 2023 judge a model's metamers by other models).
+- One fix: rank within each reader first, then combine. That removes each reader's harshness and its own misfit to the
+  recording. Computed (`best_by_rank`); it steers nothing.
+- No calibration is needed for ranking: under the twin's law the error is its distinction, squared and uncalibrated, so
+  the order is the same.
 
-**Isn't one stage fine-tuning?** Yes:
-- Stage 1 is the training, from nothing, on the whole alone.
-- Stage 2 is the fine-tuning, from stage 1's weights, the zoom interleaved with the whole.
-- One difference from the usual sense: fine-tuning usually starts at a smaller learning rate. Ours starts stage 2 at
-  stage 1's rate, and only the anchor keeps it gentle. Starting where stage 1's rate ended is the usual gentler choice;
-  his to say.
+**Isn't one stage fine-tuning?** Yes: stage 1 is the training, stage 2 the fine-tuning. It now starts where stage 1 left
+off (his).
 
 **Is the simulated zoom using the photograph?** No. I had it wrong: [what is internal](#what-is-internal-his-ruling-2026-12-22-night).
 
-**Copying: ordered, fixed seed, or random? Is there a freedom-based option?** See the next section.
+**What does it mean to leave the numbers inside a block free?** (His: *"I was thinking that was what the null does.
+What does it mean to leave them free? I didn't know that was an option. Is that part of the network that values need
+to be specified?"*)
+- The network always makes all 57,600 numbers. "Free" means only that the target's part of the loss does not look at
+  them. Nothing has to be specified.
+- **The null upsample** is one picture with the target's means: the one with nothing inside the blocks. As the target,
+  it demanded exactly that picture. Held by its means, the target accepts every picture with the same means.
+- Inside a block, what decides is the twin's part, whose 25 small pictures are the 25 places of every block, and the
+  network's own habits where the twin is silent.
 
-**How does the anchor stop resisting new texture?** See the next section.
+**His random weave as the target** (*"Take the 25 and associate them randomly. That will create a crazy upsample ... Is
+that a form of noise? ... How does this rank as an idea?"*):
+- **It is noise.** At every pixel the target is one of the 25 seeds' values at random. The noise's spread at a place is
+  how much the seeds disagree there.
+- **Noise2Noise** (Lehtinen et al. 2018): a target with random corruption teaches the network the target's expected
+  value (squared error the mean, absolute error the median, the annealed L0 the most probable value). So the weave's
+  randomness would be averaged away, not turned into texture.
+- **It also pins more than the hold.** Every place in a block has the same 25 candidates, so the expected weave is flat
+  within each block: it pulls all 25 numbers toward one value, blocks again.
+- **Per block or one dealing for the whole picture:** the same for a loss that compares pixel by pixel. Each pixel's
+  target is a random one of the 25 either way.
+- **As the upsample of the inputs:** one dealing for the whole picture is the shuffle laid out in space, the same
+  information as the shuffled stack (the sub-pixel layer of Shi et al. 2016, run backwards). Dealt anew in every block,
+  it scatters each seed's metamer into lone pixels, and the network can no longer follow one seed's edges.
+- **How it ranks:** as a target, below the hold. As a picture to look at, it is the honest map of where seeds disagree
+  (his: *"Weaving would show which pixels naturally disagree"*).
+- **His insight is the default now:** no choice of target. Drawing the target at random teaches what the seeds share,
+  the same as the weave, while the hold leaves the 24 free.
+- **Changed from before:** I had preferred the best target, because a drawn one teaches the mean early. The anneal ends
+  at the most probable value, and he asked for no choice, so drawn comes first and best is the arm.
+- The weave is an arm (`weave`), to be seen.
+
+**Fixed or random seeds with the weave** (*"If they truly represent different kinds of features, maybe its good to knwo
+where they are"*):
+- With the weave as the target, a fixed dealing is only a rearrangement of the inputs. The network would learn to copy
+  them into place: the woven square he found too pixelated.
+- So fixed against random belongs to the inputs' order. Under `fixed`, each seed sits in its own place, and removing one
+  seed at a time shows where in the picture its features go.
+
+**Stage 2's starting rate:** his choice, *"where the network left off"*, made possible by one schedule over both stages
+(feature 7).
 
 ## Freedom in the model
 
 His: *"We have freedom as the default. Is there a freedome based option? Are we putting freedom in the model as needed?"*
 The principle, his: *"Freedom until constraint is proved"*.
 
-**Where freedom already is:**
-- the strongest of every feature as the join, never an average;
-- the loss ending at the most probable value;
-- the twin's part, where any texture that reads the same is equally right;
-- the target moved by up to half a pixel.
+**Where freedom is, now in the code:**
+- **the inputs' order:** the shuffle (his);
+- **the target:** none chosen; one drawn at random each example;
+- **the target's pixels:** held only by their 5 x 5 means, 24 of every 25 numbers free;
+- **the join:** the strongest of every feature, never an average;
+- **the loss:** ending at the most probable value;
+- **the twin's part:** any texture that reads the same is equally right;
+- **the target's place:** moved by up to half a pixel.
 
-**Where it is missing, and the freedom-based option for each (proposed, not in the code):**
+**Proposed, not in the code: the anchor through the twin.** Today it is ANCHOR times the squared difference of the
+pixels between the tuned network's whole pictures and stage 1's. Every pixel is held, texture the twin cannot see
+included.
 
-1. **The order of the inputs.** Nothing is proved about which place an input sits in, so freedom says a fresh random
-   order every example. That is the default the stack had before tonight.
-   - Ordered is a constraint, kept only if it proves itself.
-   - Fixed seed ties a place to a seed's identity, so the network would learn seeds' quirks, and the target seed's
-     place would be empty in turn.
-   - Random loses nothing for *"what matters for an image"*: the remove-a-rank test removes the input of each reinvoke
-     rank wherever it sits.
-   - **Recommended:** random as the default; ordered as the arm that must prove itself (test 4).
-2. **The target's pixels.** The target holds 2,304 numbers (36 x 64), but every one of the picture's 57,600 pixels is
-   held to its block.
-   - **Freedom:** hold only the picture's 5 x 5 means to the target, at the same -2 to 2 moves. The other 24 numbers of
-     every block are then free, and only the twin's part decides them.
-   - It holds what the target proves and nothing more, and it removes concern 2.
-3. **The anchor.** Today it is ANCHOR times the squared difference of the pixels between the tuned network's whole
-   pictures and stage 1's, so every pixel is held, texture the twin cannot see included.
-   - **Through the twin:** unweave both pictures into their 25 small pictures and have the input seeds' twins read
-     both, at the trial's moment. Stage 1's are read without gradients. The anchor is the reinvoke's own error between
-     the two readings:
+- **Through the twin:** unweave both pictures into their 25 small pictures and have the input seeds' twins read both, at
+  the trial's moment. Stage 1's are read without gradients. The anchor is the reinvoke's own error between the two
+  readings:
 
-     ```
-     anchor = mean over cells of ((twin(tuned) - twin(stage 1)) / cell spread)^2
-     ```
+  ```
+  anchor = mean over cells of ((twin(tuned) - twin(stage 1)) / cell spread)^2
+  ```
 
-   - Texture the twin cannot tell apart costs nothing; a change in what the twin reads costs.
-   - **With freedom:** no cost up to the spread between two kept seeds' metamers of the same view, which the twin
-     already calls the same view; only the excess costs.
+- Texture the twin cannot tell apart costs nothing; a change in what the twin reads costs.
+- **With freedom:** no cost up to the spread between two kept seeds' metamers of the same view; only the excess costs.
 
 ## Predictions, written first
 
-- **In training:**
-  - smooth at first, while the loss is still squared error;
-  - then the 5-pixel blocks fade;
-  - at the end, texture 1 to 5 pixels across that follows the photograph's edges and differs by trial.
+- **In training:** smooth at first, while the loss is still squared error. Then texture of 1 to 5 pixels inside the
+  blocks, from the twin's part, following the photograph's edges and differing by trial. With the hold, no blocks to
+  fade.
 - **The twin's share of the loss matters more than the wiring** (texture in enlargers came from a second loss in a
   network's features: Ledig et al. 2017; Johnson et al. 2016; named from memory).
-- **Ordered, the stack leans on the first few ranks;** how far back it reaches tells copying from consensus.
+- **The weave arm comes out as blocks of what the seeds share,** smoother inside the blocks than the hold (Noise2Noise).
+- **The best arm is sharper at the twin's scale than drawn,** one seed's picture rather than what the seeds share.
+- **Ranked, the stack leans on the first few ranks;** shuffled, on none in particular; fixed, on the seeds it learns to
+  trust.
 - **Seeds will not win equally often.** In Sprint 33 the nearest-to-average counts were 2,152 / 449 / 896 / 1,344 /
   1,014 of 5,855.
-- **Less salient parts stay plainer,** against his hope, because metamers from blank leave unread parts grey. The
-  zoom gives every part its turn and may change that.
+- **Less salient parts stay plainer,** against his hope, because metamers from blank leave unread parts grey. The zoom
+  gives every part its turn and may change that.
 - **In stage 2,** the whole pictures barely move, and zoomed views show the same kind of texture.
 - **The judge** reads the small pictures a little worse than the seeds' own metamers.
 
@@ -229,9 +270,9 @@ The principle, his: *"Freedom until constraint is proved"*.
 | 0 | smoke: one step of every part | memory and time; the quick path against the plain |
 | 1 | `simulated_noise_check.py` | whether simulated neural activity gives metamers less texture than recorded; sets `RESIDUAL` |
 | 1b | metamers saved at several steps, read by the other twins | whether to stop at the best reinvoke |
-| 2 | `choose small` and its pages | whether the best is one his eyes would pick; every seed best sometimes; two halves of the readers agree |
-| 3 | `train small`: set, stack in random order, stack in order; with and without the twin; best or drawn target | where texture comes from; whether order helps or copies |
-| 4 | remove a rank (his: *"isn't it easier to know what matters for an image?"*) | per image, how much the picture changes without each rank |
+| 2 | `choose small` and its pages | the seeds kept; every seed best sometimes; two halves of the readers agree |
+| 3 | `train small`, one change at a time from the default (set, shuffle, drawn, with the twin): the stack; the stack `fixed`; the stack `ranked`; `best`; `weave`; `no-twin` | where texture comes from; what order and target do |
+| 4 | remove one input at a time (his: *"isn't it easier to know what matters for an image?"*): by rank, and under `fixed` by seed | what matters for an image; where each seed's features go |
 | 5 | the twin's share of the loss, several values | the knob I expect matters most |
 | 6 | `tune`: the anchor on and off; pixels or through the twin | whether fine-tuning keeps the whole and what the zoom adds |
 | 7 | 9 seeds in, 3 x 3 out | where the wiring is chosen |
@@ -239,18 +280,23 @@ The principle, his: *"Freedom until constraint is proved"*.
 
 ## Open, his to decide
 
-- Random order as the default, ordered as an arm (recommended), or ordered as the default.
-- The target held only by its 5 x 5 means (recommended), or by every pixel.
 - The anchor through the twin, with the seeds' spread free (recommended), or pixels.
-- The choice by ranks within each reader (recommended), or by raw errors.
-- Stage 2's starting rate: stage 1's, or where stage 1 ended.
+- Seed selection by ranks within each reader (recommended), or by raw errors.
 - `REAL_SHARE`: half of every batch whole beside the draw (55% whole), or the draw alone (10%).
 - Stopping metamers at the best reinvoke, after test 1b.
 - How many seeds are taught (`TRAINED`).
 
 ## Changes
 
-- **2026-12-22, night.** Written. The same night, already in the code:
+- **2026-12-22, night.** Written. Already in the code that night:
   - the zoom without resampling, the normal view nearest the top (his);
-  - the inputs best first by the reinvoke (his);
+  - the inputs best first by the reinvoke (his), later made the `ranked` arm;
   - his ruling on what is internal, which withdrew my concern that the zoom used the photograph.
+- **2026-12-22, night, later.** In the code, by his words:
+  - *"Happy with the shuffle. Might be worth a test for fixed seed and ranked by reinvoke?"*: the shuffle is the
+    default, with `fixed` and `ranked` as arms;
+  - *"of course that's better"*: the target held by its 5 x 5 means;
+  - *"more self-evident in that there is no choice of target at all"* and *"Ranking? I think we do away with that"*:
+    the target is drawn at random by default, with `best` and his `weave` as arms;
+  - *"Where the network left off seems like the self-evident one?"*: one schedule over both stages (rate, Adam's
+    memory, anneal).
