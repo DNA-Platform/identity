@@ -651,6 +651,9 @@ what the literature says about all of this"*; *"Include that in the sprint and i
 - **His question of the weight of each scale:** the literature's even is one weight for each doubling; his fair coin halves it at each depth. Both to
   be trained and shown.
 - **His two tests of a plan, to ask of every plan from here:** is it the best of the ideas, and does it feel simple.
+- **The twin in training, his, that evening:** *"I thought we were both using this as a way of choosing targe and adding it as a part
+  of training"*. The twin's reading chooses the target and is part of the loss: each small picture of the network's output, read by the twin,
+  kept near the trial's recorded neural activity. It answers his *"Reinvoke maybe?"*.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).

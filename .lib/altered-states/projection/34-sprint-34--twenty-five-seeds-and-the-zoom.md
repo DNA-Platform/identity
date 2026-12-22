@@ -29,6 +29,9 @@ Of the trained weights, which my scripts keep on the box beside the repository: 
 - **In:** 25 seeds' metamers of one trial, as a stack of 25 layers (*"the textured artifact that was developing witb the stack"*), each made 5 times bigger by the null upsample. Their places in the stack by chance. No seed twice. The target's seed is never among them.
 - **Out:** one picture, 180 x 320, in one pass (*"the one step jump to 5x zoom"*). 25 x 36 x 64 = 57,600 = 180 x 320: as many pixels out as in.
 - **The target:** the trial's best metamer: of the seeds' metamers of that trial, the one that comes closest to replicating the trial's recorded neural activity when it is given back to the twins. One a trial, always the same one. Made 5 times bigger by the null upsample, its blocks moved off the input's (his, Sprint 33).
+- **The twin in training (his, 2026-12-22: *"I thought we were both using this as a way of choosing targe and adding it as a part of training"*).** The twin's reading does two jobs, not one. It chooses the target, as above. And it is part of the training: the network's picture is unwoven into its 25 small pictures (one place of every 5 x 5 block each, 36 x 64, the twin's own size), each small picture is read by the twins at the trial's moment, and how far the neural activity it evokes lies from the trial's recorded neural activity is added to the loss, beside the distance from the target. The match is the one the metamers are made with. So the picture is pulled toward the best metamer and, at every one of its 25 small pictures, toward evoking the trial.
+  - *Which twins (mine, his to correct):* in training, the twins whose seeds went in; afterwards a twin whose seed was neither an input nor the target judges, since a model's metamers are fairly judged by other models (Feather et al. 2023). More seeds are trained than kept, so one can be spared.
+  - *How much each part weighs:* engineering, set so that neither swamps the other at the start, and marked so in the report.
 - **So 26 seeds are kept (my count, his to correct):** for every trial the best is the target and the other 25 go in. More are trained than are kept; the worse are thrown away by the test of a seed.
 - **Different scales in the training:** the photograph whole and zoomed in, by his coin toss (part 6 below).
 - **The network and loss:** Guth's UNet as in Sprint 33, the annealed L0 loss. Neither has a reason in vision; see *Is this the simplest thing*.
@@ -43,6 +46,7 @@ Of the trained weights, which my scripts keep on the box beside the repository: 
 
 ### The test of the best metamer (his: *"Reinvoke maybe?"*)
 
+- **Now clearer, by his word:** the twin is invoked twice, to choose the target and in training ([the network](#the-network-as-i-heard-it)). This section is the first of the two.
 - **As I read "reinvoke":** give each seed's metamer back to the twins and read the neural activity it evokes, at the trial's own moment. The best is the one whose evoked activity is closest to the trial's recorded neural activity, by the same loss the maker of metamers uses.
 - **Which twins read it:** a seed's metamer was made through its own twin, so its own twin's reading says how far the maker got, not how good the picture is. The fair reading is by the other seeds' twins. Both are recorded; the choice uses the others.
 - **It gives one metamer a trial**, the same every time: *"a unique metamer to use as a target"*. It replaces the draw by chance, nearer the seeds' average the likelier (`canonical_choice.py`).
@@ -67,7 +71,7 @@ Each is a property of the picture or the twin's answer to it, never a closeness 
 3. **The shift.** The inputs moved one pixel. A mark that stays put belongs to the network; a mark that moves with the picture belongs to the picture (the test of Karras et al. 2021).
 4. **Uncertainty.** Where the 25 seeds disagree more at a place, is there more fine texture there? His test of an enlargement (ideas, entry 1).
 5. **The spectrum.** A simple artifact is a spike at the block's size. A scale-invariant texture is a straight line, as much contrast in every octave.
-6. **The twin.** The picture unwoven into its 25 small pictures, each asked of the twins.
+6. **The twin.** The picture unwoven into its 25 small pictures, each asked of the twins. In training the twins of the inputs read them; afterwards a twin kept out of the training reads them, so the judge is not the one the network was trained to please.
 
 ### His four questions, answered (2026-12-22)
 
@@ -156,7 +160,8 @@ Each study is one question, with what I expect written before it runs, the pictu
 
 - **Study 1. The best metamer.** The five seeds' metamers read by the five twins; the four checks above.
   - *Expect:* the winner is weakly stable. The other twins read the seeds' metamers about alike, so the best wins by little; one or two seeds win more often than the rest.
-- **Study 2. As many pixels out as in, in small.** Four seeds in, a picture 2 times bigger out, one pass (4 x 36 x 64 = 72 x 128): the best of the five is the target and the other four go in. Trained twice: toward the best, and toward a seed by chance.
+- **Study 2. As many pixels out as in, in small.** Four seeds in, a picture 2 times bigger out, one pass (4 x 36 x 64 = 72 x 128): the best of the five is the target and the other four go in. Trained three ways, each one change from his design: his design (toward the best, the twin in training); the same without the twin's part of the loss; toward a seed drawn by chance, the twin in training.
+  - *Expect, of the twin in training:* every small picture stays nearer the trial's neural activity than without it, and more fine grain between neighbouring pixels, since the twin does not mind which of the directions it cannot see each small picture takes. Whether that grain reads as texture or as a weave is for his eyes.
   - *Expect:* more texture toward the best. With one fixed target a trial the network is never asked to stand between several; with a draw it is.
   - *Watch:* a fixed target is easier to remember; the kept-out trials say whether it did.
 - **Study 3. Whose marks.** Checks 1 to 3 and 5 on Study 2's networks. First the move of one pixel (Karras et al. 2021): what stays where it was is the network's.
@@ -165,7 +170,7 @@ Each study is one question, with what I expect written before it runs, the pictu
 **With more seeds:**
 
 - **Study 4. The seeds.** More seeds trained than are kept; the test of a seed; 26 kept. How many to train is his.
-- **Study 5. His network.** 25 in, 5 times out, one step. All six checks.
+- **Study 5. His network.** 25 in, 5 times out, one step, the twin in training. All six checks; check 6 by a twin kept out of the training.
   - *Expect:* trained toward the best metamer it keeps marks; trained toward a draw it would keep only what 25 seeds share.
 - **Study 6. Different scales.** The coin-toss zoom in the training. First, for a little, metamers from recorded beside metamers from the twin's simulated neural activity. Then two weightings, trained alike: his fair coin, and every depth as often as any other (depths 0, 1, 2).
   - *Expect:* a straighter spectrum, and finer marks inside the coarse ones.
@@ -185,7 +190,7 @@ Each study is one question, with what I expect written before it runs, the pictu
 ### What I am not sure I understand
 
 1. *"No input should be known to the denoiserr."* I read it as three things: the target is never among the inputs; no seed is given twice; the network cannot tell which seed sits in which layer.
-2. *"Reinvoke maybe?"* I read it as giving the metamer back to the twins. It could mean making a new metamer for the target (for example one made with all the twins at once).
+2. ~~*"Reinvoke maybe?"*~~ **Answered by him:** the twin's reading chooses the target and is part of the training (*"I thought we were both using this as a way of choosing targe and adding it as a part of training"*).
 3. *"I want different scales in the training."* I read it as the scene at different zooms. It could mean the blocks at different sizes, as the networks of Sprint 33 had.
 4. *"I want it to have 25 seeds."* I read 25 as the inputs, so 26 kept. It could mean 25 in all, with 24 in.
 
@@ -337,3 +342,7 @@ From memory, each to be checked against the paper before it is leaned on:
   - **From the other session, its result, not mine:** [enlarge.py](../../../src/analyses/the-remembered-impression/enlarge.py) passed its own check on the box (the lemur's eye, seed 0, 16 times: mean miss 0.00084, largest 0.00196; a byte is 0.00392). On that session's twin (floor-no-map-three-knobs, the pinned seeds of metamer-anomaly-detection, five together; not this analysis's twin), nine training images, each 16-times picture unwoven into its 256 small pictures and each read alone: distinctness from the small original, 5% / median / 95%, was 5.7 / 9.8 / 15.3 bits for the image, 6.9 / 10.9 / 23.6 for DOI+ at 0.5, 8.8 / 16.2 / 23.0 for DOI+ at 1, and 7.5 / 15.5 / 39.8 for the metamer from blank. The difference between the image and DOI+ at 1 was 9.2 bits small and 8.3 bits enlarged. Record: `src/analyses/doi-conditional-effects/artifacts/33977-suite2p-floor/doi-levels/doi-enlarged-check.json`.
   - **How I read that (mine):** an enlarger trained to make up texture is expected to give small pictures that differ from the original, so "not a metamer of the original" is the expected direction. What is missing is the reference: how many bits apart two seeds' metamers of one trial are on that twin. Without it I cannot say whether 10 bits is much. The network was also trained on another twin's metamers.
   - **Waiting on him:** his word to run; the four points I am not sure I understand; whether Study 8 is wanted.
+- **2026-12-22, evening. The twin goes into training.** Of the report's line *"This analysis's twin has not been asked: whether any big picture here still evokes the trial's neural activity"*, he said: *"I thought we were both using this as a way of choosing targe and adding it as a part of training"*. I had the twin choosing the target and judging afterwards, never in the training. Now written in [the network](#the-network-as-i-heard-it): every small picture unwoven from the network's picture is read by the twins while it trains, and a twin kept out judges afterwards. Study 2 trains his design, the same without the twin's part, and toward a draw; Study 5 has the twin in training. The second of my four uncertain points is answered.
+  - **Then, of the report:** *"Adjust the presentation if you think you can illustrate more of your points please"*, and then, with the report's last slide on his screen, *"Let's wait til the end for this"*. **I read it as: the report's changes wait until the end.** If he meant the twin's check of the big pictures, the twin comes back out of training.
+  - **Waiting for the end, in the report:** the twin in training on slides 20, 28, 33 and 35 (slide 35 still says only that the twin has not been asked); the slides that are words only drawn as pictures: the network with the lemur's photograph and its seeds' metamers, the 25 small pictures read by the twin in training, the zoom depths on the photograph, and the weight of each depth under his fair coin and under even weights.
+  - **Nothing was run.**
