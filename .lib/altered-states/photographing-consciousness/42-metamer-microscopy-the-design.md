@@ -30,6 +30,11 @@ and 8 and the pegs are written here but not coded. [His questions, answered](#hi
 The choices it makes self-evident are proposed there: each block held to its place's 25 opinions as a set, the
 arrangement free; seeds judged by their own prediction of the mouse. None coded.
 
+**2026-12-23, early.** The set hold drawn for him on made-up numbers, with the papers' own figures, and his freedom from
+blank (*"it has to be a property of the input"*) worked in: [the set hold, drawn, and freedom from blank](#the-set-hold-drawn-and-freedom-from-blank-his-2026-12-23).
+In the code: the `set-hold` arm, and `FREE_FROM_BLANK` for every target made of the inputs (checked on made-up numbers).
+The default is still the drawn target. Nothing run.
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -120,7 +125,107 @@ twins' disagreement changes, and be the twins'. Where every seed agrees, a block
 same blank, not because the twins know grey is there. By his duality they are unknown and should be free; the set hold
 would hold them plain. The self-evident remedy is the zoom, in which a part the whole never read is read closer. His
 definition of attention (where a metamer moved from blank) would mark them too, but "moved" needs a threshold I cannot
-yet make self-evident.
+yet make self-evident. **Settled the next morning by his freedom from blank,** [below](#the-set-hold-drawn-and-freedom-from-blank-his-2026-12-23): no threshold is needed.
+
+## The set hold, drawn, and freedom from blank (his, 2026-12-23)
+
+His words: *"Explain. It isn't self-evident to me yet and I can't see it. Sorting sounds pretty scary but I bet it makes
+sense. You have to explain the end result as images and their compositon, the inputs and the target"*; of the
+precedent: *"okay I am listening. And self-evident can be because we want to give freedom to invent textures based on
+literature"*; *"Are we still radial? That was important for scale invariance and texture + scale invariance = fractal as a
+hypothesis"*; of the places every seed left grey: *"Can we scale the freedom of every input based on how close it is to
+blank? Anywhere in the metamer. I'm not sure what the self-evident falloff should be. Can you find a way of pinning the
+freedom of a pixel to the blank that generates it and working that into the architecture? Like, there must be a way to
+kind of say the backdrop is free - this might help clouds even be in the sky because the sky behind is free"*; *"How
+about that? Freedom over constraint. Help me do it"*; and then: *"I am okay with a lot of the inputs being free but it
+has to be a property of the input"*.
+
+### The set hold, as pictures
+
+Drawn on made-up numbers ([set_hold_sketch.py](../../../src/analyses/the-remembered-impression/set_hold_sketch.py)):
+[one place](../../../src/analyses/the-remembered-impression/pages/set-hold-sketch/1-one-place.png) and [comparing and freedom](../../../src/analyses/the-remembered-impression/pages/set-hold-sketch/2-sorting-and-freedom.png).
+
+- **In:** the 25 seeds' metamers, 36 x 64 each. At any one place they give 25 values, one a seed: a handful.
+- **Out:** one picture, 180 x 320. Each place of the twin's grid is a 5 x 5 block of it: 25 pixels, as many as the
+  handful.
+- **What a block is held to:** to be the same handful, wherever each value sits inside the block. 10 dark, 8 light and 7
+  grey in, 10 dark, 8 light and 7 grey out.
+- **Sorting is only how two handfuls are compared without caring where each value sits:** both lined up from dark to
+  light and paired by rank. If they are the same handful, every gap is 0, whatever the arrangement.
+- **From afar** every block is the handful's average, the simple average of the seeds. **Up close** it keeps their
+  disagreement, as an edge, a lattice or any pattern; which one, the twins' reading decides.
+- **Beside the others,** in the first picture: the weave deals the same 25 values into random places, anew each step;
+  the network cannot learn a random deal, so every pixel learns the average and the block comes out flat (Noise2Noise).
+  The set hold keeps the weave's values and frees its places. Today's hold (drawn, mosaic) holds only the block's
+  average; its inside is free, but nothing asks it to carry the disagreement.
+- **A correction to what I wrote last night:** it is his *weave* with the places left free (and his mosaic's "exactly
+  1/25 of each" at the 5 x 5 scale). And it holds more than today's hold: 24 more numbers a block, as a handful. What
+  frees it again is his freedom from blank, below.
+
+**The papers' own figures:**
+- **The comparison by sorting:** *"We project n-dimensional features onto random directions, sort the 1D projections,
+  and compute the L^2 difference between the sorted lists"* ([15a, Heitz et al. 2021, Figure 2](../../../src/analyses/the-remembered-impression/pages/precedents/15a-heitz-2021-figure-2.png);
+  their Equation 12 is the set hold's gap, on a handful of features where ours is a handful of pixel values).
+- **A handful does not fix the arrangement:** *"The distribution of features does not encode their spatial organization"*
+  ([15b, their Figure 9](../../../src/analyses/the-remembered-impression/pages/precedents/15b-heitz-2021-figure-9.png)). For them a limit, fixed by tags; for us the freedom, given to the
+  twins' reading.
+- **Texture held to value statistics:** Portilla & Simoncelli 2000 ([3d, Figure 8](../../../src/analyses/the-remembered-impression/pages/precedents/3d-portilla-2000-figure-8.png)).
+
+### Freedom from blank, a property of the input
+
+**A pixel's freedom is read off the input itself:** how close that seed's own pixel sits to the blank it started from.
+Nothing else is consulted: no target, no twin, no threshold.
+
+- **Why the distance from blank means something:** every metamer starts at the blank and the recipe is plain gradient
+  steps (`cobos_batch`: SGD, a fixed step, nothing clipped), so how far a pixel ended from the blank is how hard its twin
+  pushed it, in total. A pixel the twin never pushed is still at the blank.
+- **The falloff: in proportion to the push.** Each input value holds as far as its twin pushed it: at the blank,
+  nothing; pushed far, fully.
+  - It is zero at the blank, so the backdrop is exactly free.
+  - It adds no number: no threshold, and no scale, since LAMBDA sets the hold and the twin's part equal at the first step.
+  - Any other falloff (squared, a threshold, a rank) adds a choice. Normalized convolution weighs each value by its
+    certainty the same way (Knutsson & Westin 1993, from memory).
+- **Under the set hold** the push travels with its value through the sort, so each block pixel is held as firmly as the
+  input value it is paired with. Four kinds of place ([the second picture](../../../src/analyses/the-remembered-impression/pages/set-hold-sketch/2-sorting-and-freedom.png)):
+  - every input agrees: the block is plain, held;
+  - they disagree: the block keeps the handful, the near-blank values free;
+  - **one twin knows** (24 left it blank): one pixel holds its value, 24 are free. The one twin's knowledge is used,
+    never diluted by 24 non-opinions (his duality, principle 2);
+  - **every input left it blank** (the backdrop): the block is wholly free.
+- **Checked on made-up numbers:** the inputs' own values in any arrangement cost 0.000; every block flat at the average
+  0.030; every input at blank, any picture, 0.000; one input knows and its value is present, 0.000; absent, 0.001.
+- **Which targets:** those made of the inputs, where freedom is a property of the input: `set-hold`, `mosaic`, `weave`.
+  The drawn and the best are held as before: their target is a seed that is not an input.
+
+**Clouds in the sky (his hope).** Freedom lets a cloud be drawn where the twin does not object; it does not put one
+there. What is drawn in a free place is what the network has learned the twins draw elsewhere, and what the zoom shows
+when the twin reads the sky up close. A hypothesis, to be seen.
+
+**Into the architecture.** The network already sees every input's freedom, since a pixel's value is its distance from
+blank. The explicit way carries each input's confidence beside its value through every layer:
+- **The normalized convolution layer:** data and confidence in, data and confidence out ([15e, Eldesokey, Felsberg &
+  Khan 2020, Figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/15e-eldesokey-2020-figure-3.png)).
+- **The hole as part of the input,** filled by the network ([15c, Liu et al. 2018, Figure 1](../../../src/analyses/the-remembered-impression/pages/precedents/15c-liu-2018-figure-1.png)). Their
+  enlargement puts each small pixel in a bigger grid and marks the rest as holes ([15d, their Figure 12](../../../src/analyses/the-remembered-impression/pages/precedents/15d-liu-2018-figure-12.png)):
+  the nearest published cousin of our 5 x 5 blocks.
+- **Not coded:** it rebuilds Guth's layers, whose code is on the box, and their normalization layers subtract means, so
+  a blank input does not stay zero inside. Proposed as a test arm, his word first.
+
+### Are we still radial?
+
+Not in the code. "Radial" has meant two things:
+- **(a) the seeds as areas around a centre.** It became the set wiring: each seed its own copy of the network, joined
+  at every scale. Areas, without the ring laid out in space.
+- **(b) each picture laid out by direction and log distance from a centre,** where a zoom is a slide. This is Study 8,
+  proposed and never coded.
+- **The honeycomb upsample** (his: *"okay let's do thsi"*) is not in the code either: the blocks are square. The set
+  hold would work on six-sided cells as well: each cell its handful, compared by quantiles where a cell has 24 or 26
+  pixels.
+
+**Scale invariance today** comes from the network never being told the magnification, and from the 1/f zoom in
+training. **His fractal hypothesis, in these terms:** one rule at every scale, together with uncertainty drawn as pattern
+just finer than where it averages away (the set hold), applied again at every zoom, gives the same kind of pattern at
+every scale. A hypothesis, to be seen in the pictures.
 
 ## Features, in order
 
@@ -568,7 +673,7 @@ included.
 | 1 | `simulated_noise_check.py` | whether simulated neural activity gives metamers less texture than recorded; sets `RESIDUAL` |
 | 1b | metamers saved at several steps, read by the other twins | whether to stop at the best reinvoke |
 | 2 | `choose small` and its pages | the seeds kept; every seed best sometimes; two halves of the readers agree; the best unbiased (read again by readers who did not choose it) |
-| 3 | `train small`, one change at a time from the default (set, shuffle, drawn, with the twin): the stack; the stack `fixed`; the stack `ranked`; `best`; `weave`; `mosaic`; `no-twin` | where texture comes from; what order and target do; his *"Test both"*: the mosaic against the best |
+| 3 | `train small`, one change at a time from the default (set, shuffle, drawn, with the twin): the stack; the stack `fixed`; the stack `ranked`; `best`; `weave`; `mosaic`; `set-hold`; `no-twin` | where texture comes from; what order and target do; his *"Test both"*: the mosaic against the best; whether the set hold draws the disagreement as pattern, and what fills the free backdrop |
 | 4 | remove one input at a time (his: *"isn't it easier to know what matters for an image?"*): by rank, and under `fixed` by seed | what matters for an image; where each seed's features go |
 | 5 | the twin's share of the loss, several values | the knob I expect matters most |
 | 6 | `tune`: the anchor on and off; pixels or through the twin | whether fine-tuning keeps the whole and what the zoom adds |
@@ -589,8 +694,10 @@ included.
   that bin big". 7, the dial, its setting chosen as above. None in the code yet.
 - The pegs: random but balanced, [the table](#what-is-random-and-what-it-can-be-pegged-to).
 - One dial setting for all photographs, or one each.
-- From his duality: the set hold as the default target (proposed); seeds judged by their own prediction of held-out
-  recorded activity (proposed); what to do where every seed left grey.
+- From his duality: the set hold as the default target (proposed; now an arm); seeds judged by their own prediction of
+  held-out recorded activity (proposed). The places every seed left grey: settled by his freedom from blank.
+- Freedom in the architecture: the normalized convolution as a test arm (proposed, not coded).
+- Radial (b) and the honeycomb: when to put them in the code.
 
 ## Changes
 
@@ -616,3 +723,7 @@ included.
 - **2026-12-22, late night, then.** His ruling, uncertainty and pattern in duality, written as its own section; my
   sentence calling the seeds' inventions the artifacts withdrawn; the choices it makes self-evident proposed. Nothing
   coded.
+- **2026-12-23, early.** The set hold drawn on made-up numbers and explained as pictures; my "his mosaic lifted to the
+  5 x 5" corrected to his weave with the places free. Five papers' figures cut (`precedents_set_and_free.py`). His
+  freedom from blank, a property of the input, worked in. In the code: the `set-hold` arm and `FREE_FROM_BLANK`,
+  checked on made-up numbers. Radial answered: not in the code. Nothing run.

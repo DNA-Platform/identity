@@ -743,6 +743,16 @@ what the literature says about all of this"*; *"Include that in the sprint and i
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
 
+- **The set hold, explained as pictures, his (2026-12-23):** *"Explain. It isn't self-evident to me yet and I can't see it. Sorting sounds pretty
+  scary but I bet it makes sense. You have to explain the end result as images and their compositon, the inputs and the target"*; of the papers:
+  *"self-evident can be because we want to give freedom to invent textures based on literature"*.
+- **Radial, his:** *"Are we still radial? That was important for scale invariance and texture + scale invariance = fractal as a hypothesis"*.
+- **Freedom from blank, his:** *"Can we scale the freedom of every input based on how close it is to blank? Anywhere in the metamer. I'm not sure
+  what the self-evident falloff should be. Can you find a way of pinning the freedom of a pixel to the blank that generates it and working that into
+  the architecture? Like, there must be a way to kind of say the backdrop is free - this might help clouds even be in the sky because the sky behind
+  is free"*; *"How about that? Freedom over constraint. Help me do it"*; *"I am okay with a lot of the inputs being free but it has to be a property of
+  the input"*. Worked in: [Photographing Consciousness 42](42-metamer-microscopy-the-design.md#the-set-hold-drawn-and-freedom-from-blank-his-2026-12-23).
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.

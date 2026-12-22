@@ -6,7 +6,7 @@
 
 **Opened 2026-12-22** by his word: *"Make this a sprint and let's execute on it"*. It runs beside [Sprint 34](34-sprint-34--twenty-five-seeds-and-the-zoom.md), which is the Diffusion session's; the two share the box's card and say so to each other before every run. The title is mine: his question, from the same day, is *"We want to know what the knob is that one adjusts to go from DOI 0 to DOI 1 in a DOI+ image"*.
 
-The analysis is [doi-conditional-effects](../../../src/analyses/doi-conditional-effects/.cover.md). The report is [distinct-effects](../../../src/reports/imaginary-representation/distinct-effects.pdf) (until the evening of 2026-12-22, a-distinct-effect).
+The analysis is [doi-conditional-effects](../../../src/analyses/doi-conditional-effects/.cover.md). The report is [distinct-effects](../../../src/reports/the-remembered-impression/distinct-effects.pdf) (until the evening of 2026-12-22, a-distinct-effect).
 
 ## What he asked for (2026-12-22)
 
@@ -61,11 +61,11 @@ The pipelines' own `33977-suite2p/floor-no-map-three-knobs`, as built (identity 
 - **No grey screen**: *"No grey screen please. Just use images"*. I had made the grey screen's metamer while he was asking for the fine-texture figure. Its record and four pages stay in the repository and are not linked, extended or put in the report. My reading, not his words: gratings are the same kind of made-up picture, so a check with them stays numbers and is not pictured unless he asks.
 - **Talking comes first**: *"Run things in background so we can talk here"*, three times. Every python that draws, every box command and every push goes to the background.
 
-### The report, [distinct-effects](../../../src/reports/imaginary-representation/distinct-effects.pdf)
+### The report, [distinct-effects](../../../src/reports/the-remembered-impression/distinct-effects.pdf)
 
 Renamed at his word: *"Rename the report to distinct-effects (change title and  and pdf name and remove all pdf)"*; *"And put the fine texture four slides"*. The title reads Distinct effects. The PDFs under its earlier names (a-distinct-effect, and my placeholder how-distinguishable) are removed; the other decks of the folder are untouched.
 
-Built by `reports/imaginary-representation/report/distinct-effects-deck.py` from `src/`. Later the same evening, at his word: *"You have the vertical figures. They are much better than side to side which is cut off please fix"*; *"Choose featureless images of the same color please"*; *"put the featureless with the other halluciantion examples. Try to find the ones that look less artifactural. Tehy seem to contain a default image, which is less interesting"*; and of the sheet of candidates, *"Cool! Put it in"*.
+Built by `reports/the-remembered-impression/report/distinct-effects-deck.py` from `src/`. On 2026-12-23 it moved, with every picture it shows, from imaginary-representation into the-remembered-impression at his word: *"Also can you please move this report and all related figures into the-remembered-impression"*. The pictures are copied, as the report shows them, into `the-remembered-impression/artifacts/distinct-effects/`, named by page; the analysis keeps its own. Every picture is placed opaque: PowerPoint had given the figures with transparency a one-bit fax mask, which his viewer draws the wrong way round, so five pages (11, 12, 13, 18, 19) showed blank to him while MuPDF, which I checked with, showed them whole (*"Why are there so many empty slides and why don't you know?"*). Later the same evening, at his word: *"You have the vertical figures. They are much better than side to side which is cut off please fix"*; *"Choose featureless images of the same color please"*; *"put the featureless with the other halluciantion examples. Try to find the ones that look less artifactural. Tehy seem to contain a default image, which is less interesting"*; and of the sheet of candidates, *"Cool! Put it in"*.
 
 | page | what it shows |
 |---|---|
