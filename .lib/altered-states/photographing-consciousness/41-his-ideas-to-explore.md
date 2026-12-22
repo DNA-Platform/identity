@@ -569,6 +569,33 @@ and where the doubles sit in the input"*.
 canonical painter. The first big pictures made of the painter's own marks at every scale are the mountain and the lemur
 held at 8 x 8 (`src/analyses/the-remembered-impression/pages/canonical-painter-held-8/`).
 
+## 16. Twenty-five seeds woven, a zoom by coin toss, the honeycomb and the radial (2026-12-22, midday)
+
+His words:
+
+- **Twenty-five seeds, 5 x 5:** *"I would like to see more seeds. What about 25 seeds to create one image sxs bigger? What if
+  you make one 5x5 input with all 25 seeds versus some sort of stack. Does the denoiser have any chance of working on the 5x5
+  inpute? Could be like cortical regiones."* Of the stack, the square of whole pictures and the weave (each of the twin's
+  pixels a 5 x 5 block of its 25 seeds' values): *"Let's try all of these a bit just to see what artifacts develop. I assume
+  we will have 5x5 pixels woven"*.
+- **Judging a big picture, without averaging:** *"maybe do that for all or sample of the 25 of the of the 5x5 pixels, to see
+  if they are all metamers. That might be a fair assessment. I prefer something like that to averaging"*. Mine, the plain
+  statement: unweave the picture into its 25 small pictures, one place of every block each, and ask the twin of each.
+- **The zoom, by coin toss:** *"can we simulate zooming in 2 levels by choosing different scalles (random 1/4 of an image,
+  random 1/4 of that) where the activity is simulated with the twin, metamers are generated from that"*; corrected:
+  *"sometimes we go in one scale, sometimes 2 randomly, in some proportion (cointoss whether to run through the network or
+  zoom maybe?) means we need bigger images so the zoom is detailed"*; *"we make it 0x, 1x or 2x bigger. With the coin toss
+  algorithm, we can even keep going. Is there research on this?"* Before it: recorded activity beside simulated, *"for a
+  little bit, to prove that we are getting something good"*; and not until stack, square or woven is agreed.
+- **Radial, and the honeycomb:** *"Can we do a more radial rather than square network configuration?"*; of round spots for
+  square blocks, *"I like this idea. It's not quite a null upsample with round. I can almost imaging a honeycomb upsample.
+  Not sure how I feel because it's more subjective. If we do the radian organization, can you explain more how that works?
+  I am very interested in this and it's visual cortex inspiration"*.
+
+What we have: the photographs as shown, 144 x 256, two zooms of real detail (`as_shown.py`); five seeds; the at-once
+network. The smallest steps, the expectations written before, the precedents to read and what needs his word:
+[Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md).
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.
