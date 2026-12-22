@@ -693,6 +693,17 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   can explore weaving, freedom etc... but it needs a principle that makes it unique"*. My answer builds on his idea 10 above (a part of the metamer,
   not of the image, zoomed again): [Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#look-from-afar-look-closer-assume-nothing-2026-12-22-night).
 - **The old PDFs, his:** *"Delete the old pdfs we don't want to confuse people"*. Done.
+- **Self-evident like 1/f, his, of my look from afar and look closer:** *"Not self evident. 1/f is. This is a ton of free variables ... fix this and
+  anything else that is similar to this in your response by generalizing. The result is a non-parametric and self-evident recipe that solves our
+  problem"*.
+- **Quality into the network, his:** *"if this is a risk then organize all the images by quality. We can even pass the reinvoke in as an extra input if
+  we want I suppose, or architect the network to take them in order ... We tell the network what we think good is, but still organie the network
+  where possible to take from all of them. Putting the metric in gives the network a distance to work with"*.
+- **The zoom with no resampling, and the anchor in distinction, his:** *"DO you have fine tuning of simulated zoom with training of full, with the fine
+  tuning constrained and interleaved will full size again? (you can draw from 1/5 and use the normal if it is closer enough to the top. And use 1/f
+  values that require no resampling of the image. Did we think constraining distinction with the pre-fine tuning result might be a useful way to keep
+  changes reasonable for fine tuning"*. The zoom is in the code; the anchor is proposed:
+  [Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-zoom-with-no-resampling-and-the-anchor-in-the-mouses-terms-2026-12-22-night).
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).

@@ -247,6 +247,40 @@ His: *"Propose a really self-evident way of generating metamers that feels as no
 - *24 in, or 26 at the end:* the set does not average; it joins by the strongest of every feature. But the strongest of 26 tends to be stronger than the strongest of 25, so a network trained on 25 would be used outside what it learned. **Train and use the same number: 25.** My offer of 26 at the end is withdrawn.
 - *A feed:* the network's picture unweaves into exactly 25 small pictures at the twin's size, the same form as its input, so it can be run through again. In the proposal the feed is step 4.
 
+**His reading of it, the same night:** of step 3's two looks, *"Not self evident. 1/f is. This is a ton of free variables. I am going to ask you to
+repeat your last response verbatim, but fix this and anything else that is similar to this in your response by generalizing. The result is a
+non-parametric and self-evident recipe that solves our problem"*. Of the risk of a grid at the tiles' borders: *"if this is a risk then organize all
+the images by quality. We can even pass the reinvoke in as an extra input if we want I suppose, or architect the network to take them in order. What
+about that. We tell the network what we think good is, but still organie the network where possible to take from all of them. Putting the metric in
+gives the network a distance to work with"*. **He stopped the rewrite** to ask about the fine-tuning ([below](#the-zoom-with-no-resampling-and-the-anchor-in-the-mouses-terms-2026-12-22-night)); the generalized recipe and the
+answer on quality are not yet given.
+
+### The zoom with no resampling, and the anchor in the mouse's terms (2026-12-22, night)
+
+His: *"DO you have fine tuning of simulated zoom with training of full, with the fine tuning constrained and interleaved will full size again? (you can
+draw from 1/5 and use the normal if it is closer enough to the top. And use 1/f values that require no resampling of the image. Did we think
+constraining distinction with the pre-fine tuning result might be a useful way to keep changes reasonable for fine tuning"*.
+
+- **Already in the code:** stage 1 trains on the photograph whole alone (recorded neural activity). Stage 2 tunes from it with half of every batch
+  whole (`REAL_SHARE`), so the zoom is learned interleaved with the full size. It is constrained by the frozen stage-1 network: every whole picture is
+  held near what stage 1 made (`ANCHOR` times the squared difference of the pixels; Learning without Forgetting).
+- **Changed to his rule, in the code:** the zoom used every magnification from 1 to 4, which needed resampling. Now only the magnifications that
+  need none: a crop of k x 36 by k x 64 of the screen's pixels, its k x k means. That gives m = 1, 4/3, 2, 4. A magnification is drawn by 1/f and the
+  nearest of the four in log m is taken. Over 5,965 trials (arithmetic alone, no data) that is 10.4% at 1, 25.0% at 4/3, 39.6% at 2 and 25.0% at 4.
+  **Drawn nearest the top, the view is the normal one:** the photograph whole, its recorded neural activity, the whole's own metamers (copied, not
+  made again), and held near stage 1 by the anchor like every whole picture.
+- **His "1/5", as I read it:** windows down to a fifth of the photograph. The screen's 144 x 256 ends at a quarter (m = 4); a fifth with no resampling
+  needs originals of 180 rows or more, so the larger originals are still to be asked of the lab's database.
+- **One thing his to say:** `REAL_SHARE` keeps half of every batch whole beside the draw (whole in all: 55%). Set to 0, the draw alone interleaves
+  (whole: 10%).
+- **The anchor in distinction, his question:** we had half of it. The code holds pixels; the guard proposed earlier used distinction but against the
+  input seeds' own metamers, as a rule for stopping. His version is better: the distinction between the tuned network's picture and stage 1's picture
+  of the same inputs, read through the input seeds' twins. Pixels resist every change, texture the twin cannot see included; distinction leaves free
+  every change the mouse could not tell apart (freedom until constraint is proved). **Proposed form:** no cost while it is no larger than the
+  distinction between two kept seeds' metamers of the same view, a cost beyond. **First,** the measure calibrated on this twin's repeats (his rule).
+  On the DOI session's twin, two metamers of one photograph lay about d' 1 apart and two photographs about 15 to 20. Recorded in the code's docstring
+  as proposed; not in the code.
+
 ### The small experiments, what we look for, and the rubric (2026-12-22, night, last)
 
 His: *"How do you feel about this approach? How do we need it optimized? It might take a while to train. We probably want to run small experiments, enumerate criteria that we are looking for, guess at which one we will ultimately want to train further, have a rubric of sorts so we can look by eye and see that the training is going well, understand what sort of patterns, like textures and scale invariant whatever, we like versus what we think it a network architecture artifact"*; *"So how do we feel about the soundness of our architeure, how it matches what I am looking for, how the tests will help, what the reseach predicts we will find?"*
@@ -620,3 +654,4 @@ From memory, each to be checked against the paper before it is leaned on:
 - **Then, the technique confirmed and freedom asked for.** His: *"I thought we use the SIMPLES metamer technique which starts blank but does no smoothing"*; *"How do we give freedom?"* Agreed: every metamer from blank grey, no smoothing, 1,000 steps (`cobos_batch`, blur 0, start 0), as `canonical_seeds.py`. My 1/f start is withdrawn. Proposed for freedom, none built: A, the target's pixels held only where the twin attended (where the metamer moved from blank, his definition of attention); B, the zoom, which gives every part of the photograph a turn in the twin's attention; C, held less where the seeds disagree; D later, drawing inside the network. A and B first.
 - **Then his question: the target among the inputs, at a random place.** His: *"It REALLY would show that the target is arbitrary. What effect might it have?"* My answer: the network would learn to find it and copy it (Noise2Void and Noise2Self hide the target's own noise for this reason; cut as `6b`), so the picture would be one seed's metamer made bigger, not a consensus. Proposed as a control arm in small, not the design. The `draw` arm already tests whether the target is arbitrary without the shortcut.
 - **Then the old PDFs deleted at his word,** and a self-evident way to make big metamers proposed: [look from afar, look closer, assume nothing](#look-from-afar-look-closer-assume-nothing-2026-12-22-night). Not built; nothing run.
+- **Then his reading of the proposal:** *"Not self evident. 1/f is. This is a ton of free variables"*, the rewrite asked for, and stopped by him to ask about the fine-tuning. **The zoom changed to his rule** ([above](#the-zoom-with-no-resampling-and-the-anchor-in-the-mouses-terms-2026-12-22-night)): only the magnifications that need no resampling (1, 4/3, 2, 4), drawn by 1/f, the nearest to the top the normal whole. His distinction anchor recorded as proposed. The script parses; **nothing was run.** Still owed to him: the generalized recipe and his quality input, when he asks for them again.
