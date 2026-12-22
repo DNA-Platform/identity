@@ -704,6 +704,9 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   values that require no resampling of the image. Did we think constraining distinction with the pre-fine tuning result might be a useful way to keep
   changes reasonable for fine tuning"*. The zoom is in the code; the anchor is proposed:
   [Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-zoom-with-no-resampling-and-the-anchor-in-the-mouses-terms-2026-12-22-night).
+- **The inputs in order, never the metric, his:** *"I'm note sure about distinctness calibration. Are we ording the results now by something - the
+  reinvoke or whatever we use as a metric? I think that might be a good idea. I don't like passing in the metric. And then isn't it easier to know what
+  matters for an image?"* In the code: best first by the reinvoke.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
