@@ -612,6 +612,38 @@ What we have: the photographs as shown, 144 x 256, two zooms of real detail (`as
 network. The smallest steps, the expectations written before, the precedents to read and what needs his word:
 [Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md).
 
+## 17. The network he described: 25 seeds in, 5 times out in one step, the best metamer the target (2026-12-22, afternoon)
+
+After rejecting the woven square (*"Woven is too pixelated to be a solution. Can you keep exploring for something that
+doesn't look like simple artifacts?"*), his words:
+
+*"Let's review what we want the network to have. I want it to have 25 seeds and I want there to be some sort of test of the
+quality of a seed. I want the output to be 5x the individual inputs so there's the same number of pixels out and in. That
+has to be good for some reason and you can explain to me why it might. In training, is there a way to test for the best
+metamer? Reinvoke maybe? I don't like correlation with the input. No input should be known to the denoiserr. The natural
+value is the one closest to replicating the neural activity I think but test that. That generates a unique metamer to use
+as a target. I want you to test this. I want the one step jump to 5x zoom. I am interestedi in the textured artifact that
+was developing witb the stack, but I want artifacts that we believe represent real texture or uncertainty in the
+statistics. We like scale invariant patterns like fractals. I want different scales in the training. And I want you to run
+studies. I want you to keep track of your experiments in a report becasue this is a complex space to explore"*.
+
+*"Will scale invariance provide texture? Can we get rid of network structure artifacts? Is there research and existing
+networks with insights to help? Are we always doing the simplest neuroscience inspited thing?"*
+
+The ideas in it, each his:
+
+- **As many pixels out as in:** 25 seeds of 36 x 64 in, one picture of 180 x 320 out.
+- **The target is the best metamer:** the one closest to replicating the recorded neural activity, found by giving the
+  metamers back to the twin; one a trial, never an input.
+- **A test of the quality of a seed.**
+- **Real texture or uncertainty, never a simple artifact;** scale-invariant patterns, like fractals; different scales in
+  the training.
+- **The simplest neuroscience-inspired thing,** asked as a question of everything we build.
+- **Studies, tracked in a report,** because the space is complex.
+
+What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
+[Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.
