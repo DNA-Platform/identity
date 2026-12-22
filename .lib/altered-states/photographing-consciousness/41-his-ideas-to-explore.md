@@ -660,6 +660,9 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   microscope for DOI-"*.
 - **The report's name, his:** *"A Microscope for Metamers"*, with a subtitle that says why a noisy target is chosen and not a denoised one.
 - **The code we agree on:** [twenty_five_seeds.py](../../../src/analyses/the-remembered-impression/twenty_five_seeds.py), written for him to read, never run.
+- **Seeds equally good and different, his:** *"Is there a way to push the seeds to be equally good, but different from each other?"*; *"That's a way to have
+  them capture different aspects of the image right? Almost like different visual areas. Some sort of simultaneous training of 25?"* All the seeds
+  trained at once, agreeing on the recorded trials and pushed apart where the recordings are silent (Study 9 in the sprint).
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
