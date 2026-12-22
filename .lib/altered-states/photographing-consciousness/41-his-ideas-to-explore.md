@@ -641,6 +641,17 @@ The ideas in it, each his:
 - **The simplest neuroscience-inspired thing,** asked as a question of everything we build.
 - **Studies, tracked in a report,** because the space is complex.
 
+**Later the same day, of the plan itself:** *"AM I asking for the best of the ideas? Does it feel simple? I like the radial structure as an idea. I also
+like scale invariance so hopefully we can get that in training. Do we want different scales weighted evenly? Research and find papers / figures to see
+what the literature says about all of this"*; *"Include that in the sprint and in the report"*.
+
+- **He likes the radial structure as an idea,** and scale invariance, got in training. In the literature the two are one: laid out by direction and
+  log distance from a centre, a zoom is a shift (Schwartz 1977; Esteves et al. 2018). In the mouse, many visual areas are ordered around one centre
+  (Fahey et al. 2019, a preprint from the Tolias and Reimer labs).
+- **His question of the weight of each scale:** the literature's even is one weight for each doubling; his fair coin halves it at each depth. Both to
+  be trained and shown.
+- **His two tests of a plan, to ask of every plan from here:** is it the best of the ideas, and does it feel simple.
+
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
 

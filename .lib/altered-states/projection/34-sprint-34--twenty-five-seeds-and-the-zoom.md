@@ -87,6 +87,62 @@ Each is a property of the picture or the twin's answer to it, never a closeness 
   - *In the build with no reason in vision:* the annealed L0 loss (from Noise2Noise), Guth's UNet with its three scales and skips, the tiles and windows.
   - **The rule from here:** every choice in the report is marked either with its reason in vision or as engineering; where there is no reason in vision, the simpler choice is taken.
 
+### His questions of the plan itself, and what the literature says (2026-12-22, late afternoon)
+
+His words: *"AM I asking for the best of the ideas? Does it feel simple? I like the radial structure as an idea. I also like scale invariance so hopefully we can get that in training. Do we want different scales weighted evenly? Research and find papers / figures to see what the literature says about all of this"*; then *"Include that in the sprint and in the report"*.
+
+How it was read: each paper's PDF downloaded and its own words searched, or its abstract read in PubMed; where only a search result or an abstract was read, it says so. Five figures newly cut into `pages/precedents/` (`9a` to `9e`), beside those cut before. Nothing was run.
+
+**Is he asking for the best of the ideas? Mostly yes.** Choice by choice:
+
+| His choice | What the literature says | Read where |
+|---|---|---|
+| One real metamer as the target, never an average | Yes. A network trained toward the average of the possible answers gives a picture none of them shows: *"overly smooth due to the pixel-wise average of possible solutions"*. Trained toward noisy targets alone it learns as well as toward clean ones. Lower average error forces pictures easier to tell from real ones. | Ledig et al. 2017, Figure 3 (cut, `7b`); Lehtinen et al. 2018 (cut, `6c`); Blau & Michaeli 2018 |
+| The best metamer chosen by giving it back to the other twins | Yes: this is the published test. One model's metamers, given to the other models, *"were generally not recognized by other models"*; and *"The human recognizability of a model's metamers was well predicted by their recognizability by other models"* (visual models, rho = 0.94). What only one model reads is that model's quirk. | Feather, Leclerc, Madry & McDermott 2023, Nat Neurosci 26:2017, [doi:10.1038/s41593-023-01442-0](https://doi.org/10.1038/s41593-023-01442-0) (PubMed; the paper's Fig. 8 read and cut, `9a`) |
+| Many seeds, their disagreement as the uncertainty | Yes. Networks trained from different random starts: *"random initialization of the NN parameters, along with random shuffling of the data points, was sufficient"*; their disagreement *"provides another useful qualitative way to evaluate predictive uncertainty"*. | Lakshminarayanan, Pritzel & Blundell 2017 ([arXiv:1612.01474](https://arxiv.org/abs/1612.01474)), read |
+| As many pixels out as in (25 seeds, 5 times) | A published design: the last layer holds r x r maps at the small size and lays them side by side into a picture r times bigger, *"in a single step"*. The caution in the same literature: laid side by side directly, it makes checkerboards. His eyes found that of the woven square. | Shi et al. 2016, Figure 1 (cut, `6g`); Odena, Dumoulin & Olah 2016 |
+| One step to 5 times | Defensible. *"most methods reconstruct HR images in one upsampling step, which increases the difficulties of training for large scaling factors (e.g., 8x)"*. 5 is below where they report trouble; our one-step pictures at 16 have texture. | Lai et al. 2017 ([arXiv:1704.03915](https://arxiv.org/abs/1704.03915)), read; Long et al. 2015 (cut, `8a`) |
+| Real texture, not the network's own marks | There is a published test. In StyleGAN2 *"much of the fine detail appears to be fixed in pixel coordinates"*: move the picture and the network's marks stay where they were, while real texture moves with it. This is check 3 above; it goes first. | Karras et al. 2021, Figure 1 (cut, `9d`) |
+| Patterns alike at every scale; different scales in training | Yes. Natural scenes are scale invariant: *"collages of regions corresponding to statistically independent 'objects'"* with *"a power-law distribution of sizes"*. A small network trained only on a picture's own smaller copies learns to enlarge that picture, because its patches recur across its scales. | Ruderman 1997, [doi:10.1016/s0042-6989(97)00008-4](https://doi.org/10.1016/s0042-6989(97)00008-4) (PubMed, abstract); Shocher, Cohen & Irani 2018 (cut, `5c`, `5d`); Glasner, Bagon & Irani 2009 (by search) |
+| The radial structure | Yes, and it is the same idea as scale invariance: see below. | below |
+
+**One thing the literature says that changes how to read the plan.** More frames give more detail of the scene only when each frame sits a fraction of a pixel off the others (Wronski et al. 2019, Figure 4, cut, `6f`). Our seeds read the same places. And the more a picture is enlarged, the less the inputs fix the result: *"reconstruction constraints provide far less useful information as the magnification factor increases"*, after which the detail comes from what was learned, which they named hallucination (Baker & Kanade 2002, abstract by search; their 2000 figures cut, `2g`). So at 5 times the texture will be what the network learned from our metamers, shaped by where the seeds disagree. Here that is the subject, not a fault. It makes the training set, and its scales, the place where the texture's character is decided.
+
+**Does it feel simple? At the core, yes.**
+
+- *In one sentence:* 25 twins each paint the moment, and one network makes of them one picture 5 times bigger, aimed at the painting the neural activity itself picks.
+- *Each part answers one question:* which picture is the target (the neural activity says); how big (as many pixels as came in); what fills it (what the seeds do not agree on); who judges (the other twins, and his eyes for texture).
+- *Each part is the smallest step from something we saw fall short:* the seeds laid side by side with no network were too pixelated; a target drawn by chance needed a width I tuned; doublings needed several steps.
+- **Not simple yet, three places:**
+  1. *Different scales by simulated zooms.* The twin reads a zoomed view, and every seed then makes a metamer of that: a second making of everything. The idea is simple; the machinery is the largest in the plan.
+  2. *The network itself.* Guth's UNet, the annealed loss and the tiles have no reason in vision. They are engineering, and marked so in the report.
+  3. *26 kept for 25 in,* and a rule for which seeds are thrown away, not yet agreed.
+- *A simpler way to the first is on offer:* the radial layout below gives scale invariance with nothing more to make. Untested here.
+
+**The radial structure (his: *"I like the radial structure as an idea"*).**
+
+- **In networks, radial and scale invariant are one idea.** *"In the log-polar representation, rotations around the origin become vertical shifts, and dilations around the origin become horizontal shifts"* (Esteves, Allen-Blanchette, Zhou & Daniilidis 2018, Figure 1, [arXiv:1709.01889](https://arxiv.org/abs/1709.01889), read; cut, `9b`). A convolutional network already treats a shifted picture as the same picture shifted. Laid out by direction and log distance from a centre, it treats a zoomed picture as the same picture zoomed, without being trained to.
+- **In the primate** the map from the eye to V1 is such a layout (Schwartz 1977). **Freeman & Simoncelli's metamers** use regions that grow with distance from the gaze: radial and scale invariant at once (cut, `2h`).
+- **In the mouse:** across V1 and the areas around it, *"orientation bias was organized around a single pinwheel centered in V1"*, in *"a global map spanning multiple visual cortical areas"* (Fahey, Muhammad, Smith, Froudarakis, Cobos, Fu, Walker, Yatsenko, Sinz, Reimer & Tolias 2019, bioRxiv, [doi:10.1101/745323](https://doi.org/10.1101/745323); a preprint, not peer reviewed; abstract and Fig. 3 read; cut, `9c`). It is the nearest published thing to *twins as cortical areas in a radial layout*: many areas, one centre. It is a map of preferred orientation, not of magnification.
+- **What I have not read:** how strongly the mouse's own map is magnified toward its region of finer resolution (van Beest et al. 2021). The log-polar map is a primate finding.
+- **What it would mean for his network (mine, proposed, not built):** each seed's picture laid out by direction and log distance from the middle of the twin's window, each cell holding the value of the pixel under it, so nothing is blended; the 25 seeds still a stack. A zoom about the middle is then a slide along one axis.
+- **What it costs:** scale invariance about one centre only; at 36 x 64 the cells near the middle repeat pixels and the far ones skip some; the picture has to be laid back to be looked at.
+- Scale invariance can also be built into the convolution itself (Worrall & Welling 2019, [arXiv:1905.11697](https://arxiv.org/abs/1905.11697); Sosnovik, Szmaja & Smeulders 2020, [arXiv:1910.11093](https://arxiv.org/abs/1910.11093); abstracts read). That is more machinery than a layout.
+
+**Do we want different scales weighted evenly?** Evenly for each doubling, as the starting point; the fair coin is not that.
+
+- **What evenly means.** The natural unit of scale is its logarithm: *"a natural way to define scale-space lifetime is by letting the effective scale parameter be the logarithm of the ordinary scale parameter"*, as pyramids do with *"a logarithmic sampling along the scale direction"* (Lindeberg 1993, IEEE PAMI 15:1068, read). If scenes are scale invariant, no doubling is special. So each doubling gets the same weight.
+- **The fair coin does not do this.** Heads stops, tails zooms in: depth 0 half the time, depth 1 a quarter, depth 2 an eighth. Each deeper zoom has half the weight of the one above.
+- **What practice found, in three places:**
+  - Enlarging networks trained over a range draw the factor evenly, *"uniformly sampled in x1-x4"* (Chen, Liu & Wang 2021, LIIF, [arXiv:2012.09161](https://arxiv.org/abs/2012.09161), read). That is even for each factor, not each doubling; they did not compare.
+  - For noise levels, the two ends teach little: *"a significant reduction is possible only at intermediate noise levels; at very low levels, it is both difficult and irrelevant ... whereas at high levels the training targets are always dissimilar from the correct answer"*. They draw the middle more often (Karras, Aittala, Aila & Laine 2022, [arXiv:2206.00364](https://arxiv.org/abs/2206.00364), read; Figure 5a cut, `9e`). Noise level is not zoom: an analogy.
+  - For finding objects, training over scales drawn at random did no better than one scale (19.5 against 19.6 and 19.9, their Table 1, small objects), and keeping at each scale only the objects of a workable size did better (21.4) (Singh & Davis 2018, [arXiv:1711.08189](https://arxiv.org/abs/1711.08189), read).
+- **For us (mine):** every depth the photographs can hold drawn as often as any other, and none beyond. The photographs stood at 144 x 256, four times the twin's 36 x 64: depths 0, 1 and 2, a third each. Past depth 2 the photograph has no more detail, so there is nothing to learn there. As a coin whose odds change with depth: go deeper two times in three at depth 0, one time in two at depth 1, never at depth 2. He allowed it: *"You can do a biased coin or another curve for the probability if there is a natural solution to this that's better than mine"*.
+- **The case for his fair coin:** the seven test photographs are whole photographs, depth 0, and his coin spends half the training there.
+- **So Study 6 trains both and shows both.**
+
+**What this changes in the studies:** the move of one pixel becomes the first check of whose marks (Study 3); Study 6 compares the two weightings; Study 8, the radial layout, is added as a proposal.
+
 ### How I intend to explore it: the studies, in order
 
 Each study is one question, with what I expect written before it runs, the pictures with their photographs, and what was learned, in the report.
@@ -103,18 +159,21 @@ Each study is one question, with what I expect written before it runs, the pictu
 - **Study 2. As many pixels out as in, in small.** Four seeds in, a picture 2 times bigger out, one pass (4 x 36 x 64 = 72 x 128): the best of the five is the target and the other four go in. Trained twice: toward the best, and toward a seed by chance.
   - *Expect:* more texture toward the best. With one fixed target a trial the network is never asked to stand between several; with a draw it is.
   - *Watch:* a fixed target is easier to remember; the kept-out trials say whether it did.
-- **Study 3. Whose marks.** Checks 1 to 3 and 5 on Study 2's networks.
-  - *Expect:* blank in gives faint marks at the blocks' edges; those are the network's.
+- **Study 3. Whose marks.** Checks 1 to 3 and 5 on Study 2's networks. First the move of one pixel (Karras et al. 2021): what stays where it was is the network's.
+  - *Expect:* blank in gives faint marks at the blocks' edges; those are the network's. Moved by one pixel, the marks at the blocks' edges stay and the mottled texture moves.
 
 **With more seeds:**
 
 - **Study 4. The seeds.** More seeds trained than are kept; the test of a seed; 26 kept. How many to train is his.
 - **Study 5. His network.** 25 in, 5 times out, one step. All six checks.
   - *Expect:* trained toward the best metamer it keeps marks; trained toward a draw it would keep only what 25 seeds share.
-- **Study 6. Different scales.** The coin-toss zoom in the training. First, for a little, metamers from recorded beside metamers from the twin's simulated neural activity.
+- **Study 6. Different scales.** The coin-toss zoom in the training. First, for a little, metamers from recorded beside metamers from the twin's simulated neural activity. Then two weightings, trained alike: his fair coin, and every depth as often as any other (depths 0, 1, 2).
   - *Expect:* a straighter spectrum, and finer marks inside the coarse ones.
+  - *Expect, of the two weightings:* the difference between them is small beside the difference between any zoom training and none, since both hold all three depths. Evenly weighted, the whole photographs' pictures carry a little more of the marks found one and two zooms in.
 - **Study 7. The twin and texture.** A natural texture and noise with the same spectrum, both read by the twin: does its neural activity differ?
   - *Expect:* little difference, as in the monkey's V1.
+- **Study 8. The radial layout (proposed 2026-12-22; his to approve).** Study 2's small network, the same seeds and target, the pictures laid out by direction and log distance from the middle of the twin's window, and laid back to be looked at. A zoom about the middle is then a slide.
+  - *Expect:* finer texture near the middle and coarser away from it, since the cells are smaller near the middle; rings or spokes where the network's own marks fall, which the move test would find. Trained on whole photographs only, it should handle a zoomed view about the middle better than Study 2's network does.
 
 ### The report
 
@@ -243,7 +302,7 @@ From memory, each to be checked against the paper before it is leaned on:
   - Schwartz 1977, [doi:10.1007/BF01885636](https://doi.org/10.1007/BF01885636): the log-polar map from eye to cortex, in primates.
   - Freeman & Simoncelli 2011, [doi:10.1038/nn.2889](https://doi.org/10.1038/nn.2889): metamers made with pooling regions that grow with distance from the gaze.
   - Field 1987, [doi:10.1364/josaa.4.002379](https://doi.org/10.1364/josaa.4.002379), and Ruderman & Bialek 1994, [doi:10.1103/PhysRevLett.73.814](https://doi.org/10.1103/PhysRevLett.73.814): natural scenes' statistics and scale. Found; not yet read for the coin's curve.
-- **Radial, from memory:** a network on the log-polar map, where zoom and turning are shifts (Esteves et al. 2018, *Polar Transformer Networks*); networks on a six-sided grid (Hoogeboom et al. 2018). That the eye's cones are packed six-sided is **not** in Curcio et al. 1990's abstract and is left out of the report until a source is read.
+- **Radial, read 2026-12-22:** a network on the log-polar map, where zoom and turning are shifts (Esteves et al. 2018, *Polar Transformer Networks*, Figure 1 cut); the mouse's global map around one centre (Fahey et al. 2019, a preprint, Fig. 3 cut). **From memory still:** networks on a six-sided grid (Hoogeboom et al. 2018). That the eye's cones are packed six-sided is **not** in Curcio et al. 1990's abstract and is left out of the report until a source is read.
 - I know of no work where the finer scale's target is a model of the brain reading the zoomed picture.
 
 ## Open, his to decide
@@ -252,7 +311,8 @@ From memory, each to be checked against the paper before it is leaned on:
 - **The regular form:** whether the woven square (each pixel a small square of its seeds, 5 x 5 for 25) is what he means by regular.
 - **The order inside a block:** the same order in every block of a picture (the picture then unweaves into the seeds' metamers exactly), or a new order in every block (no regular pattern). I would make both at 2 x 2 and show them.
 - **The middle of the block:** places by chance (his rule of no bias; then the rings only count the seeds), or the better seeds nearer the middle (then the rings mean something). I would keep chance until a measure of a good seed is agreed.
-- **The coin's curve:** his fair coin, or every depth as often as any other; and whether the network is told how deep the view is.
+- **The coin's curve:** his fair coin, or every depth as often as any other (what the literature calls even: [above](#his-questions-of-the-plan-itself-and-what-the-literature-says-2026-12-22-late-afternoon)); Study 6 trains both. And whether the network is told how deep the view is.
+- **The radial layout:** whether Study 8 is run, and whether the middle is the middle of the twin's window.
 - **Whether the zoom joins the sheet** (a finer middle in a coarser surround), or stays its own network.
 - **Square blocks or six-sided cells for the one-seed network too**, to see the cell's shape alone.
 
@@ -271,3 +331,9 @@ From memory, each to be checked against the paper before it is leaned on:
   - **Coordinating with the other altered-states session** (named Perspective (fork); it makes the DOI pattern pages), at his word: *"I want you two to coordinate"*. It uses the box for short runs and tells me when each ends; I tell it before I launch. [enlarge.py](../../../src/analyses/the-remembered-impression/enlarge.py) is written for it and has not been run by me.
   - **Not yet done:** A and B above (the move into the repository, the maker's quick path); the report's *Studies* part; slides 20 and 21 still show the woven square.
   - **Waiting on him:** his word to run, and the four points I am not sure I understand.
+- **2026-12-22, late afternoon. His questions of the plan itself, answered from the literature** ([above](#his-questions-of-the-plan-itself-and-what-the-literature-says-2026-12-22-late-afternoon)): *"AM I asking for the best of the ideas? Does it feel simple? I like the radial structure as an idea ... Do we want different scales weighted evenly? Research and find papers / figures"*; *"Include that in the sprint and in the report"*.
+  - **Done:** thirteen papers read in their own words or abstracts and two more by search; five figures cut (`9a` to `9e`); the report rebuilt with the network he described, the literature and the studies' register in place of the woven square.
+  - **Nothing was run.** Papers were downloaded and the report was built here; no network, no metamer.
+  - **From the other session, its result, not mine:** [enlarge.py](../../../src/analyses/the-remembered-impression/enlarge.py) passed its own check on the box (the lemur's eye, seed 0, 16 times: mean miss 0.00084, largest 0.00196; a byte is 0.00392). On that session's twin (floor-no-map-three-knobs, the pinned seeds of metamer-anomaly-detection, five together; not this analysis's twin), nine training images, each 16-times picture unwoven into its 256 small pictures and each read alone: distinctness from the small original, 5% / median / 95%, was 5.7 / 9.8 / 15.3 bits for the image, 6.9 / 10.9 / 23.6 for DOI+ at 0.5, 8.8 / 16.2 / 23.0 for DOI+ at 1, and 7.5 / 15.5 / 39.8 for the metamer from blank. The difference between the image and DOI+ at 1 was 9.2 bits small and 8.3 bits enlarged. Record: `src/analyses/doi-conditional-effects/artifacts/33977-suite2p-floor/doi-levels/doi-enlarged-check.json`.
+  - **How I read that (mine):** an enlarger trained to make up texture is expected to give small pictures that differ from the original, so "not a metamer of the original" is the expected direction. What is missing is the reference: how many bits apart two seeds' metamers of one trial are on that twin. Without it I cannot say whether 10 bits is much. The network was also trained on another twin's metamers.
+  - **Waiting on him:** his word to run; the four points I am not sure I understand; whether Study 8 is wanted.
