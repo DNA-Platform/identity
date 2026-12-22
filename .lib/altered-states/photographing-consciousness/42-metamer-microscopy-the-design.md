@@ -147,6 +147,31 @@ has to be a property of the input"*.
 
 ### The set hold, as pictures
 
+**Said as images: what goes in, in what order, and the target** (his, 2026-12-23: *"Please try to describe this in the
+form of what are the images that go in in what order, and what is the target"*). One training example:
+1. **In:** one trial's metamers, one from each kept seed's twin, each 36 x 64 and begun from blank grey; the weakest
+   seed's is left out, so 25 go in. Their order is shuffled anew each example, and the network cannot tell them apart
+   anyway. Each is enlarged 5 times, every pixel a flat 5 x 5 square.
+2. **Out:** one image, 180 x 320.
+3. **The target is the 25 input images themselves, woven together.** Cut the output into 5 x 5 tiles, one for each pixel
+   of the 36 x 64 (the tiles slide by up to 2 pixels each example, so they leave no edges). Each tile must hold one
+   pixel from each of the 25 inputs, from that place. Where in the tile each sits is free, so the target is every weave
+   of the 25 inputs at once, and the network picks one.
+4. **The holes:** a pixel an input left at blank grey is a hole in the weave, free; one pushed halfway from grey counts
+   half.
+5. **Who picks the weave: the twins.** The output is unwoven into 25 small images (small image 1 is the top-left pixel
+   of every tile, and so on); each is read by one of the twins, paired anew each step, and must give the trial's
+   neural activity.
+
+| target | the target image | compared |
+|---|---|---|
+| drawn (the default until 2026-12-23) | the 26th seed's metamer | each tile's average against its pixel |
+| mosaic | a 36 x 64 image, each pixel taken from one input, the inputs in equal shares | each tile's average against its pixel |
+| weave | the 25 inputs woven, a random arrangement in every tile, new each step | every pixel against its dealt value |
+| **set hold (the default)** | **the 25 inputs woven, the arrangement free, the blanks holes** | every tile against its 25 values, in any arrangement |
+
+Sorting is only how the computer checks "the same 25 values, in any arrangement".
+
 Drawn on made-up numbers ([set_hold_sketch.py](../../../src/analyses/the-remembered-impression/set_hold_sketch.py)):
 [one place](../../../src/analyses/the-remembered-impression/pages/set-hold-sketch/1-one-place.png) and [comparing and freedom](../../../src/analyses/the-remembered-impression/pages/set-hold-sketch/2-sorting-and-freedom.png).
 
