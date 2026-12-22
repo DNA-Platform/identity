@@ -40,6 +40,129 @@ target;** drawn, best, weave and mosaic are arms, and `no-freedom` turns freedom
 [first](#with-the-set-hold-and-freedom-the-default-2026-12-23); his questions answered
 [below](#is-freedom-enough-and-was-radial-for-texture-2026-12-23). Nothing run.
 
+**2026-12-23, his anchors and his go.** *"the result needs to be anchored to the most elegant thing ... mosaic so nothing
+even needs to be selected as target, and tons of freedom where justified in input and output"*; *"Go! Do the work. Build
+the thing and make us an amazing microscope for metamers."* **The default target is his mosaic, with freedom from
+blank;** my set hold is an arm. Every kept seed goes in. Two knobs rest at 1: freedom (his) and the twins' say (mine).
+The whole is [anchored below](#the-design-anchored-2026-12-23); what he means by self-evident is
+[chapter 43](43-what-he-means-by-self-evident.md). **It is running on the box** (his: *"You have the box entirely"*):
+the views are made, the five twins' metamers are being made, then the choice and the small microscope.
+
+## The design, anchored (2026-12-23)
+
+**Where this section and an older one differ, this one holds.**
+
+His anchors: *"the result needs to be anchored to the most elegant thing. Remember that the seeds should capture
+different aspects of the images, we pusehed them. They would be selected as best more or less evenly. 25 is square so we
+can easily join them to scale, the input and output pixels are the same, fien tuning represents the synthetic data so we
+can constraint it, and 1/f helps scale, use larger images to zoom no upsampling, let the real neural data be the top of
+the 1/f so that it is in fine tuning, mosaic so nothing even needs to be selected as target, and tons of freedom where
+justified in input and output. Texture as uncertainty and scale invariance are desirable, and we want this to be a
+projection of the plausible experience of the mouse and not a denoised actual image"*.
+
+### As images
+
+| | |
+|---|---|
+| **in** | 25 twins' metamers of one trial, 36 x 64 each. Every twin goes in; none is left out |
+| **order** | shuffled anew each example |
+| **each made bigger** | 5 times: every pixel a 5 x 5 block, nothing blended |
+| **out** | one picture, 180 x 320: as many pixels as went in |
+| **target** | a 36 x 64 mosaic of the same 25 inputs. Each place takes one input's own value; each input gives 1/25 of the places; dealt anew each example |
+| **held** | each 5 x 5 tile's average, against its mosaic value: 1 number of 25. As firmly as that value lies from blank |
+| **the twins' reading** | the picture is unwoven into its 25 small pictures; each is read by one of the 25 twins against the trial's neural activity |
+
+In small, with the five twins there are: 4 in, 2 x 2 out, the fifth the judge.
+
+### His list, item by item
+
+| his words | where it is |
+|---|---|
+| *"the seeds should capture different aspects ... we pusehed them"* | **not yet true:** the five differ only by their random start. Pushing them apart is Study 9, not built |
+| *"selected as best more or less evenly"* | `choose` records how often each is the best |
+| *"25 is square"*; *"the input and output pixels are the same"* | 25 in, 5 x 5 out, 57,600 pixels each way |
+| *"fien tuning represents the synthetic data so we can constraint it"* | stage 2 learns the zoomed, simulated views beside the real ones |
+| *"1/f helps scale"* | the magnification is drawn evenly in log |
+| *"use larger images to zoom no upsampling"* | crops with whole-number means only; larger originals to be asked of the lab |
+| *"let the real neural data be the top of the 1/f"* | half of every stage-2 batch is whole and recorded |
+| *"mosaic so nothing even needs to be selected as target"* | the default target |
+| *"tons of freedom where justified in input and output"* | in: freedom from blank. Out: 24 of every tile's 25 numbers free |
+| *"Texture as uncertainty and scale invariance are desirable"* | to be seen in the pictures; the knobs below |
+| *"a projection of the plausible experience ... not a denoised actual image"* | the twins' reading is in the loss; the photograph is nowhere |
+
+### The targets, by how much they hold
+
+His question: *"And only 1/25th of the target is constrained so the rest is free? Is that true?"* True of his mosaic.
+False of my set hold, which I had made the default that morning and called "essentially" his. It is not the same thing.
+
+| target | held in each tile | a target chosen? |
+|---|---|---|
+| the weave (his) | all 25, each in a dealt place | no |
+| the set hold (mine) | all 25, places free | no |
+| **the mosaic (his), the default** | **1: the tile's average** | **no** |
+| the best (his test) | 1: the tile's average | yes, by the reinvoke; it is one of the 25 inputs |
+
+His ruling was that the unknown is *"left free to be represented as pattern"*. The set hold forces the twins'
+disagreement into every tile. The mosaic leaves it free, and the twins' reading decides.
+
+### Two knobs, one line
+
+His: *"I really like knobs on the microscope as long as the setting 1 for pos or 0 for positive and negative is the
+self-evident thing, and the knob truly represents a free parameter"*; *"What if we put a knob on freedom ... Put an
+exponent on it and teh exponent starts at 1"*; *"So might they be complementary? Are those two knobs?"*
+
+```
+how firmly a value holds  =  (its distance from blank) ^ freedom  /  the twins' say
+```
+
+| knob | on the line | at rest | what it turns | word |
+|---|---|---|---|---|
+| **freedom** (his) | the slope | 1: proportional | **where** the picture is free | `freedom=<x>` |
+| **the twins' say** (mine) | the level | 1: the two parts start equal | **how loud** the twins are, everywhere at once | `twins=<x>` |
+
+- Two knobs, complementary. The parts of the loss are set equal at the first step, so turning freedom tilts the line
+  and leaves its level alone.
+- **Why only these two:** a power of the distance is the one form with no scale in it, no threshold, no near or far.
+  His 1/f reason. A scale-free hold has a slope and a level, and nothing else to set.
+- Drawn on made-up numbers: [the line](../../../src/analyses/the-remembered-impression/pages/knobs-sketch/1-slope-and-level.png);
+  [where the picture is held, each knob turned alone](../../../src/analyses/the-remembered-impression/pages/knobs-sketch/2-where-it-holds.png)
+  (`knobs_sketch.py`).
+- **Mine, to be straight:** "equal at the first step" is my convention for the say's 1.
+- **Inside a tile 24 of 25 numbers are free at any setting.** Freedom decides how firmly the tile's *average* is held,
+  so it frees the coarser scale. The twins' say decides how strongly the free part is written.
+- **Predicted:** freedom sets the extent of texture, the twins' say its strength.
+- Other knobs: the zoom (1: the photograph whole); the dial after stage 2 (0: the real data alone;
+  [below](#the-texture-dial-7-explained)); `texture=<x>`, for the set hold alone (1: the twins' disagreement as it is).
+- **A knob turned while he looks** (proposed): Guth's network is told one number at every layer. Tell it the knob
+  there and train across the knob's range, drawn evenly in log. One network then holds every setting. Published as
+  loss-conditional training (Dosovitskiy & Djolonga 2020; from memory, to be read and its figure cut).
+
+### Cut at his word
+
+His: *"why is the weakest left out? We have 25 twins... isn't this 25 in and 25 woven together?"*; *"Everything is the
+simplest thing ... what can be reduced"*.
+
+- **The 26th seed.** 25 kept, 25 in. The next best is the judge, who trains nothing.
+- **The drawn target.** With every seed in, a seed drawn as the target is the mosaic dealt a whole picture at a time.
+  The mosaic is its even form.
+- Kept as arms, one word each: the set hold, the weave, the best, the stack, the orders.
+
+### What the first runs found (2026-12-23)
+
+- **The views:** 5,865 trials before DOI, 4,973 photographs. Zooms as designed: 608 whole (10%), 1,467 at 4/3 (25%),
+  2,323 at 2 (40%), 1,467 at 4 (25%).
+- **The instrument check** ([metamer_paths_check.py](../../../src/analyses/the-remembered-impression/metamer_paths_check.py)).
+  My hold of the quick path on the plain path's pixels stopped the first run. Expected, written first: the paths agree
+  at one step and drift with the steps, and the plain path drifts from itself as much. Found, eight trials, seed 0:
+  - one step: every path within 1.6 x 10^-4 of the others (black to white is 4.04);
+  - 1,000 steps: every path at the same error, 0.6258;
+  - two makings by one path: correlation 0.9988 to 0.99997; a typical difference of 0.4% to 2% of the metamer's own
+    spread; a rare single pixel off by up to 1.1.
+  - **So with no smoothing the recipe does not make the same pixels twice, and two makings are still the same
+    picture.** The hold is now the same step and the same final error.
+- **The time:** 0.10 s a metamer on the quick path, 64 at once. 512 at once are no faster a metamer. About 10 minutes
+  a twin for the whole views. The zoomed views' metamers are made before stage 2, not before.
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -298,7 +421,10 @@ together? Why can't we have some sort of radial architecture imposed on this?"*;
 weave, thre freedom, 1/f... same pixels in and out. Everything is the simplest thing. DO you see? What is arbitrary in your
 choices and what can be reduced"*.
 
-**Proposed, awaiting his yes; not yet cut from the code.**
+**Done 2026-12-23 at his go, with one correction: the target is his mosaic, not my set hold.** Cut: the 26th twin and
+the drawn target. Kept as arms rather than cut: the best (his *"Test both"*), the weave, the orders, the stack. The
+anneal stays: the mosaic is a dealt target, which is what the anneal is for. What follows is the inventory as I wrote
+it that morning, when I still had the set hold as the default.
 
 **To cut (leftovers of designs he has replaced):**
 - **The 26th twin.** It existed so the drawn target could hold one image out. Under the set hold: 25 twins, 25 in, 25
@@ -337,7 +463,8 @@ gives. Recommended: freedom alone first, then the growing region as a test if th
 1. **Seeds.** The twin `floor-no-map-three-knobs-lemur-new`, 1,074 cells, taught with 30 seeds (his number to set; 5
    exist).
    - Each seed is tested by how well the other seeds' twins read its metamers as the recorded neural activity.
-   - The best 26 are kept, the next best is the judge, and the rest are thrown away (his: *"Select for good seeds"*).
+   - The best 25 are kept and all go in; the next best is the judge; the rest are thrown away (his: *"Select for
+     good seeds"*). In small: the best 4 of the five, the fifth the judge.
 2. **Views.** Every trial has two:
    - **The whole photograph,** with its recorded neural activity.
    - **One zoomed view,** with its neural activity simulated by the twin, all seeds' predictions together.
@@ -349,7 +476,9 @@ gives. Recommended: freedom alone first, then the growing region as a test if th
      5 times picture's. His resolution check (test 6b) needs that.
    - Laid out by the R3 sequence; nothing is drawn by chance.
 3. **Metamers.** Every kept seed's twin makes its metamer of every view by his simplest technique: from blank grey, no
-   smoothing, 1,000 steps (`cobos_batch`). It runs on the quick path, checked against the plain path first.
+   smoothing, 1,000 steps (`cobos_batch`). It runs on the quick path, 64 at once, held to the plain path first by the
+   same step and the same final error ([what the check found](#what-the-first-runs-found-2026-12-23)). One view at a
+   time: the whole first, since stage 1 learns from it alone.
 4. **The reinvoke (his word).** Every metamer is read back by the other kept seeds' twins at the trial's moment, and its
    error from the view's neural activity is measured by the error the metamers are made with. It selects the seeds and
    picks the view's best for the `best` arm; by default it chooses nothing in training (his: *"Ranking? I think we do
@@ -359,9 +488,10 @@ gives. Recommended: freedom alone first, then the growing region as a test if th
    out as in.
 6. **The loss.** Two parts, equal at the first step:
    - **Toward the target, held by its means:**
-     - The target is one kept seed's metamer, drawn at random each example; the other 25 go in. No target is chosen.
+     - The target is his mosaic of the 25 inputs: each place one input's own value, each input 1/25 of the places,
+       dealt anew each example. No target is chosen and no seed is left out.
      - Each of its 36 x 64 pixels is compared with the mean of the picture's 5 x 5 pixels over it, moved -2 to 2 pixels
-       every way (his half pixel).
+       every way (his half pixel), as firmly as that value lies from blank (his freedom).
      - The other 24 numbers of every block are left free.
      - The error is squared at first and turns toward the most probable value (Noise2Noise's annealed L0).
    - **The twin's part:** the picture is unwoven into its 25 small pictures, one for each place in a block. Each is read
@@ -383,7 +513,7 @@ gives. Recommended: freedom alone first, then the growing region as a test if th
    - At 0, 5, 10, 25, 50 and 100% of each stage, the pictures of the seven test photographs are saved, mountain and
      lemur first.
    - Each is saved again with its inputs moved one pixel; what stays on the pixels' grid is the network's own mark.
-   - At these checks the 25 best seeds go in, the weakest kept one out (the view's best out for the `best` arm).
+   - At these checks every kept seed goes in, as in training.
 9. **Judged afterwards** by the judge, a twin kept out of everything (Feather et al. 2023).
 10. **Kept out of training:** the seven test photographs, every 20th trial, and the lemur's ten trials.
 
@@ -749,7 +879,30 @@ included.
 
 ## Predictions, written first
 
-### With the set hold and freedom, the default (2026-12-23)
+### With his mosaic and freedom, the default (2026-12-23, anchored)
+
+Written before the first pictures. The expected first, then what would be a finding.
+
+- **From afar** (each tile's average): what the 25 inputs share where they pushed. Expected by construction.
+- **Inside the tiles: the open question.** The hold is silent there. Two ways it can come out:
+  - *flat:* the network's habit, since its inputs are flat blocks. That is the denoised picture, and a failure by his
+    word.
+  - *patterned:* where the twins disagree, what they share is washed out and drives the cells too weakly. The twins'
+    reading is then unsatisfied, and the only way to add drive while a tile's average is held is pattern inside the
+    tile. This is his duality arriving by itself.
+  - **I expect flat with the twins' say at 0, some pattern at 1, more at 4.** If the say changes nothing, the twins'
+    reading is not what fills the tiles and the design needs another source of pattern.
+- **Where the twins agree:** plain, at any setting.
+- **The mosaic against the set hold:** the set hold patterned wherever the twins disagree, by construction; the mosaic
+  cleaner. If the mosaic at say 1 already draws the disagreement, the set hold is not needed.
+- **Freedom:** at 0 the backdrop is held at blank and stays plain. At 1 it is free; no twin pushed there, so I expect
+  it near blank unless the network carries pattern over from beside it. At 2 the faint parts let go too.
+- **The two knobs:** freedom sets the extent of texture, the twins' say its strength.
+- **The risk:** one arrangement everywhere, a fixed dither. That would be the network's own mark. The rubric's moved
+  inputs tell.
+- **The five twins are not the best equally often** (Sprint 33's counts were uneven).
+
+### With the set hold and freedom (2026-12-23, when I had it as the default)
 
 Written before anything runs; the expected first, then what would be a finding.
 - **From afar** (each block's mean) the picture is the seeds' simple average where they pushed, as under drawn and the
@@ -802,9 +955,9 @@ Written before anything runs; the expected first, then what would be a finding.
 | 1 | `simulated_noise_check.py` | whether simulated neural activity gives metamers less texture than recorded; sets `RESIDUAL` |
 | 1b | metamers saved at several steps, read by the other twins | whether to stop at the best reinvoke |
 | 2 | `choose small` and its pages | the seeds kept; every seed best sometimes; two halves of the readers agree; the best unbiased (read again by readers who did not choose it) |
-| 3 | `train small`, one change at a time from the default (set wiring, shuffle, the set hold with freedom, with the twin): `no-freedom`; `drawn`; `best`; `mosaic`; `weave`; the stack; the stack `fixed`; the stack `ranked`; `no-twin` | what freedom alone does (specialists, the backdrop); whether the set hold draws the disagreement as pattern, and whether it changes where the disagreement changes; his *"Test both"*: the mosaic against the best; where texture comes from |
+| 3 | `train small`, one change at a time from the default (set wiring, shuffle, his mosaic, freedom 1, the twins' say 1): `twins=0` and `twins=4`; `freedom=0` and `freedom=2`; `set-hold`; `best`; `weave`; the stack; the stack `fixed`; the stack `ranked` | whether the twins' reading fills the free numbers with pattern; whether the say turns texture and freedom its extent; the mosaic against the set hold; his *"Test both"*: the mosaic against the best |
 | 4 | remove one input at a time (his: *"isn't it easier to know what matters for an image?"*): by rank, and under `fixed` by seed | what matters for an image; where each seed's features go |
-| 5 | the twin's share of the loss, several values | the knob I expect matters most |
+| 5 | the twins' say and freedom, more values, on the arm 3 favours; then one network told the knob | the knobs' ranges; a knob turned while he looks |
 | 6 | `tune`: the anchor on and off; pixels or through the twin | whether fine-tuning keeps the whole and what the zoom adds |
 | 6b | his resolution check (*"You can also chekc to see if the resolution is being improved"*): on watched trials zoomed 2 or 4 times, the whole's 5 times picture cut to the zoomed view's part, beside the zoomed view's own 5 times picture made 2 or 4 times smaller by its means (no resampling), after stage 1 and after stage 2 | whether the big picture, looked at closer, agrees with what the network makes of the closer view: resolution gained, by eye and by the difference of the network's own two pictures |
 | 6c | the dial: stage 1 to stage 2's kept checkpoint at α = 0, 1/4, 1/2, 3/4, 1; the largest α the real check allows, marked | how much texture, by his eyes, within what the real data allows |
@@ -823,8 +976,10 @@ Written before anything runs; the expected first, then what would be a finding.
   that bin big". 7, the dial, its setting chosen as above. None in the code yet.
 - The pegs: random but balanced, [the table](#what-is-random-and-what-it-can-be-pegged-to).
 - One dial setting for all photographs, or one each.
-- From his duality: seeds judged by their own prediction of held-out recorded activity (proposed). The set hold is the
-  default, his word.
+- From his duality: seeds judged by their own prediction of held-out recorded activity (proposed). The set hold is an
+  arm; his mosaic is the default (2026-12-23).
+- The knobs: which to keep on the microscope, and whether to build the one network that is told the knob.
+- The twins: 20 more taught from other starts now, or pushed apart first (Study 9).
 - The backdrop: metamers begun from 1/f noise as an arm, beside the blank start (proposed; changes his recipe). The places every seed left grey: settled by his freedom from blank.
 - Freedom in the architecture: the normalized convolution as a test arm (proposed, not coded).
 - Radial (b) and the honeycomb: when to put them in the code.
@@ -862,3 +1017,12 @@ Written before anything runs; the expected first, then what would be a finding.
 - **2026-12-23, then.** His *"Yes set the hold as freedom"*: the set hold with freedom is the default target, the drawn
   target an arm, `no-freedom` added. Predictions written first. Is freedom enough (not in the backdrop: the 1/f start
   proposed) and was radial for texture (its pooling idea is now in the hold) answered. Nothing run.
+- **2026-12-23, his anchors and his go.** *"the result needs to be anchored to the most elegant thing ..."*; *"Go!"*;
+  *"You have the box entirely"*. [The design, anchored](#the-design-anchored-2026-12-23): his mosaic the default with
+  freedom, every kept seed in, the 26th seed and the drawn target cut, the knobs (`twins`, `freedom`, `texture`). A
+  repaired fault: the hold by means had lost a line and could not have run. The three stores moved inside the
+  repository on the box. **First runs:** the views made; the instrument check found that with no smoothing no path
+  makes the same pixels twice, though two makings are the same picture; the hold on the quick path corrected; metamers
+  made one view at a time.
+- **2026-12-23, his knob on freedom.** *"Put an exponent on it and teh exponent starts at 1"*; *"Are those two knobs?"*
+  Yes: freedom the slope, the twins' say the level, of one line. Drawn (`knobs_sketch.py`).

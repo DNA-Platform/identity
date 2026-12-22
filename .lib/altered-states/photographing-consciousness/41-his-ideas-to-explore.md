@@ -754,6 +754,33 @@ What I heard, my answers to his questions, the studies in order and the four poi
   the input"*. Worked in: [Photographing Consciousness 42](42-metamer-microscopy-the-design.md#the-set-hold-drawn-and-freedom-from-blank-his-2026-12-23).
 - **The set hold as freedom, his (2026-12-23):** *"Yes set the hold as freedom. Please predict what you think the effect will be. Do we need
   anything except the freedom we are now giving it? You used to think radial was important to texture"*.
+- **Reduce, his (2026-12-23):** *"Okay wait why is the weakest left out? We have 25 twins... If we have 25, isn't this 25 in and 25 woven
+  together? Why can't we have some sort of radial architecture imposed on this?"*; *"Look at decisions I have made. Even the weave, thre freedom,
+  1/f... same pixels in and out. Everything is the simplest thing. DO you see? What is arbitrary in your choices and what can be reduced"*;
+  *"And only 1/25th of the target is constrained so the rest is free? Is that true?"*
+- **The analysis he asked for (2026-12-23):** *"Okay here's what we do. Write me a rather thoughtful analysis of what I mean by self-evident and
+  how I express it in my decisions. You will have room to experiment with options. You should catalogue them and explore the things most relevant
+  to the goals. Prove that you understand what the constraints are, and I can give you the freedom to explore"*. Written:
+  [Photographing Consciousness 43](43-what-he-means-by-self-evident.md).
+- **His anchors (2026-12-23):** *"But, the result needs to be anchored to the most elegant thing. Remember that the seeds should capture different
+  aspects of the images, we pusehed them. They would be selected as best more or less evenly. 25 is square so we can easily join them to scale, the
+  input and output pixels are the same, fien tuning represents the synthetic data so we can constraint it, and 1/f helps scale, use larger images to
+  zoom no upsampling, let the real neural data be the top of the 1/f so that it is in fine tuning, mosaic so nothing even needs to be selected as
+  target, and tons of freedom where justified in input and output. Texture as uncertainty and scale invariance are desirable, and we want this to
+  be a projection of the plausible experience of the mouse and not a denoised actual image"*.
+- **His go (2026-12-23):** *"Go! Do the work. Build the thing and make us an amazing microscope for metamers. This is metamer microscopy, and we
+  are trying to zoom in and focus on an experience eventually"*; then *"You have the box entirely"*.
+- **Knobs on the microscope, his (2026-12-23):** *"THere was supposed to be a texture based knob that you made up somewhere. I liked this a lot. I
+  am not sure what it means, or how it should be set, but I really like knobs on the microscope as long as the setting 1 for pos or 0 for positive
+  and negative is the self-evident thing, and the knob truly represents a free parameter"*. **His rule for a knob:** its resting setting is the
+  self-evident one, and it stands for a number that is truly free.
+- **The knob on freedom, his (2026-12-23):** *"You said freedom was proportional. What if we put a knob on freedom that goes from proportional to
+  distane from blank. Put an exponent on it and teh exponent starts at 1. Surely that's a knob thta controls texture right? Is that a complement to
+  the knob you are referring to?"*; *"Or maybe you knob handles that already"*; *"So might they be complementary? Are those two knobs?"* My
+  answer, mine: two knobs of one line, his the slope and the twins' say the level
+  ([chapter 42](42-metamer-microscopy-the-design.md#two-knobs-one-line)).
+- **His question of my set hold (2026-12-23):** of my line that his mosaic is back as the default, *"so this isn't what you recommended? You said
+  it was essentially that"*. It was not: the set hold holds all 25 numbers of a tile, his mosaic one.
 
 ## His earlier ideas, where they live
 
