@@ -654,6 +654,12 @@ what the literature says about all of this"*; *"Include that in the sprint and i
 - **The twin in training, his, that evening:** *"I thought we were both using this as a way of choosing targe and adding it as a part
   of training"*. The twin's reading chooses the target and is part of the loss: each small picture of the network's output, read by the twin,
   kept near the trial's recorded neural activity. It answers his *"Reinvoke maybe?"*.
+- **The scales, his, later that evening:** *"We are doing the different scales. I think we should do the top scale from the neural activity and
+  other scales simulated"*. The photograph whole is matched to the recorded neural activity; a zoomed view to the twin's prediction for it.
+- **Where it ends, his:** *"Remember that ultimately we are going to take a picture of DOI+"*; *"But for now, we are just making it a great
+  microscope for DOI-"*.
+- **The report's name, his:** *"A Microscope for Metamers"*, with a subtitle that says why a noisy target is chosen and not a denoised one.
+- **The code we agree on:** [twenty_five_seeds.py](../../../src/analyses/the-remembered-impression/twenty_five_seeds.py), written for him to read, never run.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).

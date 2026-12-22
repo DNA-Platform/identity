@@ -33,7 +33,7 @@ Of the trained weights, which my scripts keep on the box beside the repository: 
   - *Which twins (mine, his to correct):* in training, the twins whose seeds went in; afterwards a twin whose seed was neither an input nor the target judges, since a model's metamers are fairly judged by other models (Feather et al. 2023). More seeds are trained than kept, so one can be spared.
   - *How much each part weighs:* engineering, set so that neither swamps the other at the start, and marked so in the report.
 - **So 26 seeds are kept (my count, his to correct):** for every trial the best is the target and the other 25 go in. More are trained than are kept; the worse are thrown away by the test of a seed.
-- **Different scales in the training:** the photograph whole and zoomed in, by his coin toss (part 6 below).
+- **Different scales in the training:** the photograph whole and zoomed in, by his coin toss (part 6 below). **Which neural activity at each scale, his, that evening:** *"We are doing the different scales. I think we should do the top scale from the neural activity and other scales simulated"*. Depth 0, the photograph whole, is matched to the trial's recorded neural activity. Depths 1 and 2, a quarter and a quarter of the quarter, are matched to the twin's prediction for that view at the trial's own moment. For a little, the photograph whole is also made from the twin's prediction, beside the recorded (his, that morning: *"I would want to see the different for a little bit"*).
 - **The network and loss:** Guth's UNet as in Sprint 33, the annealed L0 loss. Neither has a reason in vision; see *Is this the simplest thing*.
 - Twin floor-no-map-three-knobs-lemur-new (in: image, DOI, gain, floor, entropy; 1,074 cells).
 
@@ -182,10 +182,25 @@ Each study is one question, with what I expect written before it runs, the pictu
 
 ### The report
 
-- **Where:** [canonical-denoiser](../../../src/reports/the-remembered-impression/canonical-denoiser.pdf), a part named *Studies*.
+- **Where:** [A Microscope for Metamers](../../../src/reports/the-remembered-impression/a-microscope-for-metamers.pdf) (until 2026-12-22 evening *canonical-denoiser*; that file is kept as a copy, so a link to it opens the same report), a part named *Studies*.
 - **One page of all the studies:** number, question, state (planned, running, done).
 - **One slide a study, always the same form:** the question; what was expected, written before; what was run (script, run); the pictures, each with its photograph; what was learned; what it changes.
 - **Every choice marked:** its reason in vision, or engineering.
+
+### The code we agree on (2026-12-22, evening)
+
+His words: *"Write the code for the next denoiser so you and I can know what we are agreeing on. Is there anything else we talked about? We are doing the different scales. I think we should do the top scale from the neural activity and other scales simulated"*; *"Remember that ultimately we are going to take a picture of DOI+"*; *"But for now, we are just making it a great microscope for DOI-"*.
+
+- **The code:** [twenty_five_seeds.py](../../../src/analyses/the-remembered-impression/twenty_five_seeds.py). **Written, never run.** Its first page says everything below in a few lines each; every number his is marked his, every number mine is marked open.
+- **Five steps, each one word:** `views` (every trial's three views and their neural activity), `metamers <seed>` (each seed's metamer of every view, on the quick path, held to the plain path first), `choose` (the twin's job 2: the test of a seed, the seeds kept, the judge, each view's best; pages for his eyes before anything steers), `train` (the network), `make` (the seven test photographs through it, the judge reading).
+- **DOI- only.** No trial after DOI enters anything. The photograph of DOI+ comes later: an after-DOI trial's seeds' metamers, read at DOI 0 through this network, unchanged.
+- **Open, his to set, each named in the code so none is silent:**
+  1. How many seeds are trained (`TRAINED`, 30 as a placeholder).
+  2. Whose prediction stands in for a zoomed view's neural activity (`SIMULATED_BY`: every seed's prediction together, as the lab reads the twin; or one seed's).
+  3. 26 kept (25 in, one the target) and the next best the judge.
+  4. The weight of each depth (`even`, his `coin`, or `top`).
+  5. How much the twin's part of the loss weighs (equal to the target's part at the first step, then kept).
+  6. One view a depth a trial, placed by the R2 sequence, a batch of 32.
 
 ### What I am not sure I understand
 
@@ -346,3 +361,6 @@ From memory, each to be checked against the paper before it is leaned on:
   - **Then, of the report:** *"Adjust the presentation if you think you can illustrate more of your points please"*, and then, with the report's last slide on his screen, *"Let's wait til the end for this"*. **I read it as: the report's changes wait until the end.** If he meant the twin's check of the big pictures, the twin comes back out of training.
   - **Waiting for the end, in the report:** the twin in training on slides 20, 28, 33 and 35 (slide 35 still says only that the twin has not been asked); the slides that are words only drawn as pictures: the network with the lemur's photograph and its seeds' metamers, the 25 small pictures read by the twin in training, the zoom depths on the photograph, and the weight of each depth under his fair coin and under even weights.
   - **Nothing was run.**
+- **2026-12-22, evening, later. The code we agree on, and the report's name.** He asked for the code of the next denoiser, to see what we agree on, with the top scale from the recorded neural activity and the other scales simulated ([above](#the-code-we-agree-on-2026-12-22-evening)): [twenty_five_seeds.py](../../../src/analyses/the-remembered-impression/twenty_five_seeds.py), 544 lines, never run. *"Remember that ultimately we are going to take a picture of DOI+"*; *"But for now, we are just making it a great microscope for DOI-"*.
+  - **The report renamed, his:** *"A Microscope for Metamers - a good name for the report. You can rename it. And then subtitle it with a name that uses the word canonical and briefly captrues the difference between selectign a noisy target in a denoiser versus using the denoised one"*. Now [A Microscope for Metamers](../../../src/reports/the-remembered-impression/a-microscope-for-metamers.pdf), subtitled **"A noisy canonical target keeps what a denoised one averages away"** (mine, his to change). Only the title page changed. `canonical-denoiser.pdf` is written as a copy of it every build, so his links still open the current report.
+  - **Nothing was run.** The report was built here; no network, no metamer, nothing on the box.
