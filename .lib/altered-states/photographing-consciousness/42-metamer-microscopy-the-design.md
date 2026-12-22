@@ -35,6 +35,11 @@ blank (*"it has to be a property of the input"*) worked in: [the set hold, drawn
 In the code: the `set-hold` arm, and `FREE_FROM_BLANK` for every target made of the inputs (checked on made-up numbers).
 The default is still the drawn target. Nothing run.
 
+**2026-12-23, then his word:** *"Yes set the hold as freedom"*. **The set hold, with freedom from blank, is the default
+target;** drawn, best, weave and mosaic are arms, and `no-freedom` turns freedom off. Predictions written
+[first](#with-the-set-hold-and-freedom-the-default-2026-12-23); his questions answered
+[below](#is-freedom-enough-and-was-radial-for-texture-2026-12-23). Nothing run.
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -226,6 +231,40 @@ Not in the code. "Radial" has meant two things:
 training. **His fractal hypothesis, in these terms:** one rule at every scale, together with uncertainty drawn as pattern
 just finer than where it averages away (the set hold), applied again at every zoom, gives the same kind of pattern at
 every scale. A hypothesis, to be seen in the pictures.
+
+### Is freedom enough, and was radial for texture? (2026-12-23)
+
+His words: *"Yes set the hold as freedom. Please predict what you think the effect will be. Do we need anything except the
+freedom we are now giving it? You used to think radial was important to texture"*.
+
+**Is freedom enough? Where the twins disagree or one of them knows, yes. In the backdrop, no.**
+- Where seeds disagree, the set hold supplies the pattern (the handful must be drawn), and freedom releases the values
+  near blank. Where one twin knows, freedom lets its value stand undiluted. Nothing more is needed there.
+- **In the backdrop, freedom gives room but no pattern.** With a blank start the twins put nothing there, so by his rule
+  (*"I want that information to come from what's in the twins"*) plain is the honest picture. The network learns
+  "the inputs agree, so plain" wherever they agree, and in the backdrop all 25 agree at the blank.
+- **The one source of pattern there that stays within his rules is the start.** Begin each metamer from 1/f noise (his
+  self-evident 1/f) in place of blank grey, a different noise for every seed. What the twin never pushes keeps natural
+  1/f pattern, so the backdrop's handful becomes 25 different natural possibilities. The set hold draws that handful as
+  pattern, as it draws any disagreement: the uncertainty drawn as pattern, literally.
+  - Freedom is then the distance from that start, *"the blank that generates it"* in his words, and stored with each
+    metamer.
+  - Sprint 33's [lemur's eye, from blank and from 1/f noise](../../../src/analyses/the-remembered-impression/pages/noisy-metamers/12-the-lemurs-eye-new-before-and-after-one-over-f-noise.png) shows what this looks like: begun from
+    1/f noise, the parts the twin does not read kept cloud-like patches.
+  - **It changes his recipe** (*"the SIMPLEST metamer technique which starts blank"*): his decision. I would test it as
+    an arm, the blank start against the 1/f start, both under the set hold with freedom.
+
+**Was radial for texture? I tied it to scale invariance,** and he tied scale invariance to texture (fractal). Then the
+reading on texture his vision fills in (Sprint 34) moved the radial part:
+- **Where texture metamers come from:** Freeman & Simoncelli's regions keep only statistics, more so further from the
+  gaze. The radial part is in the pooling, a loss, not in how the input is laid out. And content decides more than
+  distance (Wallis et al. 2019), so the centre should be where the twin attends.
+- **That is now in the hold:** every block keeps only its handful (statistics, no places), and freedom makes each
+  value firm where the twin pushed and free where it did not. It is the radial pooling idea centred on the twin's own
+  push instead of the middle of the screen, with one size of region (5 x 5) where theirs grow.
+- **What radial still adds is the layout where a zoom is a slide (Study 8),** for scale invariance. That comes now from
+  the 1/f zoom and from never telling the network the magnification. I would put Study 8 after we see whether the set
+  hold's pattern looks alike across zooms.
 
 ## Features, in order
 
@@ -644,6 +683,30 @@ included.
 
 ## Predictions, written first
 
+### With the set hold and freedom, the default (2026-12-23)
+
+Written before anything runs; the expected first, then what would be a finding.
+- **From afar** (each block's mean) the picture is the seeds' simple average where they pushed, as under drawn and the
+  mosaic. Expected by construction, not a finding.
+- **Up close, where seeds disagree:** fine pattern of 1 to 5 pixels, its contrast about the seeds' spread there. **No
+  hard 5 x 5 blocks,** because the moves ask every 5 x 5 window to hold its nearest place's handful. Fine contrast where
+  seeds disagree: set hold > drawn and mosaic (alike) > weave (flat).
+- **The pattern's shape comes from the twin's part.** Each small picture must satisfy whichever twin reads it, so I
+  expect lines and edges continuing across blocks rather than speckle.
+- **Where seeds agree:** plain, alike under every arm.
+- **Where one or a few twins pushed and the rest stayed blank: the first place freedom shows.** Their values stand at
+  full strength (an outline, an object's place), and the free pixels around them are filled from their neighbours. A
+  specialist's contrast: set hold > set hold `no-freedom` > drawn and mosaic.
+- **The backdrop, where every seed stayed blank: plain grey, against his hope of clouds.** Freedom alone gives room, not
+  pattern ([above](#is-freedom-enough-and-was-radial-for-texture-2026-12-23)). Any faint marks there are the network's own
+  (its steps of 2, 4, 8): the moved-one-pixel rubric tells.
+- **The risk: one arrangement everywhere,** a fixed dither (darkest top left, say). That would be the network's mark,
+  not the twins'. His test of every picture decides it: the pattern must change where the twins' disagreement changes.
+- **In training:** the handful is reached quickly (nothing random to average, so the anneal does little), and the
+  twin's part does the rest.
+
+### Before 2026-12-23 (the drawn target the default)
+
 - **In training:** smooth at first, while the loss is still squared error. Then texture of 1 to 5 pixels inside the
   blocks, from the twin's part, following the photograph's edges and differing by trial. With the hold, no blocks to
   fade.
@@ -673,7 +736,7 @@ included.
 | 1 | `simulated_noise_check.py` | whether simulated neural activity gives metamers less texture than recorded; sets `RESIDUAL` |
 | 1b | metamers saved at several steps, read by the other twins | whether to stop at the best reinvoke |
 | 2 | `choose small` and its pages | the seeds kept; every seed best sometimes; two halves of the readers agree; the best unbiased (read again by readers who did not choose it) |
-| 3 | `train small`, one change at a time from the default (set, shuffle, drawn, with the twin): the stack; the stack `fixed`; the stack `ranked`; `best`; `weave`; `mosaic`; `set-hold`; `no-twin` | where texture comes from; what order and target do; his *"Test both"*: the mosaic against the best; whether the set hold draws the disagreement as pattern, and what fills the free backdrop |
+| 3 | `train small`, one change at a time from the default (set wiring, shuffle, the set hold with freedom, with the twin): `no-freedom`; `drawn`; `best`; `mosaic`; `weave`; the stack; the stack `fixed`; the stack `ranked`; `no-twin` | what freedom alone does (specialists, the backdrop); whether the set hold draws the disagreement as pattern, and whether it changes where the disagreement changes; his *"Test both"*: the mosaic against the best; where texture comes from |
 | 4 | remove one input at a time (his: *"isn't it easier to know what matters for an image?"*): by rank, and under `fixed` by seed | what matters for an image; where each seed's features go |
 | 5 | the twin's share of the loss, several values | the knob I expect matters most |
 | 6 | `tune`: the anchor on and off; pixels or through the twin | whether fine-tuning keeps the whole and what the zoom adds |
@@ -694,8 +757,9 @@ included.
   that bin big". 7, the dial, its setting chosen as above. None in the code yet.
 - The pegs: random but balanced, [the table](#what-is-random-and-what-it-can-be-pegged-to).
 - One dial setting for all photographs, or one each.
-- From his duality: the set hold as the default target (proposed; now an arm); seeds judged by their own prediction of
-  held-out recorded activity (proposed). The places every seed left grey: settled by his freedom from blank.
+- From his duality: seeds judged by their own prediction of held-out recorded activity (proposed). The set hold is the
+  default, his word.
+- The backdrop: metamers begun from 1/f noise as an arm, beside the blank start (proposed; changes his recipe). The places every seed left grey: settled by his freedom from blank.
 - Freedom in the architecture: the normalized convolution as a test arm (proposed, not coded).
 - Radial (b) and the honeycomb: when to put them in the code.
 
@@ -727,3 +791,6 @@ included.
   5 x 5" corrected to his weave with the places free. Five papers' figures cut (`precedents_set_and_free.py`). His
   freedom from blank, a property of the input, worked in. In the code: the `set-hold` arm and `FREE_FROM_BLANK`,
   checked on made-up numbers. Radial answered: not in the code. Nothing run.
+- **2026-12-23, then.** His *"Yes set the hold as freedom"*: the set hold with freedom is the default target, the drawn
+  target an arm, `no-freedom` added. Predictions written first. Is freedom enough (not in the backdrop: the 1/f start
+  proposed) and was radial for texture (its pooling idea is now in the hold) answered. Nothing run.

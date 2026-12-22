@@ -752,6 +752,8 @@ What I heard, my answers to his questions, the studies in order and the four poi
   the architecture? Like, there must be a way to kind of say the backdrop is free - this might help clouds even be in the sky because the sky behind
   is free"*; *"How about that? Freedom over constraint. Help me do it"*; *"I am okay with a lot of the inputs being free but it has to be a property of
   the input"*. Worked in: [Photographing Consciousness 42](42-metamer-microscopy-the-design.md#the-set-hold-drawn-and-freedom-from-blank-his-2026-12-23).
+- **The set hold as freedom, his (2026-12-23):** *"Yes set the hold as freedom. Please predict what you think the effect will be. Do we need
+  anything except the freedom we are now giving it? You used to think radial was important to texture"*.
 
 ## His earlier ideas, where they live
 
