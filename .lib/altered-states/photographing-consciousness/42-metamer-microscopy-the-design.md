@@ -150,7 +150,7 @@ has to be a property of the input"*.
 **Said as images: what goes in, in what order, and the target** (his, 2026-12-23: *"Please try to describe this in the
 form of what are the images that go in in what order, and what is the target"*). One training example:
 1. **In:** one trial's metamers, one from each kept seed's twin, each 36 x 64 and begun from blank grey; the weakest
-   seed's is left out, so 25 go in. Their order is shuffled anew each example, and the network cannot tell them apart
+   seed's is left out, so 25 go in (a leftover of the drawn target: to be 25 twins, 25 in, nothing left out, [below](#what-is-arbitrary-in-my-choices-and-what-can-be-reduced-2026-12-23)). Their order is shuffled anew each example, and the network cannot tell them apart
    anyway. Each is enlarged 5 times, every pixel a flat 5 x 5 square.
 2. **Out:** one image, 180 x 320.
 3. **The target is the 25 input images themselves, woven together.** Cut the output into 5 x 5 tiles, one for each pixel
@@ -290,6 +290,47 @@ reading on texture his vision fills in (Sprint 34) moved the radial part:
 - **What radial still adds is the layout where a zoom is a slide (Study 8),** for scale invariance. That comes now from
   the 1/f zoom and from never telling the network the magnification. I would put Study 8 after we see whether the set
   hold's pattern looks alike across zooms.
+
+### What is arbitrary in my choices, and what can be reduced (2026-12-23)
+
+His words: *"Okay wait why is the weakest left out? We have 25 twins... If we have 25, isn't this 25 in and 25 woven
+together? Why can't we have some sort of radial architecture imposed on this?"*; *"Look at decisions I have made. Even the
+weave, thre freedom, 1/f... same pixels in and out. Everything is the simplest thing. DO you see? What is arbitrary in your
+choices and what can be reduced"*.
+
+**Proposed, awaiting his yes; not yet cut from the code.**
+
+**To cut (leftovers of designs he has replaced):**
+- **The 26th twin.** It existed so the drawn target could hold one image out. Under the set hold: 25 twins, 25 in, 25
+  woven, nothing left out.
+- **The target arms** (drawn, best, mosaic, weave) **and all of target choosing** (the reinvoke's best, the ranking, the
+  unbiased check). There is no target to choose.
+- **The order arms** (fixed, ranked) **and the stack.** Under his shuffle the stack is pushed to treat the 25 alike, and a
+  first layer that treats them alike sees only their average: it cannot see the handful it must hold.
+- **The anneal** to the most probable value. It was for a random target; the set hold has nothing random to average.
+  The plain squared gap.
+- **Stage 2's anchor and guard 5** (my weight, my reading of his bin). Real in every batch by his 1/f, and his guard 8,
+  are enough.
+- **Test 1b** (stopping metamers early): his recipe is 1,000 steps.
+- **The test of a seed by the other twins** (it rewards a seed for being like the others). In its place the standard:
+  each twin's own prediction of held-out recorded activity.
+
+**To keep, because each follows from his:**
+- **The set wiring:** with his shuffle and *never average*, it is the only wiring that sees each seed (published:
+  Aittala & Durand 2018).
+- The twins reading the output; the moves; the 1/f zoom with real in every batch; guard 8; freedom from blank.
+
+**Still mine, one choice each:**
+- LAMBDA: the hold and the twins start equal, the no-preference choice.
+- Guth's noise-level input: his network needs one (Sprint 33's value).
+- The judge: one twin never trained against, to read the result fairly. Evaluation, not the microscope.
+- The dial: only a way to look after training.
+
+**Radial, imposed:** possible, and the simplest form adds one choice. The region whose handful is held grows from a
+centre, doubling each time the distance doubles (Freeman & Simoncelli's pooling, `2h`). It would spread what is seen into
+the unattended surround, like filling-in. But **freedom from blank is already a radial falloff, measured instead of
+imposed:** firm where the cells look, freer outward. Imposing a shape adds a centre and a rate that the data already
+gives. Recommended: freedom alone first, then the growing region as a test if the surround stays plain.
 
 ## Features, in order
 
@@ -816,6 +857,8 @@ Written before anything runs; the expected first, then what would be a finding.
   5 x 5" corrected to his weave with the places free. Five papers' figures cut (`precedents_set_and_free.py`). His
   freedom from blank, a property of the input, worked in. In the code: the `set-hold` arm and `FREE_FROM_BLANK`,
   checked on made-up numbers. Radial answered: not in the code. Nothing run.
+- **2026-12-23, later.** His *"What is arbitrary in your choices and what can be reduced"*: the inventory written
+  (to cut, to keep, still mine); radial imposed answered. Awaiting his yes; nothing cut, nothing run.
 - **2026-12-23, then.** His *"Yes set the hold as freedom"*: the set hold with freedom is the default target, the drawn
   target an arm, `no-freedom` added. Predictions written first. Is freedom enough (not in the backdrop: the 1/f start
   proposed) and was radial for texture (its pooling idea is now in the hold) answered. Nothing run.
