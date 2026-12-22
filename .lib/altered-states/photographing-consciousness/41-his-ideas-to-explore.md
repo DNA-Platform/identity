@@ -707,6 +707,13 @@ what the literature says about all of this"*; *"Include that in the sprint and i
 - **The inputs in order, never the metric, his:** *"I'm note sure about distinctness calibration. Are we ording the results now by something - the
   reinvoke or whatever we use as a metric? I think that might be a good idea. I don't like passing in the metric. And then isn't it easier to know what
   matters for an image?"* In the code: best first by the reinvoke.
+- **What is internal, his:** *"The twin is our canonical mouse for fine tuning. It is not weird to synthesize data, you are trained like that. The twin
+  wouldn't need a microscope if it contained the image. The image has been input through the mouse. I am concerned that you don't know what internal
+  is"*.
+- **Freedom in the model, his:** *"We have that option, we have fixed seed, and we have random. Based on what you know, is any of these (or another
+  self-evident one) more conducive? We have freedom as the default. Is there a freedome based option? Are we putting freedom in the model as needed?"*;
+  of stopping metamers: *"Should metamers be stopped at max reinvoke or something? However they are graded, do we go up to 1000 and choose the best?"*.
+  Answered in [chapter 42](42-metamer-microscopy-the-design.md#freedom-in-the-model).
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).

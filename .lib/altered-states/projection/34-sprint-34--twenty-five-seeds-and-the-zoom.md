@@ -10,7 +10,31 @@
 
 **Nothing of this sprint has run on the box.** His last words: *"Write all that down, don't run right now. Express back to me what you heard me say and how you intend to explore this space and if you understand"*.
 
-**Read first: [the current plan](#the-current-plan-the-network-he-described-2026-12-22-afternoon).** The sections after it are the morning's and midday's, kept as the record; where they differ from the current plan, the current plan holds.
+**Read first: [the plan to run](#the-plan-to-run-live-edited-as-it-changes) and the design it runs, [Photographing Consciousness 42](../photographing-consciousness/42-metamer-microscopy-the-design.md).** Both are edited as the design changes. The sections after them are the record of how we got there; where they differ, the plan and chapter 42 hold.
+
+## The plan to run (live: edited as it changes)
+
+His, 2026-12-22, night: *"And please write this down somewhere in the Photographing Consciousness and in the sprint plan, and edit it as it changes. We will run soon"*; *"We are finishing something up first in the other session"*.
+
+**The design** (goal, features, architecture, what is good, concerns, predictions, tests, what is open) is [Photographing Consciousness 42](../photographing-consciousness/42-metamer-microscopy-the-design.md). **This section** is the order of the runs and where each stands. The code is [twenty_five_seeds.py](../../../src/analyses/the-remembered-impression/twenty_five_seeds.py).
+
+**Before anything runs:** the other session finishes on the box and says the card is free, and he says to run. Every run on the box's GPU, never here.
+
+| # | step | status |
+|---|---|---|
+| A | Guth's code and the stores moved into the repository on the box, ignored by git (his: *"we are not allowed outside of the repo"*) | not done |
+| 0 | smoke: one step of every part; memory and time recorded | not run |
+| 1 | `views` with the five seeds there are; then `simulated_noise_check.py`, which sets `RESIDUAL` | not run |
+| 1b | each metamer saved at 100, 200, 400, 700 and 1,000 steps and read by the other twins: whether to stop at the best reinvoke | code not written |
+| 2 | `metamers 0` to `metamers 4`; `choose small`; its pages for his eyes | not run |
+| 3 | `train small`: set, stack in random order, stack in order; with and without the twin; best or drawn target | not run; random and ordered as words: not written |
+| 4 | remove a rank: each image without each reinvoke rank | code not written |
+| 5 | the twin's share of the loss, several values, on the arm 3 favours | not run |
+| 6 | `tune small`: the anchor on and off; pixels or through the twin | not run; the anchor through the twin: not written |
+| 7 | 11 seeds taught; 9 in, 3 x 3 out: where the wiring is chosen | not run |
+| 8 | 30 seeds taught; the whole, 25 in, 5 x 5 out, one arm | not run |
+
+**Code waiting on his word** (each recommended in [chapter 42](../photographing-consciousness/42-metamer-microscopy-the-design.md#open-his-to-decide)): random order as the default with ordered as an arm; the target held only by its 5 x 5 means; the anchor through the twin; the choice by ranks within each reader; stage 2's starting rate; the snapshots of test 1b; the script of test 4.
 
 ## The current plan: the network he described (2026-12-22, afternoon)
 
@@ -656,4 +680,5 @@ From memory, each to be checked against the paper before it is leaned on:
 - **Then the old PDFs deleted at his word,** and a self-evident way to make big metamers proposed: [look from afar, look closer, assume nothing](#look-from-afar-look-closer-assume-nothing-2026-12-22-night). Not built; nothing run.
 - **Then his reading of the proposal:** *"Not self evident. 1/f is. This is a ton of free variables"*, the rewrite asked for, and stopped by him to ask about the fine-tuning. **The zoom changed to his rule** ([above](#the-zoom-with-no-resampling-and-the-anchor-in-the-mouses-terms-2026-12-22-night)): only the magnifications that need no resampling (1, 4/3, 2, 4), drawn by 1/f, the nearest to the top the normal whole. His distinction anchor recorded as proposed. The script parses; **nothing was run.** Still owed to him: the generalized recipe and his quality input, when he asks for them again.
 - **Then his ordering, in the code:** *"I'm note sure about distinctness calibration. Are we ording the results now by something - the reinvoke or whatever we use as a metric? I think that might be a good idea. I don't like passing in the metric. And then isn't it easier to know what matters for an image?"* The inputs now go in best first by the reinvoke (job 2's measure, the one that picks the target; `choose` saves `ranked`); the measure itself is never passed in. The stack can use the order; the set, by its wiring, cannot. **My answer on calibration:** none is needed if the stage-2 anchor uses the reinvoke's own measure (the twin's error between the two pictures' readings), free up to the seeds' own spread of the same view: both sides in the same units, so there is nothing to calibrate; bits are for the report alone. One measure then picks the target, orders the inputs and guards the tuning. Proposed, not coded. Parses; **nothing was run.**
+- **Then his rundown asked for, and his questions:** *"Okay give your rundown. Features, architecture, what's good. What are your concerns. What is the goal. What do we predict? What are the tests"*; of stopping metamers at the best reinvoke, of the reinvoke itself, of one stage being fine-tuning, of what is internal (*"I am concerned that you don't know what internal is"*: my concern that the zoom used the photograph is withdrawn), of copying and freedom, of the anchor. All answered, and the design written as a living chapter, [Photographing Consciousness 42](../photographing-consciousness/42-metamer-microscopy-the-design.md), with [the plan to run](#the-plan-to-run-live-edited-as-it-changes) at the top of this sprint. **Nothing was run;** the box waits on the other session.
 
