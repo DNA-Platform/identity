@@ -229,7 +229,7 @@ training (Dosovitskiy & Djolonga 2020; from memory, to be read and its figure cu
 
 | option | what it is | status |
 |---|---|---|
-| 25 twins | 20 more taught from other starts, plus one to judge | five exist; to teach |
+| 25 twins | 30 taught from other starts: 25 kept by the reinvoke, the 26th the judge, 4 thrown away | five exist; 25 more being taught (2026-12-23) |
 | pushed apart | twins taught together to be equally good and different (Study 9) | not built |
 | best evenly | his check: is each twin the best about as often? | recorded by the choice step |
 

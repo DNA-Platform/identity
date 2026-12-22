@@ -162,6 +162,21 @@ simplest thing ... what can be reduced"*.
     picture.** The hold is now the same step and the same final error.
 - **The time:** 0.10 s a metamer on the quick path, 64 at once. 512 at once are no faster a metamer. About 10 minutes
   a twin for the whole views. The zoomed views' metamers are made before stage 2, not before.
+- **The noise at the simulated scales** ([simulated_noise_check.py](../../../src/analyses/the-remembered-impression/simulated_noise_check.py);
+  [the mountain](../../../src/analyses/the-remembered-impression/pages/simulated-noise-check/mountain-labelled.png), [the lemur's eye](../../../src/analyses/the-remembered-impression/pages/simulated-noise-check/lemurs-eye-labelled.png)). Expected, written
+  first: metamers of the twins' prediction show less fine texture than metamers of recorded activity; with the trial's
+  residual added, about as much. It held. Five twins, the sixth trials:
+  - from recorded activity the metamers run to full black and white and carry strong pattern, and stop far from their
+    activity (error 0.43 to 0.47 on the mountain, 0.74 to 0.78 on the lemur);
+  - from the twins' prediction, whole or zoomed, they are grey and low in contrast, and reach their activity almost
+    exactly (0.004 to 0.011);
+  - with the residual added to the zoomed view's prediction, the contrast and the pattern are back.
+  - **Not written before, seen on the big pictures: the pattern is the residual's, the layout the view's.** On the
+    mountain a twin draws the same curls in the same places from the recorded whole and from the zoomed view plus the
+    residual; on the lemur the bright part moves to where the zoomed view has it.
+  - **Left open for the zoom:** a zoomed view's examples are either low in contrast (the prediction alone, his plan as
+    stated) or carry the whole's own pattern at the same places of the picture (with the residual). Stage 2 will be run
+    both ways. `RESIDUAL` is still off.
 
 ## The goal
 

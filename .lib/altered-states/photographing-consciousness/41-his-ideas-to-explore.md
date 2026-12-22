@@ -781,6 +781,9 @@ What I heard, my answers to his questions, the studies in order and the four poi
   ([chapter 42](42-metamer-microscopy-the-design.md#two-knobs-one-line)).
 - **His question of my set hold (2026-12-23):** of my line that his mosaic is back as the default, *"so this isn't what you recommended? You said
   it was essentially that"*. It was not: the set hold holds all 25 numbers of a tile, his mosaic one.
+- **His check-in (2026-12-23):** *"Checkin. Write the architecture you are exploring, the various tests you will do, new developments, and your
+  creative anchors. Please take that seriously so I can read and course correct if needed"*. Written:
+  [Photographing Consciousness 44](44-check-in-the-architecture-the-tests-and-my-anchors.md), each part marked his or mine, with five questions.
 
 ## His earlier ideas, where they live
 
