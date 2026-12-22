@@ -65,20 +65,22 @@ The pipelines' own `33977-suite2p/floor-no-map-three-knobs`, as built (identity 
 
 Renamed at his word: *"Rename the report to distinct-effects (change title and  and pdf name and remove all pdf)"*; *"And put the fine texture four slides"*. The title reads Distinct effects. The PDFs under its earlier names (a-distinct-effect, and my placeholder how-distinguishable) are removed; the other decks of the folder are untouched.
 
-Built by `reports/imaginary-representation/report/distinct-effects-deck.py` from `src/`. Pages 10 to 13 are the four fine-texture slides:
+Built by `reports/imaginary-representation/report/distinct-effects-deck.py` from `src/`. Later the same evening, at his word: *"You have the vertical figures. They are much better than side to side which is cut off please fix"*; *"Choose featureless images of the same color please"*; *"put the featureless with the other halluciantion examples. Try to find the ones that look less artifactural. Tehy seem to contain a default image, which is less interesting"*; and of the sheet of candidates, *"Cool! Put it in"*.
 
 | page | what it shows |
 |---|---|
-| 10 | fine texture added at DOI+=1, every image |
-| 11 | fine texture added on the featureless parts of each image |
-| 12 | the twelve most featureless images, DOI+=0 and DOI+=1 |
+| 9 | patterns changed: eight images |
+| 10 | featureless images changed: 24 of the 105 most featureless, all on the screen's grey (46 of the 105), the least like other images' changes first (doi_kinds' alikeness), the sheet he saw |
+| 11 | fine texture added at DOI+=1, every image |
+| 12 | fine texture added on the featureless parts of each image |
 | 13 | fine texture added in the most featureless images |
+
+Pages 11 to 13 are `doi_knob_slides.stacked`: the two distributions above the change, on one scale across whose frame holds every drawn bin. The side-by-side form centred each axis and cut the red tail. The very most featureless images carry the most of the default image (alikeness about 0.12 to 0.15 on the grey ones; every image 0.075): a pair of blobs on the left with a curved band under them.
 
 Put to him and not yet answered:
 
 1. Page 13 says "about the same amount added, starting from less", not "strengthened" (the numbers below).
-2. Page 11 is my guess at a fourth slide. He wrote *"I came up with four slides"* and never listed them.
-3. The second image on page 12 is nearly black. It is there because the ranking put it there.
+2. Page 12 is my guess at a fourth fine-texture slide. He wrote *"I came up with four slides"* and never listed them.
 
 ### Fine texture and the featureless (1,054 training images, records `doi-knob-pipeline-population`, `doi-featureless-pipeline-population`)
 
