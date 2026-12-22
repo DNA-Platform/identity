@@ -6,7 +6,7 @@
 
 **Opened 2026-12-22** by his word: *"Make this a sprint and let's execute on it"*. It runs beside [Sprint 34](34-sprint-34--twenty-five-seeds-and-the-zoom.md), which is the Diffusion session's; the two share the box's card and say so to each other before every run. The title is mine: his question, from the same day, is *"We want to know what the knob is that one adjusts to go from DOI 0 to DOI 1 in a DOI+ image"*.
 
-The analysis is [doi-conditional-effects](../../../src/analyses/doi-conditional-effects/.cover.md). The report is [a-distinct-effect](../../../src/reports/imaginary-representation/a-distinct-effect.pdf).
+The analysis is [doi-conditional-effects](../../../src/analyses/doi-conditional-effects/.cover.md). The report is [distinct-effects](../../../src/reports/imaginary-representation/distinct-effects.pdf) (until the evening of 2026-12-22, a-distinct-effect).
 
 ## What he asked for (2026-12-22)
 
@@ -27,7 +27,7 @@ Earlier rulings that hold: *"We care about DOI=0 for DOI- and DOI=1 for DOI+ rig
 4. **The most specific quantity**: the one that changes with DOI most consistently across images. Its scatterplot: the image's value against DOI+ at DOI 1's, one dot a training image, the 1,054 of the subset. The population numbers.
 5. **Kinds of distortion**: by eye first, then each kind defined by the quantities; the best examples of each kind found through them, then looked at carefully.
 6. **Ten examples in the report**: the airplane, the lemur, and eight training images (two of each kind), in the seven-picture form of pages 5 and 6.
-7. **The enlarger on this twin**: the Diffusion session's network, taught on the lemur-new twin's metamers from blank, run on this twin's metamers; each big picture unwoven into its 256 small pictures and each read by this twin, in distinctness bits.
+7. **The enlarger on this twin**: dropped the same day by his word, *"Don't use the enlarger. It looks good right now presented as a sequence for examples"*. Its one check stays on record (`doi-enlarged-check.json`); nothing in the report uses it.
 
 ## Written before anything is measured
 
@@ -37,8 +37,120 @@ Earlier rulings that hold: *"We care about DOI=0 for DOI- and DOI=1 for DOI+ rig
 
 ## The twin
 
-floor-no-map-three-knobs, the seeds pinned in metamer-anomaly-detection on 2026-12-15, five together. The canonical airplane was made with them. The pipelines' floor-no-map-three-knobs is the same design taught again: 39 to 43 of each seed's 44 tensors differ, and seed 0 scores 0.4475 against the pinned 0.4470. It stays the pinned seeds unless he says otherwise.
+The pipelines' own `33977-suite2p/floor-no-map-three-knobs`, as built (identity ff0779b03a86): both image recordings, 1,074 matched cells; inputs the image, DOI, gain, floor, entropy; five seeds together. His rulings, 2026-12-22: *"I think you should be using the out of the box twin"*; *"You are using the 2-matched twin with DOI, the knobs right? It is the twin with the most cells and a DOI input"*.
+
+- Reached through [doi_pipeline_twin.py](../../../src/analyses/doi-conditional-effects/doi_pipeline_twin.py) (`PipelineTwin`); every metamer goes through the pipeline's fast path.
+- The sprint opened on the seeds pinned in metamer-anomaly-detection on 2026-12-15 (the canonical airplane's). Everything in the report was remade on the pipeline twin. A record with `pipeline` in its name is the pipeline twin's; one without is the pinned seeds' and is not read for the report.
+- **The reference is DOI+=0**, the image at the DOI+ trial's own knobs: *"No need for DOI- because it's not unique. It just happens to be one for one and its not in test, so use DOI+=0 as reference"*.
+- The names, on pictures and graphs: the image, DOI+=0, DOI+=1 (*"DOn;t we have DOI+=0 and DOI+=1? that can be the the nomenclature"*).
+- How far: *"Well only explore from 0 to 2"*; *"The further we go from 1, the less we trust it"*.
 
 ## Where things stand
 
-- 2026-12-22, about 12:33 on the box: run-20261222-1233-doi-enlarged-unwoven-and-path100 launched (the enlarger's check, then the 100 paths). An earlier launch the same minute was stopped in its first minute: it shrank big pictures by block means, which he does not want.
+**2026-12-22, end of the day.** The report has 13 slides. His last instruction, *"Add the fine texture slides that is your next task"*, is done and waits for his reaction. Nothing is running on the box. Every run of the day is home except two: run-20261222-1232-doi-enlarged-and-path100 (stopped in its first minute, not on GitHub, cannot be closed) and run-20261222-1346-doi-pipeline-paths-100 (exit 1; run-20261222-1358 replaced it; not yet closed).
+
+### Rulings since the opening (his words, 2026-12-22)
+
+- **The measure's name is distinction** (bits per sample), never distinctness. A graph's label is a quantity and its units, never a sentence.
+- **Two distributions**, in the grant's one-axis look (blue DOI+=0, red DOI+=1, see-through), and the change beside them: *"put the two figures side by side ... difference on the left and the two overlapping distributions on the right"*; *"you can put text but not at the expense of the figure. We want it centered on the axis"*. What he wants reported: *"the x% most textured images are when DOI=1, and y% of the metamers are more textured at DOI=1 than DOI=0"*.
+- **Examples are simple objects**: *"Simple objects with clear changes we can comprehend by eye are going to be the best"*; *"Object modification is more visually evocatie that surround modification, though we might nore those as two distinct types"*; *"Don't forget to show pattern hallucination too"*. His two: 67637 (the lattice) and 116058 (the bird). Also strong: 108015, and 29818 (the shark he calls the goldfish). *"Chair is not so good"*.
+- **The form of an example**: the image whole; DOI+=0 with the fade; DOI+=1 with the same fade; printed on a relative scale; three-across pictures 20% smaller.
+- **The control is a shuffle, and it waits**: *"The control is randomizing DOI in a new train equal otherwise"*; *"Before you analyze the shuffle, you need to strongly characterize how the DOI knob changes and what types of changes it creates. Otherwise it's worthless. We need to compare to something"*; *"You are not done characteriizng the nature of the DOI+ effect on imagenet images. That is your job"*. The shuffled twin (`floor-no-map-three-knobs-doi-shuffled`) is trained and home, untouched.
+- **Generic image measures are not the answer**: of the warp figure, *"Not interesting. Listen you can research the hallucination literature and find characteristics.? Do researhc on serotonergic psychedelics and DOI in particular to get a sense for what to expect"*.
+- **The most featureless images** (his word; never "flats"): *"You can show the example across the population in this form, then show a collection of the most featureless images, and then show this and note that the effect is strengthed"*; *"That is a great sequence of slides if that result holds up"*; *"Are you accounting for what is in the field of view?"*.
+- **No grey screen**: *"No grey screen please. Just use images"*. I had made the grey screen's metamer while he was asking for the fine-texture figure. Its record and four pages stay in the repository and are not linked, extended or put in the report. My reading, not his words: gratings are the same kind of made-up picture, so a check with them stays numbers and is not pictured unless he asks.
+- **Talking comes first**: *"Run things in background so we can talk here"*, three times. Every python that draws, every box command and every push goes to the background.
+
+### The report, [distinct-effects](../../../src/reports/imaginary-representation/distinct-effects.pdf)
+
+Renamed at his word: *"Rename the report to distinct-effects (change title and  and pdf name and remove all pdf)"*; *"And put the fine texture four slides"*. The title reads Distinct effects. The PDFs under its earlier names (a-distinct-effect, and my placeholder how-distinguishable) are removed; the other decks of the folder are untouched.
+
+Built by `reports/imaginary-representation/report/distinct-effects-deck.py` from `src/`. Pages 10 to 13 are the four fine-texture slides:
+
+| page | what it shows |
+|---|---|
+| 10 | fine texture added at DOI+=1, every image |
+| 11 | fine texture added on the featureless parts of each image |
+| 12 | the twelve most featureless images, DOI+=0 and DOI+=1 |
+| 13 | fine texture added in the most featureless images |
+
+Put to him and not yet answered:
+
+1. Page 13 says "about the same amount added, starting from less", not "strengthened" (the numbers below).
+2. Page 11 is my guess at a fourth slide. He wrote *"I came up with four slides"* and never listed them.
+3. The second image on page 12 is nearly black. It is there because the ranking put it there.
+
+### Fine texture and the featureless (1,054 training images, records `doi-knob-pipeline-population`, `doi-featureless-pipeline-population`)
+
+Fine texture: the RMS of the detail between Gaussians of sigma 0.6 and 1.2 px in the window the twin reads, in % of the screen's range. Featureless, of an image: its local contrast (SD under a Gaussian of sigma 2 px) weighted by the twin's field of view.
+
+| | images | DOI+=0 to DOI+=1 | added (25% to 75%) | multiplied by | more at DOI+=1 | of the top 10%, at DOI+=1 |
+|---|---|---|---|---|---|---|
+| every image | 1,054 | 3.49 to 4.96 | +1.41 (1.02 to 1.78) | 1.41 | 99.1% | 83% |
+| the most featureless 10% | 105 | 1.58 to 2.86 | +1.30 (0.89 to 1.59) | 1.86 | 95.2% | 100% |
+| the featureless parts of each image | 1,054 | 1.38 to 2.79 | +1.40 (1.04 to 1.77) | 2.04 | 98.6% | 91% |
+
+- **The amount added does not depend on what the image holds.** Spearman of an image's local contrast with the fine texture added: -0.08 in the window, -0.18 over the field of view. With the texture it starts with: +0.94.
+- So "strengthened" holds as a ratio (1.86 against 1.41) and not as an amount (+1.30 against +1.41). The larger ratio is the same amount over less. His word decides how page 13 reads.
+- The field of view: 60% of its weight is inside the window; the two rankings agree (Spearman 0.965).
+- Two things to know about that field of view. It is `doi_pattern.soft_crop`, the map behind the report's fade, which was written for presentation only and is now a ranking weight. And it is read from `doi-levels-path.npz`, made on the pinned seeds (the same cells), not remade on the pipeline twin.
+
+### The kinds of change, against the image under it ([doi_kinds.py](../../../src/analyses/doi-conditional-effects/doi_kinds.py), record `doi-kinds-pipeline-population`)
+
+Every quantity is set beside the same image carrying another image's change, scaled to its own change's size. That comparison read what an unrelated change must: 50% in phase, 50% amplified, 33% on the pattern, equal shares by angle, edges over flats 1.06.
+
+| what the change does | DOI+=1 | another image's change | images where larger |
+|---|---|---|---|
+| sits where the image has its pattern (share of energy; fine 51%, form 52%) | 51 to 52% | 34% | 97% |
+| on edges over flats (energy ratio) | 2.44 | 1.06 | 91% |
+| fine: in phase with the image's pattern (contrast, not position) | 55% | 50% | 75% |
+| fine: of that, strengthens the pattern | 69% | 50% | 78% |
+| fine: laid along the image's lines (share at 0 degrees; across is 9%) | 29% | 17% | 88% |
+| form (8 px and more): the pattern moved | 0.81 px | 0.60 px | 80% |
+| form: neighbours moved together (0 to 1) | 0.72 | 0.52 | 86% |
+| alike another image's change (cosine; form 0.10, fine 0.04). Beside it here: how alike two images are | 0.075 | 0.003 | 98% |
+
+Read tentatively, his reading stands: at fine periods the change strengthens what the image already has, along its own lines; at the periods of form it moves the image's pattern, neighbours together, which is what a warp does. This is his *"a combination of warping, adding texture"* split by period. A small part of the change is alike from image to image, and that part is larger where the image is featureless (cosine 0.109 in the most featureless tenth, 0.072 in the middle third, 0.066 in the most featured third). At the periods of form the change is also less in phase than an unrelated one (46% against 50%), which is position and not contrast.
+
+**Fine first** (Bredenberg et al. 2026, on the 100 dose paths): the fine share of the change's energy falls from 48.9% at DOI+=0.1 to 43.2% at 1; it falls in 83 to 87% of images. The direction is theirs; the size is small.
+
+### The twin asked what the mouse paper reports ([doi_twin_read.py](../../../src/analyses/doi-conditional-effects/doi_twin_read.py), record `doi-twin-read-pipeline`)
+
+Michaiel, Parker & Niell 2019 report, for DOI in mouse V1, lower response amplitude, less surround suppression, and tuning left intact. I asked the twin at DOI 0 and DOI 1 with the trial's knobs held, on the 1,054 images and on gratings (numbers only).
+
+- **Amplitude is not lower with the knobs held**: the population's response is multiplied by 1.043 and rises in 89% of images. The recorded activity after DOI over before is 0.87 a cell, lower in 80% of cells. The drop lives in the gain and floor knobs (medians 384 to 325 and 517 to 428), and the report's pictures hold those at the DOI+ trial's, so they leave it out.
+- **Across cells, activity is redistributed**: the least driven fifth of cells is multiplied by 1.37, the most driven fifth by 0.85 (Spearman of change with the midpoint -0.51). A reader I sent says the paper's figures show the same direction; I have not verified that.
+- **Within a cell it is the other way**: a cell gains most on the images that drive it most (the most driving fifth of images, 1.14; the least, 0.98).
+- **One pattern over every image**: 54% of the change's squares is each cell's mean change over images.
+- **Surround suppression is not reduced**: the index goes from 0.513 to 0.541, higher at DOI 1 in 61% of cells. The paper reports it lower.
+- **Tuning is kept**: the same best orientation in 77% of cells (chance 12.5%), the same period in 74% (chance 16.7%).
+- Two expectations I wrote first were wrong: that a cell's weakly driving images would gain, and that featureless images would gain more (most featureless tenth 1.026, most featured tenth 1.041).
+
+### What the literature says to look for
+
+According to PubMed; I read each abstract there on 2026-12-22. Only the first is also written into code, at the head of [doi_twin_read.py](../../../src/analyses/doi-conditional-effects/doi_twin_read.py):
+
+- [Michaiel, Parker & Niell 2019](https://doi.org/10.1016/j.celrep.2019.02.104): the one study of DOI in mouse V1.
+- Form constants from a cortex gone unstable: [Ermentrout & Cowan 1979](https://doi.org/10.1007/BF00336965), [Bressloff et al. 2002](https://doi.org/10.1162/089976602317250861), [Billock & Tsou 2007](https://doi.org/10.1073/pnas.0610813104). A fixed lattice over the picture: mostly not what ours show.
+- [Bredenberg et al. 2026](https://doi.org/10.7554/eLife.105968): fine detail first. Ours: the direction, small.
+- People: [Kometer & Vollenweider 2018](https://doi.org/10.1007/7854_2016_461) (a review), [Swanson 2024](https://doi.org/10.1167/jov.24.12.5) (psilocybin, stronger perceived surround suppression, six people), [Aqil 2025](https://doi.org/10.1038/s41467-025-65150-y), [Vejmola 2025](https://doi.org/10.1016/j.bpsgos.2025.100524), [Pais 2024](https://doi.org/10.1016/j.neuroimage.2024.120718), [Carter 2004](https://doi.org/10.1097/00001756-200408260-00023).
+- What does not exist: a human study of DOI and vision; a theory for a cortex without orientation columns or for a viewed natural image; anyone picturing such a state with metamers or MEIs.
+- Not verified, so not cited anywhere: the numbers read from Michaiel's figures by a reader I sent; Suzuki 2017 and 2024; two papers on gratings shown to a twin.
+
+### What I got wrong today
+
+- Made the grey screen's metamer when he had asked for the fine-texture figure.
+- Ran drawings and box commands in the foreground while he was writing.
+- The warp figure: a generic image measure, *"Not interesting"*.
+- A sheet of candidates for the ten examples, stopped by him. Not to be restarted without his word.
+
+### Open
+
+1. His reaction to pages 10 to 13, and his four slides.
+2. **The kinds, settled with him** before anything is asked of the shuffled twin. The table above has been made; he has not yet read it as kinds. Reading the shuffled twin needs `doi_pipeline_twin.py` to take a twin's name. His to rule: the knobs still tell the recordings apart in a shuffle; one shuffle or several.
+3. **Ten examples of the hallucination evolving** in the report: only the lattice's page exists (`doi-pipeline-fine-67637-116058-108015-and-11.npz` holds the fine paths).
+4. **The scatterplot of the most specific quantity** is not in the report.
+5. Pages drawn before the names were settled say "DOI 0" and "DOI+ at DOI 1". Each is redrawn under a new name before it is read or linked.
+6. A page of the papers' own figures beside ours has only been given as links.
+7. "Impressed metamers", his tentative term, is not yet used anywhere.
+8. **Steps.** He asked *"Maybe the metamer needs less steps"*. I kept 1,000 with the relative print, because every number was measured at 1,000, and showed him the step pages. He has not ruled.
