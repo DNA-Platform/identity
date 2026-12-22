@@ -58,6 +58,8 @@ concerned that you don't know what internal is"*.
      so m = 1, 4/3, 2 or 4. A magnification is drawn by 1/f and the nearest of the four is taken: about 10%, 25%, 40%
      and 25%.
    - **Drawn nearest the top, the view is the normal one:** the whole photograph and its recorded activity (his).
+   - Its place lies on the twin's pixels (every 4 of the screen), so it lines up with the whole's pixels and with the
+     5 times picture's. His resolution check (test 6b) needs that.
    - Laid out by the R3 sequence; nothing is drawn by chance.
 3. **Metamers.** Every kept seed's twin makes its metamer of every view by his simplest technique: from blank grey, no
    smoothing, 1,000 steps (`cobos_batch`). It runs on the quick path, checked against the plain path first.
@@ -216,6 +218,62 @@ where they are"*):
 **Stage 2's starting rate:** his choice, *"where the network left off"*, made possible by one schedule over both stages
 (feature 7).
 
+**One target with everything free, or random pixels from different seeds with everything free?** (His: *"Okay so do we do
+1 target everything free? Or to we do random pixels from different images everything free??"*)
+- **One target, everything free.** That is the default in the code.
+- **The full weave cannot be held by its means.** The mean of a woven block is the average of the 25 seeds there: no
+  randomness is left, and it holds the picture to the seeds' average, which is never wanted. The weave stays random only
+  pixel by pixel, which leaves nothing free.
+- **A random seed for every target pixel, held by its mean, teaches the same as one drawn seed:** every place's target is
+  a random seed's value there either way. It only steadies the gradients. But if the draws come from the 25 inputs, the
+  target part becomes the most probable of the inputs' own values at each place: nothing unseen to predict.
+- **One seed kept out of the inputs** is Noise2Noise proper: the network must predict a seed it cannot see (his: *"I need
+  it to generalize"*).
+
+**The same trial over and over?** (His: *"Of if we do the random one, I would use the same trial over and over if you need
+lots of steps. Not sure what ioptimal training should be here"*)
+- **It already happens across steps.** 10,000 steps of 32 are 320,000 examples over a few thousand trials, so every trial
+  comes back dozens of times. Each time it brings a fresh target, a fresh order and a fresh half-pixel move, and over
+  training each trial meets most of its 26 targets.
+- **Repeating a trial within one batch,** with several draws, would only steady the gradient, at the cost of fewer
+  different trials a step.
+- If the trace's checks are too noisy, that is the step to take.
+
+**Where do fine-tuning rates start, and is there a principled discount for synthetic data?** (His: *"Where do fine tuning
+rates start. You can give it a synthetic discount, but I don't know a principles way to do that"*)
+- **Common practice, named from memory:** about a tenth of the first training's rate, or where it ended. Ours starts
+  stage 2 at 1.6 x 10^-5, a thirty-second of stage 1's first rate: where stage 1 left off, near the usual tenth
+  (5 x 10^-5).
+- **A discount:** I know no principled number either. The principled form is a constraint rather than a weight: the
+  synthetic views may teach as much as they like, **so long as the real never gets worse.** That is the twin's reading of
+  the whole pictures on the watched trials (already in the trace), held within its own check-to-check spread of stage 1's.
+  The checkpoint is kept where that holds.
+
+**Heuristics for fine-tuning that keep the first result and add texture or color** (his: *"What are heuristics for fine
+tuning where you don't want to lose the intiial result but want to... text it or color it etc..."*). Named from memory,
+to be read before any goes in:
+1. **A low rate, or the schedule continued:** in the code.
+2. **Replay the original data:** in the code (half of every batch whole).
+3. **Hold the new outputs near the old** (Learning without Forgetting, Li & Hoiem 2016; DreamBooth's prior
+   preservation, Ruiz et al. 2023): in the code, in pixels. Through the twin it is the content loss of style transfer
+   (Gatys et al. 2016 kept content by a network's features and added texture by their statistics).
+4. **Hold each weight by how much the first result depends on it** (Elastic Weight Consolidation, Kirkpatrick et al.
+   2017): principled, a Bayesian prior from the first training, but it needs that dependence measured for our loss.
+5. **Freeze the coarse scales, tune only the finest** (partial fine-tuning, Yosinski et al. 2014, by layers). Guth's UNet
+   is built by scales, and what the zoom teaches is finer detail. Frozen coarse scales cannot change the picture's
+   layout; only its texture can move.
+6. **Small updates** (LoRA, Hu et al. 2021; *"LoRA learns less and forgets less"*, Biderman et al. 2024).
+7. **A dial after training** (WiSE-FT, Wortsman et al. 2022): the weights between stage 1 and stage 2 mixed at 0, a
+   quarter, a half, three quarters and all. **His eyes choose how much texture.** It mixes the network's weights, never
+   its pictures.
+8. **Keep the best checkpoint** by the real check above.
+
+**How I feel about them:** keep 1 to 3, with the anchor through the twin. Of the rest:
+- **5 fits his aim best:** the layout is the first result, and the texture is what is added.
+- **7 gives his eyes the last word.**
+- **8 makes "don't lose the initial result" a number,** in place of a discount.
+- 4 and 6 I would leave for now.
+
 ## Freedom in the model
 
 His: *"We have freedom as the default. Is there a freedome based option? Are we putting freedom in the model as needed?"*
@@ -275,6 +333,7 @@ included.
 | 4 | remove one input at a time (his: *"isn't it easier to know what matters for an image?"*): by rank, and under `fixed` by seed | what matters for an image; where each seed's features go |
 | 5 | the twin's share of the loss, several values | the knob I expect matters most |
 | 6 | `tune`: the anchor on and off; pixels or through the twin | whether fine-tuning keeps the whole and what the zoom adds |
+| 6b | his resolution check (*"You can also chekc to see if the resolution is being improved"*): on watched trials zoomed 2 or 4 times, the whole's 5 times picture cut to the zoomed view's part, beside the zoomed view's own 5 times picture made 2 or 4 times smaller by its means (no resampling), after stage 1 and after stage 2 | whether the big picture, looked at closer, agrees with what the network makes of the closer view: resolution gained, by eye and by the difference of the network's own two pictures |
 | 7 | 9 seeds in, 3 x 3 out | where the wiring is chosen |
 | 8 | the whole: 25 in, 5 x 5 out, one arm | the microscope |
 
@@ -285,6 +344,8 @@ included.
 - `REAL_SHARE`: half of every batch whole beside the draw (55% whole), or the draw alone (10%).
 - Stopping metamers at the best reinvoke, after test 1b.
 - How many seeds are taught (`TRAINED`).
+- Fine-tuning's guards beyond the anchor: the coarse scales frozen (5), the dial (7), the best checkpoint by the real
+  check (8). My picks; none in the code.
 
 ## Changes
 
@@ -300,3 +361,6 @@ included.
     the target is drawn at random by default, with `best` and his `weave` as arms;
   - *"Where the network left off seems like the self-evident one?"*: one schedule over both stages (rate, Adam's
     memory, anneal).
+- **2026-12-22, night, later still.** His questions of one target against random pixels, of fine-tuning's rates and
+  heuristics, and of using the same trial over and over, answered above. In the code: the zoomed views' places on the
+  twin's pixels, for his resolution check (6b). Its script and the guards 5, 7, 8 are not written.

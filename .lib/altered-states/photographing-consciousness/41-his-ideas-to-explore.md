@@ -721,6 +721,10 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   noise in place but is more self-evident in that there is no choice of target at all!"*; *"Ranking? I think we do away with that but maybe we can to
   tests where seeds are fixed versus random ... If they truly represent different kinds of features, maybe its good to knwo where they are"*; *"Where
   the network left off seems like the self-evident one?"*. In the code; evaluated in [chapter 42](42-metamer-microscopy-the-design.md#his-questions-of-2026-12-22-night-and-my-answers).
+- **Fine-tuning that keeps the first result, his:** *"Where do fine tuning rates start. You can give it a synthetic discount, but I don't know a
+  principles way to do that. You can also chekc to see if the resolution is being improved. What are heuristics for fine tuning where you don't want to
+  lose the intiial result but want to... text it or color it etc..."*; *"Of if we do the random one, I would use the same trial over and over if you need
+  lots of steps"*.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
