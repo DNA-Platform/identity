@@ -666,6 +666,15 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   The visual areas are his analogy: *"No, an analogy ... Nothing here is really neuroscience. It is inspired like a convolutional neural net"*.
 - **Pinned, his: each seed its own band by design** (*"put a pin in this but for now, we stick with seeds because that is the published version.
   I like it though"*).
+- **That night, the texture his vision fills in, his:** *"When I see, I see that my vision interpolates with textures that have a texture metameric
+  effect. They look like the thing and capture fractal properties especially as a way to express natural statistics, but they are not literal. I would
+  expect the denoiser to fill in the less salient parts of the image (we found a way to see what the twin likes to attend to we think) with those sorts
+  of textures if trained in a biologically inspired way. FIdn research on those kinds of textures and that type of interpolation. What cases it? I was
+  hoping the zoom across scales would do it, and maybe the radial architecture"*; *"I was hoping that pushing the seeds to capture unique aspects of the
+  image would mean texture is more prevalent in some"*.
+- **Every seed the best sometimes, his:** *"We need to keep an eye out for all seeds being selected as the best sometimes. If not, our algorithm for
+  selecting seeds is not choosing equivalently good ones. They each should be good for diffferent images"*.
+- **The report's name, his, that night:** *"rename your report andtitle and anythign else to Metamer Microscopy"*.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).

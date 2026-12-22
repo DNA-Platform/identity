@@ -147,6 +147,197 @@ How it was read: each paper's PDF downloaded and its own words searched, or its 
 
 **What this changes in the studies:** the move of one pixel becomes the first check of whose marks (Study 3); Study 6 compares the two weightings; Study 8, the radial layout, is added as a proposal.
 
+### How the seeds are joined, and what is radial (2026-12-22, night)
+
+His words: *"So did we miss anything in the next denoiser? How are we dealing with the radial aspect? How about stack versus map? They really mean network architecture not input right? They correspond to different ways of wiring up the architecture? What does the literature say about which will work best? How is it radial"*.
+
+**Stack, map and woven are wirings.** A fixed arrangement of the input is the same thing as a wiring of the first layer, which input numbers each unit sees.
+- *Stack:* every unit of the first layer sees all 25 seeds at one place. The seeds are joined at the very start. Each layer of the stack has its own weights, so the order matters unless it is shuffled (the code shuffles it every step).
+- *Map* (the seeds' pictures side by side, the 5 x 5 input, the cross): the same filters run over each seed's picture. Seeds meet only where a unit's view crosses a border between maps, and Guth's UNet sees a few tens of pixels, so most places never join their seeds.
+- *Woven:* the stack rearranged. A first filter of 5 x 5 with a step of 5 on the woven picture is a 1 x 1 filter on the stack (Shi et al. 2016's rearrangement). With Guth's 3 x 3 filters, neighbours mix seeds and places, which he saw as pixelated.
+
+**What the literature says works best.** No paper compares these on our case: several metamers of one trial, aligned, in no order, to one bigger picture.
+- *For readings in no order, the wiring is fixed by a theorem:* a function of a set that does not depend on order has the form rho(sum phi(x)) (Zaheer et al. 2017, Deep Sets).
+- *In a U-Net that makes pictures, Aittala & Durand 2018 (burst deblurring):* *"Each input frame is processed by a copy of the same U-Net with tied weights, but information is repeatedly exchanged between the copies. This is achieved by computing the maximum value of each activation between all the tracks, and concatenating these 'global features' back into the per-frame local features"*; *"permuting the ordering of the inputs cannot change the output, and ... their number can be arbitrary"* (Figure 2, read in the preprint). They compared against a network that takes frames one at a time, which missed a lucky sharp frame (Figure 7); not against a stack.
+- *Joining early, late or gradually,* in video: joining gradually through the network did best, by small margins (Karpathy et al. 2014; read in summaries, not the paper).
+- *The set wiring is what the map reached for, as inspiration:* each seed its own copy of the same layers, as each area holds its own map, joined place to matching place at every depth. It takes the maximum across seeds, never their average. It takes any number of seeds, so Study 2's four and the twenty-five are one design.
+- *The stack stays as the arm he has seen texture from* (*"the textured artifact that was developing witb the stack"*).
+
+**How it is radial.** "Radial" has meant two things in this sprint.
+- *(a) The seeds as areas around a centre* (midday: *"we are doing radial instead"*). His network spec that afternoon put the stack back. The set wiring carries what (a) meant, without laying maps out in space.
+- *(b) Each picture laid out by direction and log distance from a centre* (Study 8, his *"I like the radial structure as an idea"*). Rows are the log of the distance from the centre, columns the direction. A zoom by 2 about the centre moves the picture one step along the rows, and a turn moves it along the columns, so the same filters serve every scale about that centre (Esteves et al. 2018). The costs: the centre is fine and the edge coarse; nothing blended means the edge skips pixels; the corners of a 16:9 picture fall outside a circle; a zoom away from the centre is not a shift. Esteves et al. find the centre with a small network, which is close to his zooms *"used attentionally"*. No paper I know uses it to make pictures bigger. Untested.
+- *The two questions are separate:* how the seeds are joined (stack, map, set), and how each picture is laid out (square, radial, honeycomb cells).
+
+**What the code missed, against his words.**
+- *Radial, in either sense:* not in the code.
+- *The honeycomb upsample* (his: *"okay let's do thsi"*): the code uses square blocks. Six-sided cells also change the unweave the twin reads, which takes one place of every square block.
+- *BIG pictures* (his: always 16 or 32 times): the network makes 180 x 320, five times the twin. Five divides neither 16 nor 32. Through the zoom, a depth-2 view made five times bigger is 20 times the photograph's detail; sixteen such views laid edge to edge make 720 x 1280, with seams a risk. With 16 seeds and 4 times out the same path gives exactly 576 x 1024. His to choose.
+
+### The wiring chosen, scale-invariant texture, and the zoom (2026-12-22, night, later)
+
+His words: *"You need to choose how we do this. Remember you said texture as a property of the architecture. What is the right architecture here? And run tests"*; *"well we are simulating the mouse have seen other frequencies as it it was closer to the screen. The actual image was on a monitor and the resolution of the twin is unrelated. FInd bigger imagenet photos somehwere on the box or lab server ... zoom in doesn't have to be scales. It can be continuous. It should be. So would you use 1/f if designing an experiment to show the mouse zooms? Sample like that, but maybe bias the top, or decide that the train is all real data and you fine tune the other scales"*; *"Don't we want the seeds to mix because we are trying to use them to learn how to combine their individuality into one individual, while disovering their similarities too? I need you to choose the wiring. I can only give anchors"*; *"Where does scale invariant texture come from in the architecture? I think that will be important"*; *"I don't like one pixel moves. If you mean shifting teh target, you are enlarging it. There are lotso f adjustments at 0 to half pixel (which has -2 to 2 pixels in each direction"*; of the even thirds and the cap at depth 2: *"don;t like this and we might need to weigh the first level because it is the one that comes from reality whereas the other are purely modeled ... I bet if we put too much syntheic it's a problem. Also, unless you choose something self-similar, I bet you have problems across scales. I don't like the hard cap at scale 2. Use big photos ... And if multiple scales, we need it to taper. Isn't 1/f related to this?"*
+
+**Chosen (mine, at his word to choose):**
+- **The wiring: the set wiring** (Aittala & Durand 2018): one copy of Guth's UNet a seed, the same weights, the copies exchanging the maximum across seeds at every scale, joined into one picture at the end. It mixes the seeds at every scale; the stack mixes them once, at its first layer, as a sum, which is where their individuality is lost. The stack stays as the arm he has seen texture from.
+- **Scale invariance from the architecture:** the network only ever sees 25 metamers of a 36 x 64 view, whatever the zoom; **never told the magnification**, it must use one rule at every scale, as in Guth's own group's coarse-to-fine models (Guth et al. 2022; Kadkhodaie, Guth, Mallat & Simoncelli 2023). The other two ways in the literature: the same filters at every scale (Worrall & Welling 2019; Sosnovik et al. 2020), and the radial layout, where a zoom is a slide (Esteves et al. 2018), to be tested after the set wiring works.
+- **The zoom: continuous,** the magnification drawn so that every doubling is equally likely (density 1/m), the scale invariance of the photographs' 1/f; no cap but the photograph's own pixels. It simulates the mouse closer to the screen; the twin's 36 x 64 has nothing to do with it.
+- **Real first, then fine-tuned:** stage 1 the photograph whole from recorded neural activity alone (Study 2's network, the real-only reference); stage 2 fine-tuned on continuous zooms from simulated activity, **real trials kept in every batch** (half, the top biased) so the real is not forgotten (Gerstgrasser et al. 2024: keeping real data avoids collapse; Shumailov et al. 2024). Stage 1 against stage 2 shows what the simulated scales add. The even thirds and the cap at depth 2 are dropped.
+- **The target's move:** 0 to half a pixel of the twin every way, -2 to 2 at 5 times, a fresh move each example; the code had 1 to 4 one way, fixed. The one-pixel-move check is dropped.
+- **Bigger photographs:** the box holds no ImageNet; the lab's stimulus table holds every image at 144 x 256 (the export logs: 5,097 images, source shape (144, 256)). The lab's compute servers are being searched for ImageNet itself.
+- **Not yet written into the code:** the set wiring, the continuous zoom, the two stages.
+
+### Fine-tuning, seams, the twin's experience, the noise, and the zoomed dataset (2026-12-22, night, later still)
+
+- **Fine-tuning that adjusts and does not discard,** his: *"How do we contrain the fine tining to adjust not discard the old? Do you take the current denoised result before fine tuning and make a decision based on how it changes?"* His idea is Learning without Forgetting (Li & Hoiem 2016): the stage-1 network's own pictures of the real trials recorded before fine-tuning, and a term keeping the new pictures near them; DreamBooth's prior preservation is the same in generative models (Ruiz et al. 2023). The decision, mine: the twin reads the real trials' pictures throughout, and fine-tuning stops if its reading of them gets worse. With real trials in every batch, three guards.
+- **What "worse" means, his:** *"you don't know worse. Worse is relevant to the mouse. Read the distinction measure from the other session. Itm ight help. We want resolution without losing distinction at the smaller scale? Not sure how to quantify but take alook"*. The measure: [distinction](../../../src/analyses/doi-conditional-effects/mistake-bits.md), in bits per sample: the twin's own log-odds for one picture over another from one recorded sample, calibrated on a picture's own repeats (c and lambda), so a difference counts only as much as the mouse's samples can tell. On the DOI session's twin: a metamer and its photograph 0.0 to 0.1 bits; another photograph 58. **My proposal, two numbers at the twin's scale, on the real trials kept out:**
+  1. *Kept:* each of the 25 small pictures unwoven from the network's output, against the trial's photograph, read on the trial's own samples: no more distinct than the seeds' own metamers are (near 0).
+  2. *Not lost:* the small pictures of one test photograph against another test photograph: as distinct as the two photographs are (about 58 on that twin), not less.
+  - Both measured at stage 1 as the reference; fine-tuning stops when either moves by more than a picture's repeats move it.
+  - **Only through the twin, his:** *"Do you think distinction will help? If scale invariant texture might emerge, would that keep it bound to the input in some way without explicitly using the image, thus only talking to the twin?"* Yes: distinction needs only the twin's answers and the trial's recorded samples, so the two numbers are made without the photograph. *Kept:* the network's small pictures against the input seeds' own metamers (both from the neural activity). *Not lost:* the network's picture of this trial against its picture of another trial, read on this trial's samples, as distinct as the seeds' metamers of the two trials are. One rule at every scale makes the fine detail from the coarse; distinction binds the coarse to the trial in the mouse's terms; so the fine inherits the binding. The image enters once, by his design: the zoomed views' simulated activity is the twin's prediction for a part of the photograph. Distinction does not say whether the texture is good; his eyes do. First, c and lambda measured again on this analysis's twin's repeats (lemur-new), since the measure was calibrated on the DOI session's twin.
+- **Seams, his:** *"you read evidence for this being good. Is it worth it? WE want something good"*. Not as I proposed: U-Net's overlap-tile strategy (Ronneberger et al. 2015) works because every tile is cut from one input picture, and ours would each have their own metamers. What would be good: one canvas a seed, each seed's metamer of the whole big view made at every place at once (the bigger twin), the network run over it whole. To be designed.
+- **The circularity, withdrawn at his word:** *"you are choosing amongst 25 seeds a target. And theu were generated to capture different facets. Isn't that how we avoid? ... remember we are trying to get experience not actual denoising! We want to know what the twin thinks at high resolution! It is a photograph of the experience as expressed by the twin!"* The twin's reading stays in the loss at every scale.
+- **The noise at the simulated scales, his:** *"prove to use that this is a problem in the research. Generate teh simulated noisy metamers and see if they are a problem"*. No evidence yet; "simulated looks cleaner" was an expectation, not a finding. The test is written, not run: [simulated_noise_check.py](../../../src/analyses/the-remembered-impression/simulated_noise_check.py), the mountain's and the lemur's eye's sixth trials, the five seeds, four kinds of neural activity (recorded; predicted; a zoomed view predicted; the same plus the trial's residual), each beside its photograph. It runs on the box's GPU only, through the quick path, when the card is free; never here (his: *"Don't run at all. Remember its a bug if it doesn't run GPU on davids box? A corollary of that - don't run here!"*).
+- **What "smooth across scales" meant, his:** *"Thsi was me saying 1/f for the simulated zoomed in dataset. It can represent attention or changing perspective by walking close. It should follow a continuous distribution to select the thing to pass into the network, and should carefully choose the seed, have certain reinvoke proeprties (did we decide how to choose the best canonical metamer already?)"*
+  - *The view passed in:* its magnification m drawn with density 1/m (every doubling as likely), from 1 to the photograph's own pixels (4 at 144 x 256), its place spread evenly; not drawn by chance but laid by a low-discrepancy sequence over (log m, place). One zoomed view a trial, fixed in advance, so every view has its seeds' metamers and its best before training.
+  - *The best canonical metamer, decided (the code's `choose`):* every kept seed's metamer of a view, read back by every other kept seed's twin at the trial's moment; the best is the one whose readings lie nearest the view's neural activity (recorded for the photograph whole, simulated for a zoom), by the recipe's own error. One a view, always the same: his reinvoke. Study 1 checks it: do two halves of the readers pick the same best more often than chance (1 in 26)?
+  - *The seeds chosen carefully:* the test of a seed, each seed's metamers read by the others, the median error on the real level; the worse thrown away.
+
+### The small experiments, what we look for, and the rubric (2026-12-22, night, last)
+
+His: *"How do you feel about this approach? How do we need it optimized? It might take a while to train. We probably want to run small experiments, enumerate criteria that we are looking for, guess at which one we will ultimately want to train further, have a rubric of sorts so we can look by eye and see that the training is going well, understand what sort of patterns, like textures and scale invariant whatever, we like versus what we think it a network architecture artifact"*; *"So how do we feel about the soundness of our architeure, how it matches what I am looking for, how the tests will help, what the reseach predicts we will find?"*
+
+**What a run costs, estimated.** From Sprint 33's measured rate on the box (RTX 5080, 16 GB): 128 windows of 32 x 56, 10,000 steps in 9.9 minutes, about 3.9 million pixels through Guth's UNet a second, there and back. An estimate until the smoke measures it. The twin's part of the loss is not in it, nor the seeds to teach, nor the metamers to make.
+
+| run | pixels through the UNet a step | 10,000 steps |
+|---|---|---|
+| small, stack (72 x 128, 32 a step) | 0.3 million | about 13 minutes |
+| small, set (4 copies) | 1.0 million | about 45 minutes |
+| whole, stack (184 x 320, 32 a step) | 1.9 million | about 80 minutes |
+| whole, set (25 copies; the last block once) | 39 million | about 28 hours a stage |
+
+- The set costs about 25 times the stack. That is not a reason to choose the stack (his: compute time is never a reason). It sets the order: small first, the whole set once, for the arm we chose.
+- Memory: 25 copies at 184 x 320 are about 5 GB a trial in training, by my count of the layers. So two trials a micro-batch on a 16 GB card (`SET_BATCH = 2`); the smoke's record decides.
+- **A worry that follows from it:** Guth's normalization takes its statistics from the batch while training. With two trials a micro-batch those statistics come from 50 copies of two trials, not from 32 trials. The checks read with the running statistics, so a gap between training and checking would show there. To watch in the first small run.
+- What I would do to the code before the whole set runs, standard and not design: channels-last memory, `torch.compile`, and the smoke's memory record to set the micro-batch. What I would not do without his word: fewer seeds a step (it breaks as many pixels out as in), a narrower UNet (it is no longer Guth's).
+
+**What we look for.** His words where he gave them.
+
+1. **Texture made up, never smoothed** (*"No smoothing. Smoothing is failure"*; *"I WANT THE ARTIFACTS"*). His eyes decide.
+2. **The picture is this trial's, by the twin.** Every small picture read by the twin gives the trial's neural activity; the judge, kept out, agrees.
+3. **One individual from 25.** Not one seed copied; not their average.
+4. **The same kind of texture at every zoom.** No magnification at which its character changes.
+5. **No mark of the network's own**: nothing on the pixels' grid (see below).
+6. **The order of the seeds changes nothing.** True of the set by its wiring; to be looked at in the stack.
+7. **Fine-tuning adjusts, it does not discard.** The whole pictures keep their character after stage 2.
+
+**The small experiments, in order.** Each is one small step; nothing whole until one arm is chosen.
+
+| | run | what it settles |
+|---|---|---|
+| 0 | `simulated_noise_check.py` (written) | whether simulated activity makes metamers with less texture than recorded: sets `RESIDUAL` |
+| 1 | `choose small`, its pages | whether the best metamer, by the other seeds' twins, is one his eyes would pick |
+| 2 | `train small`: set and stack, each with and without the twin | where the texture comes from: the wiring, or the twin's part of the loss |
+| 3 | the twin's share of the loss, several values, on the arm 2 favours | the knob I expect matters most (below) |
+| 4 | `tune` on that arm: the anchor on and off | whether stage 2 keeps the whole pictures, and what the zoom adds |
+| 5 | 9 seeds in, 3 x 3 out, once 11 seeds are taught | set against stack with more to combine; blocks of 3 apart from the UNet's steps of 2 |
+| 6 | the whole, 25 in, 5 x 5 out: one arm | the microscope |
+
+- **Small cannot settle set against stack.** With 4 seeds there is little to combine, and the paper's gain grows with the number in the set. Small settles 0 to 4. Experiment 5 is where the wiring is chosen.
+- **Small cannot tell the grid from the UNet.** At 2 times the blocks repeat every 2 pixels, and so do the UNet's steps. At 3 and 5 times they are apart.
+
+**The rubric: what to look at, at every check.** The code now saves, at steps 0, 5, 10, 25, 50 and 100% of a stage, the seven test photographs' pictures (mountain and lemur first), and each once more with its inputs moved one pixel. One sheet a photograph: the photograph, the best metamer, four of the input seeds, the picture at each of the six steps, each 16 times.
+
+What I expect, written before anything runs:
+
+| when | expected | going badly |
+|---|---|---|
+| step 0 | the set: close to one seed's metamer through an untaught UNet, noise | |
+| to about a third | **smooth pictures**. The loss starts as squared error, whose best answer is the mean. This is expected, not failure | |
+| the middle | blocks of 5 visible and fading; texture appearing as the loss turns toward the most probable value | the blocks not fading |
+| the end | texture at 1 to 5 pixels of the picture, following the photograph's edges and surfaces, different in each photograph | still smooth; or the same texture in every photograph; or one input seed's metamer copied |
+| stage 2 | the whole pictures as stage 1 left them; the zoomed pictures with the same kind of texture | the whole pictures changed in character; the zoomed pictures smooth |
+
+**Ours, or the network's own mark.** His question: which patterns we like, which are the architecture.
+
+| what is seen | where it comes from | how to tell |
+|---|---|---|
+| lines or squares every 5 pixels | the null upsample's blocks, not dissolved | stays put when the inputs move one pixel |
+| a weave every 2, 4 or 8 pixels | the UNet's three steps down and up (2 x 2, stride 2) | stays put when the inputs move |
+| a band along the top and bottom rows | 180 rows mirrored to 184 | its place |
+| the same texture in every photograph | the network's own taste, whatever it is shown | the untaught network makes it too; so does the arm without the twin |
+| texture that follows the photograph, differs by trial, and that the twin reads | **the twin's: what we want** | moves with the inputs; missing without the twin; the judge reads the trial in it |
+
+- The test of moving the inputs is published: detail that stays on the pixels' grid while the content moves is called texture sticking (Karras et al. 2021, Alias-Free Generative Adversarial Networks, of which Aittala is an author; Zhang 2019, Making Convolutional Networks Shift-Invariant Again). The checkerboard is Odena, Dumoulin & Olah 2016. That a convolutional network has a taste of its own, before any teaching, is Ulyanov, Vedaldi & Lempitsky 2018 (Deep Image Prior).
+- **Named from memory tonight, not re-read:** Karras 2021, Zhang 2019, Ulyanov 2018, and below Blau & Michaeli 2018, Ledig et al. 2017, Johnson et al. 2016, Glasner et al. 2009, Shocher et al. 2018. To be read in their own words before any goes into the report.
+
+**What the research predicts.**
+
+1. **The loss on pixels alone tends to smooth.** Where the 25 seeds cannot say what the target seed did, the best answer pixel by pixel is a flat one. Enlargers taught on pixel error alone come out smooth; texture came from a second loss, measured in a network's features (Ledig et al. 2017; Johnson, Alahi & Fei-Fei 2016; Blau & Michaeli 2018 show the two pull apart). **Our second loss is the twin.** So I expect the twin's share of the loss to matter more than the wiring. Against this: Sprint 33's pictures kept texture with a fixed target and no twin in training, so the prediction is open, and experiment 2 settles it.
+2. **A fixed best target keeps what a drawn target averages away** (Noise2Noise, Lehtinen et al. 2018: a target drawn anew each time teaches the mean). His choice of one best metamer a view is the fixed target. The `draw` arm is the comparison.
+3. **The set gains with the number of seeds** (Aittala & Durand 2018, read in their own words). So little difference in small, more at 9 and 25.
+4. **One rule across zooms should work, because photographs repeat themselves across scales** (Glasner, Bagon & Irani 2009; Shocher, Cohen & Irani 2018, an enlarger taught from one image's own smaller copies, never told a scale). The same reason a zoomed view is fair to ask of the twin: a part of a photograph looks like a photograph (the 1/f of his question).
+5. **Real kept in every batch holds off collapse** (Gerstgrasser et al. 2024; Shumailov et al. 2024). With the anchor, I expect the whole pictures barely to move in stage 2.
+6. **Texture made through one model can belong to that model alone** (Feather et al. 2023). Our guard is in the design: each small picture is read by a different one of 25 seeds, changing every step, and the judge reads none of the training.
+
+**Where I think it is weak.** Mine.
+
+- **Nothing has run.** Each part is published; the combination is new. Three joints are untested: the two losses' balance, the set under a noisy target, the zoomed views from simulated activity.
+- **The anchor against the zoom.** If stage 2 holds the whole pictures to stage 1's, what the zoom teaches shows only in zoomed views, so its use is BIG pictures. If we want the zoom to improve the whole picture, the anchor works against it. `ANCHOR` is to be looked at in experiment 4, not assumed.
+- **The join.** I had joined the copies one layer from the end. The paper joins them and then processes them into one estimate. The code now joins before Guth's last block, which runs once and makes the one picture. Closer to the paper, and a sixth less to compute.
+- **Only five seeds exist.** 30 are to be taught before the whole; 11 before experiment 5.
+
+**My guess at what we train further:** the set, with the twin, real first and then tuned. I hold it loosely until experiments 2, 3 and 5 are looked at.
+
+### Texture his vision fills in, and every seed the best sometimes (2026-12-22, night, last)
+
+His: *"When I see, I see that my vision interpolates with textures that have a texture metameric effect. They look like the thing and capture fractal properties especially as a way to express natural statistics, but they are not literal. I would expect the denoiser to fill in the less salient parts of the image (we found a way to see what the twin likes to attend to we think) with those sorts of textures if trained in a biologically inspired way. FIdn research on those kinds of textures and that type of interpolation. What cases it? I was hoping the zoom across scales would do it, and maybe the radial architecture"*; *"I was hoping that pushing the seeds to capture unique aspects of the image would mean texture is more prevalent in some"*; *"We need to keep an eye out for all seeds being selected as the best sometimes. If not, our algorithm for selecting seeds is not choosing equivalently good ones. They each should be good for diffferent images"*; *"Keep researching but ponder that"*.
+
+**What causes it in vision, as published.** Read tonight as abstracts and search summaries, not in full.
+
+- **Statistics kept, places lost.** Outside the centre of gaze, vision keeps summary statistics over regions and loses where things are inside them; anything with the same statistics looks the same (Balas, Nakano & Rosenholtz 2009, *J Vis*, "mongrels"; Freeman & Simoncelli 2011, regions growing with distance from the gaze, cut as `2h`; Rosenholtz 2016). That is a texture metamer: like the thing, not literal.
+- **Content decides more than distance.** Pictures made with those statistics are easy to tell from the real scene at the sizes said to match V2; how far the statistics can stretch depends on the picture, more on scenes than on textures (Wallis, Funke, Ecker, Gatys, Wichmann & Bethge 2019, *eLife*, [doi:10.7554/eLife.42512](https://doi.org/10.7554/eLife.42512)). Closer to *the less salient parts* than to a fixed radius.
+- **Filling-in.** A grey square in twinkling noise, looked beside steadily, vanishes in about 10 s and is filled by the surround's twinkling texture; colour fills first, texture after (Ramachandran & Gregory 1991, *Nature*). In the monkey, V2 and V3 activity rises with the filling-in's time course (De Weerd et al. 1995, *Nature*).
+- **The uniformity illusion.** The periphery comes to look like the centre (shape, orientation, motion, luminance, pattern, identity): *"a reconstruction of sparse visual information (from the periphery) based on more readily available detailed visual information (from the fovea)"* (Otten, Pinto, Paffen, Seth & Kanai 2017, *Psychological Science*; from the search summary). A follow-up places it above V1.
+- **Unattended is ensemble statistics** (Cohen, Dennett & Kanwisher 2016, *Trends in Cognitive Sciences*).
+- **The mouse sees texture** (according to PubMed): mice tell textures from noise with the same spectrum, and LM is more selective for textures than V1 (Bolaños et al. 2024, *Nat Commun*, [doi:10.1038/s41467-024-45919-3](https://doi.org/10.1038/s41467-024-45919-3)); LM holds texture better than AL (Yu, Stirman, Dorsett & Smith 2022, *Curr Biol*, [doi:10.1016/j.cub.2022.04.091](https://doi.org/10.1016/j.cub.2022.04.091)). Our twin is a V1 twin. Inspiration only (his: *"inspired like a convolutional neural net"*).
+
+**What causes it in networks, as published.**
+
+- **One pass, texture metamers:** a feed-forward encoder and decoder makes foveated texture metamers in about a second, without gradient steps (Deza, Jonnalagadda & Eckstein 2019, ICLR, NeuroFovea). The nearest to our one-pass network.
+- **A U-Net filling the periphery from a tenth of the pixels** with the learned statistics of natural video, unnoticed by viewers; trained with an adversarial loss, a perceptual (LPIPS) loss and a loss on motion (Kaplanyan et al. 2019, DeepFovea, SIGGRAPH Asia).
+- **Drawn from a denoiser's prior,** the parts the measurement leaves free fill with natural texture; the average of the drawings is blurrier (Kadkhodaie & Simoncelli 2021, cut as `7g`).
+- **Several hypotheses instead of one:** trained so that only the best member learns from each example, *"member specialization and expertise emerge automatically"* (Lee et al. 2016, sMCL, NeurIPS); a single regression *"often average[s] over distinct modes"* (Rupprecht et al. 2017, ICCV).
+
+**What causes it, in one line (mine, from the above):** three things together. A representation that keeps statistics and drops places where it is not attending; freedom where it does not constrain; and a maker that fills that freedom with a sample of natural statistics, not the average.
+
+**What our design does with each (mine).**
+
+1. **The statistics:** the twin is the pooling. Each cell reads a region; its metamers are its texture metamers where it pools.
+2. **The freedom: I expect our targets to be plain there.** Metamers start from blank grey, and where the twin barely responds the steps barely move the pixels, so the less salient parts stay near grey. Freeman & Simoncelli and Portilla & Simoncelli start from noise. **Looked at by eye, mine (his eyes decide):** Sprint 33's page of the lemur's eye [from blank and from 1/f noise](../../../src/analyses/the-remembered-impression/pages/noisy-metamers/12-the-lemurs-eye-new-before-and-after-one-over-f-noise.png): at 1,000 steps from blank grey the left and right edges and the corners stay smooth grey; begun from 1/f noise at contrast 1 or 2, those parts keep cloud-like patches of the noise while the middle becomes the twin's. At 10,000 steps the twin reaches the edges too. Our own pictures already show the twin filling where it reads and leaving the start where it does not; 1,176 trials' metamers from 1/f noise are kept on the box (Sprint 33).
+3. **The maker:** our network gives the most probable picture, not a drawing, and is held to the target's pixels everywhere. The published fillers draw (Kadkhodaie) or add a second loss for natural statistics (DeepFovea, NeuroFovea).
+
+**So I predict, before anything runs:** as written, the network fills the less salient parts plain, not with texture. The twin's part of the loss does not ask for texture there either, because the twin barely reads those parts.
+
+**His three hopes, each against the reading.**
+
+- **The zoom across scales** teaches what a part looks like closer: the self-similar, fractal statistics. It shapes *which* texture, not *whether* the less salient parts get it. Needed, not enough.
+- **The radial layout:** Freeman & Simoncelli's regions grow with distance from the gaze, which is radial. But the radial part there is the pooling, in the loss, not the layout of the input. And Wallis 2019 says content counts more than distance: the centre should be where the twin attends (where the picture lights up as a push is followed, 2026-12-20), not the middle of the screen.
+- **Seeds pushed apart:** where seeds disagree, the twin is uncertain. The set joins them by the strongest feature, so texture held by any one seed survives; an average would erase it. Training seeds so that only the best learns from each example makes them specialize (sMCL). That is his *"texture more prevalent in some"*, and his *"each good for different images"*, by a published rule. It belongs to Study 9, the seeds trained together.
+
+**What would make the less salient parts fill with texture (proposals, his to choose, none built):**
+
+a. Metamers started from noise with the photographs' 1/f spectrum instead of blank grey, so what the twin leaves free holds natural statistics, as Freeman & Simoncelli start from noise. **This changes his recipe (*"from blank grey"*): his decision.**
+b. The target's pixels asked for only where the twin attends; elsewhere the twin's reading and a loss on the statistics of the seeds' metamers (Freeman & Simoncelli's idea, with the twin's attention as the centre).
+c. Drawn, not predicted, where the twin is uncertain (Kadkhodaie & Simoncelli 2021).
+
+**His check on the seeds, pondered.**
+
+- **Sprint 33's choice passes it, unevenly.** By the distance from the seeds' average neural activity, read by all five twins, every seed was the nearest on some trials learned from: 2,152, 449, 896, 1,344 and 1,014 of 5,855 (seeds 0 to 4; 37%, 8%, 15%, 23%, 17%; by chance 20%). Whether each is best for *different photographs* was not recorded. The stored distances on the box would tell without running a network.
+- **A bias in my new choice.** A seed's metamer is read by every twin but its own, and the errors are averaged. A seed whose own twin is the harshest reader is never read by it, so it wins too often, whatever the photograph. Ranking the candidates within each reader before averaging puts every reader on one scale.
+- **In the code now** (`choose`, not run): how often each kept seed is the best; for how many photographs each is most often the best; the share of a photograph's trials won by its most frequent best; and the same choice made by ranks, beside it, steering nothing. The ranking step was checked on made-up numbers only.
+- **What his reading predicts:** every kept seed wins some photographs, and a photograph's trials agree on their best well above chance (1 in 26). Agreement at chance would mean the choice follows the trial's noise, not the picture. One seed winning nearly everywhere would mean the kept seeds are not equally good, or the choice is biased: the two ways side by side tell which.
+- **The published name for his rule:** a set in which each member is the best on its own share of examples is what multiple-choice learning trains for. Members that are never best are its known failure, which is what his check watches.
+
 ### How I intend to explore it: the studies, in order
 
 Each study is one question, with what I expect written before it runs, the pictures with their photographs, and what was learned, in the report.
@@ -191,7 +382,7 @@ Each study is one question, with what I expect written before it runs, the pictu
 
 ### The report
 
-- **Where:** [A Microscope for Metamers](../../../src/reports/the-remembered-impression/a-microscope-for-metamers.pdf) (until 2026-12-22 evening *canonical-denoiser*; that file is kept as a copy, so a link to it opens the same report), a part named *Studies*.
+- **Where:** [Metamer Microscopy](../../../src/reports/the-remembered-impression/metamer-microscopy.pdf) (his name, the night of 2026-12-22; that evening *A Microscope for Metamers*, before that *canonical-denoiser*; both files are kept as copies, so a link to an old name opens the same report), a part named *Studies*.
 - **One page of all the studies:** number, question, state (planned, running, done).
 - **One slide a study, always the same form:** the question; what was expected, written before; what was run (script, run); the pictures, each with its photograph; what was learned; what it changes.
 - **Every choice marked:** its reason in vision, or engineering.
@@ -375,3 +566,8 @@ From memory, each to be checked against the paper before it is leaned on:
   - **Nothing was run.** The report was built here; no network, no metamer, nothing on the box.
   - **Later, of Study 9:** the visual areas are an analogy, as every neuroscience reason here is (his: *"Nothing here is really neuroscience. It is inspired like a convolutional neural net"*). Study 9 is the seeds, as published. Each seed's own band is pinned, his: *"I like it though"*. Added to the changes waiting for the end: the report's neuroscience reasons read as inspiration, never as biology.
   - **The box is the other session's** for the DOI characterization, at Doug's word to it (*"Use GPU its all yours"*; *"Assume you own that for this project. I need this done"*), with runs queued back to back. It will say when the card is free. Nothing of this sprint goes on the box before then and before Doug says to run.
+- **2026-12-22, night, last. The code rewritten to what we agreed, and the experiments laid out.** [twenty_five_seeds.py](../../../src/analyses/the-remembered-impression/twenty_five_seeds.py): the set wiring (joined before Guth's last block, as the paper), the continuous 1/f zoom laid by the R3 sequence, the two stages (`train`, then `tune` with half of every batch whole and the anchor to stage 1), the target moved -2 to 2, pictures saved at six steps of every stage for the rubric. It parses; **nothing was run**, here or on the box. His questions of soundness, cost, criteria, the rubric and the network's own marks are answered [above](#the-small-experiments-what-we-look-for-and-the-rubric-2026-12-22-night-last).
+  - **Not in the code:** the distinction guard (proposed, to be calibrated on this twin's repeats first); the twin's share of the loss as a knob (experiment 3); BIG pictures; Study 9's seeds.
+  - **Still to do:** the report's slides that describe thirds, depths, the stack and no twin in training (his: *"Keep the report accurate"*); the lab database asked where the photographs came from, for bigger originals.
+  - **Waiting on him:** the box, and his word to run.
+- **2026-12-22, night, last of all. Renamed, his:** *"rename your report andtitle and anythign else to Metamer Microscopy"*. The report is [metamer-microscopy.pdf](../../../src/reports/the-remembered-impression/metamer-microscopy.pdf) (35 slides, title page checked); `a-microscope-for-metamers` and `canonical-denoiser` are kept as copies. His texture question and his check on the seeds are answered [above](#texture-his-vision-fills-in-and-every-seed-the-best-sometimes-2026-12-22-night-last); `choose` records his check. **Nothing was run.** The slides describing the old design are still to be corrected.
