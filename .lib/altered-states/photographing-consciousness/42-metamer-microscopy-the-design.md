@@ -26,6 +26,10 @@ planned. Decisions open to him are [at the end](#open-his-to-decide).
 now checks whether the best is unbiased. Papers' figures for the targets, the dial and the scales are cut. Guards 5, 7
 and 8 and the pegs are written here but not coded. [His questions, answered](#his-questions-of-2026-12-22-late-night-and-my-answers).
 
+**Then his ruling, [uncertainty and pattern in duality](#uncertainty-and-pattern-in-duality-his-ruling-2026-12-22-late-night).**
+The choices it makes self-evident are proposed there: each block held to its place's 25 opinions as a set, the
+arrangement free; seeds judged by their own prediction of the mouse. None coded.
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -48,6 +52,75 @@ concerned that you don't know what internal is"*.
   image nowhere"* means.
 - **Synthesized neural activity is fair data,** made by the canonical mouse.
 - The line I must draw: what came through the activity, against what I put there (the start, a prior, the network).
+
+## Uncertainty and pattern in duality (his ruling, 2026-12-22, late night)
+
+His, correcting me: *"No! I want uncertainty / pattern dualoty. What is unknown is left free to be represented as pattern. Pattern and
+uncertainty are in duality. To interpolate with a lattice or a fractal is a way of resolving uncertainty. It has a blank
+average or a simple average at soem scale but at another scale, it say something about what is supposed to be there. Do
+you understand? And I want that information to come from what's in the twins. We chose our seeds to be different on
+purpose so if one is tmore of an outline accurate twin, or more of a single object placement twin, we want that
+information to be used. Hence twins might be like visual areas. But when there is no best, we want incertainty to be
+free to be drawn as a pattern, thus controlling the thing that averages away easily as a slightly higher spatial scale.
+I hope this finally makes sense. And we see from the other session that DOI encodes the creation of patterns. It is
+definitely in the twin for sure!"*; *"So with that said, how would that clarify your principles to make self-evident
+choices"*.
+
+**What I had wrong.** I wrote that a consensus keeps what the twins agree on and drops what each seed invents, and that
+what each seed invents is the artifacts he wants. Withdrawn. The twins' disagreement is not noise to cancel, and not
+artifacts wanted for themselves. It is knowledge one twin has, to be used, or uncertainty, to be drawn as pattern.
+
+**The principles, as I now hold them:**
+1. **Pattern and uncertainty are in duality.** What is unknown is left free and drawn as a pattern (a lattice, a
+   fractal). At one scale its average is blank or simple; at the next finer scale it says what is supposed to be there.
+2. **The information comes from the twins.** The seeds differ on purpose, like visual areas (his analogy). What one twin
+   knows (an outline, an object's place) is used, never averaged away.
+3. **Where there is no best, the uncertainty is free,** drawn at the scale just finer than the one where it averages
+   away.
+4. **DOI encodes the making of patterns, and it is in the twin** (his, from the other session).
+
+**The choices they make self-evident (proposed, none coded):**
+1. **Hold each block to its place's 25 opinions, as a set.** Sort the block's 25 values and the 25 seeds' values at
+   that place, and hold the one to the other:
+
+   ```
+   gap at a place = sort(the block's 25 values) - sort(the 25 seeds' values there)
+   ```
+
+   - As many pixels out as in, exactly: nothing thrown away, nothing invented (his first specification).
+   - The block's mean is the simple average; its spread is the twins' disagreement; **only the arrangement is free**, and
+     the twin's part decides it.
+   - It is his mosaic lifted to the 5 x 5 scale, with the places left free instead of dealt at random.
+   - Checked on made-up numbers: any arrangement of the opinions costs 0; every block flat at the average costs; where
+     every seed agrees, the block is plain; where they disagree, it carries their spread.
+   - Precedent: holding a set of values by sorting is how texture is held to statistics. Portilla & Simoncelli 2000 hold
+     marginal histograms ([3d, Figure 8](../../../src/analyses/the-remembered-impression/pages/precedents/3d-portilla-2000-figure-8.png)); a sliced Wasserstein loss sorts to the
+     same end (Heitz et al. 2021, from memory, not yet cut).
+2. **No target seed, and no best chosen by me.** What one twin knows reaches the picture two ways: its own values are
+   in every block, and the twin's part asks every small picture to hold what every twin needs (a different twin reads
+   it each step): the union, not the consensus. `best` stays an arm.
+3. **The set wiring** cannot tell which seed is which, so it cannot copy a seed into a fixed place (the plain weave). It
+   must arrange the opinions by what they are, and that arrangement is the pattern.
+4. **Seeds kept for being different.** The test of a seed reads its metamers with the other twins, which rewards a seed
+   for being like the others and would throw away a specialist. Proposed instead: each twin judged by its own prediction
+   of held-out recorded activity, against the mouse, and kept if good, whatever it is like. The measure stays his.
+5. **The best by the reinvoke favours the generalist:** the metamer most twins read well holds what they share. As a
+   target it pulls the twin's scale toward the consensus. Its unbiased check stays.
+6. **The zoom:** what is uncertain at one scale is shown at the next. The zoomed views teach the finer pattern from the
+   twin's own prediction; 1/f stays.
+7. **The fine scales are where uncertainty becomes pattern:** guard 5 freezes the known (coarse), and the dial sets how
+   much of the zoom's pattern.
+8. **DOI later:** the twin makes more pattern after DOI, and the network sees only through the twins, so DOI+ shows
+   through it unchanged.
+
+**The test of every picture** (Doug, 2026-12-21, "uncertainty into texture"): the fine pattern must change where the
+twins' disagreement changes, and be the twins'. Where every seed agrees, a block is plain.
+
+**Not settled by the principles yet: places every seed left grey.** They agree because every metamer starts from the
+same blank, not because the twins know grey is there. By his duality they are unknown and should be free; the set hold
+would hold them plain. The self-evident remedy is the zoom, in which a part the whole never read is read closer. His
+definition of attention (where a metamer moved from blank) would mark them too, but "moved" needs a threshold I cannot
+yet make self-evident.
 
 ## Features, in order
 
@@ -315,8 +388,8 @@ The papers' own figures are cut, one a file, by
   chooses nothing, so it is the most self-evident.
 - **"Might the lemur happen by accident?"** I expect it most under the mosaic. A consensus across seeds keeps what all
   the twins agree the trial holds and drops what each seed makes up. That is how denoising happened by accident, and it
-  is the report's subtitle. The cost: what each seed makes up is the artifacts he wants, so at the twin's scale the
-  mosaic keeps the fewest of them.
+  is the report's subtitle. **Withdrawn, his correction:** I wrote that what each seed makes up is the artifacts he
+  wants. It is not; see [uncertainty and pattern in duality](#uncertainty-and-pattern-in-duality-his-ruling-2026-12-22-late-night).
 - **Papers' figures:**
   - [12a, Noise2Noise, Figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/12a-lehtinen-2018-figure-3.png): a random corruption at every pixel of the targets.
     Squared error learns the mean (the text's colour shows through); absolute error learns the median (clean). Our
@@ -516,6 +589,8 @@ included.
   that bin big". 7, the dial, its setting chosen as above. None in the code yet.
 - The pegs: random but balanced, [the table](#what-is-random-and-what-it-can-be-pegged-to).
 - One dial setting for all photographs, or one each.
+- From his duality: the set hold as the default target (proposed); seeds judged by their own prediction of held-out
+  recorded activity (proposed); what to do where every seed left grey.
 
 ## Changes
 
@@ -538,3 +613,6 @@ included.
   agreed, answered [above](#his-questions-of-2026-12-22-late-night-and-my-answers) with the papers' figures. In the
   code: the `mosaic` arm; `choose`'s check that the best is unbiased. `REAL_SHARE` moved out of the open list by his
   1/f.
+- **2026-12-22, late night, then.** His ruling, uncertainty and pattern in duality, written as its own section; my
+  sentence calling the seeds' inventions the artifacts withdrawn; the choices it makes self-evident proposed. Nothing
+  coded.
