@@ -65,7 +65,7 @@ He showed a painting of his from college, *Ruminations on 150ug of Acid*, which 
 3. **Many,** placed by attention, into one picture of the tail.
 4. The large picture. Doug's word first.
 
-**It stops** after each step, or when a check fails. **The report:** ptychography and holography go together in one, *Wave Function Photography*, in `src/reports/photographing-experience/`.
+**It stops** after each step, or when a check fails. **The report:** ptychography and holography go together in one, *Wave Function Photography*, in `src/reports/the-remembered-impression/`.
 
 ## Who decides what (2026-12-20; proposed, waiting for Doug)
 
@@ -88,7 +88,7 @@ The twin has no eye: a picture goes in, activity comes out (`shifter=None`). The
 
 ## Where things stand
 
-**Step 1 is done (2026-12-20; halted for Doug).** Seed 0. Run `run-20261220-0711-impressionistic-holography`, under a minute. Pictures `pages/holography/`; the report's first version is [wave-function-photography.pdf](../../../src/reports/photographing-experience/wave-function-photography.pdf).
+**Step 1 is done (2026-12-20; halted for Doug).** Seed 0. Run `run-20261220-0711-impressionistic-holography`, under a minute. Pictures `pages/holography/`; the report's first version is [wave-function-photography.pdf](../../../src/reports/the-remembered-impression/wave-function-photography.pdf).
 
 The ruler: d' of one look, 2 |sqrt f(a) - sqrt f(b)| over all the cells, from 32 views no fall was made from. The smooth start and the airplane are 1.08 apart.
 

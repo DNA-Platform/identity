@@ -592,6 +592,22 @@ His words:
   Not sure how I feel because it's more subjective. If we do the radian organization, can you explain more how that works?
   I am very interested in this and it's visual cortex inspiration"*.
 
+**Later the same day, his decisions:**
+
+- **Radial is the route:** *"we are doing radial instead. I like that idea. Note the neuroscience inspiration in the
+  report"*; *"Twins as cortical regions with the radial layout - based on visual ares"*. Stack, square and woven are set
+  aside.
+- **The honeycomb upsample:** *"okay let's do thsi"*.
+- **The coin:** *"could be more depending on the coin toss. The coins naturally constrain this. You can do a biased coin or
+  another curve for the probability if there is a natural solution to this that's better than mine"*.
+- **A zoom as a shift on the cortex, and the mouse's finer region:** *"perhaps be inspired by this"*.
+- **Seeds are selected:** *"When creating seeds, throw away ones that are worse somehow. Select for good seeds"*.
+- **The reasons, in professional form:** *"Remember to express the visual processing inspiration of the canonical denoiser.
+  The target is noisy too. That is essential. Experience feels high resolution compared to the input. That is the
+  upsampling."*
+- **The pictures to beat:** *"Show that mountain with its texture. The lemur with its eye (those were the one-seed ones that
+  we have to beat)"*.
+
 What we have: the photographs as shown, 144 x 256, two zooms of real detail (`as_shown.py`); five seeds; the at-once
 network. The smallest steps, the expectations written before, the precedents to read and what needs his word:
 [Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md).
