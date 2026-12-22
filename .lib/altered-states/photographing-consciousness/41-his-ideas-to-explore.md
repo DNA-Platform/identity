@@ -675,6 +675,12 @@ what the literature says about all of this"*; *"Include that in the sprint and i
 - **Every seed the best sometimes, his:** *"We need to keep an eye out for all seeds being selected as the best sometimes. If not, our algorithm for
   selecting seeds is not choosing equivalently good ones. They each should be good for diffferent images"*.
 - **The report's name, his, that night:** *"rename your report andtitle and anythign else to Metamer Microscopy"*.
+- **The subtitle, his:** *"Denoising as a consensus mechanism can increase the resolution of a metamer"*.
+- **Freedom, his:** *"ours are noisy though. You are using the noisy metamer generation to avoid arbitrary smoothing right?"*; *"I thought we use the
+  SIMPLES metamer technique which starts blank but does no smoothing"*; *"Confirm that we agree on the generation technique and lets address these
+  concerns. How do we give freedom?"*
+- **The target among the inputs, his:** *"do we want to include the target in the source in a random place? Kind of odd but it is the most natural?
+  It REALLY would show that the target is arbitrary. What effect might it have?"*
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
