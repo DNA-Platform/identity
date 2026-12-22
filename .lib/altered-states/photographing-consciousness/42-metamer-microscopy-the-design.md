@@ -22,6 +22,10 @@ as a consensus mechanism can increase the resolution of a metamer"*.
 finishing something up first in the other session"*), then his word to run. Five seeds of the twin exist; 30 are
 planned. Decisions open to him are [at the end](#open-his-to-decide).
 
+**2026-12-22, late night.** His mosaic is in the code as the `mosaic` arm, to be tested against the `best` (his). `choose`
+now checks whether the best is unbiased. Papers' figures for the targets, the dial and the scales are cut. Guards 5, 7
+and 8 and the pegs are written here but not coded. [His questions, answered](#his-questions-of-2026-12-22-late-night-and-my-answers).
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -274,6 +278,163 @@ to be read before any goes in:
 - **8 makes "don't lose the initial result" a number,** in place of a discount.
 - 4 and 6 I would leave for now.
 
+## His questions of 2026-12-22, late night, and my answers
+
+His: *"the random pixel means it only sees 1/25th of each image. Assign those so its exactly 1/25 of each, in the right
+position, with uniform distribution of a location being chosen per seed. THis is a very strong result> Self-evident. No
+need to choose a canoncial even. I worry that it is harder to generalize but itsn't it more free? We find denoising
+happens by accident. Might the lemur happen by accident in thic case? Or do we just want the best one? ... It's hard.
+Test both but my gut says 'best one' is best as long as it's unbiased"*; *"Do a last bit of research on these different
+choices to see if figures from papers can weigh in"*; *"remember tha twe want natural, so 1/f with the low frequencies
+driven by the real data and you can make that bin big"*; *"I really like the idea of a texture dial. But how do we know
+what the right one is? I like that dial a lot. Please explain it"*; *"8 is good, I agree"*; *"Okay so where are we. Keep
+writing up the plan. What seems random that might need to be pegged so something (like 1/f or best, or something
+else)"*.
+
+The papers' own figures are cut, one a file, by
+[precedents_targets_and_dial.py](../../../src/analyses/the-remembered-impression/precedents_targets_and_dial.py) into
+[pages/precedents/](../../../src/analyses/the-remembered-impression/pages/precedents/), with their captions word for word in `precedents.json`.
+
+### His mosaic: now the `mosaic` arm
+
+- **In the code:** no target seed. Each of the target's 2,304 pixels is one input's own value at that place. Every input
+  holds an equal share (92 or 93 places), and the places are dealt anew each example. It is held by its 5 x 5 means, as
+  the drawn target is. The weakest kept seed is left out, so the 25 best go in. Checked on made-up numbers: 92 or 93
+  places each, every place its own input's value.
+- **What it teaches (Noise2Noise):** each block's mean goes to what the 25 inputs share at that place: their mean while
+  the loss is squared, their median halfway, their most probable value at the end. There is nothing unseen to predict.
+- **The three targets teach nearly the same thing at the twin's scale:**
+  - *drawn:* the same consensus, of a seed it cannot see (the median of 24 seen is about the median of the 25th);
+  - *mosaic:* the consensus of the 25 it sees;
+  - *best:* the best seed, as far as the others can predict it. The only one with a direction: toward whatever makes a
+    seed best.
+- **Inside the blocks, all three leave 24 of 25 numbers free** for the twin's part to decide. The texture he wants comes
+  from the same place under all three.
+- **"Harder to generalize?"** No, easier: the consensus of what it sees is one rule for every trial. Drawn is the harder
+  one, since it predicts a seed it never sees. **"More free?"** The same freedom inside the blocks, and the mosaic
+  chooses nothing, so it is the most self-evident.
+- **"Might the lemur happen by accident?"** I expect it most under the mosaic. A consensus across seeds keeps what all
+  the twins agree the trial holds and drops what each seed makes up. That is how denoising happened by accident, and it
+  is the report's subtitle. The cost: what each seed makes up is the artifacts he wants, so at the twin's scale the
+  mosaic keeps the fewest of them.
+- **Papers' figures:**
+  - [12a, Noise2Noise, Figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/12a-lehtinen-2018-figure-3.png): a random corruption at every pixel of the targets.
+    Squared error learns the mean (the text's colour shows through); absolute error learns the median (clean). Our
+    anneal passes the median and ends at the most probable value ([6d, Figure 4](../../../src/analyses/the-remembered-impression/pages/precedents/6d-lehtinen-2018-figure-4.png)).
+  - [12b, Neighbor2Neighbor, Figure 2](../../../src/analyses/the-remembered-impression/pages/precedents/12b-huang-2021-figure-2.png): input and target both made by choosing pixels at
+    random in every 2 x 2 cell of one picture. It is a published random weave used as a target, and it trains a
+    denoiser. It differs from ours: its pixels are neighbours in one picture, his are 25 seeds at one place.
+
+### The best, "as long as it's unbiased": `choose` now checks it
+
+Three ways the best could be biased:
+1. **One seed always best:** his check, already recorded.
+2. **The readers' taste, not the trial:** a choice by one measure can raise that measure while the truth falls.
+   - [12c, Gao, Schulman & Hilton, Figure 1](../../../src/analyses/the-remembered-impression/pages/precedents/12c-gao-2023-figure-1.png): the best of n by a learned reward. The
+     reward chosen by keeps rising; the true reward rises, then falls, sooner for weaker rewards.
+   - **The check, now in `choose`:** the readers' best is read again by readers who did not choose it: the judge, and
+     each half of the readers by the other. It records the best's mean place among the kept, beside chance, and its
+     share in first place, beside 1 / kept. Unbiased: it stays near the top for readers who did not pick it.
+3. **Cherry-picking narrows:**
+   - [12d](../../../src/analyses/the-remembered-impression/pages/precedents/12d-alemohammad-2024-figure-26.png) and [12e, Alemohammad et al., Figures 26 and 27](../../../src/analyses/the-remembered-impression/pages/precedents/12e-alemohammad-2024-figure-27.png):
+     generators retrained on their own outputs, generation after generation. Without a bias the digits drift and merge;
+     with a bias toward quality each class collapses onto one image.
+   - We train once, not in a loop. The mild form to watch, by eye: pictures of different photographs in one seed's
+     style.
+
+**Test both, his:** `mosaic` and `best`, each one change from `drawn` (test 3). Drawn sits between them: it differs from
+the mosaic only by the unseen seed, and from best only by which seed.
+
+### 1/f, the low frequencies from the real data, and a big bin
+
+**My reading:** the recorded activity proves the picture at the twin's resolution, 36 x 64: its low frequencies. The
+zoom adds only what is finer. Under 1/f most of a natural picture's contrast is in those low frequencies, so the real
+data driving them keeps the picture natural.
+
+The bin is in two places:
+1. **The share of real views in stage 2 is already big:** half of every batch is whole, on its recorded activity, plus
+   the draw's own m = 1, so 55% in all. **And it is not a free number:** it is 1/f drawn over zooming out as far as zooming
+   in (m from 1/4 to 4), and since the mouse sees no more than the screen, every zoom out is the whole. So `REAL_SHARE`
+   = 1/2 is settled by his 1/f.
+2. **Guard 5, the scales:** the UNet works at four sizes: 184 x 320 (the picture's 180 rows padded), 92 x 160,
+   46 x 80 and, in its middle, 23 x 40. The twin's 36 x 64 lies between the two coarsest.
+   - **The real data's bin:** the two coarsest sizes, 46 x 80 and 23 x 40 (every block that works there, and its join
+     layers), frozen in stage 2. The two finest, 92 x 160 and 184 x 320, are tuned.
+   - **"Make it big":** if the real check (8) asks for it, 92 x 160 is frozen too.
+   - **Papers' figures:**
+     - [5f, Kadkhodaie et al. 2023, Figure 5](../../../src/analyses/the-remembered-impression/pages/precedents/5f-kadkhodaie-2023-figure-5.png): the fine scales generated over a
+       real 40 x 40 low-pass picture;
+     - [14a](../../../src/analyses/the-remembered-impression/pages/precedents/14a-pinkney-2020-figure-1.png) and [14b, Pinkney & Adler, Figures 1 and 2](../../../src/analyses/the-remembered-impression/pages/precedents/14b-pinkney-2020-figure-2.png):
+       the low-resolution blocks from the base model and the high-resolution from the tuned one give one model's
+       structure with the other's rendering;
+     - [14c, StyleGAN, Figure 3](../../../src/analyses/the-remembered-impression/pages/precedents/14c-karras-2019-figure-3.png): the coarse styles carry pose and shape, the fine
+       ones colour and microstructure.
+   - **A published caution:** tuning only the normalization layers changed colour but could not carry a fire texture
+     (DNI's Figure 9; not cut). Freezing too much can stop texture being learned. So the bin is set by the twin's resolution and widened only if the real check asks.
+
+### The texture dial (7), explained
+
+**What it is.** After stage 2 there are two sets of the same network's weights: stage 1's (real data only) and stage
+2's (tuned with the zoom). For a setting α, every weight is put α of the way from stage 1's value to stage 2's:
+
+```
+weights(α) = (1 - α) x stage 1 + α x stage 2
+```
+
+Each α is one whole network. It makes its own picture from the same 25 inputs. **No picture is blended.**
+
+**Why it works:** stage 2 began at stage 1 and moved a little, so the straight path between them stays good. Two
+networks trained apart cannot be mixed this way: DNI's Figure 2 shows filters after fine-tuning still correlated with
+their parents, two runs from scratch not (Wang et al. 2019; not cut).
+
+**What it looks like:**
+- [13a, ESRGAN, Figure 10](../../../src/analyses/the-remembered-impression/pages/precedents/13a-wang-2018-figure-10.png): mixing the weights, the texture grows steadily from α = 0
+  (smooth) to 1 (texture). Mixing the pictures only lays the artifacts over at part strength.
+- [13b, DNI, Figure 5](../../../src/analyses/the-remembered-impression/pages/precedents/13b-wang-2019-figure-5.png): *"the pixel interpolation strategy fails to separate the artifacts
+  and textures"*. The same reason we never average pictures.
+
+**How do we know the right one?** Three answers:
+1. **There is no one right one.** [13c, DNI, Figure 6](../../../src/analyses/the-remembered-impression/pages/precedents/13c-wang-2019-figure-6.png): grass wants weaker denoising to
+   keep its texture, the sky stronger. Their best (red frames) is chosen per picture, by eye.
+2. **WiSE-FT's default:** halfway, when nothing else is known. The best setting was only 0 to 0.4 points better than
+   halfway (their appendix B). [13d, WiSE-FT, Figure 6](../../../src/analyses/the-remembered-impression/pages/precedents/13d-wortsman-2022-figure-6.png): some α beats both ends.
+3. **Mine, by his principle "Freedom until constraint is proved":** the most texture the real data allows. That is the
+   largest α whose real check (8) holds: the twin's reading of the whole pictures on the watched trials no worse than
+   stage 1's, within its check-to-check spread. No free number.
+
+**My recommendation:**
+- compute that largest α;
+- show the seven test photographs at α = 0, 1/4, 1/2, 3/4 and 1, with it marked;
+- his eyes choose, at or below it.
+
+One α for all photographs, or one each, is his to decide. With guard 5 the dial turns only the fine scales, so at every
+α the layout is stage 1's.
+
+### Guard 8, agreed (his: *"8 is good, I agree"*)
+
+Stage 2 keeps the last checkpoint at which the whole pictures' real check is within stage 1's spread. The dial then
+runs between stage 1 and that checkpoint. Not yet in the code.
+
+### What is random, and what it can be pegged to
+
+| choice | now | peg |
+|---|---|---|
+| the target | drawn each example | his two: the `mosaic` (no choice) or the `best` (the reinvoke); test both |
+| the zoom's magnification and place | the R3 sequence, by 1/f | already pegged: nothing by chance |
+| whole or zoomed, in stage 2 | a coin each example, 1/2 | 1/f (above), and exactly half of every batch |
+| the trials in a batch | drawn with replacement | every taught trial once a pass, in a fresh order each pass |
+| the half-pixel move | one of 25 at random | each trial meets all 25 moves once every 25 visits |
+| the mosaic's places | dealt anew each example | each place meets every input once every 25 visits of its trial |
+| which twin reads which small picture | a fresh pairing each step | already balanced inside an example |
+| the inputs' order | the shuffle (his) | stays: the set cannot see order; the stack tests it |
+| the network's first weights | one fixed seed | stays: one network |
+| `ANCHOR` = 1 | engineering | replaced by guard 8, or the anchor through the twin |
+| the dial | none yet | the largest α the real check allows |
+
+**The general peg, from his mosaic: random but balanced.** Every option comes exactly as often as every other, in a
+fresh random arrangement. The expected answer is the draw's, with less noise (stratified sampling). None of these pegs
+is coded; they are his to decide.
+
 ## Freedom in the model
 
 His: *"We have freedom as the default. Is there a freedome based option? Are we putting freedom in the model as needed?"*
@@ -281,7 +442,7 @@ The principle, his: *"Freedom until constraint is proved"*.
 
 **Where freedom is, now in the code:**
 - **the inputs' order:** the shuffle (his);
-- **the target:** none chosen; one drawn at random each example;
+- **the target:** none chosen; one drawn at random each example, or his mosaic, no target seed at all;
 - **the target's pixels:** held only by their 5 x 5 means, 24 of every 25 numbers free;
 - **the join:** the strongest of every feature, never an average;
 - **the loss:** ending at the most probable value;
@@ -311,7 +472,12 @@ included.
 - **The twin's share of the loss matters more than the wiring** (texture in enlargers came from a second loss in a
   network's features: Ledig et al. 2017; Johnson et al. 2016; named from memory).
 - **The weave arm comes out as blocks of what the seeds share,** smoother inside the blocks than the hold (Noise2Noise).
-- **The best arm is sharper at the twin's scale than drawn,** one seed's picture rather than what the seeds share.
+- **The best arm is sharper at the twin's scale than drawn or the mosaic,** one seed's picture rather than what the
+  seeds share.
+- **The mosaic and drawn come out nearly alike,** the mosaic a little more what the seeds share. If the photograph
+  appears by accident, it appears there first.
+- **The dial's largest allowed α is below 1:** the zoom moves the whole pictures a little, and the real check stops
+  it short of all of stage 2.
 - **Ranked, the stack leans on the first few ranks;** shuffled, on none in particular; fixed, on the seeds it learns to
   trust.
 - **Seeds will not win equally often.** In Sprint 33 the nearest-to-average counts were 2,152 / 449 / 896 / 1,344 /
@@ -328,12 +494,13 @@ included.
 | 0 | smoke: one step of every part | memory and time; the quick path against the plain |
 | 1 | `simulated_noise_check.py` | whether simulated neural activity gives metamers less texture than recorded; sets `RESIDUAL` |
 | 1b | metamers saved at several steps, read by the other twins | whether to stop at the best reinvoke |
-| 2 | `choose small` and its pages | the seeds kept; every seed best sometimes; two halves of the readers agree |
-| 3 | `train small`, one change at a time from the default (set, shuffle, drawn, with the twin): the stack; the stack `fixed`; the stack `ranked`; `best`; `weave`; `no-twin` | where texture comes from; what order and target do |
+| 2 | `choose small` and its pages | the seeds kept; every seed best sometimes; two halves of the readers agree; the best unbiased (read again by readers who did not choose it) |
+| 3 | `train small`, one change at a time from the default (set, shuffle, drawn, with the twin): the stack; the stack `fixed`; the stack `ranked`; `best`; `weave`; `mosaic`; `no-twin` | where texture comes from; what order and target do; his *"Test both"*: the mosaic against the best |
 | 4 | remove one input at a time (his: *"isn't it easier to know what matters for an image?"*): by rank, and under `fixed` by seed | what matters for an image; where each seed's features go |
 | 5 | the twin's share of the loss, several values | the knob I expect matters most |
 | 6 | `tune`: the anchor on and off; pixels or through the twin | whether fine-tuning keeps the whole and what the zoom adds |
 | 6b | his resolution check (*"You can also chekc to see if the resolution is being improved"*): on watched trials zoomed 2 or 4 times, the whole's 5 times picture cut to the zoomed view's part, beside the zoomed view's own 5 times picture made 2 or 4 times smaller by its means (no resampling), after stage 1 and after stage 2 | whether the big picture, looked at closer, agrees with what the network makes of the closer view: resolution gained, by eye and by the difference of the network's own two pictures |
+| 6c | the dial: stage 1 to stage 2's kept checkpoint at α = 0, 1/4, 1/2, 3/4, 1; the largest α the real check allows, marked | how much texture, by his eyes, within what the real data allows |
 | 7 | 9 seeds in, 3 x 3 out | where the wiring is chosen |
 | 8 | the whole: 25 in, 5 x 5 out, one arm | the microscope |
 
@@ -341,11 +508,14 @@ included.
 
 - The anchor through the twin, with the seeds' spread free (recommended), or pixels.
 - Seed selection by ranks within each reader (recommended), or by raw errors.
-- `REAL_SHARE`: half of every batch whole beside the draw (55% whole), or the draw alone (10%).
+- `REAL_SHARE`: settled by my reading of his 1/f (half whole, 55% in all), unless he reads it otherwise.
+- The target to keep, after test 3: the `mosaic` or the `best` (his gut: the best, if unbiased).
 - Stopping metamers at the best reinvoke, after test 1b.
 - How many seeds are taught (`TRAINED`).
-- Fine-tuning's guards beyond the anchor: the coarse scales frozen (5), the dial (7), the best checkpoint by the real
-  check (8). My picks; none in the code.
+- Fine-tuning's guards: 8 agreed (his). 5, the coarse scales frozen up to the twin's resolution, as I read his "make
+  that bin big". 7, the dial, its setting chosen as above. None in the code yet.
+- The pegs: random but balanced, [the table](#what-is-random-and-what-it-can-be-pegged-to).
+- One dial setting for all photographs, or one each.
 
 ## Changes
 
@@ -364,3 +534,7 @@ included.
 - **2026-12-22, night, later still.** His questions of one target against random pixels, of fine-tuning's rates and
   heuristics, and of using the same trial over and over, answered above. In the code: the zoomed views' places on the
   twin's pixels, for his resolution check (6b). Its script and the guards 5, 7, 8 are not written.
+- **2026-12-22, late night.** His mosaic, his gut for the best "as long as it's unbiased", his 1/f bin, the dial and 8
+  agreed, answered [above](#his-questions-of-2026-12-22-late-night-and-my-answers) with the papers' figures. In the
+  code: the `mosaic` arm; `choose`'s check that the best is unbiased. `REAL_SHARE` moved out of the open list by his
+  1/f.

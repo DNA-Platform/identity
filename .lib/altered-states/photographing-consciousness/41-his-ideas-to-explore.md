@@ -725,6 +725,18 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   principles way to do that. You can also chekc to see if the resolution is being improved. What are heuristics for fine tuning where you don't want to
   lose the intiial result but want to... text it or color it etc..."*; *"Of if we do the random one, I would use the same trial over and over if you need
   lots of steps"*.
+- **His mosaic, and the best if unbiased, his (late night):** *"the random pixel means it only sees 1/25th of each image. Assign those so its exactly
+  1/25 of each, in the right position, with uniform distribution of a location being chosen per seed. THis is a very strong result> Self-evident. No
+  need to choose a canoncial even. I worry that it is harder to generalize but itsn't it more free? We find denoising happens by accident. Might the
+  lemur happen by accident in thic case? Or do we just want the best one? ... It's hard. Test both but my gut says 'best one' is best as long as it's
+  unbiased"*; *"Do a last bit of research on these different choices to see if figures from papers can weigh in"*. The `mosaic` arm and the unbiased
+  check, in the code; evaluated in [chapter 42](42-metamer-microscopy-the-design.md#his-questions-of-2026-12-22-late-night-and-my-answers).
+- **Natural, the low frequencies from the real data, his:** *"remember tha twe want natural, so 1/f with the low frequencies driven by the real data and
+  you can make that bin big"*.
+- **The texture dial, his:** *"I really like the idea of a texture dial. But how do we know what the right one is? I like that dial a lot. Please
+  explain it"*; of keeping the checkpoint by the real check, *"8 is good, I agree"*.
+- **Pegging what is random, his:** *"Okay so where are we. Keep writing up the plan. What seems random that might need to be pegged so something (like
+  1/f or best, or something else)"*.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
