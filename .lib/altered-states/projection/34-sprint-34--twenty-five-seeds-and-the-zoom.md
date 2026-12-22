@@ -202,6 +202,51 @@ His words: *"You need to choose how we do this. Remember you said texture as a p
   - *The best canonical metamer, decided (the code's `choose`):* every kept seed's metamer of a view, read back by every other kept seed's twin at the trial's moment; the best is the one whose readings lie nearest the view's neural activity (recorded for the photograph whole, simulated for a zoom), by the recipe's own error. One a view, always the same: his reinvoke. Study 1 checks it: do two halves of the readers pick the same best more often than chance (1 in 26)?
   - *The seeds chosen carefully:* the test of a seed, each seed's metamers read by the others, the median error on the real level; the worse thrown away.
 
+### Look from afar, look closer, assume nothing (2026-12-22, night)
+
+His: *"Propose a really self-evident way of generating metamers that feels as non-paranetric as possible and uses the actual image nowhere. See if you can find one you truly like. Maybe it is based on microscopy. Maybe biologically inspired. But simple like my null upsampling. We can explore weaving, freedom etc... but it needs a principle that makes it unique"*; *"Freedom until constraint is proved is a principle"*. **A proposal, mine, built on his idea 10** ([his chapter](../photographing-consciousness/41-his-ideas-to-explore.md#10-zooming-with-one-twin-metamers-stitched): *"use a part of that to zoom in"*, the part taken from the metamer, not the photograph, so it *"can go on zooming without end"*). Not built, not run.
+
+**The principle:** a big picture is whatever the twin sees from afar and up close, and nothing else is assumed.
+
+**Given:** the trial's recorded neural activity, its moment, one seed's twin. **Never given:** the photograph.
+
+1. **The trial's metamer** `M`, 36 x 64, his simplest technique: from blank grey, no smoothing, 1,000 steps.
+2. **Empty magnification:** `M` null-upsampled 5 times, `B`, 180 x 320. The microscopist's name for enlarging past what was resolved: it shows nothing new. His null upsample is exactly that.
+3. **The picture** `P`, 180 x 320, from blank grey, no smoothing, moved by two looks only:
+   - **From afar, at 25 small positions of the eye:** `P` unwoven into its 25 small pictures (one pixel of every 5 x 5 block each). Each must evoke the trial's recorded neural activity.
+   - **Up close, part by part:** `P` cut into its 25 tiles of 36 x 64. Each must evoke what the twin evokes looking at the same part of `B`: the twin's own experience of looking closer at a picture with nothing more in it.
+   - One error, the recipe's, summed over the 50 small pictures; the recipe's steps.
+4. **A feed (his):** `P` is the next specimen, magnified emptily again and looked at the same two ways. The same rule at every scale, so whatever is scale invariant in it comes from the rule.
+
+**Why nothing is free to choose.**
+
+- 5 is his; 36 x 64 is the twin's. Both looks fall out of them: 25 small pictures each, every pixel in exactly one small picture of each look. These are the fewest looks that see every pixel: freedom until constraint is proved.
+- From blank, no smoothing: a pixel moves only when the twin's reading asks it to.
+- The top scale from the recorded neural activity (his); the close looks simulated, by the twin reading its own empty magnification, never the photograph.
+- No network, no weights between losses, no noise, no image. The numbers are his 5 and his 1,000 steps.
+- 50 small pictures x 1,074 cells fix 53,700 numbers; the picture has 57,600 pixels. Freedom is left over.
+
+**Precedent.**
+
+- *From afar at small eye positions:* according to PubMed, fixational eye movements *"improve discrimination of high spatial frequency stimuli, but not of low spatial frequency stimuli"* (Rucci, Iovin, Poletti & Santini 2007, *Nature*, [doi:10.1038/nature05866](https://doi.org/10.1038/nature05866)); a phone's hand tremor gives sub-pixel shifts that make detail (Wronski et al. 2019, cut as `6e`, `6f`).
+- *Up close, a network adds its own detail at each new scale:* DeepDream's octaves (cut as `2d`): enlarge, let the network add what it sees, enlarge again. They enlarge by blending and push the network's responses up; we enlarge emptily and match the twin's reading.
+- *His idea 10:* zooming with one twin, a part of the metamer zoomed again.
+
+**What I expect, written first.**
+
+- The look from afar alone makes the 25 small pictures the same metamer `M` (same twin, same start, same target), so `P` would be `B`, the blocks. **The blocks satisfy both looks exactly.** What moves `P` away from them is the close look started from blank: the twin's metamers from blank are noisy texture, not blocks. So: texture inside each tile where the twin reads closely, `M`'s layout across the whole.
+- **A risk, the twin's own mark:** the twin reads the middle of its window more than the edges (the lemur page: edges stay grey). Every tile's edges are read weakly up close, so a faint 5 x 5 grid of less texture may show along the tiles' borders. The look from afar crosses those borders and may hide it.
+- **Weaving shows the disagreement (his):** where the 25 small pictures from afar end up different is where the close look pulled them apart. Disagreement is shown, not set.
+- **Seeds:** each seed makes its own `P` from its own `M`; never averaged. His check, every seed best for some photographs, applies to them.
+
+**What it means for the network.** It needs no training. If its pictures are good, a network is only a faster way to them; if not, a network will not fix that. So this comes first (*make a picture, don't grow the machine*). Its cost is about that of 50 metamers a trial: minutes for the seven test photographs, on the box's GPU, when it is ours.
+
+**His other points, answered.**
+
+- *The target among the inputs:* agreed, a bad idea. **No duplicate is needed:** 26 kept, the best is the target, the other 25 go in, no seed twice; the second best is simply one of the 25.
+- *24 in, or 26 at the end:* the set does not average; it joins by the strongest of every feature. But the strongest of 26 tends to be stronger than the strongest of 25, so a network trained on 25 would be used outside what it learned. **Train and use the same number: 25.** My offer of 26 at the end is withdrawn.
+- *A feed:* the network's picture unweaves into exactly 25 small pictures at the twin's size, the same form as its input, so it can be run through again. In the proposal the feed is step 4.
+
 ### The small experiments, what we look for, and the rubric (2026-12-22, night, last)
 
 His: *"How do you feel about this approach? How do we need it optimized? It might take a while to train. We probably want to run small experiments, enumerate criteria that we are looking for, guess at which one we will ultimately want to train further, have a rubric of sorts so we can look by eye and see that the training is going well, understand what sort of patterns, like textures and scale invariant whatever, we like versus what we think it a network architecture artifact"*; *"So how do we feel about the soundness of our architeure, how it matches what I am looking for, how the tests will help, what the reseach predicts we will find?"*
@@ -382,7 +427,7 @@ Each study is one question, with what I expect written before it runs, the pictu
 
 ### The report
 
-- **Where:** [Metamer Microscopy](../../../src/reports/the-remembered-impression/metamer-microscopy.pdf) (his name, the night of 2026-12-22; that evening *A Microscope for Metamers*, before that *canonical-denoiser*; both files are kept as copies, so a link to an old name opens the same report), a part named *Studies*.
+- **Where:** [Metamer Microscopy](../../../src/reports/the-remembered-impression/metamer-microscopy.pdf) (his name, the night of 2026-12-22; that evening *A Microscope for Metamers*, before that *canonical-denoiser*; the copies under the old names deleted at his word), a part named *Studies*.
 - **One page of all the studies:** number, question, state (planned, running, done).
 - **One slide a study, always the same form:** the question; what was expected, written before; what was run (script, run); the pictures, each with its photograph; what was learned; what it changes.
 - **Every choice marked:** its reason in vision, or engineering.
@@ -574,4 +619,4 @@ From memory, each to be checked against the paper before it is leaned on:
 - **Then his subtitle:** *"How about as a subtitle for the report \"Denoising as a consensus mechanism can increase the resolution of a metamer\""*. Put in; the report rebuilt.
 - **Then, the technique confirmed and freedom asked for.** His: *"I thought we use the SIMPLES metamer technique which starts blank but does no smoothing"*; *"How do we give freedom?"* Agreed: every metamer from blank grey, no smoothing, 1,000 steps (`cobos_batch`, blur 0, start 0), as `canonical_seeds.py`. My 1/f start is withdrawn. Proposed for freedom, none built: A, the target's pixels held only where the twin attended (where the metamer moved from blank, his definition of attention); B, the zoom, which gives every part of the photograph a turn in the twin's attention; C, held less where the seeds disagree; D later, drawing inside the network. A and B first.
 - **Then his question: the target among the inputs, at a random place.** His: *"It REALLY would show that the target is arbitrary. What effect might it have?"* My answer: the network would learn to find it and copy it (Noise2Void and Noise2Self hide the target's own noise for this reason; cut as `6b`), so the picture would be one seed's metamer made bigger, not a consensus. Proposed as a control arm in small, not the design. The `draw` arm already tests whether the target is arbitrary without the shortcut.
-
+- **Then the old PDFs deleted at his word,** and a self-evident way to make big metamers proposed: [look from afar, look closer, assume nothing](#look-from-afar-look-closer-assume-nothing-2026-12-22-night). Not built; nothing run.

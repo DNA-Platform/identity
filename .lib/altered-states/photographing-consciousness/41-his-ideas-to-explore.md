@@ -681,6 +681,18 @@ what the literature says about all of this"*; *"Include that in the sprint and i
   concerns. How do we give freedom?"*
 - **The target among the inputs, his:** *"do we want to include the target in the source in a random place? Kind of odd but it is the most natural?
   It REALLY would show that the target is arbitrary. What effect might it have?"*
+- **Then, of that answer, his:** *"I need it to generalize so this is a bad idea. Do we use the second best metamer as the duplicate? What choice makes
+  sense. No doubling the target"*; of 24 in: *"Feels a bit odd though. How does it not care? Feels like averaging must be involved... I can't imagine it is
+  good to train with less than are used"*.
+- **A feed, his:** *"What about a recursive denoiser that can generate 25 noisy options that can be run through, like a feed"*.
+- **Freedom until constraint is proved, his principle:** *"I like these ideas but we need an elegant self-evident algorithm. Freedom until constraint is
+  proved is a principle"*; of freedom where seeds disagree: *"do we do this with weaving? Weaving would show which pixels naturally disagree"*; *"Is this
+  all a part of the metamer algorithm? Come up with the simplest thing and present it to me. Let's see if we can make something nonparametric"*.
+- **The ask, his:** *"Propose a really self-evident way of generating metamers that feels as non-paranetric as possible and uses the actual image
+  nowhere. See if you can find one you truly like. Maybe it is based on microscopy. Maybe biologically inspired. But simple like my null upsampling. We
+  can explore weaving, freedom etc... but it needs a principle that makes it unique"*. My answer builds on his idea 10 above (a part of the metamer,
+  not of the image, zoomed again): [Sprint 34](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#look-from-afar-look-closer-assume-nothing-2026-12-22-night).
+- **The old PDFs, his:** *"Delete the old pdfs we don't want to confuse people"*. Done.
 
 What I heard, my answers to his questions, the studies in order and the four points I was not sure I understood:
 [Sprint 34, the current plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-current-plan-the-network-he-described-2026-12-22-afternoon).
