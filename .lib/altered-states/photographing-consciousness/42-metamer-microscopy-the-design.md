@@ -53,6 +53,11 @@ pictures of the 24 photographs are drawn: [the first real pictures](#the-first-r
 twins are taught. Running: his test, the mosaic against the best by the reinvoke. Next: the zoom (stage 2, guard 8,
 the dial, his resolution check), then the set hold, the weave and no move, then 3 x 3.
 
+**2026-12-23, the zoom run.** Stage 2 has run, with guard 8, the dial and his resolution check:
+[the zoom, run](#the-zoom-run-2026-12-23). The zoomed views' pictures are of their parts. Stage 2 changed stage 1's
+pictures very little. A pattern that one twin alone draws is not carried into the picture under the mosaic; the set
+hold is the arm made for that, so it and his weave now run before 3 x 3.
+
 ## The design, anchored (2026-12-23)
 
 **Where this section and an older one differ, this one holds.**
@@ -398,6 +403,92 @@ Against the [predictions written first](#the-mosaic-against-the-best-by-the-rein
 **Where I stand (his to decide):** the mosaic stays the default. Nothing is chosen, so nothing is biased, and nothing
 can be learned by heart. The best's fine marks are a different kind of picture and worth his look before the best
 is put down.
+
+### The zoom, run (2026-12-23)
+
+Stage 2 (`run-20261223-0627-zoom-small`), from the default's network. In: the same four twins' metamers, of the
+photograph whole (from recorded neural activity) in half of every batch, and of a zoomed view (from the twin's
+prediction alone, his: no residual) in the other half. Target: his mosaic, as in stage 1. It starts where stage 1
+left off (his), is held near stage 1's whole pictures, and guard 8 keeps the last network whose real check holds.
+10,000 steps, 101 minutes, 10.2 GB.
+
+**Written before I looked:**
+
+- stage 1 beside stage 2, the whole pictures: nearly the same by eye;
+- his resolution check: what belongs to the photograph agrees between the whole's picture, cut, and the zoomed
+  view's picture, made smaller; a mark of the network stays on the pixel grid and does not;
+- the dial: a gradual change, small at every setting.
+
+**The pages.**
+
+- His resolution check, a row a trial (the photograph with the part outlined, the part, the whole's picture cut to
+  the part, the zoomed view's picture made smaller by its means): [page 1](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-1.png),
+  [3](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-3.png), [5](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-5.png), [9](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-9.png),
+  [11](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-11.png), [12](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-12.png), [13](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-13.png),
+  [14](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/overview-14.png); 17 pages. One trial large: [the mountain](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/resolution/01-mountain-trial-1.png).
+- The microscope zoomed in, a sheet a trial (the view the twin was shown, the four input metamers, the picture
+  large): [the lemur's ear, 4 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/02-lemurs-eye-trial-3.png),
+  [the beetle's stripes, 2 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/04-striped-beetle-trial-2.png),
+  [the man's eye, 2 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/16-mans-face-trial-3.png),
+  [the airship in its sky, 2 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/08-airship-trial-2.png); a row a trial,
+  [page 1](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/overview-1.png) of 17.
+- Stage 1 beside stage 2: [the whole pictures](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-real-tuned/overview-1.png);
+  [the resolution check, both](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-real-tuned/resolution/overview-1.png).
+- The dial: [five settings](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real-tuned-dial-000--025--050--075--100/overview-1.png).
+
+**The training's checks** (watched trials; the twins' error of the small pictures, the blank screen is 1):
+
+| view | stage 1's end | stage 2's end |
+|---|---|---|
+| the photograph whole (recorded neural activity) | 0.7367 | 0.7337 |
+| the zoomed views (the twin's prediction) | 0.1102 | 0.1069 |
+
+- Guard 8: the bound is 0.7386 (stage 1's end and its largest change between two checks). The real check held at
+  all 21 checks; the network kept is the last.
+- The dial, on the zoomed views: 0.1102, 0.1089, 0.1079, 0.1072, 0.1069 at 0, 1/4, 1/2, 3/4, 1. The real check
+  holds at every setting.
+- Stage 1's network had never learned from a zoomed view and already read them at 0.110.
+
+**What I see.**
+
+1. **Stage 2 is the same as stage 1 by eye,** and the dial's five settings are the same. Expected: it starts at a
+   thirty-second of stage 1's first rate and is held near stage 1's pictures.
+2. **The zoomed view's picture is of its part.** The lemur's ear is an arc, the beetle's stripes are stripes, the
+   sunglasses are two lenses, the typewriter keys are rings, the duck's head is a dark head with a bill. His
+   *"use larger images to zoom no upsampling"*, seen.
+3. **The whole's picture, cut to the same part, agrees on the coarse layout only.** It is harsher, near black and
+   white, and holds none of those shapes inside its tiles. So the check confirms nothing inside the whole's tiles
+   as the picture yet. In three rows even the layout differs (the moon's first trial, the guitar strings' sixth, the
+   launch's last): featureless parts where the whole's cut carries strong blocks.
+4. **The network's own lattice** is plain in the grey surround of the zoomed views' pictures: on the grid, as at
+   the whole view.
+5. **A pattern one twin alone draws is not carried into the picture.** In the airship's sky twin 2 draws a diamond
+   lattice and the other three leave it nearly plain; the picture has it faintly. In the man's eye twin 1 draws a
+   grid of bars; I do not see them in the picture. His eyes may see more than mine.
+
+**Why 5 happens, from the code.** Under the mosaic each tile's average is held to one twin's value at that place,
+dealt anew each example. Over many deals the picture that fits best sits in the middle of the four twins' values
+(the hold's power ends stage 1 at 1, which is the median). A pattern only one twin draws is the outlier at every
+place, so it drops out. Stage 2 takes the power on from 1 toward 0, which favours one twin's own value over the
+middle, but at a thirty-second of the rate it moved little.
+
+- **Weak at:** carrying one twin's own pattern into the picture. His ruling asks for it: the twins' disagreement is
+  pattern, never noise to cancel.
+- **The correction, in the code:** the set hold (mine). Every tile holds the same handful of values as its place's
+  inputs, wherever each sits in the tile. The lone twin's value must then be in every tile where it drew: at full
+  strength, in one pixel of the tile. Its `texture` knob (the one he liked) sets how far the handful stands from
+  its own average.
+- **Predicted before it runs:** [below](#the-set-hold-and-his-weave-against-the-mosaic-on-the-zoomed-sheets-2026-12-23).
+- **Where it stands:** queued right after the repeat of the default, with his weave
+  (`run-20261223-0955-set-hold-and-weave`), ahead of 3 x 3.
+
+**Withdrawn, mine:** I had thought of making his resolution check a hold in stage 2 (the whole's picture, cut, held
+to the zoomed view's picture made smaller). It would pull the picture made from recorded neural activity toward the
+twin's reading of the photograph: the denoised image he does not want. Not built, and not proposed.
+
+**At 2 x 2 the check has a ceiling.** A pixel of the whole's 2 x 2 picture is a pixel of the 2-times view's input.
+So the whole's picture could at most hold what the 2-times view's inputs hold, never what a 4-times view shows.
+His 5 x 5 passes the 4-times view. One more way the small size understates the microscope.
 
 ## The goal
 
@@ -1159,6 +1250,24 @@ Written before the run:
 - **Known before the run (2026-12-23):** the best is twin 0's metamer on 55% of trials, so it is not unbiased as it
   stands. Expected from that: the best's picture leans to twin 0's.
 
+### The set hold and his weave against the mosaic, on the zoomed sheets (2026-12-23)
+
+Written before either runs. One switch apart from the default: the same four twins in, the same network, stage 1
+alone (the whole view); the pictures of both views made after. The place to look is the zoomed sheets, where each
+twin's own pattern can be seen beside the picture.
+
+- **The set hold (mine).** In the airship's sky twin 2's diamond lattice shows in the picture, and in the man's eye
+  twin 1's bars: each at full strength in one pixel of every tile where that twin drew. Inside the tiles much more
+  is drawn than under the mosaic. From afar the picture is like the mosaic's. The set's reading of the small
+  pictures: a little worse than the mosaic's 0.737, since the hold asks for values the twins' reading alone would
+  not choose. If the lone twin's pattern does not show, the hold is not doing what I say it does and I look for
+  why.
+- **His weave.** Every pixel is held to one twin's value, dealt anew each example. I expect each pixel to go to the
+  middle of the four, as under the mosaic, but now pixel by pixel: the least drawn inside the tiles of the three,
+  and no lone twin's pattern. This is what Noise2Noise predicts of a target dealt at random.
+- **Either way** the comparison is read against the repeat of the default: how far two trainings of the same thing
+  differ.
+
 ### With the set hold and freedom (2026-12-23, when I had it as the default)
 
 Written before anything runs; the expected first, then what would be a finding.
@@ -1240,6 +1349,8 @@ Written before anything runs; the expected first, then what would be a finding.
 - The backdrop: metamers begun from 1/f noise as an arm, beside the blank start (proposed; changes his recipe). The places every seed left grey: settled by his freedom from blank.
 - Freedom in the architecture: the normalized convolution as a test arm (proposed, not coded).
 - Radial (b) and the honeycomb: when to put them in the code.
+- Stage 2 as it stands changes little (it starts where stage 1 left off, his). Whether the zoomed views should have
+  more say is his; I have not changed it.
 
 ## Changes
 
@@ -1297,3 +1408,10 @@ Written before anything runs; the expected first, then what would be a finding.
 - **2026-12-23, his test run:** [the mosaic against the best](#his-test-the-mosaic-against-the-best-by-the-reinvoke-2026-12-23-run).
   Alike from afar, plainly different up close; the set reads the mosaic's slightly nearer; the best is learned by
   heart (0.082 on the trials learned from, 0.155 on new ones) and is not unbiased.
+- **2026-12-23, the zoom run:** [stage 2, guard 8, the dial, his resolution check](#the-zoom-run-2026-12-23). The
+  zoomed views' pictures are of their parts; stage 2 is the same as stage 1 by eye; the whole's picture, cut, agrees
+  with the zoomed view on the coarse layout only. A pattern one twin alone draws is not carried into the picture
+  under the mosaic (the hold ends at the middle of the four twins); the set hold is the correction, predicted
+  [first](#the-set-hold-and-his-weave-against-the-mosaic-on-the-zoomed-sheets-2026-12-23) and moved ahead of 3 x 3
+  with his weave. My idea of the resolution check as a hold: withdrawn. The zoomed sheets are a new page
+  (`resolution_check_page.py`: each zoomed view large, with the view the twin was shown and its inputs).
