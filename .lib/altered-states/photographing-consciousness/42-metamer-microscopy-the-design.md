@@ -334,6 +334,10 @@ judge.
   - *A faint regular lattice,* clearest in the backdrop, the same arrangement in every photograph. With the inputs
     moved one pixel along it stays on the network's grid. By the rubric it is the network's own mark. **This is the
     risk I wrote down, and it happened.**
+- **Stronger in contrast than the inputs' average.** Expected by construction: the hold weighs each input's value by
+  how far its twin pushed it from the blank (his freedom), so at every place the inputs that pushed hardest count
+  most. The picture goes beyond the screen's black and white in places, as the metamers themselves do (the recipe
+  has no cut in its loop); the pages cut both the same way.
 - **The three trials of a photograph differ plainly.**
 - **The twins' reading** (the mountain's sixth trial; the blank screen is 1): the picture's small pictures 0.52; the
   inputs 0.57 by the other twins and 0.48 by their own; the photograph 0.55. Between own and others, as expected.
