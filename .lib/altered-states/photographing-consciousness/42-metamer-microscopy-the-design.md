@@ -360,6 +360,45 @@ judge.
   when the view is zoomed; a part of the picture grows with the zoom. His resolution check (the whole's picture cut to
   the zoomed part, beside the zoomed view's picture made smaller) shows exactly this. It runs with stage 2.
 
+### His test: the mosaic against the best by the reinvoke (2026-12-23, run)
+
+One switch apart (`run-20261223-0444-mosaic-against-best`): the same four twins in, the same network, the same hold by
+tile averages; the target his mosaic, or the one input the other twins read as nearest the trial's neural activity.
+
+- Side by side, a row a photograph: [page 1](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-best-real/overview-1.png), [2](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-best-real/overview-2.png), [3](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-best-real/overview-3.png),
+  [4](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-best-real/overview-4.png), [5](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-best-real/overview-5.png), [6](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/compared/small-set-real--small-set-best-real/overview-6.png).
+- The best's own pages: [page 1](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-best-real/overview-1.png); [inside its tiles](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-best-real/inside-the-tiles/overview-1.png).
+
+Against the [predictions written first](#the-mosaic-against-the-best-by-the-reinvoke-his-test-2026-12-23):
+
+- **From afar the two are alike.** As predicted.
+- **Up close they are plainly different,** which I had written would be a finding. The best's pictures are drawn in
+  continuous strokes, with rows, dots and rounded cells one output pixel across; the mosaic's keep more of the
+  inputs' blocks. His eyes judge which is the mouse's.
+- **By the set of twins, the mosaic's small pictures are read slightly nearer** the trial's neural activity: 0.737
+  against 0.745 on the watched trials (the blank screen is 1). I predicted the best's "no worse"; it is slightly
+  worse. One training's own checks move by about 0.002 from one to the next. Whether 0.008 is more than two
+  trainings of one thing differ is what the repeat of the default says (`run-20261223-0628-repeat-default`).
+- **The best is learned by heart. Not predicted.** The hold's check, the target's error through the network:
+
+  | target | on the trials learned from | on the watched trials |
+  |---|---|---|
+  | his mosaic | 0.171 | 0.181 |
+  | the best by the reinvoke | 0.082 | 0.155 |
+
+  The network is not told which input is the best. On the trials it learned from it comes to know; on a new trial it
+  cannot. The mosaic deals a fresh target every time, so there is nothing to learn by heart.
+- **His condition, unbiased: not met.** On the whole view twin 0 is the best on 55% of the trials learned from; on the
+  zoomed views twin 1 is, on 45% (twins 0, 2, 3: 34%, 17%, 5%). So which twin leads depends on the view, and no twin
+  leads evenly.
+- **A mark that comes and goes:** in the best's picture of the moon a field of dots sits in the black. With the
+  inputs moved one pixel along it is gone. It neither stays on the grid nor moves with the inputs: it is drawn only
+  when the tiles sit on the network's own steps of two. One more thing the odd sizes will tell.
+
+**Where I stand (his to decide):** the mosaic stays the default. Nothing is chosen, so nothing is biased, and nothing
+can be learned by heart. The best's fine marks are a different kind of picture and worth his look before the best
+is put down.
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -1255,3 +1294,6 @@ Written before anything runs; the expected first, then what would be a finding.
   [what I see against the predictions](#the-first-real-pictures-2026-12-23). Inside the tiles: edges placed finer
   than an input pixel, and a faint lattice that is the network's own mark, which the 2 x 2 size cannot see. Predicted
   for 3 x 3: gone or much fainter. All 30 twins are taught; the layers made again measured (9.0 GB to 2.9 GB).
+- **2026-12-23, his test run:** [the mosaic against the best](#his-test-the-mosaic-against-the-best-by-the-reinvoke-2026-12-23-run).
+  Alike from afar, plainly different up close; the set reads the mosaic's slightly nearer; the best is learned by
+  heart (0.082 on the trials learned from, 0.155 on new ones) and is not unbiased.
