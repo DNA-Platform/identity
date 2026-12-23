@@ -48,6 +48,11 @@ The whole is [anchored below](#the-design-anchored-2026-12-23); what he means by
 [chapter 43](43-what-he-means-by-self-evident.md). **It is running on the box** (his: *"You have the box entirely"*):
 the views are made, the five twins' metamers are being made, then the choice and the small microscope.
 
+**2026-12-23, the first real pictures.** The small microscope (his mosaic, four twins in, 2 x 2 out) has run and its
+pictures of the 24 photographs are drawn: [the first real pictures](#the-first-real-pictures-2026-12-23). All 30
+twins are taught. Running: his test, the mosaic against the best by the reinvoke. Next: the zoom (stage 2, guard 8,
+the dial, his resolution check), then the set hold, the weave and no move, then 3 x 3.
+
 ## The design, anchored (2026-12-23)
 
 **Where this section and an older one differ, this one holds.**
@@ -297,6 +302,59 @@ Found while fitting the bigger sizes on the card. Mine, and it changes no pictur
   - The network already runs at half precision; that was no correction to offer.
 - **Open, for the whole size:** 2 trials at a time is all the card holds there. One control is queued at the small
   size, `micro=2`, to see by eye whether so few trials a micro-batch changes the pictures.
+- **Measured on the box** (20 steps each way, `run-20261223-0444-mosaic-against-best`): the most memory on the card
+  falls from 9.0 GB to 2.9 GB with the layers made again. The checks agree to four figures at every step (the last:
+  0.1825 and 0.7587 against 0.1825 and 0.7589). The last figures differ as two runs on a card do.
+
+### The first real pictures (2026-12-23)
+
+His mosaic as the target, the twins' say 1, freedom 1; four twins in, a picture 2 x 2 times the size out; 10,000 steps
+(`run-20261223-0415-microscope-small-on-the-set`). Shown on the test set: 24 photographs, three trials of each, none
+trained on.
+
+- A row a photograph: [page 1](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/overview-1.png), [2](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/overview-2.png), [3](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/overview-3.png),
+  [4](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/overview-4.png), [5](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/overview-5.png), [6](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/overview-6.png).
+- One trial in full: [the mountain](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/01-mountain/trial-2.png), [the lemur's eye](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/02-lemurs-eye/trial-2.png).
+- Inside the tiles, the part the mosaic's hold is silent on (each pixel minus its tile's average, 4 times as strong):
+  [page 1](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/inside-the-tiles/overview-1.png), [2](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/inside-the-tiles/overview-2.png),
+  [3](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/inside-the-tiles/overview-3.png), [4](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/inside-the-tiles/overview-4.png),
+  [5](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/inside-the-tiles/overview-5.png), [6](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real/inside-the-tiles/overview-6.png).
+
+**The training's own checks**, on the watched trials: the hold 0.307 at the start, 0.179 by step 500, 0.180 at the
+end; the twins' reading of the small pictures 1.138, then 0.754 by step 500, 0.737 by step 4,000, 0.736 at the end.
+Nearly all of it happens in the first 500 steps, and the picture at step 500 already has the last one's layout.
+
+**Against the [predictions written first](#with-his-mosaic-and-freedom-the-default-2026-12-23).** What I see; his eyes
+judge.
+
+- **From afar:** what the four inputs share. Expected by construction, not a finding.
+- **Inside the tiles, the open question: patterned.** Two different things are there.
+  - *Edges and strokes placed finer than an input pixel.* They follow contours: the cloud's dark spot, the horizon,
+    the beetle's stripes, the water tower's lines. Where the picture is at white or at black, the tiles are flat.
+  - *A faint regular lattice,* clearest in the backdrop, the same arrangement in every photograph. With the inputs
+    moved one pixel along it stays on the network's grid. By the rubric it is the network's own mark. **This is the
+    risk I wrote down, and it happened.**
+- **The three trials of a photograph differ plainly.**
+- **The twins' reading** (the mountain's sixth trial; the blank screen is 1): the picture's small pictures 0.52; the
+  inputs 0.57 by the other twins and 0.48 by their own; the photograph 0.55. Between own and others, as expected.
+
+**The lattice: weak at what, the correction, where it stands.**
+
+- **Weak at: the 2 x 2 size.** Nothing in the training can see a lattice two pixels across when a tile is two pixels
+  across. A tile's average cancels it, however the tile is moved. Each small picture takes one place of every tile, so
+  the lattice is one grey added to a whole small picture, which a twin hardly reads.
+- **The correction, predicted before it runs:** at 3 x 3, and at his 5 x 5, a tile is an odd number of pixels across.
+  A lattice of two then does not cancel in a tile's average, and it lands in every small picture as a checkerboard,
+  which the twins read. **I expect it gone or much fainter at 3 x 3.** If a lattice shows there with a period of three,
+  it is the tiles' and not the network's steps of two: a different thing, to look at then.
+- **Where it stands:** 3 x 3 needs the metamers of twins 5 to 9; they are being made.
+- **A second thing the moved inputs show:** with the inputs one pixel along, much more is drawn inside the tiles (the
+  beetle's stripes, the lemur's face). So the network draws differently when the inputs' blocks sit off its own steps
+  of two. At 2 x 2 a tile's edge and the network's own step coincide, and the network can tell one from the other
+  only at the odd sizes. One more reason the small size understates the microscope.
+- **What would tell a mark from the picture, at any size: his zoom.** A mark of the network keeps its size in pixels
+  when the view is zoomed; a part of the picture grows with the zoom. His resolution check (the whole's picture cut to
+  the zoomed part, beside the zoomed view's picture made smaller) shows exactly this. It runs with stage 2.
 
 ## The goal
 
@@ -1189,3 +1247,7 @@ Written before anything runs; the expected first, then what would be a finding.
   best is not even. [What the target's move asks](#what-the-targets-move-asks-made-up-numbers), drawn.
   [The micro-batch fixed a size](#the-micro-batch-is-part-of-what-is-trained-2026-12-23-engineering); the copies'
   layers made again on the way back when the card runs out.
+- **2026-12-23, the first real pictures.** His mosaic, four twins in, 2 x 2 out, on the 24 photographs:
+  [what I see against the predictions](#the-first-real-pictures-2026-12-23). Inside the tiles: edges placed finer
+  than an input pixel, and a faint lattice that is the network's own mark, which the 2 x 2 size cannot see. Predicted
+  for 3 x 3: gone or much fainter. All 30 twins are taught; the layers made again measured (9.0 GB to 2.9 GB).
