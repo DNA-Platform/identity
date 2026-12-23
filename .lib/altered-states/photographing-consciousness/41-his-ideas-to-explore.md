@@ -781,9 +781,27 @@ What I heard, my answers to his questions, the studies in order and the four poi
   ([chapter 42](42-metamer-microscopy-the-design.md#two-knobs-one-line)).
 - **His question of my set hold (2026-12-23):** of my line that his mosaic is back as the default, *"so this isn't what you recommended? You said
   it was essentially that"*. It was not: the set hold holds all 25 numbers of a tile, his mosaic one.
+- **The mosaic against the best, his (2026-12-23):** quoting my line *"your mosaic: each place one input's own value, each input 1/25 of the
+  places, dealt anew each example"*, he wrote: *"please test this against the against the best by reinvoke"*. The `best` arm, run first
+  among the arms; the expected result is in [chapter 42](42-metamer-microscopy-the-design.md#the-mosaic-against-the-best-by-the-reinvoke-his-test-2026-12-23).
 - **His check-in (2026-12-23):** *"Checkin. Write the architecture you are exploring, the various tests you will do, new developments, and your
   creative anchors. Please take that seriously so I can read and course correct if needed"*. Written:
   [Photographing Consciousness 44](44-check-in-the-architecture-the-tests-and-my-anchors.md), each part marked his or mine, with five questions.
+- **His corrections of the check-in (2026-12-23), in order:**
+  - of the network, *"just the architecture right? No core"*. Yes: Guth's architecture alone, taught from nothing on our twins' metamers.
+  - *"We need to see more examples than those two. Please choose a larger set of test images, and use different variations too. Have a set, use
+    different trials, choose the set because they have different features so I can see."* A standing set, chosen by eye for the features each
+    photograph brings, several trials of each.
+  - of *"the judge: a 26th twin that goes into nothing"*: *"no please. I don't want more twins. You have 25. What do you need a twin to judge? You
+    have the set that determines how good of a metamer something is"*. The judge is gone; the set of twins reads every picture.
+  - of *"keeping 25 of 30 twins by the reinvoke"*: *"you invent things and they have no self-evident quality. Yes you should get rid of twins but
+    choose it based on quality threshold that all need to clear while distinct. There is an elegant thing that is self evient to solve and throwing
+    away 1/6 is not it"*. Nothing ranked, no share thrown away: one bar every twin clears, and no twin marked down for being different. Where the
+    bar is: asked of him; my reading is in [chapter 42](42-metamer-microscopy-the-design.md).
+  - of my list *"Where the design is weakest"*: *"if its so weak why run it? What are your corrections? Weak at what? You usually fail to understand
+    the task"*. A worry is written with what it is weak at and its correction, or not written.
+  - of *"The trial's residual at zoomed views? Both ways, side by side."*: *"no clue but it sounds bad. Why do anything with a residual? You zoom and
+    run through the network"*. Cut: a zoomed view's neural activity is the twin's prediction alone.
 
 ## His earlier ideas, where they live
 

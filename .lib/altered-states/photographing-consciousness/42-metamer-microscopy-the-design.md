@@ -72,7 +72,7 @@ projection of the plausible experience of the mouse and not a denoised actual im
 | **held** | each 5 x 5 tile's average, against its mosaic value: 1 number of 25. As firmly as that value lies from blank |
 | **the twins' reading** | the picture is unwoven into its 25 small pictures; each is read by one of the 25 twins against the trial's neural activity |
 
-In small, with the five twins there are: 4 in, 2 x 2 out, the fifth the judge.
+In small: the first 4 twins by id in, 2 x 2 out. No twin judges ([his corrections](#his-corrections-of-the-check-in-2026-12-23)).
 
 ### His list, item by item
 
@@ -86,7 +86,7 @@ In small, with the five twins there are: 4 in, 2 x 2 out, the fifth the judge.
 | *"use larger images to zoom no upsampling"* | crops with whole-number means only; larger originals to be asked of the lab |
 | *"let the real neural data be the top of the 1/f"* | half of every stage-2 batch is whole and recorded |
 | *"mosaic so nothing even needs to be selected as target"* | the default target |
-| *"tons of freedom where justified in input and output"* | in: freedom from blank. Out: 24 of every tile's 25 numbers free |
+| *"tons of freedom where justified in input and output"* | in: freedom from blank. Out: 24 of every tile's 25 numbers free in any one example; the target's move takes much of that back ([drawn](#what-the-targets-move-asks-made-up-numbers)) |
 | *"Texture as uncertainty and scale invariance are desirable"* | to be seen in the pictures; the knobs below |
 | *"a projection of the plausible experience ... not a denoised actual image"* | the twins' reading is in the loss; the photograph is nowhere |
 
@@ -142,7 +142,10 @@ how firmly a value holds  =  (its distance from blank) ^ freedom  /  the twins' 
 His: *"why is the weakest left out? We have 25 twins... isn't this 25 in and 25 woven together?"*; *"Everything is the
 simplest thing ... what can be reduced"*.
 
-- **The 26th seed.** 25 kept, 25 in. The next best is the judge, who trains nothing.
+- **The 26th seed, and then the judge too (2026-12-23).** 25 twins, 25 in, none beyond. His: *"I don't want more twins. You have 25. What do
+  you need a twin to judge? You have the set that determines how good of a metamer something is"*.
+- **The residual at the zoomed views (2026-12-23).** His: *"Why do anything with a residual? You zoom and run through the network"*.
+- **Keeping 25 of 30 by the reinvoke (2026-12-23).** His: *"throwing away 1/6 is not it"*. One bar instead, below.
 - **The drawn target.** With every seed in, a seed drawn as the target is the mosaic dealt a whole picture at a time.
   The mosaic is its even form.
 - Kept as arms, one word each: the set hold, the weave, the best, the stack, the orders.
@@ -174,9 +177,106 @@ simplest thing ... what can be reduced"*.
   - **Not written before, seen on the big pictures: the pattern is the residual's, the layout the view's.** On the
     mountain a twin draws the same curls in the same places from the recorded whole and from the zoomed view plus the
     residual; on the lemur the bright part moves to where the zoomed view has it.
-  - **Left open for the zoom:** a zoomed view's examples are either low in contrast (the prediction alone, his plan as
-    stated) or carry the whole's own pattern at the same places of the picture (with the residual). Stage 2 will be run
-    both ways. `RESIDUAL` is still off.
+  - **Closed by him, 2026-12-23:** *"no clue but it sounds bad. Why do anything with a residual? You zoom and run through
+    the network"*. A zoomed view's neural activity is the twin's prediction for it and nothing else. The switch is out
+    of the code.
+
+### His corrections of the check-in (2026-12-23)
+
+**Where this section and an older one differ, this one holds.** He read [the check-in](44-check-in-the-architecture-the-tests-and-my-anchors.md)
+and corrected five things.
+
+1. **No judge.** *"I don't want more twins. You have 25. What do you need a twin to judge? You have the set that
+   determines how good of a metamer something is"*. A picture is as good as the set of twins reads it against the
+   trial's neural activity. `make` writes the set's reading of every small picture, of the inputs, of the photograph
+   and of the blank screen.
+2. **No "25 of 30".** *"you invent things and they have no self-evident quality. Yes you should get rid of twins but
+   choose it based on quality threshold that all need to clear while distinct. There is an elegant thing that is self
+   evient to solve and throwing away 1/6 is not it"*.
+   - My rule was worse than arbitrary: it dropped the twins whose pictures the others accept least, which selects for
+     agreement, against [his ruling](#uncertainty-and-pattern-in-duality-his-ruling-2026-12-22-late-night).
+   - Now: the set is the first 25 twins by id. One bar, the same for every twin. A twin that misses it is replaced
+     by the next by id and the set is read again. Nothing is ranked; no share is thrown away; no twin is marked down
+     for a picture unlike the others'.
+   - **The bar, mine, his to set:** the other twins of the set read the twin's metamer at least as close to the
+     trial's recorded neural activity as they read the photograph itself, on the median trial. Different pictures,
+     one reading: a metamer's definition, asked of the twins.
+   - **Distinct:** his own check, how often each twin is the best, *"more or less evenly"*.
+3. **A larger test set.** *"We need to see more examples than those two. Please choose a larger set of test images, and
+   use different variations too. Have a set, use different trials, choose the set because they have different features
+   so I can see."* [24 photographs](../../../src/analyses/the-remembered-impression/pages/test-set/the-test-set.png),
+   chosen by eye from the 100 shown more than once, the seven first; three trials of each (first, sixth, last).
+   Every trial of them is out of every training. In code: [test_set.py](../../../src/analyses/the-remembered-impression/test_set.py).
+4. **No residual.** Above.
+5. **A worry comes with its correction.** Of my list "Where the design is weakest": *"if its so weak why run it? What
+   are your corrections? Weak at what? You usually fail to understand the task"*. The list was about one thing:
+   whether the picture has anything inside a tile, or comes out as one metamer's pixels made bigger.
+
+   | what I wrote | what it is | correction |
+   |---|---|---|
+   | only the twins' reading puts pattern inside a tile | his design, not a weakness. The fault is mine: each small picture is read by a twin drawn at random, so a tile of one value satisfies it | the weave and the set hold, which put the twins' differences inside the tile, run behind the default |
+   | flat blocks in, maybe flat blocks out | the same worry | every overview page sets one input beside the picture |
+   | twins differ only by their start | "while distinct" was never measured | the bar's record: how often each twin is the best |
+   | 2 x 2 understates | a fact about a small test | 3 x 3 and 4 x 4 as the twins arrive |
+   | nothing radial | waiting on which he means | question 1 of the check-in |
+
+### The first real numbers (2026-12-23)
+
+Twins 0 to 3, the photograph whole, 5,342 trials learned from (164 fewer than before: the trials of the test set's 17 new photographs are out).
+
+**The bar.** Written before: a twin's own reading of its metamer is the nearest, by construction. Whether the others
+read it nearer than the photograph was not known: this is the test.
+
+| twin | its metamers, read by the other three (error left; the blank screen is 1) | the photograph, read by the same | trials on which the metamer is read at least as close as the photograph |
+|---|---|---|---|
+| 0 | 0.712 | 0.768 | 94% |
+| 1 | 0.723 | 0.770 | 91% |
+| 2 | 0.723 | 0.766 | 91% |
+| 3 | 0.741 | 0.767 | 79% |
+
+- **Every twin clears.** A metamer one twin made from a trial's recorded activity is read by the other twins as
+  nearer that trial than the photograph the mouse was shown. Each twin's own reading of its own: 0.63 to 0.66.
+- So the metamers carry something of the trial that the photograph does not, and it is not one twin's alone.
+
+**Distinct: not even.** His check, how often each is the best of the four:
+
+| twin | 0 | 2 | 1 | 3 |
+|---|---|---|---|---|
+| trials on which it is the best | 2,932 (55%) | 1,169 (22%) | 918 (17%) | 323 (6%) |
+
+- By chance, 25% each. Twin 0 is the best on more than half; twin 3 hardly ever.
+- It is not one harsh reader: with every reader's errors ranked first, twin 0 wins more (3,789).
+- Two halves of the readers pick the same best on 48% of trials (by chance 25%).
+- **Not explained yet.** Twin 0's validation correlation is in the middle (0.4507), and its own metamers are fitted
+  the least tightly (0.657). To look at when the next twins' metamers are made: is twin 0 alone, or one end of a
+  spread.
+- For his test of the best as the target: the best is mostly twin 0's metamer. *"as long as it's unbiased"*: it is
+  not, as it stands.
+
+**The card's memory.** The first chain stopped at its first training step: out of memory, the card shared with the
+teaching. A training now halves its micro-batch when the card is full and makes the step again. Small trains at 16.
+- About 14 GB for a million pixel-copies through the network. 4 x 4 fits one trial at a time; **5 x 5 does not fit
+  the 16 GB card as written** (about 20 GB for one trial). To solve before the whole size, not a reason to change
+  anything else.
+
+### What the target's move asks (made-up numbers)
+
+His range for the move: *"lots of adjustments at 0 to half pixel (which has -2 to 2 pixels in each direction"*. I had
+written that the mosaic leaves 24 of a tile's 25 numbers free. That is true of one example only.
+
+- Over all the moves, every 5 x 5 window around a tile is asked to average the tile's value. At 5 x 5 the moves
+  (-2 to 2) are every place a tile can sit, so the asks have exact answers, and they are a lattice.
+- Drawn, on made-up numbers, the hold alone, no network and no twins:
+  [what the hold asks](../../../src/analyses/the-remembered-impression/pages/hold-moves-toy/1-what-the-hold-asks.png)
+  ([hold_moves_toy.py](../../../src/analyses/the-remembered-impression/hold_moves_toy.py)).
+  - 5 x 5, moved: the picture leaves the flat blocks for a grid of bright and dark lines, to -1.23 and 1.94 where the
+    inputs run -0.15 to 1.04. A tile's centre moves most (0.35 of black to white), the cross through it next.
+  - 5 x 5, not moved: every place moves 0.009. Nothing is asked inside a tile.
+  - 2 x 2, moved: 0.019 everywhere. The small size does not show it. 3 x 3 behaves like 5 x 5.
+- **So the move is a constraint, and it writes a lattice of its own**, which comes from the hold and not from the
+  twins. The moved-inputs check cannot see it: it moves with the inputs.
+- His to decide: no move; the move as the best of the placements instead of all of them; or as now. `no-move` runs
+  beside the default.
 
 ## The goal
 
@@ -477,9 +577,8 @@ gives. Recommended: freedom alone first, then the growing region as a test if th
 
 1. **Seeds.** The twin `floor-no-map-three-knobs-lemur-new`, 1,074 cells, taught with 30 seeds (his number to set; 5
    exist).
-   - Each seed is tested by how well the other seeds' twins read its metamers as the recorded neural activity.
-   - The best 25 are kept and all go in; the next best is the judge; the rest are thrown away (his: *"Select for
-     good seeds"*). In small: the best 4 of the five, the fifth the judge.
+   - The set is the first 25 by id; one bar every twin clears; a twin that misses is replaced by the next
+     ([his corrections](#his-corrections-of-the-check-in-2026-12-23)). No judge. In small: the first 4.
 2. **Views.** Every trial has two:
    - **The whole photograph,** with its recorded neural activity.
    - **One zoomed view,** with its neural activity simulated by the twin, all seeds' predictions together.
@@ -525,12 +624,13 @@ gives. Recommended: freedom alone first, then the growing region as a test if th
      - The anneal is shared the same way: stage 1 ends at absolute error (the median), and stage 2 goes on to the most
        probable value. Fine-tuning never restarts at squared error, which would pull the pictures back toward smooth.
 8. **Looked at by eye.** The rubric:
-   - At 0, 5, 10, 25, 50 and 100% of each stage, the pictures of the seven test photographs are saved, mountain and
-     lemur first.
+   - At 0, 5, 10, 25, 50 and 100% of each stage, the pictures of the test set are saved (24 photographs, mountain and
+     lemur first; three trials of each at the end, the sixth trial before).
    - Each is saved again with its inputs moved one pixel; what stays on the pixels' grid is the network's own mark.
    - At these checks every kept seed goes in, as in training.
-9. **Judged afterwards** by the judge, a twin kept out of everything (Feather et al. 2023).
-10. **Kept out of training:** the seven test photographs, every 20th trial, and the lemur's ten trials.
+9. **Read afterwards by the set:** every twin reads every small picture (his: *"You have the set that determines how
+   good of a metamer something is"*).
+10. **Kept out of training:** every trial of the test set's 24 photographs, every 20th trial, and the lemur's ten trials.
 
 ## Architecture
 
@@ -916,6 +1016,27 @@ Written before the first pictures. The expected first, then what would be a find
 - **The risk:** one arrangement everywhere, a fixed dither. That would be the network's own mark. The rubric's moved
   inputs tell.
 - **The five twins are not the best equally often** (Sprint 33's counts were uneven).
+
+### The mosaic against the best by the reinvoke (his test, 2026-12-23)
+
+His: of the mosaic, *"please test this against the against the best by reinvoke"*. Earlier: *"Test both but my gut says
+'best one' is best as long as it's unbiased"*. One switch apart: the same four twins in, the same network, the same
+hold by tile averages; the target is the mosaic of all the inputs, or the one input the other twins read as nearest
+the trial's neural activity. The network is not told which input that is.
+
+Written before the run:
+
+- **From afar the two are alike.** The network cannot be told which input is the best, so the best's tile averages
+  can only be held toward what the best usually is: near what the inputs share.
+- **Where one twin is reliably the best and its metamer can be told from the others,** the best's picture follows that
+  twin more closely: more of one twin's contrast and pattern, less of a mixture.
+- **By the set** (the four twins; the judge is gone at his word): the best's small pictures are read no worse than the
+  mosaic's. With twins that differ only by their random start I expect the difference to be small.
+- **His condition, unbiased:** `choose` reads each best again by twins that did not choose it. Expected: nearer the
+  front than chance, not always first.
+- **A finding would be:** the two plainly different by eye; or the set reading one clearly nearer.
+- **Known before the run (2026-12-23):** the best is twin 0's metamer on 55% of trials, so it is not unbiased as it
+  stands. Expected from that: the best's picture leans to twin 0's.
 
 ### With the set hold and freedom (2026-12-23, when I had it as the default)
 

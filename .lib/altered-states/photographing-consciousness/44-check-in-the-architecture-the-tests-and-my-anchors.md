@@ -14,6 +14,26 @@ The design in full is [chapter 42](42-metamer-microscopy-the-design.md#the-desig
 understand by self-evident, and the catalogue of options, is [chapter 43](43-what-he-means-by-self-evident.md). The
 order of the runs is [the sprint's plan](../projection/34-sprint-34--twenty-five-seeds-and-the-zoom.md#the-plan-to-run-live-edited-as-it-changes).
 
+## Corrected by him (2026-12-23): read before the rest
+
+He read this chapter and corrected it. The body below is as he read it. **Where it differs from this table, the table
+holds.** His words are kept in [chapter 41](41-his-ideas-to-explore.md); what each correction changed is in
+[chapter 42](42-metamer-microscopy-the-design.md#his-corrections-of-the-check-in-2026-12-23).
+
+| The chapter says | His correction | What holds now |
+|---|---|---|
+| a judge: a 26th twin that goes into nothing (sections 1 and 4; question 4) | *"no please. I don't want more twins. You have 25. What do you need a twin to judge? You have the set that determines how good of a metamer something is"* | no judge. The set of twins that goes in is the reader |
+| keeping 25 of 30 twins by the reinvoke (section 4; question 3) | *"you invent things and they have no self-evident quality. Yes you should get rid of twins but choose it based on qualitu threshold that all need to clear while distinct. There is an elegant thing that is self evient to solve and throwing away 1/6 is not it"* | one bar that every twin clears, while distinct. Nothing ranked, no fixed share thrown away. Where the bar sits is my reading, asked of him: the other twins read a twin's metamers at least as close to the trial's neural activity as they read the photograph |
+| the trial's residual at the zoomed views, both ways (section 3; question 2) | *"no clue but it sounds bad. Why do anything with a residual? You zoom and run through the network"* | no residual. A zoomed view's neural activity is the twin's prediction alone |
+| "where I think the design is weakest", a list of six (section 4) | *"if its so weak why run it? What are your corrections? Weak at what? You usually fail to understand the task"* | one worry: whether the picture has anything inside a tile. It is written with what it is weak at, its correction and where it stands ([chapter 42](42-metamer-microscopy-the-design.md#his-corrections-of-the-check-in-2026-12-23)). His own choices are not weaknesses |
+| pictures of the mountain and the lemur (section 2) | *"We need to see more examples than those two. Please choose a larger set of test images, and use different variations too. Have a set, use different trials, choose the set because they have different features so I can see."* | a standing set: 24 photographs chosen by eye for different features, three trials of each, in every training and page ([the set](../../../src/analyses/the-remembered-impression/pages/test-set/the-test-set.png)) |
+| his mosaic as the target (section 1) | *"please test this against the against the best by reinvoke"* | queued as his test: the default beside the `best` arm |
+| the network: Guth's, one copy a twin (section 1) | *"just the architecture right? No core"* | yes: Guth's architecture alone, taught from nothing on our twins' metamers |
+
+Of the five questions in [section 5](#5-questions-for-him-each-with-the-way-i-went): 2, 3 and 4 are settled by the
+table. Still his to answer: **1** (radial: inside each tile, or across the picture), **5** (whether "the two forces
+start equal" is the self-evident 1 for the twins' say), and the new one, **where the bar sits**.
+
 ## 1. The architecture I am exploring
 
 ### As images (his)
@@ -253,3 +273,4 @@ residual). Neither is plainly right. I will run stage 2 both ways and show both.
 ## Changes
 
 - **2026-12-23.** Written at his check-in.
+- **2026-12-23, later.** He read it and corrected it: the table at the top. The body is left as he read it.
