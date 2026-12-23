@@ -278,6 +278,26 @@ written that the mosaic leaves 24 of a tile's 25 numbers free. That is true of o
 - His to decide: no move; the move as the best of the placements instead of all of them; or as now. `no-move` runs
   beside the default.
 
+### The micro-batch is part of what is trained (2026-12-23, engineering)
+
+Found while fitting the bigger sizes on the card. Mine, and it changes no picture he has asked for.
+
+- **What it is.** A step learns from 32 trials. They go through the network a few at a time (a micro-batch) and their
+  gradients are summed.
+- **Why it matters.** Guth's layers divide by the size of the activity over the micro-batch. In training that is the
+  micro-batch's own; when a picture is made it is the kept average. So the number of trials in a micro-batch is part
+  of what is trained. Two arms with different micro-batches differ in more than their name.
+- **What I had.** When the card ran out of memory the micro-batch was halved. The first training ran at 16 because
+  the teaching shared the card. An arm started on a free card would have run at 32.
+- **Now.** The micro-batch is fixed a size: 16 for the small microscope, as its first training ran. `micro=<n>` is an
+  arm of its own, named.
+- **When the card runs out,** the copies' layers are made again on the way back instead of being kept (PyTorch's
+  checkpointing, each block and each layer inside it). The same numbers, less kept on the card, more time.
+  - Checked on made-up numbers: the same output, the same gradients, the same kept averages once put back.
+  - The network already runs at half precision; that was no correction to offer.
+- **Open, for the whole size:** 2 trials at a time is all the card holds there. One control is queued at the small
+  size, `micro=2`, to see by eye whether so few trials a micro-batch changes the pictures.
+
 ## The goal
 
 A photograph of the experience at 5 times the twin's size: a 180 x 320 picture of what the twin says one trial's neural
@@ -1162,3 +1182,10 @@ Written before anything runs; the expected first, then what would be a finding.
   made one view at a time.
 - **2026-12-23, his knob on freedom.** *"Put an exponent on it and teh exponent starts at 1"*; *"Are those two knobs?"*
   Yes: freedom the slope, the twins' say the level, of one line. Drawn (`knobs_sketch.py`).
+- **2026-12-23, his corrections of the check-in.** The judge out (the set of twins reads); one bar every twin clears,
+  while distinct, in place of "25 of 30"; no residual at zoomed views; one worry with its corrections in place of a
+  list of weaknesses; the standing test set of 24 photographs, three trials of each.
+  [The first real numbers](#the-first-real-numbers-2026-12-23): every one of the first four twins clears my bar; the
+  best is not even. [What the target's move asks](#what-the-targets-move-asks-made-up-numbers), drawn.
+  [The micro-batch fixed a size](#the-micro-batch-is-part-of-what-is-trained-2026-12-23-engineering); the copies'
+  layers made again on the way back when the card runs out.
