@@ -3,7 +3,7 @@
 - **author:** [Nancy](../../../.claude/library/..teamsmanship/..team/nancy/nancy-or-the-weight-of-evidence/.cover.md)
 - **made:** 2026-12-23, for the last step of Sprint 35 (the invariants), as one of four literature reviews made side by side, each from a brief written before the measurements were finished. 64 sources: 29 read in full text, 34 as abstracts, 1 not verified. Every source is marked by how far it was opened: VERIFIED-FULLTEXT, VERIFIED-ABSTRACT or UNVERIFIED. Kept as written, less its temporary file paths.
 - **the question, Doug's (2026-12-23):** *"What if a metamer of a nervous system represents a much more general change to a neural network?"*
-- **used in:** [What the four pictures share](../research-notes/12-what-the-four-pictures-share.md) and the report [Psychedelic metameric invariants](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants.pdf).
+- **used in:** [What the four pictures share](../research-notes/12-what-the-four-pictures-share.md) and the reports [Psychedelic metameric invariants](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants.pdf) (the theory, 2026-12-25) and [its data](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants-data.pdf) (which had the first name until then).
 
 ---
 

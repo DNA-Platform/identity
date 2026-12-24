@@ -34,21 +34,58 @@ candidates are a summary statistic (exponent, tails), Fourier phase, and a gener
 network shows at its input. The painter question is the same question from the other side: which changes to pictures
 leave a model of pictures as it was. I read "metametic" as "metameric"; to confirm.
 
-**The report.** [Psychedelic metameric invariants](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants.pdf),
-125 slides since the compact build of 2026-12-24 (the fourth): a body of 31 pages, mostly pictures, then three
-appendices that keep every formalism (A, the formalism; B, the first build's pages, for the record; C, published
-work). Entry 15 says what is where. The analyses:
-[doi_invariants.py](../../../src/analyses/doi-conditional-effects/doi_invariants.py) (the knob's pictures),
-[doi_algorithm.py](../../../src/analyses/doi-conditional-effects/doi_algorithm.py) (the algorithm on the image; the
-recordings alone), its pages drawn by
-[doi_algorithm_pages.py](../../../src/analyses/doi-conditional-effects/doi_algorithm_pages.py), and
-[doi_whole_state.py](../../../src/analyses/doi-conditional-effects/doi_whole_state.py) (the box; not run). Records
-are in `src/analyses/doi-conditional-effects/artifacts/33977-suite2p-floor/invariants/` and `.../algorithm/`, pages
-in `src/analyses/doi-conditional-effects/pages/invariants/` and `.../algorithm/`.
+**The reports.** Two since 2026-12-25, at his word (*"The report reads like data collection and that is great. But we
+need more of a theory ... Can you put a prefix on this one like -data and then make a report with the same name that
+tries to provide a cohesive theory that is compatc"*):
+
+- [Psychedelic metameric invariants](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants.pdf), 28 slides: the compact theory
+  (entry 16).
+- [Psychedelic metameric invariants: the data](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants-data.pdf), 125 slides, the
+  compact build of 2026-12-24 (the fourth), which had the first name until 12-25: a body of 31 pages, mostly
+  pictures, then three appendices that keep every formalism (A, the formalism; B, the first build's pages, for the
+  record; C, published work). Entry 15 says what is where. "-data" is at the end of the name, where he said prefix,
+  so that the two sort together: to confirm with him.
+
+The analyses: [doi_invariants.py](../../../src/analyses/doi-conditional-effects/doi_invariants.py) (the knob's pictures),
+[doi_algorithm.py](../../../src/analyses/doi-conditional-effects/doi_algorithm.py) (the algorithm on the image; the recordings alone), its pages drawn by
+[doi_algorithm_pages.py](../../../src/analyses/doi-conditional-effects/doi_algorithm_pages.py), [doi_theory.py](../../../src/analyses/doi-conditional-effects/doi_theory.py) (the theory's checks; it
+runs here, with no twin), and [doi_whole_state.py](../../../src/analyses/doi-conditional-effects/doi_whole_state.py) (the box; not run). Records are in
+`src/analyses/doi-conditional-effects/artifacts/33977-suite2p-floor/invariants/`, `.../algorithm/` and
+`.../theory/`, pages in `src/analyses/doi-conditional-effects/pages/invariants/`, `.../algorithm/` and
+`.../theory/`.
 
 ## Where it stands
 
-2026-12-24, night. Two kinds of statement, kept apart since `sessions`: what the RECORDINGS show with no twin, and
+2026-12-25. **The theory in a line (my formulation; not confirmed by him): same fields, new levels, old reader.**
+After DOI each neuron answers to what it answered to before (the invariant: his sentence of 12-24, *"It's that the
+correlations that lead to the receptive field or MEI are preserved in the shift"*). What changes is how strongly:
+r′ = G r + o, a gain and a constant of its own for each neuron ("the equalizer", my name). A reader still calibrated
+to the old levels reads the re-leveled activity as a different picture. The opposite divides the levels out: in the
+stimulus (the antidote picture, not yet made), in the picture (amplitude matching, my new name for the swap), in the
+reader (each neuron on its own mean and spread: no knowledge of DOI needed). Entry 16 has the forms, the checks and
+what failed. What the checks of 12-25 add to the state below:
+
+- **The fall is at the injection** (the tuning's amplitude times 0.74 [0.69, 0.79] from the late half before DOI to
+  the early half after; 1.13 and 0.885 over the two steps with no injection between), **and the recording before DOI
+  is not steady** (its halves' tunings correlate 0.71, less than across the injection, 0.79). So the 0.84 "across
+  DOI" below mixes DOI with the first recording's own change.
+- **Neurons differ in how strongly they answer, hardly in what they answer to** (sorted on own gain, highest fifth
+  less lowest: amplitude +0.32, the tunings' correlation +0.05). One gain for all neurons is refuted (+0.31 on
+  images the sorting did not use).
+- **The texture's wavelength is the reader's, not DOI's** (my reading). DOI+=1, DOI+=2, DOI's change with the
+  neurons shuffled, a random change of activity and each neuron's fixed shift all peak at 0.182 cycles a pixel (5.5
+  pixels, 9 degrees); one gain on every neuron has nearly no peak. What is DOI's own is the coarse part: under 0.05
+  cycles a pixel, 2 to 3 times a random change. The check was made with the reader at the same untrained reference,
+  so the whole-state run still decides; the painter's session wrote the other prediction on 12-24 (the peak is the
+  reference's displacement, 1 / (2 x 2.5 pixels), and goes with the doubled contours). Both are on the theory
+  report's predictions page.
+- **The mirror does not draw the effect** (the image given DOI+=1's amplitudes: cosine 0.65 with the effect, and by
+  eye the object stays whole). The effect is not a change of amplitudes alone, though amplitude matching takes it
+  off.
+
+What follows is the state of 2026-12-24, night; it stands except where the lines above say otherwise.
+
+Two kinds of statement, kept apart since `sessions`: what the RECORDINGS show with no twin, and
 what the twin's KNOB shows. Every DOI+=1 picture so far compares the twin at DOI 1 with the twin at DOI 0 **at an
 after-DOI trial's knobs**, a setting no trial had (the floor knob separates the two recordings: 0.5% of trials after
 DOI lie inside the middle 98% of trials before). So every number about those pictures is a number about the knob
@@ -113,11 +150,13 @@ distorted and not replaced.
 works in an animal (the inception-loop experiment). Anything within a trial (one number a trial). DOI against the day:
 two sessions; the animal's running and pupil are now separated from the rest, the rest is not. A second mouse. From
 12-23 and still open: whether the fixed shift is what DOI does to activity with no image shown; whether the effect's
-wavelength (period 4 to 5 pixels) is the tuning's or DOI's, and now also whether it belongs to the untrained
-reference; what a painter trained on DOI's pictures alone paints.
+wavelength is the reader's (the frame check of 12-25 says so: a random change of activity peaks at the same 5.5
+pixels) or the untrained reference's (the painter's session's prediction of 12-24): the whole-state run decides; what a painter trained on DOI's pictures alone paints.
 
 **Not confirmed by him.** The names (the hallucination picture, the plane's picture and the whole-state picture, the
-antidote picture, the frame multiplier, open loop and closed loop); my reading of his sentence about the denoiser
+antidote picture, the frame multiplier, open loop and closed loop; and, from 12-25, the equalizer, a neuron's level,
+the old reader, the mirror, amplitude matching with its amplitude part and phase part, and "same fields, new levels,
+old reader" for the whole); "-data" at the end of the data report's name; my reading of his sentence about the denoiser
 ("the invariant must be statable on images alone"); that the whole-state picture is the version he named on 12-16;
 that the canonical whole-state and antidote pictures should be those of pairs with both trials still (my proposal,
 the seventh expectation in `doi_whole_state.py`).
@@ -463,3 +502,92 @@ and the animal's-state check.
 
 **Checked.** Every page laid out before the build (none over); the PDF has no one-bit masks; all 125 pages looked
 at, the body and Appendices A and C at full size, Appendix B by contact sheet.
+
+### 16. The theory report, and its checks (2026-12-25)
+
+His words: *"The report reads like data collection and that is great. But we need more of a theory. How can we account
+for this? I need something that is more compact. What is the simple model, what is it's linera form, what is the
+opposite. I need better words than "swap" Can you put a prefix on this one like -data and then make a report with the
+same name that tries to provide a cohesive theory that is compatc"*.
+
+**What was done.** The 125 slides renamed to `psychedelic-metameric-invariants-data` (PDF, PowerPoint, deck script,
+artifacts folder; nothing in them changed but the name and the paths). A new report under the first name, 28 slides:
+a body of 15 pages; Appendix A, the theory's formalism (7 pages); B, published work (2); C, what was written before
+looking and what was found (2). Its code reads the data report's records through the data deck's module, and its own
+from `artifacts/33977-suite2p-floor/theory/`. Laid out before the build (9 pages over on the first pass, none
+after); built twice; no one-bit masks; all 28 pages looked at, and the 11 that the second build changed looked at
+again (the other 17 are pixel for pixel the first build's).
+
+**The theory (mine; its first clause formalizes his sentence).**
+
+1. *Same fields.* r′_n(x) = φ_n(r_n(x)), φ_n increasing. Kept: each neuron's ordering of the images, its most
+   exciting image, the direction of its gradient. Not kept: an image's ordering of the neurons. Rows kept, columns
+   not: 0.91 for a neuron's ordering of the images (0.38 for another neuron's), 0.63 for an image's ordering of the
+   neurons, 0.84 once each neuron is put on its own mean and spread.
+2. *New levels.* r′ = G r + o, G = diag(g), g_n > 0. A gain a neuron gives 61.5% of the knob's change in activity; a
+   gain and a constant 64%.
+3. *Old reader.* H(x) = argmin_y ‖f_0(y) − f_1(x)‖², started at y = x. To first order
+   H(x) ≈ x + J(x)⁺[(G − I) f_0(x) + o]: linear in the levels (two parts of the levels drawn apart add up to the
+   whole, cosine 0.91), not in the image (any linear operator on the image, on images held out: 47%).
+4. *Its linear form*, for fields W that do not depend on the image: H(x) = μ + N(x − μ) + W⁺GW(x − μ) + c. N = I −
+   W⁺W is what no neuron sees, untouched; W⁺GW is a frame multiplier (Feichtinger & Nowak 2003; Balazs 2007);
+   c = W⁺[(G − I)b + o] is one fixed picture.
+5. *The opposite.* r = G⁻¹(r′ − o). In the stimulus: A(x) = μ + N(x − μ) + W⁺G⁻¹W(x − μ) + c′,
+   c′ = W⁺[(G⁻¹ − I)b − G⁻¹o]; in one number, contrast times 1/g, and its sign is open (by the recordings the
+   antidote has more contrast than the image, by the knob less). In the picture: amplitude matching. In the reader:
+   z_n(r) = (r_n − m_n)/s_n, and z(Gr + o) = z(r), so the reader needs to know neither G nor o.
+6. *Three terms.* r′ = G r + o + ξ, ξ shared among the neurons and not driven by the image. The knob holds none of
+   it. With no image it is the ground of Ermentrout and Cowan's theory.
+
+**Amplitude matching** (the new name for the swap; the others offered: amplitude reset, amplitude projection,
+spectrum matching). S_x(y) = F⁻¹[|F x| e^{i arg F y}], the nearest picture to y that has the image's amplitudes: a
+projection (Gerchberg & Saxton 1972; Fienup 1982; Bauschke, Combettes & Luke 2002). The effect splits into the
+amplitude part, H − S_x(H), which matching takes off, and the phase part, S_x(H) − x, which it leaves: 39.2% and 36.7%
+of the effect's energy over 4,768 trials, with 23.0% shared. The mirror is S_H(x).
+
+**The checks** (`doi_theory.py`; each expectation stands in its docstring from before the run).
+
+- `weights-recorded`, across DOI: the sum of the neurons' means 0.855 [0.835, 0.875]; the tuning's gain 0.661; its
+  amplitude times 0.787; the two tunings' correlation 0.839. The share of the recorded change given by one number
+  31.4%, by two 41.3%, by a shift a neuron 22.1%, by a shift a neuron and one gain 52.2%, by a gain for each of 20
+  sorted groups 55.9% (a lower bound for a gain a neuron: sorting on a noisy gain dilutes a true difference to about
+  a third).
+- `hours-recorded`, each recording in halves (E and L before DOI, Ae and Al after). E to L: means 1.010, amplitude
+  1.133, correlation 0.708. L to Ae, across the injection: means 0.876 [0.847, 0.909], amplitude 0.737 [0.686,
+  0.789], correlation 0.795. Ae to Al: means 0.949, amplitude 0.885, correlation 0.968. E with the three later
+  quarters 0.71, 0.73, 0.69; L with the two after 0.79, 0.82. Sorted on the first recording's own change (amplitude,
+  highest fifth less lowest): +1.22 within it, +0.47 from E to Ae (38% carried), −0.59 across the injection, +0.08
+  after. The pupil's centre moves 0.83 of its spread between the halves before DOI, which is 0.05 of a screen
+  pixel: it accounts for nothing.
+- `frame`: where each kind of change peaks (in "Where it stands").
+- `amplitudes`: the two parts; the mirror's change, cosine 0.65 [0.57, 0.71] with the effect and 0.58 of its size.
+- The levels: the knob by tenths of mean response, 1.43 down to 0.79; the recordings, 0.86 to 0.89 in every tenth.
+
+**Written first, and what did not hold.**
+
+- (2) The tuning's gain, late on early within one recording, would be 0.9 to 1.1. It is 0.80 before DOI and 0.86
+  after. A gain mixes two things: before DOI the amplitude grows and the tunings part; after, the amplitude falls and
+  the tunings hold.
+- (3) One gain for all neurons. Refuted: +0.31.
+- (7) The mirror would carry the effect. The cosine came out as expected (0.65, near 0.7 expected) and the eye says
+  no.
+- (8a) The late half before DOI with the recording after would correlate 0.80 or more. 0.795.
+- (9) A neuron's change within the first recording would be carried into the second. 38% of it is; more of it came
+  back.
+- (10) I expected both how strongly and what-to to vary across the neurons. What-to hardly does (+0.05); the model's
+  line held.
+
+Held: the fall is across the injection (8); the tunings across DOI are no less alike than early with late (5, for a
+reason not expected); the accounts' shares (4); a random change peaks where DOI+=1 does (6); the pupil differs
+between the halves before DOI (11, and it settles nothing).
+
+**Lessons for the instrument (mine).** A cosine with the effect does not say whether a picture draws it: the mirror
+and the equalizer's pictures have nearly the same cosine (0.65, 0.69) and only one of them draws it. The eye
+decided, as the rule of 12-23 says it must. A "gain" read as a regression slope is amplitude times correlation, and
+within the first recording the two moved in opposite directions, so each is reported apart. A reference recording is
+checked for steadiness before a change "across" is read as the manipulation's.
+
+**Open, with the run that decides.** Whether the texture's 5.5 pixels stays in whole-state pictures (mine: yes, for
+whatever texture remains; the painter's session's, written 12-24: no, and the doubled contours go with it). Whether
+the antidote has more contrast than the image or less. Both by `doi_whole_state.py`: about 30 minutes on the lab's
+GPU, through the essential twin and the control. Not launched; it waits on his word.
