@@ -126,6 +126,15 @@ Michaiel, Parker & Niell 2019 report, for DOI in mouse V1, lower response amplit
 - **Tuning is kept**: the same best orientation in 77% of cells (chance 12.5%), the same period in 74% (chance 16.7%).
 - Two expectations I wrote first were wrong: that a cell's weakly driving images would gain, and that featureless images would gain more (most featureless tenth 1.026, most featured tenth 1.041).
 
+### The last step: what the four pictures share (2026-12-23 and 12-24)
+
+His question of 12-23 (*"FInd the invariant between all the metamers"*) and his of 12-24 (compact; an algorithm on the image and not the neurons; what it means to undo a hallucination). The record is [research note 12](../research-notes/12-what-the-four-pictures-share.md), which opens with where it stands. The report is [Psychedelic metameric invariants](../../../src/reports/the-remembered-impression/psychedelic-metameric-invariants.pdf), 125 slides: the body is slides 2 to 32, Appendix A the formalism, B the first build's pages, C published work. Code in `src/analyses/doi-conditional-effects/`: `doi_invariants.py`, `doi_algorithm.py`, `doi_algorithm_pages.py`, and `doi_whole_state.py` (the box; not run).
+
+- **A caution over every DOI+=1 number in this chapter and in distinct-effects.** DOI+=0 as made is the twin at DOI 0 *at an after-DOI trial's knobs*, a setting no trial had: the floor knob separates the two recordings (0.5% of trials after DOI lie inside the middle 98% of trials before). Against the recordings on the same images: the knob at 1 with the recording after DOI r 0.97, the knob at 0 with the recording before r 0.40; the knob raises the weakest third of neurons (1.30) where every recorded third falls (0.88, 0.87, 0.87). The twin's prediction is not what was wrong; my recipe asked it about a state it was never shown.
+- **From the recordings alone, no twin.** Activity after DOI is 0.876 of before over all trials, 0.80 with the mouse still in both, 0.82 matched on running and pupil. Each neuron keeps its ordering of images (0.86) and its field. The tuning's gain is 0.66. The neurons fluctuate together more (0.028 to 0.052). Which of 100 images: 89% before DOI, 57% after for a reader calibrated before, 66% with each neuron recalibrated on its own recording.
+- **The knob's pictures.** The amplitude swap leaves 48% of DOI+=1's change and 46 to 49% of four other kinds of change: DOI's change is inside a wide class, and its own part is where it sits. The best linear algorithm on the image gives 47% of the change's energy and by eye does not draw the effect.
+- **Mine, not confirmed by him.** The names (the hallucination picture, the plane's picture and the whole-state picture, the antidote picture, the frame multiplier, open loop and closed loop) and the theory's formulation.
+
 ### What the literature says to look for
 
 According to PubMed; I read each abstract there on 2026-12-22. Only the first is also written into code, at the head of [doi_twin_read.py](../../../src/analyses/doi-conditional-effects/doi_twin_read.py):
@@ -154,3 +163,6 @@ According to PubMed; I read each abstract there on 2026-12-22. Only the first is
 6. A page of the papers' own figures beside ours has only been given as links.
 7. "Impressed metamers", his tentative term, is not yet used anywhere.
 8. **Steps.** He asked *"Maybe the metamer needs less steps"*. I kept 1,000 with the relative print, because every number was measured at 1,000, and showed him the step pages. He has not ruled.
+9. **The whole-state run** (`doi_whole_state.py pictures` and `predictions`, each through the essential twin and the control, about 30 minutes on the card; with it the parked `doi_invariants.py recorded`): waits for his yes. Nothing was launched. On 2026-12-24 night the box's name did not resolve from this machine (Tailscale down here, or MagicDNS off), so the box's main is behind GitHub's (14d74eab1).
+10. **His answers to my say-backs, none confirmed:** whether DOI+=0 means "this image before DOI" (the pages say so) or "DOI off with the population's state held where DOI left it" (what the recipe computes); whether the whole-state picture is the version he named on 12-16; the names; whether the canonical whole-state and antidote pictures should be pairs with both trials still.
+11. Longer, at his word: a twin given the eye's place; the second mouse; a pair of sessions with a vehicle injection; traces at the frame rate.
