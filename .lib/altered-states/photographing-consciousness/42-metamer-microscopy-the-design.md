@@ -465,19 +465,29 @@ left off (his), is held near stage 1's whole pictures, and guard 8 keeps the las
 5. **A pattern one twin alone draws is not carried into the picture.** In the airship's sky twin 2 draws a diamond
    lattice and the other three leave it nearly plain; the picture has it faintly. In the man's eye twin 1 draws a
    grid of bars; I do not see them in the picture. His eyes may see more than mine.
+6. **Nor is a pattern every twin draws, each its own.** This is the case his ruling names (*"when there is no best,
+   we want uncertainty to be free to be drawn as a pattern"*):
+   - [the guitar strings, a plain part, 4 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/15-guitar-strings-trial-2.png): all four twins draw a
+     fine pattern over the plain part, each a different one (dashes, diagonals, curves, dots). The picture carries
+     none of them.
+   - [the launch, 2 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/24-launch-trial-2.png): twins 0 and 2 draw a strong lattice over the sky,
+     twins 1 and 3 leave it plain. The picture has it faintly.
+   - [the metal plate, 2 times](../../../src/analyses/the-remembered-impression/pages/twenty-five-seeds/twenty-five-seeds-small-set-real-tuned/zoomed/12-metal-plate-trial-2.png): the photograph itself is fine texture. Each
+     twin answers with its own fine texture. The picture keeps little of it.
 
-**Why 5 happens, from the code.** Under the mosaic each tile's average is held to one twin's value at that place,
+**Why 5 and 6 happen, from the code.** Under the mosaic each tile's average is held to one twin's value at that place,
 dealt anew each example. Over many deals the picture that fits best sits in the middle of the four twins' values
 (the hold's power ends stage 1 at 1, which is the median). A pattern only one twin draws is the outlier at every
-place, so it drops out. Stage 2 takes the power on from 1 toward 0, which favours one twin's own value over the
+place, so it drops out. Four different patterns have a plain middle, so they drop out together. Stage 2 takes the power on from 1 toward 0, which favours one twin's own value over the
 middle, but at a thirty-second of the rate it moved little.
 
-- **Weak at:** carrying one twin's own pattern into the picture. His ruling asks for it: the twins' disagreement is
-  pattern, never noise to cancel.
+- **Weak at:** carrying the twins' own patterns into the picture, whether one twin's or each twin's own. His ruling
+  asks for it: the twins' disagreement is pattern, never noise to cancel.
 - **The correction, in the code:** the set hold (mine). Every tile holds the same handful of values as its place's
   inputs, wherever each sits in the tile. The lone twin's value must then be in every tile where it drew: at full
-  strength, in one pixel of the tile. Its `texture` knob (the one he liked) sets how far the handful stands from
-  its own average.
+  strength, in one pixel of the tile. Where every twin drew its own pattern, the tile keeps the four values'
+  spread, so the disagreement stays inside the tile as texture. Its `texture` knob (the one he liked) sets how far
+  the handful stands from its own average.
 - **Predicted before it runs:** [below](#the-set-hold-and-his-weave-against-the-mosaic-on-the-zoomed-sheets-2026-12-23).
 - **Where it stands:** queued right after the repeat of the default, with his weave
   (`run-20261223-0955-set-hold-and-weave`), ahead of 3 x 3.
@@ -1258,7 +1268,9 @@ twin's own pattern can be seen beside the picture.
 
 - **The set hold (mine).** In the airship's sky twin 2's diamond lattice shows in the picture, and in the man's eye
   twin 1's bars: each at full strength in one pixel of every tile where that twin drew. Inside the tiles much more
-  is drawn than under the mosaic. From afar the picture is like the mosaic's. The set's reading of the small
+  is drawn than under the mosaic. Over the guitar strings' plain part and the metal plate the picture is textured
+  inside its tiles, as strongly as the four twins differ there; the arrangement inside a tile is the network's and
+  the twins' reading's, so it need not be any one twin's pattern. From afar the picture is like the mosaic's. The set's reading of the small
   pictures: a little worse than the mosaic's 0.737, since the hold asks for values the twins' reading alone would
   not choose. If the lone twin's pattern does not show, the hold is not doing what I say it does and I look for
   why.

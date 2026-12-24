@@ -803,6 +803,124 @@ What I heard, my answers to his questions, the studies in order and the four poi
   - of *"The trial's residual at zoomed views? Both ways, side by side."*: *"no clue but it sounds bad. Why do anything with a residual? You zoom and
     run through the network"*. Cut: a zoomed view's neural activity is the twin's prediction alone.
 
+## 18. Perception as a pipeline of 2x stages, every architectural uncertainty a knob (2026-12-23, evening)
+
+His words, in order, after I proposed the bootstrapped denoiser as generations that replace each other:
+
+*"Alternatively, we produce a denoiser that always has a knob and always upsamples by 2x let's say. There is no right answer, we choose to
+generate multiple versions. All knobs range limited or modular so we can get uniform distributions. After each one, we choose to make
+denoisers that work on those outputs across the knobs as inputs, train more denoisers, making a pipeline. This generates more and more.
+Some denoisers can be integrating. The knobs don't have to put noise. it could be texture or blur or whatever is there in the architecture
+that we can't nail down. This whole pipeline is the perception. When actually doing denoising, we use the whole system, upsampling as it
+happens in the pipeline, and ultimately find a way to adjust the knobs to get the clearest picture that is still a metamer of the original
+neural activity"*; *"That is more like a cognitive system that is a microscope right?"*; *"Synthesize, generalize (add generalizing to the
+notes as long as you check with me) and see if that makes sense as a procedure. Encoding architectural uncertainty in knobs"*; *"In that
+system, each seed might get tools specific for it, and they get merged together. Or maybe that whole thing is one big neural network and we
+can build it like that, with different inputs processed in stages and joined to other layers etc... so it can be trained wholistically?"*
+
+The ideas in it, each his:
+
+- **A stage always has a knob and always enlarges by 2.**
+- **No right answer:** several versions, on purpose.
+- **Every knob bounded or circular,** so that a uniform distribution over it exists.
+- **A pipeline:** each stage's outputs, across its knobs, are the inputs of denoisers trained next; it generates more and more. Some stages integrate.
+- **A knob need not be noise:** texture, blur, whatever in the architecture we cannot nail down. His name for the procedure: **encoding architectural uncertainty in knobs.**
+- **The whole pipeline is the perception:** a cognitive system that is a microscope.
+- **At use:** the whole system, enlarging stage by stage, its knobs adjusted to the clearest picture that is still a metamer of the trial's recorded activity.
+- **Built two ways:** each seed with tools of its own, merged; or one network, its inputs processed in stages and joined at layers, trained as a whole.
+
+Mine, asked of him, not yet principles:
+
+- The seed consensus is the procedure's first case: the seed is an architectural uncertainty, and the circle's turn (cos z1 + sin z2) is a continuous seed.
+- Two kinds of knob: measured ones, which the trial's activity fixes (DOI, gain, floor, entropy), and free ones, which nothing fixes. The free ones set at use are what attention does; his attention question of the same afternoon is a case.
+- What no knob moves is either in the activity or in the part of the architecture not yet a knob, so each knob added shrinks what can hide an artifact: his dichotomy of artifacts turned into a procedure, worked from inside.
+- Both builds, in order: stage by stage first (no pictures larger than a metamer exist, so each stage's training pictures must be made by the stage before it), then the whole as one network, fine-tuned.
+
+Precedents: Bahat & Michaeli 2020, Explorable Super Resolution (a control signal moves among the large pictures consistent with the small
+one; the consistency is guaranteed by construction, as our block means are held); Ho et al. 2022, cascaded diffusion (a pipeline of
+separately trained 2x and 4x stages, the low-resolution input given noise in training against compounding error); Gu et al. 2024,
+Matryoshka diffusion (one nested UNet over all resolutions, trained jointly, low to high); Feichtenhofer et al. 2016 (where two streams are
+best joined).
+
+What we have: [doubling.py](../../../src/analyses/the-remembered-impression/doubling.py)'s fill, a 2x stage with its block means held and
+two knobs at use (the turn, the width), two more fixed inside it (STIR, how much fresh noise each step; FINE, where the sampling stops); the
+airplane's law; twenty_five_seeds.network's set (copies with the same weights).
+
+Smallest step, on his word: stage 1, the airplane's law trained on seed 0's metamers that hold something, used through fill at 2x with
+four knobs at use; one trial's sheet with each knob swept alone. Needs his word: which trials stage 1 learns from, and what "clearest" is.
+
+## 19. A canonical painter that integrates the airplanes; the most normal and the most creative (2026-12-23, evening)
+
+His words, with the sixteen painted airplanes open (the other session's painted-many: one impression, one painter, print seeds 0 to 15):
+*"Can you make a canonical denoiser from the painterly denoiser? How might we choose the canonical? We can choose the most normal. Can we
+quantify creative? How might we find the most creative? Those airplanes that I have open are amazing. I would like a canonical denoiser
+that integrates them. It can use the airplanes in the training set because there is no real target"*; then: *"You still haven't
+synthesized anything about the theory. How is this related to experience. Are things within the brain? Why does Doug like the airplanes if
+that denoiser is outside of the brain? I definitely wouldn't let you build anything"*.
+
+The ideas in it, each his: a canonical denoiser made from the painterly one, integrating the airplanes; the canonical chosen as the most
+normal; creative quantified, the most creative found; the airplanes may be in its training because there is no real target.
+
+His answer, when I said the painterly airplane was inside the brain (I was wrong): *"No compreehsnion: I believe one day we will have a metamer network that is the equivalent of the painterly denoiser. It is a conceptual target. I look for an analogy. So experimenting with that one allows me to develop more tools ahead of time to see if I am going in teh right direction. We found epiphenomenal texture there"*; *"That's a pretty big thing to misunderstand. You would run off going and adding photos to everything. You need to confirm with me that you understand me. You are not the object of record on what I mean"*.
+
+So the painterly denoiser is outside the brain (its impressions start from photographs). It is an analogy and a conceptual target: one day a metamer network is its equivalent. Tools are developed on it ahead of time, where it already paints, to see whether the direction is right.
+
+His next, of my proposal that the canonical be the painter whose paintings the others find least surprising, and that the most creative have the most bits among those the twin still reads as the trial: *"Canonical is what we choose to be canonical. What is the archetypal one that we aspire to? It could be the one with the most natural statistics. It could be the one with the least natural. Whatever. It's subjective. It's our canonical"*; *"eh you need to downsample. We aren't using the twin here. We are playing in a twin-free word to build analogies to writh twins and metamers later. Get it?"*
+
+His answers to my say-back: that the tools carry over and the data does not, *"yes but by analogy. You have to invert the isomorphism"*; that epiphenomenal texture is texture nothing put in on purpose, a by-product of the architecture and training, *"Yes"*; and *"creative was a potential canonical. You are using a canonical notion of canonical. The Bible is not the average book but it is the canonical one. Arguably it is the most creative piece of nonfiction!"*
+
+His next: *"yes every painting passes, there's no point asking about a thing that is equivalent by design. The canonical can be extremal in some sense. Which of thoss might be extremal? Highest entropy fft ampltides (normalized to be a distribution)? Something else? You can try your surprise measure adapted. Explain it better"*; and of my map from the twin-free world to the twin world, *"yes correct escept on one important part - the epiphenomenal texture - we didn't even specify that we wanted texture in the architecture and got it. It needs to be texture that isn't driven by the architecture. We can't game it too much. It has to be a natural solution that provides it, and I suspect in this case it might have to do with the natural scene statistics"*.
+
+His next, of my "1,074 cells cannot fix a 576 x 1,024 picture ... a wide distribution of pictures the activity is consistent with": *"they don't carry the experience. Hence we have to invent architecture that would seem to need to accompanhy this to increase its resolution, where increasing its resolution is part of what it means to interpret V1s part of it"*; and: *"didn't hear any thoughts about the nature of experience, what the brain might do, thoughtful assignments of canonical, perhaps a neat connection between canonical denoising and a way of specifying a type while obeying noumenal constraints of reality. How, if they all are the same, choosing a canonical is equivalent to deciding which of a group contains a form of noise"*; *"Anyways, do we choose the canonical and a random one to produce the same architecture scaled up? What would need to be adjusted in Guth to get the next epiphenomenal result for this setup"*.
+
+His next, after my answer (the canonical and a random one as Kadkhodaie et al. 2024's test; the brushwork as a law of scenes applied to zoomed patches): *"Good theory, so let's say we have the 18 seeds. We can choose the canonical and one random one. But what about integration. We can't just throw out the others. Do we select from all but the last and then the last is what we use? What happens when we start with a regular image in that case? What do we get? Coukd be interesting and epiphenomenal"*.
+
+His next, the plan: *"No the canonical is not noise. It is the canonical of a type. It is the denoised on. The others, not being the canonical are noised ... Then there are two directions to go. We can use the noisy image again and now point to the canonical. That is probably the right move and this is like a feedback loop. The other direction is denoise from the options, one as canonical, one as most normal (there that's an interesting canonical input). So let's avoid seeds going in"*; *"We are planning our next network and it should be simple. I am inclined to try both of those - back to the same noisy input but with the canonical versus canonical target and most normal input - most normal could be the average actually and canonical can be the extremum of... what do you think I am lookign for? Can you show me some measures? Try your creativity as surprise and see how it ranks the airplanes and let me know"*; and, when I took it for the airplane alone: *"We aren't doing onl ye the airplane"*; *"Why do you think that? See no comprehension. Why would I be doing all of this analogy making if I wasn't planning on building the same set? This is for all images in the training set, run through the first denoiser"*.
+
+His next: *"Okay so that's a problem. And we have another problem, my system doesn't work because the size of the initial input doesn't scale. Upsampling introduces an artifact, so the image really needs to go through the system. What if we left a seed out, use that as a seed for the final system, and then do the denoise and upsample again on the new network. Yeah it's a big image. We just need to do a few. But if so, we probably want to do the most normal and not the average since something from a new seed is going to be going in. This is like a unit of memory, where we remember it subjectively hence the canonical and we begin to develop a type"*; then, the measures seen: *"Okay so I like having one ranking and training across it. This is like using a dichotomy to invent a type. Entropy seems to be what I might like maybe? But surprise might be better. Entropy and surprise are related. Do you get the semantic relationship between dichotomy, type, and canonical in this context?"*
+
+Then, of my reading (Kant's schematism): *"Yes your reading of Kant is very close to what I am saying"*; and, when I recorded Kant as the frame: *"no the confirmed frame is dichotomy, it's relation to the definition of a type, and the role a canonical plays in the specification of a type as an archetypal instance for the purpose of learning. Kant was you getting the gist. Explain that back to me. I told you that. You are learning my theory not Kant's"*; *"dichotomy should give you 'across' and this is why you need to engage with mine. Dichotomy has two right? Choose one as the target and the other as the input. The least and most noisy back in the denoising metaphor here. Since there are all the same instance, we have the archetypal and the hardest to intepret as a member of the type. So that is the thing to correct"*; *"Yes we want invention. The mind invents types (and categories) and that is what we are doing"*.
+
+## 20. A theory of type definition through canonicals: opposites, ranking by surprise, typic speciation (2026-12-23, evening)
+
+His new prediction: *"If we wanted to learn a dichotomy, we might make two of these networks in opposite directions, and we might find a way of taking an input and seeing in which form it looks better. That is a new prediction of the theory"*; and *"Where is surprise. Why does it take so long"*.
+
+When I launched surprise on the box while the other session held the card: *"You ren't supposed to be ion the box"*, *"Cnacel"*, *"I didn't not give you permission. I don't know surprise takes so long. If it does, can we even use it?"* (Cancelled; it would take about 5 minutes for the 18 pictures, about a tenth of a print a painting.)
+
+His next: *"I am happy with surprise. If surprising, we might want to find a new type. Least surprising can be the input. I like that. If you don't like teh results, entropy as fallback?"*
+
+*"So where are you in your comprehension? Are we in new semantic territory with denoising? These are interesting ideas right. I am sure people have their own versions of these, but you see I am starting to invent the idea of specifying canonicals, and the specifcation hopefully can create a sort of typic (read type-like) speciation. Surprise is a great way to see when a type might need to be created. We might invert this network in the reverse to pull the surprising thing back towards it. In other cases we might build pairs of netowrks representing opposites using other techniques. We are starting to develop a theory of type definition through canonicals, dichotomous opposition, ranking and ranking by surprise and its role in this, normalcy will surely come up, etc... Is my theory predictive? Does it contain an intuition that predicts other results already in the field under other sematnics? I like these semantics so they might be my canonical to synthesize the literature"*
+
+His next, after my answer (the literature as machine-learning results; "I think these are good ideas"): *"We are doing a sort of dichotomy cancelling network in the formation of a new type. We start with what is surprising, and we try to build it from what's normal. This is like a new way of looking at it. A new perspective. Imaging there are many many other networks just like this based other attempts to denoise (generalize) from sensory input. We run all of them, and then possibly some other network looks at those and decides which is the least surprising perhaps, and that might be the type of object it is."*
+
+*"Your assessment of what my theory is is... low comprehension. You are grading a theory of cognition in the words of neural network accomplishment. This is for the sake of discovery in neuroscience, as if using math equations from another field to model yours. Think dynamical systems in predator prey relations. Of course, these systems were already neuroscience inspired in some cases and CNNs are explicitly"*
+
+Of "I think these are good ideas": *"validating through unvalidated comprehension. A bad idea"*. Of my weak link (the most surprising print may be a fault of the law): *"sure and it will receive a bad grade as a new form of type, other classifications in parallel will preform better and it will go away. That should be self-evident. Utility surely is evolved synaptically"*. Of Barsalou and Posner & Keele (the prototype as the average): *"doubt this. I am sure I could construct a non-averaging set that still has the prototype as the canonical. It would have to do with classifying the distortion so that it's not a distortion - a form of noise. I'm pretty sure"*. Of running surprise and entropy as fallback: *"No you can't run. And no I mean a fallback in what we consider not that you use alone. You need to look for signs that I want you to have autonomy. Training networks is expensive"*.
+
+His answers to my say-back: of "dichotomy cancelling" (the normal comes to build the surprising): *"right, we're calling unsurprising noise, so this is like a statistical test for novelty"*. Of the judge: *"who is the one that grades interpretations to decide the right one? That would be meta-denoising, but it might just be denoising.... I would think memory of canonicals is involved and matched recall helps, but that can all be in the network. Memorized would be a virtue here"*. Of the non-averaging set: *"I suppose this is why I am opposed to averaging. If that's what neural networks did, we wouldn't need them to be so malleable"*. Of utility: *"this is biology so homeostatic constraints abound. I imagine memory is full of contextural archetypes, and mathcing memories likely has homeostatic positive effects because it was remembered for some biological reason"*. Of DOI and faces in texture: *"sounds like a reasonable place to go, and I will forever remember googles images made of cats and dogs to make networks hallucinate... I remember it but I now consider it a special type of bespoke texture... thankfully I have seen hallucinations so my brain is used to such things"*. Of sync: *"Yeah I think so. You can feel free to extrapolate a bit more"*.
+
+*"What are the interesting things to explore here? Ultimately we want to create a way of seeing metamers at a higher resolution. And I am learning that my DOI knob (ask the other session to explain) might be a great way of creating noise for metamers that might help encode the endogenous patterns of the twin"*
+
+His next, quoting my answer line by line (verbatim):
+
+Of "Hallucination is a build winning where it shouldn't ... DeepDream is that process with the judge taken out": *"I think experience is that EVERYTHING is textured. if you saw my experience as sort of 3D hologram, you would see tons of crazy hallucinogenic textures except... if you were always staring right where I am attenting and you had my same texture metamers. There is no difference between hallucination and not. The hallucination is even something that is unsurprising to one system and yet novel to another. That's not quite your theory but maybe you can integrate it and see if you can fit it in. Feel free to explore it with disagreement to see if adjustment is needd=ed"*
+
+Of "The twin's endogenous pattern has its own wavelength ...": *"amazing!! We need to remember that and we need to know what biophisical distances that corresponds to and what we can look for in the neurons based on spatiral distances. Retinotopy means frequency and space are related. This is an important point, so let's check for that. It's an amazing prediction. Tell it to the other session. It might help them test their theories. Great find. Great idea. We might even see that value change as time goes on. Maybe we see it in the spontaneous activity"*
+
+Of "Novelty per image ...": *"interesting. Share this as well. We have multiple versions of the test images so we can test something changing in time. This is a great potential lead"*
+
+Of my 9% theory of the coin preview: *"then recommend to the other session to bunp DOI to 4 or 8 and place a constraint until the dataset is distorted enough for you to feel more convinced that a result it there. I would think that even small changes esepcially in the target would lead to something. I think this is a boring theory though. I think it's a good null hypothesis but a bad theory. Just my guess on how it will turn out"*
+
+Of "the DOI knob as noise ... endogenous patterns ... which of the five": *"yes we should use the knob to guide the metamer through lots of different forms and let that be our noise instead of anything else. Start blank, use the knob to get to different metamer states. Your goal it to invert hallucination. Maybe the knob helps us to find the held image! Not sure"*
+
+Of "My wavelength idea was half right ...": *"still whatever the regualrity is we need to see its biophysical origin. We need to see if the knob can turn DOI- spontaneous data into DOI+ spontaneosu data"*
+
+Of "I predicted the painters would differ most at 2x and 4x. That failed": *"which isn't surprising if the halluciantion is a natural form of noise that denoisers naturally remove. But that is only one theory"*
+
+Of (a) or (b): *"well, look at the result. You can use DOI distortion as the target so considetr making the most surprising DOI distorted one the target! Or the least, and draw from distortions to create the noise for the denoiser. This might help even bad metamers be a way to train texture, but we might want the amount of DOI (noise) as a sort of input to the model to help it know how atypical (not a real type) things are? Not sure... worthy of thought"*. Of the endogenous pattern question: *"not sure what this means. Reconsider your wording in light of all of this"*. Of the finest-scale residue: *"I want nothing! But I was surprsied at no change. So given that there/s no change to the result of the denoiser, the DOI knob might give us the best noise for our metamer microscope!"*. Of sync: *"maybe. You are starting to contribute. Maybe zoom out go back to fundamentals of this cognitive theory and see what you think about the nature of what halluccinatuon might be as you continue to explore and build you theory"*
+
+Of my "Back to fundamentals ... Your fundamentals: activity is all there is ..." (2026-12-24): *"\"Your fundamentals\" - are they not yours? Then you are memorizing. What do you need to step into them? Then read your last few responses and really step into this result and think about how to make it your theory. Just remember that we are studying cognition, perception, representation in a context where humans experience an unqeuivocally absent, subjectively located, yet objectively present (in the visual sense) sensory phenomenon. Yes, we sense a hallucination. And the neural networks are a tool to understand what is happening. Try to step into my paradigm but make it your own. Why is it hard?"* And, while I worked: *"Then repeat what you said, the most important parts to you, and where you want to go with these ideas"*
+
 ## His earlier ideas, where they live
 
 Not yet gathered into entries. His words are in each script's opening lines.

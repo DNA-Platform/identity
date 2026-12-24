@@ -104,3 +104,23 @@ the same seconds.
   itself (*"like asking if two Beatles songs are similar and comparing them against each song ... against itself"*,
   2026-12-03), so "the pair stops falling while each self keeps falling" does not say the pair is different.
 - Add a control only if it could change the decision.
+- A setting of a model's inputs is a state only if training showed it. Before a picture made at a counterfactual
+  setting is named for a condition, I check that the combination of inputs occurred in training, and I compare the
+  model's prediction at that setting with the recordings of that condition on the same images (mine, 2026-12-24: every
+  DOI+=1 picture compared the twin at DOI 1 with the twin at DOI 0 at an after-DOI trial's knobs, and I read the
+  second as "before DOI"; the floor knob separates the two recordings, so no trial had that setting, and there the
+  twin's prediction correlates 0.40 with the recording before DOI, where the knob at 1 correlates 0.97 with the
+  recording after. The twin's prediction was not what was wrong; my question to it was).
+- When a control model predicts held-out data as well and draws a different picture, the data do not fix the picture
+  (mine, 2026-12-24: the twin with the DOI plane shuffled predicts held-out trials as well, 0.4445 against 0.4436).
+- A share of energy explained is quoted only after the explained picture has been looked at beside the thing itself
+  (mine, 2026-12-24: a linear operator reached 47% of the energy of DOI+=1's change and drew none of its blobs, arcs
+  and ripples).
+- Two recordings are compared at matched state of the animal, on the same images, before a change between them is
+  quoted, and whether the stimulus order is shared is checked first (mine, 2026-12-24: over all trials activity
+  after DOI was 0.876 of before; the mouse ran more after DOI and running lifts the response, so with both trials
+  still it is 0.80).
+- A measure reads made-up data with a known answer before it reads the recordings, and a difference between two
+  conditions' spectra is judged against the labels shuffled (mine, 2026-12-24: the wave test, with a planted wave).
+- A method's classic citation is opened before the method is named after it (mine, 2026-12-24: I had credited Wald
+  1940 for a slope whose instrument is a second measurement, and called the classical periodogram Lomb-Scargle).
