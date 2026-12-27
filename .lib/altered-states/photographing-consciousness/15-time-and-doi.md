@@ -17,7 +17,7 @@ My reading: DOI acts for hours, so each recording is one condition of the drug, 
 
 **Status:** open
 
-Inside the recording before DOI, about an hour of time alone reads 0.00 to 0.06 bits on the four texture-statistic families that carry DOI's change in the single-trial metamers; before against after reads 0.18 to 0.58 on them. Identification falls 2.4 percentage points across that recording and 18.3 at DOI. Grey levels and phase move no more with DOI than with time alone.
+Inside the recording before DOI, about an hour of time alone reads 0.00 to 0.06 bits on the four texture-statistic families that carry DOI's change in the single-trial metamers; before against after reads 0.18 to 0.58 on them. Identification falls 2.4 percentage points across that recording and 18.3 at DOI. Read as a scale, held after DOI comes back late in its recording, about 1½ to 2 hours after the injection, while the response level does not. Grey levels and phase move no more with DOI than with time alone.
 
 Time across the **three hours between the recordings** cannot be told from DOI in this dataset: every trial after DOI is also about three hours later than its image's trials before.
 
@@ -112,6 +112,26 @@ after DOI, first half → second half     73.6% → 74.9%                   485 
 
 Image by image, before DOI against after: 79 of the 100 images lower after DOI, 9 higher, Wilcoxon p 3e-14 ([twin-no-map-floor-identified.png](../../../src/analyses/digital-discriminant-twin/identify/twin-no-map-floor-identified.png)). The halves have no image-by-image test: before DOI each image sits in one half, after DOI all but one.
 
+### Held as a scale, over the session
+
+Doug, 2026-12-27: *"We don't care about held as a binary so much as a scale"*; of what follows, *"The over time effect is cool ... Note it somewhere - a time based analysis"*. Held is the same identification's margin: the twin's log likelihood of the trial's own image less the best other's, in nats ([held_over_time.py](../../../src/analyses/digital-discriminant-twin/held_over_time.py), from the kept [file](../../../src/analyses/digital-discriminant-twin/identify/twin-no-map-floor-bound-floor-signed.npz)). Each recording is summarised by itself; the two are linked only by the image.
+
+```
+median held             before DOI +20.4 nats (992 trials)     after DOI +10.4 nats (971 trials)
+each image's median     86 of 100 lower after DOI, 14 higher; Wilcoxon p 8e-14
+per fifth of the session order (20 images, about 22 minutes each)
+  before DOI            +21   +24   +20   +20   +17
+  after DOI              +8   +12    +8   +10   +14
+each image's fall (before less after) against its place in the order
+  rank r -0.26, p 0.009; with each image's held before DOI taken out, partial rank r -0.24, p 0.02
+  places 1-62           median fall +13.3 nats, 59 of 62 images held less after DOI
+  places 63-100         median fall  +6.3 nats, 27 of 38
+```
+
+The fall looks more like a step than a slope, near the 65th minute of the recording after DOI, about 1½ to 2 hours after the injection. The share identified was too coarse to show it (73.6% → 74.9% by halves, above). The response level does not come back with it (0.861 → 0.840, first ten minutes to last, under The light below): my reading is that the image's code recovers while the gain stays low, though the dimming light pulls the level down and could hide a small recovery. The stork (place 58) and the white dog (place 2), the clearest examples of a distorted trial after DOI, both sit before the step.
+
+Pages: [held-as-a-scale](../../../src/analyses/digital-discriminant-twin/identify/twin-no-map-floor-bound-floor-signed-held-as-a-scale.png), every trial and each image before against after; [held-over-the-session](../../../src/analyses/digital-discriminant-twin/identify/twin-no-map-floor-bound-floor-signed-held-over-the-session.png), by fifths and image by image, with minutes.
+
 ### The light
 
 The light from [light_ruler.py](../../../src/analyses/digital-discriminant-twin/light_ruler.py); the level is the median cell's, of the 548 cells followed through all four recordings, each cell over its own mean in the images before DOI ([the-day.json](../../../src/analyses/digital-discriminant-twin/artifacts/33977-suite2p/floor/the-day.json)):
@@ -144,7 +164,7 @@ Pages: [light-ruler-the-day.png](../../../src/analyses/digital-discriminant-twin
 It rules out:
 
 - that about an hour alone, inside the recording before DOI, moves the four families that carry DOI's change as far as DOI does: 0.00 to 0.06 bits against 0.18 to 0.58;
-- that identification's fall is a slide within a recording: 2.4 points across the one before DOI, flat across the one after (73.6%, 74.9%), against 18.3 at DOI;
+- that identification's fall is a slide within a recording: 2.4 points across the one before DOI, flat across the one after (73.6%, 74.9%), against 18.3 at DOI; read as a scale, held drifts down 4 nats across the one before DOI and comes back 6 across the one after, so the gap narrows inside the recording after DOI and does not come from it;
 - the light, for four of the five most distorted trials after DOI: they sit at the recording's usual light ([chapter 6](06-the-shutter-single-trial-metamers.md)).
 
 It does not:
@@ -158,6 +178,7 @@ It does not:
 
 ## Next
 
+- The step in held after DOI, near its 65th minute: running and pupil per trial, the same fifths, to tell a change of state from the drug's own time course.
 - The spontaneous recordings, 12-2 and 17-1, either side of the injection and nearer to it; their middles are 54 minutes apart, the span of the halves before DOI. Doug pointed to them for the light's continuity across the day, 2026-12-09: *"If you need continuitty for the correction, you'll need the spontaneous recordings."* Their samples' metamers on the floor data, read by the same statistics and LDA, would give DOI's change with less of the day on top; the floor dataset does not yet hold them ([chapter 2](02-cleaning-the-lens-the-floor.md)).
 - A curve, not halves: each held-out trial's score on the image-out axis against its minute, before DOI and after, from the kept scores ([image-out-scores.npz](../../../src/analyses/digital-discriminant-twin/investigate/image-out-scores.npz), in the order shown) and each trial's index in the kept statistics ([5-seeds-cuda-no-map-floor.npz](../../../src/analyses/digital-discriminant-twin/artifacts/33977-suite2p-floor/features/5-seeds-cuda-no-map-floor.npz)). Doug, 2026-10-07: *"A timeseries of 4 is a terrible timeseries"*.
 - A second dataset (chapter 14): its own drift and its own hours between recordings; whether the same families move the same way there.
