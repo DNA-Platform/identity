@@ -26,7 +26,7 @@ export const apparatus = ['.book.tsx', ...dotChapters];
 // which `accountOfFiles` decides with every candidate in hand; and a .tsx accompanying a chapter
 // always carries an identifier, since the name alone would be the chapter's.
 //
-// AND AN APPENDIX CHAPTER IS NUMBERED UNDER A BIG DOT. Doug, 2026-10-06: "this 90 prefix pattern
+// AND A CHAPTER UNDER THE BIG DOT IS BOUND AT THE END. Doug, 2026-10-06: "this 90 prefix pattern
 // isn't working for me. We are going to prefix with o, like a big dot… You can do o1, o2, o3... and
 // even oo1 oo2 oo3... if needed" — so `o1-the-sheet.tsx` is a chapter bound after every numbered one,
 // and `oo1-…` after every `o`.
@@ -43,6 +43,8 @@ export const accompanies = (base: string, name: string, least = 0): boolean =>
 // the type with its dot. Doug: "the identifier (part after chapter name then separator before
 // extension) and type (extension like .tsx), that can be passed as props to the annotation."
 export type Accompanying = { file: string; identifier: string; type: string };
+
+export const isTests = ({ identifier }: Accompanying): boolean => /(?:^|[^\p{L}\p{N}])tests$/u.test(identifier);
 
 // TWO FILES UNDER ONE IDENTIFIER AND TYPE, named for the diagnostic that refuses them.
 export type Clashing = Accompanying & { writing: string };
@@ -62,9 +64,22 @@ export const isDeclaration = (file: string): boolean => file.endsWith('.d.ts');
 // landing on a real chapter's name; the stray is refused where every resource is, by nothing in the
 // chapter inserting or importing it.
 
-// WHICH RESOURCES ARE PICTURES: imported as the bundler emits them, an address; read by nobody for
-// references, since their bytes are not writing.
-export const imageTypes = ['.png', '.jpg', '.jpeg'];
+// WHICH RESOURCES ARE SERVED AS THEMSELVES, AT AN ADDRESS, AND WHAT A SERVER SENDS WITH EACH: a
+// picture since Sprint 89, and a document since Sprint 125 — Doug, 2026-11-10: "Yes we need the
+// paper in the library. We need to be able to read it." And a sketch since 2026-12-15, the HTML a
+// design book keeps beside a chapter, so that one file can be opened at a device its address names —
+// Doug: "a served html page is a perfectly good resource that the binder can serve". Imported as the
+// bundler emits them, an address, copied into the face beside the book's pages, and read by nobody
+// for references, since their bytes are not writing. Every other resource is text and is inserted
+// where a literal names it.
+export const contentTypes: Record<string, string> = {
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.pdf': 'application/pdf',
+    '.html': 'text/html; charset=utf-8',
+};
+export const byAddress = (type: string): boolean => type in contentTypes;
 
 // WHAT IS LEFT WHEN A FILE'S FINAL EXTENSION COMES OFF, which is how a resource is matched to the
 // writing it accompanies: `1-the-plates.tsx.tsx` leaves `1-the-plates.tsx`, which is a chapter's whole

@@ -5,15 +5,17 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { configure } from './configuration/configuration';
 import { template } from './rendering/page';
-import { imageTypes } from './inventory/filenames';
+import { byAddress, contentTypes } from './inventory/filenames';
 import { handed, retaking, retakes } from './inventory/retaken';
 import { handedPlaces } from './children';
 import { holding } from './catalogue/holds';
 import { references } from './reference/transform';
 import { serving } from './assembly/serving';
+import { around } from './inventory/library';
 
 const binding = dirname(fileURLToPath(import.meta.url));
 const chosen = configure(binding);
+const { face, library } = around(binding);
 
 // THE LIBRARY AND ITS CATALOGUE, ASKED FOR RATHER THAN CAPTURED. It costs a directory walk and a
 // parse of every book's covers — measured on Doug's library at well under a tenth of a second, with
@@ -45,7 +47,7 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
         { name: 'binding:template', transformIndexHtml: html => template(html, chosen) },
         // THE INVENTORY KEPT TRUE, FIRST, so everything after it is asking about the library as it
         // stands rather than as it stood when the server booted.
-        retakes(binding, held),
+        retakes(binding, chosen, held),
         // THE LIBRARY HELD TO ITS OWN SPECIFICATION, AS A COMPILE ERROR. Every book has its three
         // dot chapters, exactly one book is its own subject and one its own author, every book
         // reaches both, every table names what it holds, and every reference resolves. A library
@@ -66,28 +68,28 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
             configurePreviewServer: server => {
                 server.middlewares.use((request, response, next) => {
                     const path = (request.url ?? '').split('?')[0];
-                    if (path.endsWith('/') || path.includes('.') || !existsSync(resolve(binding, '..', path.slice(1), 'index.html'))) return next();
+                    if (path.endsWith('/') || path.includes('.') || !existsSync(join(face, path.slice(1), 'index.html'))) return next();
                     response.statusCode = 301;
                     response.setHeader('Location', `${path}/`);
                     response.end();
                 });
             },
         },
-        // A PICTURE BESIDE A CHAPTER, ANSWERED LIVE AT THE ADDRESS THE BIND COPIES IT TO. A literal
-        // naming a picture is written as `/<folder>/<file>`, and only the batch's render puts a file
-        // there; the dev server answered that address with the page, so an Image was empty until a
-        // bind — measured 2026-10-05 on Doug's design book, fifty photographs. Doug: "Yes, apply and
-        // test it." The library is asked at each request, so a picture added while the server is open
-        // is answered for.
+        // A PICTURE OR A DOCUMENT BESIDE A CHAPTER, ANSWERED LIVE AT THE ADDRESS THE BIND COPIES IT TO.
+        // A literal naming one is written as `/<folder>/<file>`, and only the batch's render puts a
+        // file there; the dev server answered that address with the page, so an Image was empty until
+        // a bind — measured 2026-10-05 on Doug's design book, fifty photographs. Doug: "Yes, apply and
+        // test it." The library is asked at each request, so a file added while the server is open is
+        // answered for, with the content type its extension says. Documents since Sprint 125.
         {
-            name: 'binding:pictures',
+            name: 'binding:resources',
             configureServer: server => {
                 server.middlewares.use((request, response, next) => {
                     const asked = decodeURIComponent((request.url ?? '').split('?')[0]);
                     for (const book of held.library().books)
                         for (const one of [...book.resources.values()].flat())
-                            if (imageTypes.includes(one.type) && asked === `${chosen.resolution.base}${book.folder}/${one.file}`) {
-                                response.setHeader('Content-Type', one.type === '.png' ? 'image/png' : 'image/jpeg');
+                            if (byAddress(one.type) && asked === `${chosen.resolution.base}${book.folder}/${one.file}`) {
+                                response.setHeader('Content-Type', contentTypes[one.type]);
                                 return void createReadStream(join(book.path, one.file)).pipe(response);
                             }
                     next();
@@ -96,7 +98,7 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
         },
     ],
     build: {
-        outDir: resolve(binding, '..'),
+        outDir: face,
         emptyOutDir: false,
         // THE BUNDLE IS ONE CHUNK AND THAT IS THE RIGHT SHAPE FOR A BOOK. Measured 2026-09-15: the
         // entry is 911.5 kB by vite's own metric, 282 kB over the wire, and katex is roughly 269 kB
@@ -108,7 +110,7 @@ export const configuration = (env: Pick<ConfigEnv, 'isPreview'>): UserConfig => 
         chunkSizeWarningLimit: 1000,
     },
     server: {
-        fs: { allow: [searchForWorkspaceRoot(binding), resolve(binding, '..', '..')] },
+        fs: { allow: [searchForWorkspaceRoot(binding), library] },
         // NO WATCHER IN A CHILD OF A BIND, said HERE because here is where Vite keeps it. A child that
         // passed `watch: null` to `createServer` was never heard: Vite merges the call over this file
         // and its merge skips a null, so chokidar opened in every child and the inventory's plugin
