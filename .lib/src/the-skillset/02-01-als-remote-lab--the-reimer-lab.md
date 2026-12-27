@@ -258,8 +258,35 @@ The export's `cell_motor_coordinates` are whole-number motor positions here, whe
 positions; the archive name's hash changed with it (`0d5b35c9…` to `30086557…`). The stack positions are in the two
 filled CSVs.
 
-**Not done:** our own pull from the lab's tables (the stack-coordinates step first, then the export checked against
-Erin's file by file, then the floor done right); the 2026-09-01 day; the manifest and the box's copy.
+**Our own pull, audited against Erin's files (2026-12-28).** Doug, with his go for the lab steps: *"don't you have
+to audit against Erin's files to make sure you are doing it right?"*; *"Did you find her exact files there? Perhaps you
+can use them to audit your process."* Every step ran on jr-compute003 at 4 CPUs and 16 GB, read the lab's tables only,
+and wrote only under doug's folder.
+
+- **The stack's registration is method 4 for this animal, not 5.** The lab's StackCoordinates lines
+  (`stack_coordinates_in_the_lab_image.py`, `units = "database"`, stack 16-1) with method 5, as every other animal's
+  were run, differ from Erin's delivered table of 15-1 by up to 81 µm in depth, an exact plane in each field
+  (`runs/lab/20261228-010659-stackcoords-34451-15-1-19.*`). With method 4 they give her tables back within 0.005 µm,
+  her files' printed precision: 4,367 of 4,367 units of 15-1 and 3,635 of 3,635 of 18-1
+  (`runs/lab/20261228-010902-*`, `-010947-*`). **A lab step is run first on a recording Erin delivered and compared with
+  her file before it is trusted on one she did not deliver.**
+- **The blank-screen recordings are placed** by the same lines and method: 2,842 units of 15-2 and 3,234 of 17-1, among
+  them all 1,051 and 1,144 units of her trace files (`runs/lab/20261228-011157-*`, `-011234-*`; about 15 s each). They
+  are in `library/data/34451-suite2p-delivered/placed/`, with `placed.json`.
+- **Our export is her delivery.** `nexport_in_the_lab_image.py` on 15-1 and 18-1 with `compare_with` set to her archive
+  where it sits on the lab's storage: responses, behaviour, pupil centre and every meta file identical, 5,817 and 6,000
+  trials (`runs/lab/20261228-011310-nexport-34451-15-1-1-19-7.*`, 250 s; `-011744-*-18-1-*`, 221 s; both inside 16 GB).
+- **Cleaned up:** the 1.4 GB copy of her files and every output of these runs are removed from `~/doug-out`
+  (`runs/lab/20261228-012424-clean-34451-session.*`). **Left there: 104 folders, 12 GB, all of October 2026**, from
+  earlier work; whether each was fetched and can go has not been checked.
+
+**Not done:** the 2026-09-01 day; Erin's own note of which recording is before DOI.
+
+**A second way to compute (Doug, 2026-12-28).** With the box's card held by other sessions all night: *"You should
+learn how to use compute on Jake's lab. Perhaps we learn to dispatch tasks there?"*; *"That way we have two ways of
+computing things. Then we'd need to sync them with the box"*. No job of ours has run on [the GPU cluster](#the-gpu-cluster)
+yet. What a first job must find out: whether a pod of ours gets a GPU and needs a toleration, which of the lab's storage
+it sees, whether it reaches GitHub and PyPI, and what the lab's image holds. Each run there still waits for his yes.
 
 ## The exporter, reconstructed (2026-10-06)
 
