@@ -220,6 +220,10 @@ archives passing their zip test), and `fetch collect-erin-34451 003 library/data
 streams them here, each file checked. **The stream is slow through the box**: Tailscale finds no direct path to it and
 relays through its Dallas relay, about 0.36 MB/s here (1.5 GB in about 70 minutes). This machine's side is open (UDP
 works, the mapping does not vary); the relay is BCM's network. On BCM's VPN the direct route has no relay.
+**A wrong turn:** the first `fetch` was wrapped in a 50-minute time limit and was cut with 1,216 of 1,465 MB here
+(all sixteen trace files whole; the archives, tables and manifest not), while the wrapper printed its own exit 0. A
+fetch over the relay takes its size over 0.36 MB/s: give it no shorter limit, and read the fetch's own last line, not
+the wrapper's. The seven missing files were streamed again by name (`run 003 'tar -cf - …' | tar -xf -`).
 
 **What the database holds** (`runs/lab/20261227-222212-inventory-34451-and-33977.*`, both animals in one query):
 - **2026-12-14, the delivered day, in 33977's design:** 15-1 images (11:12, 108 min) → 15-2 blank screen (13:04, 20
