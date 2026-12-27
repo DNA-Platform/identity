@@ -591,3 +591,41 @@ checked for steadiness before a change "across" is read as the manipulation's.
 whatever texture remains; the painter's session's, written 12-24: no, and the doubled contours go with it). Whether
 the antidote has more contrast than the image or less. Both by `doi_whole_state.py`: about 30 minutes on the lab's
 GPU, through the essential twin and the control. Not launched; it waits on his word.
+
+### 17. The amplitude reversion on the image he pasted, 80980, and at each place (2026-12-25, evening)
+
+His words, with a picture pasted: *"Can you undo the three-nose effect of the DOI knob with the amplitude adjustment
+that goes back to the original photos? If so, that would be a very valuable figure in showcasing the power of this
+simple rule"*. As I drew image 6502, which the two reports name "the dog with a third nose": *"I need to see the whole
+image. I'm not sure you are working with the right image"*; *"Show the original, DOI+=1, and then the amplitude
+reversion"*; *"That is not the dog"*; *"You need to find this image"*.
+
+**The image.** The pasted picture is image 80980 (`doi_reversion.py find`: correlation 0.72 with its photograph, the
+next image 0.55; by eye the same room). It is one of the eight pattern examples he kept on 12-22. So the reports'
+name for 6502 came from my choice of a dog and not from him. Whether 80980 is the dog of his sentence of 12-23
+(*"There is a dog that gets a third nose"*) is asked, not yet answered; until it is, 6502 is named by its number.
+
+**The pages** ([doi_reversion.py](../../../src/analyses/doi-conditional-effects/doi_reversion.py); whole frames,
+three pictures: the original, DOI+=1, DOI+=1 after the reversion):
+[80980, his reversion](../../../src/analyses/doi-conditional-effects/pages/reversion/reversion-80980-doi-plus-1.png),
+[80980, at each place](../../../src/analyses/doi-conditional-effects/pages/reversion/reversion-at-each-place-80980-doi-plus-1.png),
+and the same two for 6502.
+
+**By eye (mine).** On 80980 DOI+=1 turns the two white patches under the animal's eyes into a row of light and dark
+bars and blooms the floor. His reversion (the original's amplitude at every spatial frequency, DOI+=1's phase)
+brings the room and the two patches back and leaves dark blobs round them and a mottle over the whole frame. Made at
+each place (six octave bands, the original's local amplitude, DOI+=1's local phase and orientation: mine) the frame
+is the original's again but for a faint third bar and one dark blob. On 6502 his reversion leaves the dark oval and
+the crossed blaze, fainter, and at each place both are gone. In the window the twin reads his reversion leaves 19%
+of the change's energy on 80980 and 32% on 6502; at each place 17% and 20%.
+
+**Why (mine, a theory to check).** The whole picture's amplitudes say how much of each wave there is and not where,
+so a mark that DOI+=1 puts on a plain part of the image keeps its place after the reversion. A local amplitude is
+near nothing on a plain part and takes the mark off there; on an edge the image is larger than the change, so
+DOI+=1's local phase is near the image's and the edge returns. It predicts that what the local reversion leaves sits
+on the image's strongest edges, and that it also brings an image back from changes the knob did not make (on 6502:
+16%, 19% and 26% left of another image's change, random phases and a photograph laid over). That class is wide, as
+the whole-picture one's is. A different photograph given 6502's local amplitudes does not become the dog.
+
+**Not done.** The two reversions over all 4,768 trials, by eye on a standing set and then in numbers; the local
+mirror (the original given DOI+=1's local amplitudes); the reports' name for 6502.
