@@ -8,13 +8,13 @@
 
 ## What it is
 
-**A Letter is the composition that takes anything.** The Genesis's first class, Text at E1, taking non-library content and nothing recursive; renamed Letter at E3, *"as a letter, it is allowed to have anything"*; and by the ruling of 2026-09-22 a Composition at level 1, *"Letter 1 to Book 7, Letter a Composition"*, whose parts are empty because what it holds is React, strings and writing that is not composition, level zero being *"implicitly non-compositional React"*. It stands `<Level>1</Level>` and `<Open />` in `$Define` and nothing else, since with no composition inside it strict and permissive have nothing to say. Its specification extends Composition's with one rule: **a letter holds no composition**, read from the contents and not the parts, because a Letter inside a Letter is a same-class child that `parts` splices away, and E1's *no recursive Text* is exactly that case.
+**A Letter is the composition that takes anything.** The Genesis's first class, Text at E1, taking non-library content and nothing recursive; renamed Letter at E3, *"as a letter, it is allowed to have anything"*; and by the ruling of 2026-09-22 a Composition at level 1, *"Letter 1 to Book 7, Letter a Composition"*, whose parts are empty because what it holds is React, strings and writing that is not composition, level zero being *"implicitly non-compositional React"*. It stands `<Level>1</Level>` and `<Open />` in `$Define` and nothing else, since with no composition inside it strict and permissive have nothing to say. Its specification extends Composition's with one rule: **a letter contains no composition**, read from the contents and not the parts, because a Letter inside a Letter is a same-class child that `parts` splices away, and E1's *no recursive Text* is exactly that case.
 
 | member | what it is | cited |
 |---|---|---|
 | `$Define()` | stands `<Level>1</Level>` and `<Open />` | E3, E12; ruling 3 |
 | `specification` | `new LetterSpecification()`, extending Composition's | ruling 4 |
-| `LetterSpecification.$holdsNoComposition` | no composition among the contents | E1: *no Text inside Text* |
+| `LetterSpecification.$containsNoComposition` | no composition among the contents | E1: *no Text inside Text* |
 
 ## How it is extended
 
@@ -28,4 +28,4 @@ Three in [`.tests/letter.test.tsx`](../../package/.tests/letter.test.tsx): at le
 
 Typecheck 0 errors, quick build fresh, 64 of 64 across six files on 2026-09-22, committed locally and not pushed.
 
-**Names.** Doug's: `Letter`. Ours, flagged: `LetterSpecification` after the others; the rule `$holdsNoComposition`.
+**Names.** Doug's: `Letter`. Ours, flagged: `LetterSpecification` after the others; the rule `$containsNoComposition`.

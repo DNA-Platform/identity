@@ -39,7 +39,7 @@ Every styled component — a Format's layer, an anchor, the theme's element, a l
 
 ## The layers
 
-Between a writing's own element and its parent's stand as many `div.pd-container`, `a.pd-container`, `header.pd-container` as were said of it, outer to inner in the order they were added. **A rule crosses them and never counts them**: by descendant always; never `>`, `+`, `~`, `:first-child`, `:nth-child`, `:has()`. A layout that must place a writing's element rather than its layers says `display: contents` of the layers it crosses, under its own class, which is how the manual's explorer places a cover's header and a table's nav. A rule written to the layers of one galley breaks on the next, and [the trials of Sprint 95](../projection/100-sprint-95--pages-formats-and-words.md#trials) are the record of it.
+Between a writing's own element and its parent's stand as many `div.pd-container`, `a.pd-container`, `header.pd-container` as there are formats on it, outer to inner in the order they were added. **A rule crosses them and never counts them**: by descendant always; never `>`, `+`, `~`, `:first-child`, `:nth-child`, `:has()`. A layout that must place a writing's element rather than its layers says `display: contents` of the layers it crosses, under its own class, which is how the manual's explorer places a cover's header and a table's nav. A rule written to the layers of one galley breaks on the next, and [the trials of Sprint 95](../projection/100-sprint-95--pages-formats-and-words.md#trials) are the record of it.
 
 ## And what is gone
 

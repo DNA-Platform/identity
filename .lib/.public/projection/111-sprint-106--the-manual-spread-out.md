@@ -4,7 +4,7 @@
 - **coauthor:** [Cathy](../../../../.claude/library/..teamsmanship/..team/cathy/cathy-and-the-reactive-canvas/.cover.md), [Phillip](../../../../.claude/library/..teamsmanship/..team/phillip/phillip-and-the-visible-layer/.cover.md), [Gabby](../../../../.claude/library/..teamsmanship/..team/gabby/gabby-and-the-visual-voice/.cover.md), [Queenie](../../../../.claude/library/..teamsmanship/..team/queenie/queenie-and-the-specification/.cover.md), [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
 - **state:** **built, verified, bound and committed 2026-10-10, the day it was planned on Doug's three questions of the manual's abstraction as [Sprint 105](110-sprint-105--the-manual-inside-a-book.md) closed; his reading of the books and his audit of the code outstanding.** Nothing under the package changed; the ideas that would belong to `.public` are written as [pitches](#pitches) for his word and the library builds on what the framework gives today.
 - **workflow:** [the feature workflow](../../../../.claude/library/..teamsmanship/19-workflows.md#the-feature-workflow). **style:** [The Coding Style](../the-coding-style/03-the-coding-style.md).
-- ***The title is a PROXY. Every class named here is named by [How a Thing Is Named](../the-coding-style/09-how-a-thing-is-named.md) and flagged where he reads.***
+- ***The title is a PROXY. Every class named here is named by [How a Name Is Found](../the-coding-style/09-how-a-name-is-found.md) and flagged where he reads.***
 
 ---
 

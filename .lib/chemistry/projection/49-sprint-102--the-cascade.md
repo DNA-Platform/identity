@@ -91,3 +91,38 @@
 - **The closure compared by source** — *built: a function prop is compared by identity.* **The plain component beneath a skipped chemical** — *a documented limit.*
 
 **New names, proxies:** none exported; the six internal symbols. **Reverted on the suite's evidence:** `holder`.
+
+## <a id="the-ancestors-readers"></a>The ancestors' readers, 26 December 2026
+
+**Built and uncommitted, on Doug's words:** *"You can explore the $CHemistry change but it has to not break tests and it has to be done with a very serious /catchup to chemistty code."* And, the same hour: *"Remember to be very careful with $Chemistry. It is sophisticated and complex."*
+
+**The defect.** This sprint added `wakeReaders(chem)` to the last loop of `finalize`, which runs over every dirty chemical, and the ancestors of a written chemical are dirty by the upward walk. So inside a handler a write woke the readers of every ancestor. Outside one, `diffuse` wakes the readers of the written chemical and only reacts the ancestors. The two paths were [said to be symmetric](../reactivity/03-cross-chemical-writes.md) and were not, and [the performance contract](../testing/03-the-performance-contract.md)'s second regime, a per-event cost that does not scale with the tree, did not hold for a tree whose members read their ancestors.
+
+**Why it was not seen.** This sprint's measure was a synthetic book in which nothing read its chapter or its book. In the public library every paragraph and every list of interactives asks for its book while it renders: the Books chapter had 175 readers and its book 180, and one hold of a summary drew 2,887 components in 622 ms.
+
+**The promise first, in the primitives,** three in [`the-cascade.test.tsx`](../../package/tests/react/the-cascade.test.tsx) under *a write wakes the readers of what was written, never of what holds it*: a chapter of six lines, each reading the chapter's title while it draws.
+
+- A line's write in a handler draws it and its chapter, and the lines beside it do not draw. **Red before the fix: 10 draws where 0 were promised.**
+- The same write outside a handler, the same. Green before and after, which is the asymmetry measured.
+- A write to the chapter in a handler wakes every line that read it. Green before and after.
+
+**The fix,** in [`scope.ts`](../../package/src/implementation/scope.ts): `finalize` keeps the chemicals that changed, written or with a read that changed, apart from the ancestors it walks up to. Every dirty chemical is reacted as before, so a paragraph's write still draws its chapter and its book. Only the changed ones have their readers woken.
+
+**Why nothing that needs waking is missed.** A reader that reached a descendant's reactive state through an ancestor's accessor also read the descendant, since every getter on the way notes its own read, so the descendant's write wakes it directly. What is no longer refreshed is a reader of an ancestor's inert member that a descendant's handler changed, which the contract already lists among its limits.
+
+**Measured.**
+
+| | before | after |
+|---|---|---|
+| the three promises | 1 red | 3 green |
+| chemistry's suite | 965 of 965 without them | **966 of 966**, 79 files |
+| `tsc --noEmit` | 0 | 0 |
+| `dist` | | rebuilt with `rollup -c --forceExit`; it differs from the old bundle in `finalize` and nowhere else |
+| the public package's suite against the dist | 367 kept, 12 not | **the same 367 and the same 12, at the same counts**: the literal mount and cascade counts this chapter left to be re-pinned |
+| the binder, unit and regression | 277 kept, 1 not | the same; the one is its arrival check |
+| the public library's own tests in a browser, 11 files | 186 of 213 | **186 of 213, the two runs identical line for line** |
+| one hold of a summary in Books, development build | 622 ms, 2,887 components | 45 to 61 ms, 310 components |
+
+**A trap for the next run on Windows:** `vitest` started from a path spelled `c:/` fails every file with *Cannot read properties of undefined (reading 'config')*, since the runner is loaded twice under two spellings. Start it from `C:/`.
+
+**Where it stands:** local, uncommitted, the dist rebuilt, the workbench serving it. Doug's to keep or to take back; taking it back is the one edit in `finalize`, the three promises and a rebuild. **Chapters tended:** [scope tracking](../reactivity/02-scope-tracking.md), [cross-chemical writes](../reactivity/03-cross-chemical-writes.md), [diffuse](../reactivity/05-diffuse.md).

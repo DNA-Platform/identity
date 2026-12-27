@@ -49,7 +49,7 @@ A line each: a rule that held or a thing that bit, and where it is caught. The r
 ## The notation
 
 - **A line break before `<Means>` swallows the space before it.** A line of JSX keeps the word and its reference together.
-- **A thing said of a writing is an annotation in the chapter, never found by position and never written into a name**: the opening paragraph said `First`, a brief said `Brief`, a concept's number drawn as the note of the annotation that says it is a concept.
+- **What is true of a writing is an annotation in the chapter, never found by position and never written into a name**: the opening paragraph said `First`, a brief said `Brief`, a concept's number drawn as the note of the annotation that says it is a concept.
 - **A close, a subject, a way back is a reference written in the chapter**, never an address composed in code; a reference's text is its compiled address.
 
 ## What a page may know of another book
@@ -62,7 +62,7 @@ A line each: a rule that held or a thing that bit, and where it is caught. The r
 ## What the bookshelf's build found — 2026-10-07
 
 - **A chapter held in an annotation's field and never appended has run its `$Define`**, since a chemical defines itself at its construction: `Author` has its `means`, `Scheme` its colours, the drawing its markup, all read off a held cover. What a held chapter has not had is `$Bound`, which the book walks only through its text — a held cover's `BookLink` would not know its book.
-- **A thing said of a cover with several values takes them as props, which land on `$`-fields** — `<Scheme ground="…" band="…" />` is `$ground`, `$band`, as `Append`'s `identifier` is `$identifier` — and sets them where the thing is drawn through a styled wrapper bound to the instance, `Coloured`'s device: the cover's own element through `defines`, and anything drawn *from* the cover by wrapping the drawing in the scheme's `painted`. A theme then reads `var(--band)` and knows no book by name.
+- **An annotation on a cover with several values takes them as props, which land on `$`-fields** — `<Scheme ground="…" band="…" />` is `$ground`, `$band`, as `Append`'s `identifier` is `$identifier` — and sets them where the thing is drawn through a styled wrapper bound to the instance, `Coloured`'s device: the cover's own element through `defines`, and anything drawn *from* the cover by wrapping the drawing in the scheme's `painted`. A theme then reads `var(--band)` and knows no book by name.
 - **The type of book stands in the manual and the library's book file is one line** — `export default class $Library extends $Catalogue { }` — the registrations on the type inherited, as the manual's own book file has always been. A theme that reads a class an annotation puts on belongs in the same chapter as that annotation, or a second library cannot wear it.
 - **A theme part named for a value of the base is the shadowing the previous build warned of, met again**: `bar()` beside `bar = '#0c1b1f'` threw *this.bar is not a function* at the first draw. Read the base's fields before naming a part.
 - **The base's `pages` leaves the appendix out** — it is what the turn walks — **and a book that draws its pages by walking `pages` never draws an appendix chapter.** Pages are drawn from `chapters`; the turn from `pages`.

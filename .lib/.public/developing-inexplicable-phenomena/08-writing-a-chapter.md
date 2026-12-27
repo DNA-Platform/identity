@@ -23,7 +23,9 @@
 
 2.1 A chapter refers, the way an encyclopedia does, to the parts of the library a reader needs to understand its words, and the reader can see that it does. Doug, 2026-12-15: *"I also don't see references. You are writing Wikipedia pages without reference."* Asked what he meant: *"I mean it should have references to related parts of the library... You cite what the user needs to understand the words they read, not the design that helped you choose the words"*.
 
-2.2 A chapter carries no citation: no footnote, no "Doug said", no date of a ruling, nothing of how the design was decided. Doug, 2026-12-15: *"No citations in here... You don't cite me. You don't cite meta things."* Those belong to the record of the sprint.
+2.2 A chapter never cites him or how its words were chosen: no "Doug said", no date of a ruling, nothing of how the design was decided. Doug, 2026-12-15: *"No citations in here... You don't cite me. You don't cite meta things."* Those belong to the record of the sprint.
+
+2.2.1 A footnote, a see also and an outside source are open. This clause first said no footnote, which read too much into a ruling about citing him. Doug, 2026-12-27, among the ways of writing he asked for: *"[see also: link, link, link]"*, citations to outside sources, and footnotes that, pressed, *"appear over the paragraph too like the summary sentence, and then you can click them again to make them disappear"*. None is built. How each is written is decided in [the brainstorm of Sprint 136](../projection/141-sprint-136--the-final-draft.md#brainstorm), and 2.3 still holds: whatever a reader can follow is checked by the binder.
 
 2.3 Every reference is a Means or a Mention the binder resolves, and nothing a reader can follow is left unchecked. Doug, 2026-12-15: *"You know you need to use real .public links right? We need referential integrity. No link can be unchecked by the binder."*
 
@@ -49,6 +51,8 @@
 
 4.3.2 What the library formalizes is never said around the library before it is formalized. The library speaks its own metaphor, letters to libraries, and the account of consciousness stands only in his Vision, as a self-portrait. Doug, 2026-12-18: *"hopefully that provides some meaning and it can go in vision. Do NOT sprinkle that around the library. We don't run around saying what we formalize until wr do. We build the library metaphor. The canoncail semantics of SRT is library semantics so that will help use"*, and *"it can be expressed right now in my autobiography because I am painting a self-portait. It is the way I comprehend who I am from my first-person perspective"*.
 
+4.3.3 A design book is a technical book. It expresses a design and documents why the design is as it is, and it is never told as a story. It is a little stylish, as documentation goes, because what it documents is design. Doug, 2026-12-27: *"This is a technical book right? It expresses a design. It's not a novel. It is a documentation of technical aesethetics."* And: *"it should be a bit stylish as far as documentation goes because we are documenting design. We are documenting the why of the design"*. What a writer asks of a part while planning it is never printed as a run of questions: *"we are not presenting a series of what questions, though if they help you, that's okay"*. How the manuals nearest to it are built is in [the brainstorm of Sprint 136](../projection/141-sprint-136--the-final-draft.md#references).
+
 4.4 A reference manual is his logic: the most serious kind and the one that asks the clearest vision. It opens on the principle and then names the parts, why each abstraction is as it is and how they fit together, and it echoes the design chapter of what it documents. Asked, he chose the vision first over a definition alone.
 
 4.5 The project book, a catalogue and Inexplicable Colors are owed a policy of their own, learned from him by example as these were.
@@ -59,9 +63,15 @@
 
 4.8 The canonical forms of his words come from the semantics of writing, from letters to libraries, with writing and books in the middle. Doug, 2026-12-18: *"You can probably polish it a bit just by learning my lexicon. Though note that I choose canonical forms of words in the semantics of letters to libraries with writing and books in the middle that are extremely relatable. The library is the space that people exist in and it should be easy to navigate"*.
 
+4.9 The design book and the Reference Manual are code documentation: austere, serious and declarative, the person reading referred to not at all, a title or a label a plain noun, nothing cute. Doug, 2026-12-27: *"How many times do I have to use the word austere"*. The six points that follow from it are in [How He Wants Writing to Be](09-how-he-wants-writing-to-be.md#register).
+
+4.10 Nobody acts who is not there. The library may act, a person presses, and a class in a sentence about code does what its method is named for. A book, a chapter, a type or an annotation never keeps, holds, decides, writes or says, and the phrase struck library wide on 2026-12-27 is never written in any form. Doug, the same night: *"Why is anyone speaking at all?"* The six reasons and the plain words are in [the same chapter](09-how-he-wants-writing-to-be.md#agency).
+
 ## <a id="summaries"></a>5. Summaries
 
 5.1 Every paragraph carries a Summary, the package's own annotation, written after its language is drafted. Doug, 2026-12-18: *"After the language is drafted, summaries need to be input everywhere, but you need to feel like you are writing something moderately durable. You need to ask me many questions to learn how I would write things"*; and asked what a summary should be: *"Durable in the sense that the writing is dirable. The summaries are then durable because the writing it"*. A summary lasts because the writing it summarizes is written to last, so the writing comes first.
+
+5.2 A summary has no one form. It is the most useful sentence a reader could read in that paragraph's place, and it is engaging, so that a reader who reads only the summaries, pressing where they lead, comes away with a decent overview of the whole chapter. Read the summaries of a chapter in order before calling them done. Doug, 2026-12-22, asked whether a summary is one sentence that stands alone, the bare claim, or the claim and its reason: *"There is no one answer to this. What would be the most useful sentence for a reader to read? It should be engaging. Reading only those and clicking shoudl help the reader get a decent overview of the whole chapter."*
 
 ## <a id="figures-by-kind"></a>6. The kinds of figure
 

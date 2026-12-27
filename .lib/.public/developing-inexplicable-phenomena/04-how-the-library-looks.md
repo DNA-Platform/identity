@@ -116,3 +116,5 @@
 7.3 The bookmark is Doug's Tiffany Blue to its edge, the one shape whose outline does not deepen.
 
 7.4 The fold of a figure stands alone inside the figure, in its corner, level with the bookmark. A folded figure stays where it was as a band, with the fold still under the pointer, and says nothing the figure did not say. Doug, the same day: *"collapse seems to sometimes reveal soemthing that was hidden. It neesd to be more natural"*. A new kind of figure says in the theme which line of it is kept; with none it folds to an empty band, never to a word made up for it.
+
+7.5 The icons and the Tiffany bookmark are approved. Doug, 2026-12-20: *"I approve the icon design. Yes I approve Tiffany Blue too"*. They are promises in Books, and so is the whole view: the names and the structure of the code may change, and what a reader sees may not. [The Tests of This Book](../../../reference/2.4.8-on-tests.tsx) holds it.

@@ -39,7 +39,7 @@ EVERY ENTRY OF THE TABLE IS A BRANCH, Sprint 131: the table is the editor's tree
 
 ## <a id="bound-table"></a>`$TheLibrary.$Bound()`, `const table`
 
-AND THE TABLE IS A CONTENT TREE, Doug, 2026-12-07: "the table needs to be specified for all reference manuals in the reference manual", and of its name, "How about ContentTree - a cross between a file tree and a tbale of contents." Said of the table here, once, for every book, so no table writes it; and said before the navigation below, so the navigation stays nearest the table's element and the tree's head stands outside it.
+AND THE TABLE IS A CONTENT TREE, Doug, 2026-12-07: "the table needs to be specified for all reference manuals in the reference manual", and of its name, "How about ContentTree - a cross between a file tree and a tbale of contents." On the table here, once, for every book, so no table writes it; and said before the navigation below, so the navigation stays nearest the table's element and the tree's head stands outside it.
 
 *His later word that day: "Yes referenec manuals are special. They get their own parts. Every other book is normal." The tree is now drawn in a manual's wide view. Whether the book still says it of every table was not checked against the code of 7 December.*
 

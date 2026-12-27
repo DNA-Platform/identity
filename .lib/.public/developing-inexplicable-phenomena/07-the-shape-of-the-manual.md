@@ -31,7 +31,7 @@
 
 2.4 The numbered clauses are struck. Doug, 2026-12-08, on five clauses of the chapter that was The Chapter: *"This is no good ... we don't need it. I want writing to be very minimal."* The manual as it stood with its clauses is at commit `24ffdeba`. Where a chapter of this book cites a clause of the manual by its number, it cites that commit.
 
-2.5 The binder holds a manual to one rule now: every chapter of a reference manual stands in a part. The rules that numbered its sections and clauses went with the clauses.
+2.5 The binder holds a manual to one rule now: every chapter of a reference manual is in a part. The rules that numbered its sections and clauses went with the clauses.
 
 2.6 This overrides [No Comments](01-no-comments.md#where-a-note-goes) 2.1. What the code is, is no longer said in clauses of its chapter. A note that would have been a clause goes in this branch library.
 

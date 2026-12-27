@@ -4,7 +4,7 @@
 - **coauthor:** [Phillip](../../../../.claude/library/..teamsmanship/..team/phillip/phillip-and-the-visible-layer/.cover.md), [Gabby](../../../../.claude/library/..teamsmanship/..team/gabby/gabby-and-the-visual-voice/.cover.md), [Queenie](../../../../.claude/library/..teamsmanship/..team/queenie/queenie-and-the-specification/.cover.md), [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
 - **state:** **built and verified 2026-10-09, the evening it was opened on his two answers as [Sprint 104](109-sprint-104--parts-and-the-manual.md) closed; his reading of the three books on 4242 and of the copy, and his audit of the code, outstanding.** Nothing under the package changed; everything is his library's, where he handed the decisions over: *"I own .public. You own the abstraction in my library. You can make these decisions."*
 - **workflow:** [the feature workflow](../../../../.claude/library/..teamsmanship/19-workflows.md#the-feature-workflow). **style:** [The Coding Style](../the-coding-style/03-the-coding-style.md).
-- ***The title is a PROXY. The context class and the row that leads out are named by [How a Thing Is Named](../the-coding-style/09-how-a-thing-is-named.md) and flagged where he reads.***
+- ***The title is a PROXY. The context class and the row that leads out are named by [How a Name Is Found](../the-coding-style/09-how-a-name-is-found.md) and flagged where he reads.***
 
 ---
 

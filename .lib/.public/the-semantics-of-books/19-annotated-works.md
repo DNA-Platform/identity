@@ -25,7 +25,7 @@
 | `duplicated`, `Copies` | staging | no | none exact — a book set again under N names is no edition — so they stay |
 | `$CountingBook` | [the render promises](../../package/.tests/renders.test.tsx) | no | **renamed:** `$Ledger`, a book that keeps count |
 | `$Reading`, `$Unreading`, `$Looking` | the render and book promises | reading is writing's own | — |
-| `One` … `Four`, `The Table` | [the grid promise](../../package/.tests/table.test.tsx) | entries from no work | **renamed:** the First Folio's Catalogue — *The Tempest*, *Twelfth Night*, the Histories, *Hamlet*, and *A Catalogue* said of the chapter |
+| `One` … `Four`, `The Table` | [the grid promise](../../package/.tests/table.test.tsx) | entries from no work | **renamed:** the First Folio's Catalogue — *The Tempest*, *Twelfth Night*, the Histories, *Hamlet*, and *A Catalogue* on the chapter |
 | `Budding`, `Grafting`, `Growing` | [the writing promises](../../package/.tests/writing.test.tsx) | no — the garden | **renamed:** `Marking`, an annotation that writes a Mark; `Glossing`, one that writes a Marking a generation later — commentary calling for commentary; `Drafting`, a writing whose `draft()` writes more |
 
 ## Annotated works beside what we built
@@ -45,7 +45,7 @@
 | ***Pale Fire***, 1962 | a poem, a commentary that overruns it, an index that is a web of its own | Narrative taking the Parentheticals behind it out of expression; the catalogue | **partial** — no index chapter yet |
 | **The palimpsest** | a page scraped and written over, the under-text still legible | `erase` takes back exactly what `defines` put | **the contrast, by design** — our pages keep no trace |
 
-**The three partial rows are one gap.** The Glossa, the Talmud page and *Pale Fire* each need what [the front matter already flags](../library/01-books-in-annotations.md#what-is-not-drawn-yet): the page's shape — a center, margins, a place beside the text for what is said of it. They are the most beautiful annotated works there are, and they are what that flag is for.
+**The three partial rows are one gap.** The Glossa, the Talmud page and *Pale Fire* each need what [the front matter already flags](../library/01-books-in-annotations.md#what-is-not-drawn-yet): the page's shape — a center, margins, a place beside the text for its commentary. They are the most beautiful annotated works there are, and they are what that flag is for.
 
 ## Seen as a cell
 
@@ -54,7 +54,7 @@
 | in an annotated work | in a cell |
 |---|---|
 | the text | the sequence |
-| an annotation said of a passage | a feature annotated on the genome — bioinformatics' own word for it |
+| an annotation on a passage | a feature annotated on the genome — bioinformatics' own word for it |
 | a rubric: a mark that changes no word | an epigenetic mark — methylation, a histone mark — changing no base, read by the machinery |
 | a parenthetical: on the page, and hidden | an intron: transcribed, then spliced out of what is expressed |
 | a gloss that sets another aside | a repressor silencing a gene |
@@ -70,4 +70,4 @@
 
 ## What it asks of Doug
 
-Whether the page's shape — a center, margins, a place beside the text for what is said of it, with the Glossa and the Talmud page as its examples — is the next thing to build.
+Whether the page's shape — a center, margins, a place beside the text for its commentary, with the Glossa and the Talmud page as its examples — is the next thing to build.

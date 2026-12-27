@@ -17,7 +17,7 @@
 | `$Means.$Define` | stands a Reference holding the identifier — the url | Sprint 81 D4: the url comes from the compiler |
 | `$Means.means` | the Reference it stands, `annotations.expressed($Reference)` | ours |
 | `write()` | the name, on both | Sprint 81: the words and never the syntax |
-| `MentionSpecification` · `MeansSpecification` | **a mention says what it mentions** · **a means says what it means** — a content that is not the compiler's form is refused | Sprint 81 R8, R9 |
+| `MentionSpecification` · `MeansSpecification` | **a mention has the identifier it mentions** · **a means has the url it means** — a content that is not the compiler's form is refused | Sprint 81 R8, R9 |
 
 ## How they are extended
 

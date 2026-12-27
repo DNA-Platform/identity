@@ -10,9 +10,9 @@
 
 ## What a Theme is, and when another
 
-**A Theme is a Format said of a book that provides, of which a book has one.** The base holds no property and no style: a library's theme is a subclass with reactive fields — the library's own, as many as it needs — and one styled component, composed of parts, that dresses the classes and every mark the library did not give a face. A book always has one: `$Book` stands the framework's in its `$Define` and *asks* for it, so a library registers its own on its book class, `$(TheLibrary, Theme)(LibraryTheme)`, and every book of the library inherits it; a book that wants another registers it on its own class, nearer. Uniqueness is expression's — every theme takes the themes behind it out of expression — and a reader switches one with `$is`: a new theme stands in front and replaces the one behind, nothing merged.
+**A Theme is a Format on a book that provides, of which a book has one.** The base holds no property and no style: a library's theme is a subclass with reactive fields — the library's own, as many as it needs — and one styled component, composed of parts, that dresses the classes and every mark the library did not give a face. A book always has one: `$Book` stands the framework's in its `$Define` and *asks* for it, so a library registers its own on its book class, `$(TheLibrary, Theme)(LibraryTheme)`, and every book of the library inherits it; a book that wants another registers it on its own class, nearer. Uniqueness is expression's — every theme takes the themes behind it out of expression — and a reader switches one with `$is`: a new theme stands in front and replaces the one behind, nothing merged.
 
-**When another theme:** a theme is said of a book and of nothing else. A subtree in other values — a dark chapter in a light book — is a Format that provides, [below](#formats), whose `theme` reaches another Theme; its subtree reads that theme's fields.
+**When another theme:** a theme is an annotation on a book and on nothing else. A subtree in other values — a dark chapter in a light book — is a Format that provides, [below](#formats), whose `theme` reaches another Theme; its subtree reads that theme's fields.
 
 ## How the properties flow
 

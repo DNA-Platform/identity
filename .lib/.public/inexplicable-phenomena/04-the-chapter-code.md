@@ -13,7 +13,7 @@ Two comments, in the order they stood in the file, each under the declaration it
 
 ## <a id="inset"></a>`class $Inset`
 
-AN INSET IS A CODE BLOCK SET INTO THE PROSE, Doug's word of 5 December 2026, "examples as code block insets", where a listing lists a file of the book's own. It takes the listing's night rather than a second palette, on the same word: "code blocks should look like code resources, that beautiful dark with highlighting against the book white of the view." A face and not a noun, by How a Thing Is Named: it writes nothing a Code does not already write, so it is a Code with a look, and the theme carries the look in its own part.
+AN INSET IS A CODE BLOCK SET INTO THE PROSE, Doug's word of 5 December 2026, "examples as code block insets", where a listing lists a file of the book's own. It takes the listing's night rather than a second palette, on the same word: "code blocks should look like code resources, that beautiful dark with highlighting against the book white of the view." A face and not a noun, by How a Name Is Found: it writes nothing a Code does not already write, so it is a Code with a look, and the theme carries the look in its own part.
 
 ## <a id="example"></a>`class $Example`
 

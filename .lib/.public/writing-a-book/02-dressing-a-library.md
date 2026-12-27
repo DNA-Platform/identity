@@ -8,7 +8,7 @@
 
 ## The three sentences
 
-**`.public` ships no style.** What it ships is *marks* — a class on every element saying what the writing is, `pd-paragraph`, or what was said of it, `pa-cover` — and the elements beneath them, with the meaning of a mark where meaning is structure: a Table's grid, a List's marker, a closed page hidden. The whole roster is [The Styling Surface](../the-styling-surface/.cover.md). A bare book is the browser's defaults, and nothing is designed against it; a library always dresses itself.
+**`.public` ships no style.** What it ships is *marks* — a class on every element saying what the writing is, `pd-paragraph`, or what annotates it, `pa-cover` — and the elements beneath them, with the meaning of a mark where meaning is structure: a Table's grid, a List's marker, a closed page hidden. The whole roster is [The Styling Surface](../the-styling-surface/.cover.md). A bare book is the browser's defaults, and nothing is designed against it; a library always dresses itself.
 
 **And it is dressed as every OO component framework with pluggable appearance is dressed.** Three sentences, which are the whole of the policy and the shape of everything below:
 

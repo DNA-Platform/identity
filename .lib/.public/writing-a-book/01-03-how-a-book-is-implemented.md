@@ -64,7 +64,7 @@
 
 - **No code in his library is a model.** The classes in `.me/.design` and `.me/.manual` got a design book standing so the designs could be chosen. They are read as what was tried and never as how it is done, and all of it is to be rewritten.
 - **The unit of the work is a reusable part and its place in the library,** not a book's page: a type of chapter; a base class of book that collects the types it knows and lays them out; a component that goes with a base class.
-- **The semantics come first and the look is said of them.** Content is marked for what it *is*, so that the same content can be restyled from outside through `$is` without being rewritten.
+- **The semantics come first and the look is applied to them.** Content is marked for what it *is*, so that the same content can be restyled from outside through `$is` without being rewritten.
 - **The designs are material.** Each is read for what it shows of a cover, a table of contents, a synopsis and the chapters, *through the lens of books in a library*, and none is a layout to transcribe.
 
 ## What the rest of these notes became

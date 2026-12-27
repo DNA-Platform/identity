@@ -18,7 +18,7 @@ Three moments put a class on an element, and knowing which tells you whether a r
 
 Every mark is on the page at the first paint, served; the one that moves after is a state, and it is a class toggled, never a rule rewritten.
 
-**And where a mark sits.** A writing draws its *own element* innermost — its tag, its `id`, every class its class and its annotations gave it — and each Format and each Reference stands a *layer* around it, outer to inner in the order they were added, every layer wearing `pd-container` and nothing of the writing's. So a rule reaches a mark **by descendant** — `.pa-cover .pd-title` — and never by child or sibling, since between any two writings stand as many layers as were said of them.
+**And where a mark sits.** A writing draws its *own element* innermost — its tag, its `id`, every class its class and its annotations gave it — and each Format and each Reference stands a *layer* around it, outer to inner in the order they were added, every layer wearing `pd-container` and nothing of the writing's. So a rule reaches a mark **by descendant** — `.pa-cover .pd-title` — and never by child or sibling, since between any two writings stand as many layers as there are formats on them.
 
 ## The seven levels
 
@@ -28,7 +28,7 @@ Every mark is on the page at the first paint, served; the one that moves after i
 | `pd-word` | `span` | `$Word.$Define` | an anchor when it means (Means, Previous, Next) | nothing, or `overflow-wrap` |
 | `pd-sentence` | `span` | `$Sentence.$Define` | none | nothing |
 | `pd-paragraph` | `div` | `$Paragraph.$Define`, Block replacing the span | none | the vertical rhythm: `margin-block` |
-| `pd-section` | `div` | `$Section.$Define` | a Table's or a List's layer when said of it | its spacing |
+| `pd-section` | `div` | `$Section.$Define` | a Table's or a List's layer when on it | its spacing |
 | `pd-chapter` | `div` | `$Chapter.$Define` | a Cover's `header`, a TableOfContents' `nav`, a library's Framed | its spacing, a top rule, a counter |
 | `pd-canonical` | the chapter's `div` | `$Chapter.$Define`; **taken off** by Cover, Synopsis and TableOfContents in their `defines` | — | *counted*: `.pd-canonical.pd-chapter { counter-increment: chapter }` and a label by `::before` |
 | `pd-book` | `div` | `$Book.$Define` | the theme's own element, outermost, carrying the custom properties | the measure, the page margins, `counter-reset` |

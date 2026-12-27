@@ -8,7 +8,7 @@
 
 ## What a cluster is, and the shape of every override
 
-**A Format is a shell of a class with `style` set to a styled component, and the marks it puts on the writing it is said of and on that writing's parts.** The styled component is a *layer* around the writing's own element, wearing `pd-container`; the marks stay on the writing and its parts, so the Format's template reaches them by descendant under its own layer, and so can anything above. The base's template carries what the marks *mean* — a grid, a marker, a hidden page — and no look.
+**A Format is a shell of a class with `style` set to a styled component, and the marks it puts on the writing it is on and on that writing's parts.** The styled component is a *layer* around the writing's own element, wearing `pd-container`; the marks stay on the writing and its parts, so the Format's template reaches them by descendant under its own layer, and so can anything above. The base's template carries what the marks *mean* — a grid, a marker, a hidden page — and no look.
 
 **Every override is the same four lines**, and the only choice is whether to extend the base's template or write another:
 
@@ -108,7 +108,7 @@ export class $LibraryCover extends $Cover {
 
 ## The clusters at a glance
 
-| Format | the writing it is said of | its own layer | the classes it owns | replaced by |
+| Format | the writing it is on | its own layer | the classes it owns | replaced by |
 |---|---|---|---|---|
 | Table | a composition | `div` | `pa-table`, `pa-row`, `pa-row-start-n`, `pa-col`, `pa-col-start-n`, `pa-col-span-n` | subclass, `style`, register |
 | List | a composition with parts | `div` | `pa-list`, `pa-ordered`, `pa-item` | the same |

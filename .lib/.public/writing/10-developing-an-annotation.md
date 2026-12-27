@@ -129,12 +129,12 @@ export class $Strict extends $Annotation {
 }
 
 export class StrictSpecification extends AnnotationSpecification {
-    @specify('a strict composition holds parts at its level or one below')
-    $holdsPartsAtOrOneBelow(composition: $Composition): void {
-        $check(composition instanceof $Composition, 'strict is said of a composition, and this is not one');
+    @specify('a strict composition contains parts at its level or one below')
+    $containsPartsAtOrOneBelow(composition: $Composition): void {
+        $check(composition instanceof $Composition, 'strict is an annotation on a composition, and this is not one');
         $check(composition.parts
             .every(part => part.level === composition.level || part.level === composition.level - 1),
-            'a strict composition holds parts at its level or one below, and this one holds another');
+            'a strict composition contains parts at its level or one below, and this one contains another');
     }
 }
 ```

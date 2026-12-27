@@ -100,12 +100,12 @@
 |---|---|---|---|---|
 | **books** | a folder holding a `.book.tsx` is a book, and has all three dot chapters | compiler | the inventory stops the bind | built |
 | | a book holds one cover, one synopsis and one table of contents | specifications | *a book has one cover*, and the synopsis and table likewise | built, U4 |
-| | a book holds chapters and books, and nothing below | specifications | *a strict composition holds parts at its level or one below* | built, U4 |
+| | a book holds chapters and books, and nothing below | specifications | *a strict composition contains parts at its level or one below* | built, U4 |
 | **chapters** | every chapter is titled | compiler | `NO-TITLE` | built |
 | | a chapter has one title, and a title stands in a chapter and holds the link it was given | specifications | *a chapter has one title*, *a title stands in a chapter*, *a title holds the link* | built, U1 |
-| | a chapter holds only writing | specifications | *a closed composition holds only writing* | built, U1 |
+| | a chapter holds only writing | specifications | *a closed composition contains only writing* | built, U1 |
 | **names and addresses** | the address table above | compiler, proof | `DUPLICATE-TITLE`, `SAME-ADDRESS`, `NO-ADDRESS`, `RESERVED-ADDRESS`, `RESOURCE-NAMES`, the proof | built |
-| **the cover** | a cover carries its Author and its Subject, and each of Author, Subject and About is said of a cover | specifications | *a cover carries its author*, *an author is said of a cover*, and the rest likewise | built, U2 and U3 |
+| **the cover** | a cover carries its Author and its Subject, and each of Author, Subject and About is an annotation on a cover | specifications | *a cover carries its author*, *an author is an annotation on a cover*, and the rest likewise | built, U2 and U3 |
 | | About names its own book | specifications | *about names its own book* | built, U3 |
 | | every title form in a cover names its book | compiler | a fault naming the cover | planned, U6 |
 | **the catalogue** | filing is a tree with one root | compiler | `CIRCULAR-CATALOGUE`, `NO-LIBRARY`, `TWO-LIBRARIES` | built |

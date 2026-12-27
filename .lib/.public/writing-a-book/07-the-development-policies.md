@@ -20,7 +20,7 @@ The policies rest on [the three sentences](02-dressing-a-library.md#the-three-se
 
 **How it fails.** A face writing `.pa-cover { margin-block: 0 }` ties with the theme's `.pd-chapter { margin-block }`; on the library's page the face wins, on Libby's the dark theme does. Found by the photographs on the night the test library was dressed: Libby's cover forty pixels low, every other page right.
 
-**The check.** A face's template never carries a rule whose selector is one `pa-` mark alone on the element the face is said of. A grep of a library's faces for `^\s*\.pa-[a-z-]+\s*\{` says so; a photograph of every page against the last signed galley says so without reading.
+**The check.** A face's template never carries a rule whose selector is one `pa-` mark alone on the element the face is on. A grep of a library's faces for `^\s*\.pa-[a-z-]+\s*\{` says so; a photograph of every page against the last signed galley says so without reading.
 
 **Where it holds.** [`5-the-faces.code.tsx`](../../package/.binding/.test/manual/5-the-faces.code.tsx): `.pd-chapter.pa-cover`, `.pd-chapter.pa-synopsis`, `.pd-chapter.pa-table-of-contents`; the theme's `.pd-chapter { margin-block }` for every chapter; seven pages at 0 pixels after the change, Libby's among them.
 
@@ -88,7 +88,7 @@ The policies rest on [the three sentences](02-dressing-a-library.md#the-three-se
 
 **The rule.** A rule names a mark, never an element type except the foreign elements the framework does not mark; it reaches a mark inside another by descendant, `.pa-cover .pd-title`, never by child, sibling or position; every quantity in it is a theme property; a state is a mark the class toggles, `pa-open`, and a rule reads it. [The Styling Surface](../the-styling-surface/01-the-base-themes-classes.md#writing-against-them--the-rules-of-the-surface) states it whole.
 
-**The mechanism.** Between any two writings stand as many layers as were said of them, each wearing `pd-container`; a Format in front stands one more. A rule written to the layers of one galley breaks on the next.
+**The mechanism.** Between any two writings stand as many layers as there are formats on them, each wearing `pd-container`; a Format in front stands one more. A rule written to the layers of one galley breaks on the next.
 
 **How it fails.** `.pd-heading + .pd-paragraph`, `:first-child`, `:has(> .pd-title)` — the test library's explorer still carries three such, Sprint 96's U9 carried, and its header-row rule was dead for a sprint because `:first-child` was the heading.
 

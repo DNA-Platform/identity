@@ -8,9 +8,9 @@
 
 ## The two groups, and the line between them
 
-**Every class in `src` marks what it is, and a library dresses marks.** A type of writing marks itself — `pd-paragraph`, `pd-title` — and an annotation marks the writing it is said of — `pa-reference`, `pa-table`. The marks are the whole of what the base says about appearance; the base ships no style. A library's theme is one styled component written against the marks, and that component is *the base sheet of that library*: what a library's author implements in the subclass of Theme they create.
+**Every class in `src` marks what it is, and a library dresses marks.** A type of writing marks itself — `pd-paragraph`, `pd-title` — and an annotation marks the writing it is on — `pa-reference`, `pa-table`. The marks are the whole of what the base says about appearance; the base ships no style. A library's theme is one styled component written against the marks, and that component is *the base sheet of that library*: what a library's author implements in the subclass of Theme they create.
 
-**The line between the two groups is whether the class is a box.** A *fundamental* annotation says what a writing is or means and carries a mechanism — a level, an anchor, an id, a hiding, a file — and no box of its own; its mark is dressed in the theme, and nothing is subclassed to change its look. A *replaceable* annotation is a box or a layout said of a writing — a grid, a list, a header, a navigation, a closed page — and carries its own styled component; a library that wants it to look otherwise subclasses it, writes its styled component, and uses its own in place of the framework's, by export or by registration. The policy is [P1 to P9](../projection/102-sprint-97--formats-are-the-unit-of-styled-components.md#the-policy); this chapter is the roster it governs.
+**The line between the two groups is whether the class is a box.** A *fundamental* annotation says what a writing is or means and carries a mechanism — a level, an anchor, an id, a hiding, a file — and no box of its own; its mark is dressed in the theme, and nothing is subclassed to change its look. A *replaceable* annotation is a box or a layout on a writing — a grid, a list, a header, a navigation, a closed page — and carries its own styled component; a library that wants it to look otherwise subclasses it, writes its styled component, and uses its own in place of the framework's, by export or by registration. The policy is [P1 to P9](../projection/102-sprint-97--formats-are-the-unit-of-styled-components.md#the-policy); this chapter is the roster it governs.
 
 ## The classes — what a writing is, dressed by mark in the theme
 
@@ -46,7 +46,7 @@
 
 *Each carries a mechanism and no box. A library dresses the mark in its theme and subclasses none of them for a look. Where one holds a styled field, the row says what it is for.*
 
-| class | said of | marks on the writing | the mechanism | dressed |
+| class | on | marks on the writing | the mechanism | dressed |
 |---|---|---|---|---|
 | `$Level` | a composition | — | the level, read from what was written in it | nothing to dress |
 | `$Strict` · `$Permissive` | a composition | — | what parts it holds, each taking its opposite out of expression | nothing |
@@ -63,11 +63,11 @@
 | `$Content` | an entry of a table of contents | `pa-reference` and, on its note, `pa-content` through `attrs` | a Reference whose note draws the entry's name in its **span**, a styled field | `.pa-content` by mark; the span replaced only with the table of contents it belongs to |
 | `$Theme` | a book | — | a Format that provides: its layer answers chemistry's `theme` with it, and chemistry hands its fields live to every template beneath, drawing its `style` as the book's layer; singular, every theme behind it out of expression; no field and no style of its own | **it is the base sheet** — a library's theme is a subclass with fields and the one styled component that dresses every mark above, registered on the library's book class, `$(TheLibrary, Theme)(LibraryTheme)` |
 
-## The replaceable Formats — a box said of a writing, subclassed and replaced
+## The replaceable Formats — a box on a writing, subclassed and replaced
 
 *Each is a Format: a shell of a class with `style` set to a styled component, and the marks it puts on the writing. The base's template carries what the marks mean and no look. A library that wants the box to look otherwise writes a subclass with its own styled component and uses it in place of the framework's.*
 
-| class | said of | marks | the base's template carries | what you write |
+| class | on | marks | the base's template carries | what you write |
 |---|---|---|---|---|
 | `$Table` | a composition | `pa-table` on it; at the bind `pa-row`, `pa-row-start-n` on each row, `pa-col`, `pa-col-start-n`, `pa-col-span-n` on each cell | the grid; rows and the anchor around a linked cell `display: contents`; the twelve starts and spans — what the marks mean | `class $LibraryTable extends $Table { style = selection(this.style)\`.pa-col { … } .pa-row:first-child .pa-col { … }\` }` — extending the grid, or `selection.div\`…\`` for a grid of your own |
 | `$List` | a composition with parts | `pa-list`, `pa-ordered` on it; `pa-item` on each item at the bind | the item and its marker, decimal when ordered | `class $LibraryList extends $List { style = … }` |

@@ -8,7 +8,7 @@
 
 ## What they are
 
-**Three Formats whose style is the semantic element, a layer around the writing, the element wearing its class.** Doug, 2026-09-27: *"think about what might be useful in terms of the basics - emphasis, underline, bold."* They are Cover's shape — a Format with an element for its `style` — said of any writing: a word, a sentence, a paragraph.
+**Three Formats whose style is the semantic element, a layer around the writing, the element wearing its class.** Doug, 2026-09-27: *"think about what might be useful in terms of the basics - emphasis, underline, bold."* They are Cover's shape — a Format with an element for its `style` — on any writing: a word, a sentence, a paragraph.
 
 | class | the element | the class its element wears |
 |---|---|---|
@@ -32,7 +32,7 @@ A reference <Word><Emphasis />names</Word> a thing and <Word><Bold />never</Word
 
 ## Promises
 
-Three in [`.tests/emphasis.test.tsx`](../../package/.tests/emphasis.test.tsx): each is a format that draws its element as a layer around the word, the element wearing its class and the word none; two on one word nest, the one written last innermost, each tag wearing its own class; each is said of any writing, a sentence as well as a word. In [the regression](../../package/.binding/.test/binding.regression.ts): the three in the argument's markup as their elements; in Chrome, the computed font style, weight and decoration on the paper's words.
+Three in [`.tests/emphasis.test.tsx`](../../package/.tests/emphasis.test.tsx): each is a format that draws its element as a layer around the word, the element wearing its class and the word none; two on one word nest, the one written last innermost, each tag wearing its own class; each is an annotation on any writing, a sentence as well as a word. In [the regression](../../package/.binding/.test/binding.regression.ts): the three in the argument's markup as their elements; in Chrome, the computed font style, weight and decoration on the paper's words.
 
 ## Gate
 

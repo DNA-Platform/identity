@@ -18,7 +18,7 @@ His design book groups its twenty-five concepts five ways, and the grouping is t
 
 | attribute | its values | what it is in the library |
 |---|---|---|
-| `data-layout` | `side`, `header`, `both`, `two`, `rail`, `cards` | **where the library's bar goes** — a Format said of the book: a side bar, a top bar, both, two top bars, a narrow rail, cards on a ground |
+| `data-layout` | `side`, `header`, `both`, `two`, `rail`, `cards` | **where the library's bar goes** — a Format on the book: a side bar, a top bar, both, two top bars, a narrow rail, cards on a ground |
 | `data-tone` | `dark`, `light` | **the theme** — a set of values: `--bar`, `--bar-fg`, `--bar-dim`, `--bar-on`, `--bar-line`, `--mark`, `--mark-fg` |
 | `data-at` | `library`, `subject`, `book`, `chat`, `author` | **which page of the library is open** — the library's own catalogue, a subject's, a book, a chapter of a conversation, the author |
 | `data-view` | `shelf`, `list` | **the rank the books are shown at** — covers, or names in rows |

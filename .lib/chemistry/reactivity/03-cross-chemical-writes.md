@@ -23,7 +23,7 @@ Click the toggle: the light wakes. Across instances, across the JSX tree, regard
 
 Reactive writes don't only fan out within the writer's scope — they walk the *catalyst graph*, the structural overlay that links composed chemicals through their `$parent` relationship. A write to `B.$x` finds B's scope, fires B's reactions, and propagates through B's derivatives. The writing handler's scope is irrelevant to who wakes.
 
-The in-scope and no-scope paths are symmetric — both walk `$$parent$$` upward, [diffuse](./05-diffuse.md) at once and `finalize` once at the close of the scope, so whoever composed the written chemical redraws.
+The in-scope and no-scope paths are symmetric — both walk `$$parent$$` upward, [diffuse](./05-diffuse.md) at once and `finalize` once at the close of the scope, so whoever composed the written chemical redraws. *Since 2026-12-26 they are symmetric in whom they wake as well: the readers of what changed, never the readers of an ancestor. Until then `finalize` woke those too.*
 
 ## Why it's surprising
 

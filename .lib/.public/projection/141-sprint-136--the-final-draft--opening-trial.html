@@ -1,0 +1,147 @@
+<style data-feature="opening">
+@keyframes pd-opening-pressed { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.7); } }
+.pd-opening { position: fixed; inset: 0; z-index: 60; --opening-paper: #fff; --opening-ink: color-mix(in oklch, #303030, #81d8d0 7%); --opening-space: 20px; --opening-front: min(calc((100vh - 7 * var(--opening-space)) * 2 / 3), calc(min(640px, 100vw) - 2 * var(--opening-space))); font-family: Georgia, "Times New Roman", serif; color: var(--opening-ink); pointer-events: none; }
+.pd-opening-page { position: absolute; inset: 0; background: var(--opening-paper); transition: opacity .15s ease; }
+.pd-opening-cover { position: absolute; inset-block-start: calc(8px + 3 * var(--opening-space)); inset-inline-start: max(calc(8px + var(--opening-space)), calc(50vw - var(--opening-front) / 2)); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; width: var(--opening-front); aspect-ratio: 2 / 3; padding: 3em 2em 1.75em; font-size: calc(var(--opening-front) / 22); text-align: center; border: 1px solid color-mix(in srgb, var(--opening-ink) 50%, var(--opening-paper)); background: var(--opening-paper); box-shadow: inset 0 0 0 .375em var(--opening-paper), inset 0 0 0 calc(.375em + 1px) color-mix(in srgb, var(--opening-ink) 35%, var(--opening-paper)), 2px 12px 28px -12px rgba(0, 0, 0, .45); transition: opacity .2s ease; }
+.pd-opening-cover::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 1.25em; background: linear-gradient(to right, color-mix(in srgb, var(--opening-ink) 22%, transparent), color-mix(in srgb, var(--opening-ink) 5%, transparent) 55%, transparent); }
+.pd-opening-name { margin-block: .15em .33em; font-size: 2.4em; line-height: 1.1; }
+.pd-opening-name > span { display: block; }
+.pd-opening-name::after { content: ''; display: block; width: 1.45em; margin: .375em auto 0; border-top: 1px solid color-mix(in srgb, var(--opening-ink) 50%, var(--opening-paper)); }
+.pd-opening-author { font-size: 1.15em; letter-spacing: .04em; }
+.pd-opening-tagline { margin-top: 1.15em; font-size: .95em; font-style: italic; opacity: .75; text-wrap: balance; }
+.pd-opening-subject { margin-top: auto; font-size: .74em; letter-spacing: .15em; text-transform: uppercase; opacity: .65; }
+.pd-opening-subject > i { margin-inline-end: .6em; letter-spacing: .02em; text-transform: none; opacity: .8; }
+.pd-opening-press { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: color-mix(in srgb, var(--opening-ink) 34%, transparent); opacity: 0; }
+.pd-opening-press.pa-pressed { animation: pd-opening-pressed .45s ease-out; }
+.pd-opening-edge { position: absolute; transform-origin: 0 0; background: color-mix(in srgb, var(--opening-ink) 50%, var(--opening-paper)); transition: transform 1.1s cubic-bezier(.12, .78, .2, 1), opacity .2s ease; }
+</style>
+<script type="application/json" data-feature="opening">
+{
+    "label": "Opening",
+    "state": "trial",
+    "implementation": "A press on a cover starts the opening one frame before the book turns to its chapter, and the opening changes only transform and opacity, the two a browser keeps animating while the page builds the chapter. Measured in the workbench on Books: the page cannot answer for a second after the press, and a cover grown through that second was shown every 17 ms. The outline grows fast and then ever more slowly, so it is still moving whenever the chapter is ready, and the opening lasts as long as the chapter takes.",
+    "question": "What happens between a press on a cover and the first chapter?",
+    "choices": [
+        {
+            "id": "waits",
+            "label": "Nothing, then a fade",
+            "says": "As today. The cover waits until the chapter is ready, then fades, and the book arrives.",
+            "picture": [[32,14,20,1,"ink"],[32,43,20,1,"ink"],[32,14,1,30,"ink"],[51,14,1,30,"ink"],[37,20,10,2,"ink"],[39,25,6,1,"faint"]]
+        },
+        {
+            "id": "screen",
+            "label": "The cover’s shape grows to the screen",
+            "says": "Its words go at the press. Its outline grows to the whole screen, and goes as the book comes up inside it.",
+            "picture": [[32,14,20,1,"faint"],[32,43,20,1,"faint"],[32,14,1,30,"faint"],[51,14,1,30,"faint"],[16,7,52,1,"faint"],[16,50,52,1,"faint"],[16,7,1,44,"faint"],[67,7,1,44,"faint"],[0,0,84,1,"ink"],[0,57,84,1,"ink"],[0,0,1,58,"ink"],[83,0,1,58,"ink"]]
+        },
+        {
+            "id": "page",
+            "label": "The cover’s shape becomes the page",
+            "says": "The same, but the outline grows into the chapter’s page, and the Navigator and Illustrator come up beside it.",
+            "picture": [[32,14,20,1,"faint"],[32,43,20,1,"faint"],[32,14,1,30,"faint"],[51,14,1,30,"faint"],[2,8,10,3,"faint"],[2,14,8,2,"faint"],[2,19,8,2,"faint"],[62,4,20,50,"glow"],[18,0,40,1,"ink"],[18,57,40,1,"ink"],[18,0,1,58,"ink"],[57,0,1,58,"ink"]]
+        }
+    ],
+    "details": [
+        {
+            "id": "wait",
+            "label": "The chapter is ready after",
+            "value": "1000",
+            "with": [
+                "waits",
+                "screen",
+                "page"
+            ],
+            "choices": [
+                [
+                    "200",
+                    "0.2 s"
+                ],
+                [
+                    "500",
+                    "0.5 s"
+                ],
+                [
+                    "1000",
+                    "1 s, as Books is today"
+                ]
+            ]
+        }
+    ],
+    "data": {
+        "lines": [
+            ".Public",
+            "Design"
+        ],
+        "author": "Doug",
+        "tagline": "The designs of the library, one chapter each.",
+        "subject": "Inexplicable Phenomena"
+    }
+}
+</script>
+<script data-feature="opening">
+{
+    let playing;
+    design.feature('opening', () => {}, ({ chapter }) => {
+        playing?.();
+        const { data } = design.features.find(one => one.id === 'opening');
+        const kept = (() => { try { return JSON.parse(localStorage.getItem(`${design.name.toLowerCase().replace(/\W+/gu, '-')}-answers`) ?? '{}'); } catch { return {}; } })();
+        const choice = kept.opening ?? 'waits';
+        const wait = Number(kept.wait ?? 1000);
+        scrollTo(0, 0);
+        const layer = design.make('div', 'pd-opening');
+        const page = design.make('div', 'pd-opening-page');
+        const cover = design.make('div', 'pd-opening-cover');
+        const name = design.make('div', 'pd-opening-name');
+        for (const line of data.lines) name.append(design.make('span', '', line));
+        const subject = design.make('div', 'pd-opening-subject');
+        subject.append(design.make('i', '', 'Subject'), data.subject);
+        cover.append(name, design.make('div', 'pd-opening-author', data.author), design.make('div', 'pd-opening-tagline', data.tagline), subject);
+        const press = design.make('span', 'pd-opening-press');
+        layer.append(page, cover, press);
+        document.body.append(layer);
+        const timers = [];
+        const after = (ms, run) => timers.push(setTimeout(run, ms));
+        playing = () => {
+            for (const one of timers) clearTimeout(one);
+            layer.remove();
+            playing = undefined;
+        };
+        const stood = cover.getBoundingClientRect();
+        press.style.left = `${stood.left + stood.width / 2}px`;
+        press.style.top = `${stood.top + stood.height * 0.72}px`;
+        const column = chapter.getBoundingClientRect();
+        const to = choice === 'page' ? { x: column.left, y: 0, width: column.width, height: innerHeight } : { x: 0, y: 0, width: innerWidth, height: innerHeight };
+        const edges = choice === 'waits' ? [] : [
+            [stood.left, stood.top, stood.width, 1, `translate(${to.x - stood.left}px, ${to.y - stood.top}px) scaleX(${to.width / stood.width})`],
+            [stood.left, stood.bottom - 1, stood.width, 1, `translate(${to.x - stood.left}px, ${to.y + to.height - stood.bottom}px) scaleX(${to.width / stood.width})`],
+            [stood.left, stood.top, 1, stood.height, `translate(${to.x - stood.left}px, ${to.y - stood.top}px) scaleY(${to.height / stood.height})`],
+            [stood.right - 1, stood.top, 1, stood.height, `translate(${to.x + to.width - stood.right}px, ${to.y - stood.top}px) scaleY(${to.height / stood.height})`],
+        ].map(([left, top, width, height, grown]) => {
+            const edge = design.make('span', 'pd-opening-edge');
+            Object.assign(edge.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+            layer.append(edge);
+            return [edge, grown];
+        });
+        const arrive = at => {
+            after(at, () => {
+                page.style.opacity = '0';
+                for (const [edge] of edges) edge.style.opacity = '0';
+            });
+            after(at + 260, () => playing?.());
+        };
+        after(700, () => {
+            press.classList.add('pa-pressed');
+            if (choice === 'waits') {
+                after(wait, () => { cover.style.opacity = '0'; });
+                arrive(wait + 200);
+                return;
+            }
+            cover.style.transitionDuration = '.15s';
+            cover.style.opacity = '0';
+            for (const [edge, grown] of edges) edge.style.transform = grown;
+            arrive(Math.max(wait, 320));
+        });
+        return chapter;
+    });
+}
+</script>

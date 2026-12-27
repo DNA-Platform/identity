@@ -18,7 +18,7 @@
 | `append` | the Append it interfaces, among the chapter's annotations |
 | `contents` | that append's text, copied |
 | `write()` | the author's own text, then the contents — the general form every figure draws through |
-| `FigureSpecification` | **a figure names an append its chapter holds** — *"whatever base class interacts with a resource throws if it's not found"* |
+| `FigureSpecification` | **a figure names an append of its chapter** — *"whatever base class interacts with a resource throws if it's not found"* |
 
 ## How it is extended
 

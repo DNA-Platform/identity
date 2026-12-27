@@ -18,8 +18,8 @@
 | `.$Define()` | reads its compiled `[text](url)` through the binder and stands `<Reference>{url}</Reference>` among its own annotations | *"Annotations of Annotations"* |
 | `.write()` | draws its words | — |
 | `Topic` | Subject's twin for the compiler's third relation, the catalogue a book stands in besides its subject; a cover may name as many as catalogue it, each answering `name` and `means` as a subject does — **added 2026-10-14** | Doug, [Sprint 109](../projection/114-sprint-109--dougs-importer.md): *"We should have a Topic like we have a Subject in the actual framework"* |
-| `AuthorSpecification` · `SubjectSpecification` · `TopicSpecification` | **an author is said of a cover** · **a subject is said of a cover** · **a topic is said of a cover** | R12 |
-| `AboutSpecification` | **about is said of a cover**; **about names its own book** — its url is its chapter's title's | *"it needs no name. Title and About cover it"* |
+| `AuthorSpecification` · `SubjectSpecification` · `TopicSpecification` | **an author is an annotation on a cover** · **a subject is an annotation on a cover** · **a topic is an annotation on a cover** | R12 |
+| `AboutSpecification` | **about is an annotation on a cover**; **about names its own book** — its url is its chapter's title's | *"it needs no name. Title and About cover it"* |
 
 **What each says, and how the compiler reads it:**
 
@@ -69,7 +69,7 @@ export default () => (
 
 ## Promises
 
-Six in the second half of [`.tests/cover.test.tsx`](../../package/.tests/cover.test.tsx): an author answers its words and a reference to its url standing among its own annotations; a subject and an about answer the same way; a topic answers as a subject does, and a cover may name several; each is said of a cover, and on the synopsis says so; about names its own book, its url its title's; a library's own author, under another name, answers the same. In the compiler's: a book filed under one about nothing raises `NOT-A-SUBJECT`, and a cover whose second title form names another book raises `TITLED-TWICE`; the structure reads the library, Libby and the persona as about something, [promised over the test library](../../package/.binding/catalogue/structure.test.ts).
+Six in the second half of [`.tests/cover.test.tsx`](../../package/.tests/cover.test.tsx): an author answers its words and a reference to its url standing among its own annotations; a subject and an about answer the same way; a topic answers as a subject does, and a cover may name several; each is an annotation on a cover, and on the synopsis says so; about names its own book, its url its title's; a library's own author, under another name, answers the same. In the compiler's: a book filed under one about nothing raises `NOT-A-SUBJECT`, and a cover whose second title form names another book raises `TITLED-TWICE`; the structure reads the library, Libby and the persona as about something, [promised over the test library](../../package/.binding/catalogue/structure.test.ts).
 
 ## Gate
 
