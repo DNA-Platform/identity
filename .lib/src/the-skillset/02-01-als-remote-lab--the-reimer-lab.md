@@ -201,6 +201,62 @@ So the 33328-standard processing of 33977 already exists in the lab's database. 
 
 **Where 33977's coordinates stand in the database** (`runs/lab/*-coordinates-33977.*`, 2026-10-05). All four scans are registered to stack 17-6 (`pipeline_stack.Registration`, method 5, every field). Segmentation and `ScanSet` exist for all four scans in both processings; segmentation 6 has 1,904, 1,630, 1,782 and 2,386 units on 12-1, 12-2, 17-1 and 17-3. `meso.StackCoordinates`, the populate that places each unit in the stack through that registration, exists only for **12-1 and 17-3, and only on segmentation 19**. So for 1-6-5 the populate is the one missing step. The delivered coordinates for 12-2 and 17-1 did not come from that table, so how they were made is a question for Erin.
 
+## 34451, at the source (2026-12-27)
+
+Doug, 2026-12-27, of the files Erin posted on Slack on 12-23: *"Can you figure out through /als-remote-lab how to
+get on the labs servers and pull this data ourselves?"*, *"Erin sent lots of files but I want to fetch it ourselves"*,
+*"Confirm that you can get it, and then audit the recordings and data and see what features it has compared to 33977."*
+
+**Where it is.** Erin's Slack files are copies of two folders on the lab's storage, written 2026-12-22:
+- `/mnt/lab/users/erin/nexport/34451 session 15-18 [suite2p with neuropil subtraction]/`: the two image exports
+  (`34451-15-1-1-19-7-GrayImageNet-30086557…zip`, `34451-18-1-…zip`) and four `cell_locations.csv`, of which 15-2's
+  and 17-1's hold a header and no rows;
+- `/mnt/lab/users/erin/DOI_full_traces/34451_<session>_<scan>_field<1-4>_activity.npz`: sixteen trace files, every
+  field of 15-1, 15-2, 17-1 and 18-1.
+
+**How it came.** As 34452 did on 2026-10-09: a `container --out` run of the collect script copies the files into
+doug's home on jr-compute003 with a SHA-256 manifest (`runs/lab/20261227-221837-collect-erin-34451.*`: 22 files, both
+archives passing their zip test), and `fetch collect-erin-34451 003 library/data/34451-suite2p-delivered/.archive`
+streams them here, each file checked. **The stream is slow through the box**: Tailscale finds no direct path to it and
+relays through its Dallas relay, about 0.36 MB/s here (1.5 GB in about 70 minutes). This machine's side is open (UDP
+works, the mapping does not vary); the relay is BCM's network. On BCM's VPN the direct route has no relay.
+
+**What the database holds** (`runs/lab/20261227-222212-inventory-34451-and-33977.*`, both animals in one query):
+- **2026-12-14, the delivered day, in 33977's design:** 15-1 images (11:12, 108 min) → 15-2 blank screen (13:04, 20
+  min) → stack 16-1 → 17-1 blank screen (13:54, 20 min) → 18-1 images (14:32, 114 min). 33977's day, 2026-08-04, ran
+  12-1 at 11:12, 12-2 at 13:03, 17-1 at 13:57 and 17-3 at 14:20.
+- **2026-09-01, an earlier day of the same design, not delivered:** 4-1 images, 4-2 and 8-1 blank screen, 9-1 images,
+  all in Suite2P (1-19, spike method 7), registered to stack 6-1 by method 4.
+- **Nothing records the injection**: no table for it, and every note is blank but two ("session 17 ran into an
+  error"; "imagenet_v2_gray, by Yu-Yau" on 17-2 and 18-1). Before and after are read off the design, not the database.
+- **The same stimulus as 33977**: protocol `imagenet_v2_gray;zhiwei`; every image recording of both animals shows the
+  same 5,100 images, the same 5,000 once and the same 100 ten times, and the same 54 clips.
+- **Suite2P only** (segmentation 19, spike method 7); no CaImAn processing. Behaviour on all four recordings
+  (treadmill, eye video, fitted pupil method 2, BehaviorSync).
+- **No stored `meso.StackCoordinates`** for any 34451 recording. All four are registered to stack 16-1, by methods 4
+  and 5, so the lab's make run in our container can place every unit, the blank-screen recordings' too
+  (`stack_coordinates_in_the_lab_image.py`, `units = "database"`).
+- **The fields:** four, two planes 10 µm apart, each 2,200 × 600 µm at 880 × 240 px, 6.63 Hz, recorded depth 140 µm.
+  33977's: 1,500 × 600 µm at 600 × 240 px, 9.42 Hz, 260 to 270 µm by its stack's note.
+
+**What the delivered files hold** (`runs/lab/20261227-222438-audit-delivery-34451-and-33977.*`, the same reader on
+both animals; it gives 33977's known median oracle back, 0.2147 and 0.2087):
+
+| | 34451 15-1 | 34451 18-1 | 33977 12-1 | 33977 17-3 |
+|---|---|---|---|---|
+| soma units | 4,367 | 3,635 | 6,084 | 4,903 |
+| trials kept of 6,000 | 5,817 | 6,000 | 5,965 | 5,836 |
+| median oracle, as delivered | 0.3667 | 0.1979 | 0.2147 | 0.2087 |
+| units with oracle above 0.3 | 2,647 | 968 | 2,073 | 1,597 |
+| blank-screen soma units (15-2, 17-1 / 12-2, 17-1) | 1,051 | 1,144 | 3,449 | 3,859 |
+
+The export's `cell_motor_coordinates` are whole-number motor positions here, where 33977's were registered stack
+positions; the archive name's hash changed with it (`0d5b35c9…` to `30086557…`). The stack positions are in the two
+filled CSVs.
+
+**Not done:** our own pull from the lab's tables (the stack-coordinates step first, then the export checked against
+Erin's file by file, then the floor done right); the 2026-09-01 day; the manifest and the box's copy.
+
 ## The exporter, reconstructed (2026-10-06)
 
 Doug, 2026-10-06: *"you don't think you can infer the nexport from what you can find about 33328 and
