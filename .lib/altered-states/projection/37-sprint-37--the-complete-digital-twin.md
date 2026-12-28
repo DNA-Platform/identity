@@ -19,7 +19,33 @@ the precedent, the proposed design and what I expect are all there, one place.
 
 ## Where things stand
 
-**2026-12-28, the code written and smoked; nothing trained; the grid waits for the box's card.**
+**2026-12-28, 12:00: the grid is reported to him (unanswered). The 33328 and 34451 pipeline run is home, diffed
+against 33977 and looked at.**
+
+- **33328 and 34451:** `run-20261228-0742-twins-33328-34451`, 2 h 58 min, exit 0, closed at 69cc53b7f; 34451's stored
+  files replenished by name (the all-datasets replenish still dies on `33977-suite2p-baselined-kalman-over-light`).
+  The audit is in the [data cover](../../data/.cover.md#34451-and-33328-through-the-canonical-pipeline-2026-12-28):
+  settings identical to 33977's in every field; five things that do not match (34451's spontaneous-cell pair twins
+  were taught rest, 33977's were not; 33977's three-knob twins never validated in the pipeline; the three-knob twins'
+  MEIs made for no animal); and what differs between the mice.
+- **Two things to carry forward.** 34451 is the first animal whose floor knob does not tell the recordings apart, so
+  its essential twin's pooled training median is a state both recordings were in (33328's reads FEVE 0.023 there).
+  33328's cells are one neuron at several depths: 438 MEI cells, about 206 neurons.
+- **The family MEIs were NOT launched.** I had planned them; 33977 has none (the entry point has never run on the
+  box), so they are not "like 33977", and their default reads each twin at its training median, which for 33328's
+  essential twin is a state it never saw. Asked of him: run them for all three animals, at each recording's own median?
+- **The grid:** `run-20261228-0530-complete-twin-grid`, seven twins, five seeds each, 108 min by its own clock, home
+  and merged (117f33ec6). Scores, the like-for-like with the essential twin, and my look at every page are in the
+  [analysis cover](../../../src/analyses/complete-digital-twin/.cover.md#the-grids-results-33977-suite2p-2026-12-28).
+  In one line: the match (5 or 10 um) and the FEV cut barely move the scores on the common cells; the three knobs add
+  0.074 on single trials and nothing from the image alone; the 1,074 tied cells score 0.449 a seed in the complete
+  three-knob twin against the essential twin's 0.444.
+- **The pictures carry a dot lattice from the drizzle at five seeds** (1.3 seeds on an output pixel; 4.2 at 17).
+  My recommendation to him: 30 seeds for the twin he picks (25 more, about 80 min on the box), not another drizzle.
+  Unanswered.
+- **Not made:** the complete twins' MEIs, the DOI knob against the recordings, the blank twin.
+
+Earlier the same day:
 
 His rulings, verbatim:
 
@@ -45,9 +71,13 @@ State:
   34451-suite2p-delivered --then mei`, then the family MEIs of each.
 - **Blocked:** the box's card is other sessions' (six runs at 01:26 on 12-28). Doug, 12-28: *"You should learn how to
   use compute on Jake's lab. Perhaps we learn to dispatch tasks there?"*; *"That way we have two ways of computing
-  things. Then we'd need to sync them with the box"*. A first-look job for the lab's GPU cluster is written and waits
-  for his yes; the grid would be the first real task there. The order he was told: the grid first, then 33328 and
-  34451.
+  things. Then we'd need to sync them with the box"*. The first look ran at his yes (12-28, 01:57): a V100 32 GB in
+  11 s with no toleration, every lab share visible, GitHub and PyPI reached
+  ([the record](../../../runs/lab/20261228-015740-hello-gpu.out),
+  [the protocol](../../../src/.lib/the-skillset/02-01-als-remote-lab--the-reimer-lab.md#the-first-job-2026-12-28)).
+  Nothing was computed on the card. The V100s need our lock with `torch==2.12.1+cu126` (it resolves). Asked of him
+  next: a folder of his on shared storage, staging, then ONE seed of the complete twin timed there. The grid would be
+  the first real task there. The order he was told: the grid first, then 33328 and 34451.
 - **34451 (12-28):** audited against Erin's files at his word. Its blank-screen recordings are in (registration method
   4, not 5), so it has six three-knob twins' companions as 33977 has; nothing of it trained.
 - **Done:** [`metamers.py`](../../../src/analyses/complete-digital-twin/metamers.py) (each seed alone, the free cells

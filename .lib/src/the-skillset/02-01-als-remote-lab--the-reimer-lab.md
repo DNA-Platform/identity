@@ -136,6 +136,37 @@ Each GPU is on its own node. *"You can request as many as you need, the cluster 
 
 That manifest was written for another cluster (its node is `at-gpu1` and its image comes from `at-docker`). On this one a job requests a GPU without naming a node. A job has no stdin, so the lab's Secret departs from the rule that the password travels only on stdin. Whether our jobs use a Secret in `doug` is Doug's decision, to be made when the first job is built.
 
+### The first job (2026-12-28)
+
+Doug: *"Then you have my yes. Run"*. One Job, `doug-hello-gpu`, in the lab's image, one GPU, 2 to 4 GB, nothing
+written, no credential; record `runs/lab/20261228-015740-hello-gpu.yaml` and `.out`. It was deleted after and the
+namespace is empty.
+
+- **A GPU with no toleration.** The pod was running 11 s after `apply`, on the node `jr-compute004` (72 cores,
+  503 GB), with a Tesla V100 32 GB that nothing else was using. `nvidia.com/gpu: 1` in the limits is all it takes.
+- **A pod can mount the host's `/mnt`** (`hostPath`, mounted read-only here). It sees every lab share:
+
+  | share | size | free |
+  |---|---|---|
+  | `/mnt/lab` | 59 T | 2.0 T (97% full) |
+  | `/mnt/jr-scratch04` | 52 T | 52 T |
+  | `/mnt/jr-scratch05` | 58 T | 56 T |
+  | `/mnt/md0` (the node's own disk) | 916 G | 241 G |
+
+  The container runs as root. Whether a pod may write to a share was not tried.
+- **It reaches the internet:** GitHub 200, PyPI 200, PyTorch's wheel index 200. An environment can be built there
+  with no credential. Our repo is private, so the code is streamed in, never cloned.
+- **The lab's image:** Python 3.12.1, torch 2.8.0+cu128. `torch.cuda.is_available()` was true, which says only that
+  a card is visible: **nothing was computed on the V100.**
+- **Our environment there.** The box's lock is Python 3.11.15 with torch 2.12.1 built for CUDA 13, the 5080's build.
+  CUDA 13 dropped the V100's generation, so the cluster takes the same lock with `torch==2.12.1+cu126`. That lock
+  resolves (264 packages; `uv pip compile` here, nothing installed). Whether it computes on a V100 is for the next
+  job to show.
+- **No folder of doug's on shared storage.** `/mnt/lab/users/` holds cameron, dre, erin, jrlab, mario, ming, minion,
+  rob, zuri and VR_data, and no `doug`. His home on jr-compute003 is that server's own disk (196 G, 53 G free), which
+  a pod on another node cannot see. `/mnt/jr-scratch04/users` exists (made 2026-12-11, not listed). Where his folder
+  goes is his to say or the lab's (Ming, Cameron).
+
 ## How the lab works — by the book
 
 Doug, 2026-10-05: *"I want us to be completely by the book. How do people usually do things like
@@ -284,9 +315,9 @@ and wrote only under doug's folder.
 
 **A second way to compute (Doug, 2026-12-28).** With the box's card held by other sessions all night: *"You should
 learn how to use compute on Jake's lab. Perhaps we learn to dispatch tasks there?"*; *"That way we have two ways of
-computing things. Then we'd need to sync them with the box"*. No job of ours has run on [the GPU cluster](#the-gpu-cluster)
-yet. What a first job must find out: whether a pod of ours gets a GPU and needs a toleration, which of the lab's storage
-it sees, whether it reaches GitHub and PyPI, and what the lab's image holds. Each run there still waits for his yes.
+computing things. Then we'd need to sync them with the box"*; and on how a job gets our code without a credential on
+the cluster: *"I would stream to my folder and get from there"*. What the first job found is under
+[The GPU cluster](#the-first-job-2026-12-28). Each run there still waits for his yes.
 
 ## The exporter, reconstructed (2026-10-06)
 
