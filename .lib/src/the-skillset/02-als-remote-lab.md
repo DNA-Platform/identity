@@ -37,7 +37,7 @@ direct:           this machine, on BCM's VPN ───────────�
 
 ## Records — everything in GitHub
 
-A probe or a container run is **recorded**: the command or file and everything it printed land in `runs/lab/<time>-<name>.*` and are committed and pushed. Through the box, the box is brought into step (`sync`); on the direct route, GitHub's main gets the record and the box takes it at its next sync. A record containing the lab password is refused. Long-running lab work will run on a branch and be merged back into `main`, the box's run protocol carried to the lab ([The run](01-03-als-remote--the-run.md)). That needs the compute servers to reach GitHub, so it is built when the first long job needs it.
+A probe or a container run is **recorded**: the command or file and everything it printed land in `runs/lab/<time>-<name>.*` and are committed and pushed. On either route GitHub's main gets the record and the box takes it at its next sync: no git is run on the box for a lab record, because the box is only the hop and its checkout is another session's (Doug, 2026-12-28: *"The box is another sessions"*). A record containing the lab password is refused. Long-running lab work will run on a branch and be merged back into `main`, the box's run protocol carried to the lab ([The run](01-03-als-remote--the-run.md)). That needs the compute servers to reach GitHub, so it is built when the first long job needs it.
 
 ## Commands
 

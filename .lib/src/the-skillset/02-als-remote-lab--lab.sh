@@ -123,16 +123,11 @@ commit_record() {   # commit_record <name> <files...>
         echo "REFUSED: a credential (a GitHub token, or a password in a URL) appears in the record - not committing" >&2
         return 1
     fi
-    if [ "$ROUTE" = box ]; then
-        git add -- "$@" && git commit -q -m "lab: $name" -- "$@" \
-            && bash "$HERE/01-als-remote--box.sh" sync | tail -1 \
-            && echo "(recorded: $(git log --oneline -1 | cut -c1-60))"
-    else
-        # the direct route does not need the box (it is taken whenever the lab answers here, box up or down): GitHub
-        # gets the record now, and the box takes it at its next sync
-        git add -- "$@" && git commit -q -m "lab: $name" -- "$@" && push_main \
-            && echo "(recorded: $(git log --oneline -1 | cut -c1-60); the box takes it at its next sync)"
-    fi
+    # On either route GitHub gets the record now and the box takes it at its next sync. The box is only the network
+    # hop to the lab (Doug, 2026-12-28: "We connect to the labs servers through the box"; "The box is another
+    # sessions"): no git is run there for a lab record.
+    git add -- "$@" && git commit -q -m "lab: $name" -- "$@" && push_main \
+        && echo "(recorded: $(git log --oneline -1 | cut -c1-60); the box takes it at its next sync)"
 }
 
 push_main() {   # the GitHub half of the box tool's sync: main here pushed to GitHub's main, never forced
