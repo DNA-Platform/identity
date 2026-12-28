@@ -6,7 +6,7 @@
 
 ## Definition
 
-The handler-wrapping module. Defines `augment` — wrapping React event handlers with `withScope`.
+The handler-wrapping module. Defines `augment`: wrapping React event handlers with `withScope`.
 
 ## See also
 

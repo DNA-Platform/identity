@@ -8,10 +8,10 @@
 
 ## Symptoms
 
-- **`<Autobiography>Biography</Autobiography>` resolved** — and answered with an autobiography.
+- **`<Autobiography>Biography</Autobiography>` resolved**: and answered with an autobiography.
 - `$Biography.standsFor('Book')` returned **the biography**, for a key `$Biography` never declared.
 - **A class's catalogue held names belonging to its ancestors**, so the failure message listed them too: *"it stands for Book, Biography, Autobiography, Auto-biography"* where only the last three were its own.
-- ***Nothing threw. The suite was green — 31 promises, four of them watched going red — and none of them looked here.***
+- ***Nothing threw. The suite was green (31 promises, four of them watched going red) and none of them looked here.***
 
 ## What did not work, and why it looked like it had
 
@@ -20,7 +20,7 @@
 
 ## The mechanism
 
-**`cache` is declared once, on the base, and called from each class's own constructor.** A super-chain runs an ancestor's constructor body **with the most-derived class as the receiver** — so inside `$Biography`'s `this.cache('Biography')`, `this[$type$]` is `$Autobiography`.
+**`cache` is declared once, on the base, and called from each class's own constructor.** A super-chain runs an ancestor's constructor body **with the most-derived class as the receiver**, so inside `$Biography`'s `this.cache('Biography')`, `this[$type$]` is `$Autobiography`.
 
 ***So `cache` cannot know which class declared the key it was given.*** It climbs from `this[$type$]`, which is the descendant, and the descendant's own catalogue is empty and takes it.
 
@@ -44,7 +44,7 @@ if (key !== undefined && chain.slice(1).some(cls => catalogueOf(cls).$find(ref) 
 
 **One condition, and it reads as what it means:** *if someone above me already stands for this name, I am not the one declaring it.*
 
-***The default is deliberately exempt.*** A no-argument `cache()` still descends, because [the one you fall to should be the class you wrote](../../../chemistry/.public/.lib/composition/12-the-formula.md#findable-and-asking) — and a promise already pinned that.
+***The default is deliberately exempt.*** A no-argument `cache()` still descends, because [the one you fall to should be the class you wrote](../../../chemistry/.public/.lib/composition/12-the-formula.md#findable-and-asking), and a promise already pinned that.
 
 **It was watched both ways**: three probes asserting the echo *existed* passed before the change, and the same three inverted pass after.
 
@@ -52,8 +52,8 @@ if (key !== undefined && chain.slice(1).some(cls => catalogueOf(cls).$find(ref) 
 
 ***This is [chapter 11](11-the-constructor-that-captured-the-wrong-instance.md)'s sibling, one fact along.*** There: **a constructor knows it ran; it cannot know it was kept.** Here: ***an inherited method knows it ran; it cannot know who declared it.***
 
-**The general shape: any per-class registration performed from a constructor body registers under the MOST-DERIVED class, never the declaring one** — because that is what `this` means in a super-chain. *Nothing in the language will tell you; the receiver is simply not the information you wanted.*
+**The general shape: any per-class registration performed from a constructor body registers under the MOST-DERIVED class, never the declaring one**: because that is what `this` means in a super-chain. *Nothing in the language will tell you; the receiver is simply not the information you wanted.*
 
 ***The greppable tell:*** `this[$type$]`, `this.constructor`, or `new.target` read inside a method that is **inherited** and **called from a constructor**. Every one of those is answering *the object being built*, and if the code meant *the class that wrote this line*, it is wrong and will not say so.
 
-**And the compounding note is the sharpest part.** *The mechanism was already known — it is written down in the sprint that shipped it, in the decision that exists because of it.* **What was missed is that one fact had two consequences and only one was drawn.** *When a diagnosis produces a fix, ask what else follows from the same sentence.*
+**And the compounding note is the sharpest part.** *The mechanism was already known; it is written down in the sprint that shipped it, in the decision that exists because of it.* **What was missed is that one fact had two consequences and only one was drawn.** *When a diagnosis produces a fix, ask what else follows from the same sentence.*

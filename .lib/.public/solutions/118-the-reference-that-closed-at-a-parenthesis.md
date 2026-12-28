@@ -9,7 +9,7 @@
 
 ## Symptoms
 
-***`error UNKNOWN-REFERENCE: .claude/.conversations/metalogical-subjectivity — line 2235 refers to "Metalogical Subjectivity / The Transduction Theorem (Revised", and nothing in this library is called that`*** — six of them at the bind's catalogue, every one a title cut off inside a parenthesis, where the chapter written for it was titled *The Transduction Theorem (Revised) v1* in full.
+***`error UNKNOWN-REFERENCE: .claude/.conversations/metalogical-subjectivity — line 2235 refers to "Metalogical Subjectivity / The Transduction Theorem (Revised", and nothing in this library is called that`***: six of them at the bind's catalogue, every one a title cut off inside a parenthesis, where the chapter written for it was titled *The Transduction Theorem (Revised) v1* in full.
 
 ## What it turned out to be
 

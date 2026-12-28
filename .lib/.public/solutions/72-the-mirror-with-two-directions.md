@@ -21,7 +21,7 @@ A demo exists twice: a source tree the author edits, and a served tree Vite read
 
 ## What fixed it
 
-`sync.ts` came out of `prebuild`; the compiler's direction, source to served, is the one direction. And the rule for a session: **after editing a demo's source, re-bind that demo** — `node .latex/.public/build.mjs`, `node .wiki/.public/build.mjs` — before trusting anything a browser shows. When a served page disagrees with the source, read the served file from the server first; it took an hour to ask that question.
+`sync.ts` came out of `prebuild`; the compiler's direction, source to served, is the one direction. And the rule for a session: **after editing a demo's source, re-bind that demo** (`node .latex/.public/build.mjs`, `node .wiki/.public/build.mjs`) before trusting anything a browser shows. When a served page disagrees with the source, read the served file from the server first; it took an hour to ask that question.
 
 ## Where it is recorded
 

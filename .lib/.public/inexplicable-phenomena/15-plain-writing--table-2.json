@@ -1,0 +1,27 @@
+[
+    ["\\bstands for\\b(?! (itself|themselves|its own|chemistry|a day|one day|two days|a week|an hour|a sprint)\\b)", "represents"],
+    ["\\bstand for\\b(?! (itself|themselves|its own|a day|one day|two days|a week|an hour|a sprint)\\b)", "represent"],
+    ["\\bstood for\\b(?! (itself|themselves|its own|a day|one day|two days|a week|an hour|a sprint|part|most|all|half)\\b)", "represented"],
+    ["\\bstanding for\\b(?! (itself|themselves|its own)\\b)", "representing"],
+    ["\\bstood for (a day|one day|two days|a week|an hour|a sprint)\\b", "lasted $1"],
+
+    ["\\bstands (its|a|an|the|their|one|no|each|every|another|two|three)\\b(?! (test|chance|ground)\\b)", "adds $1"],
+    ["\\bstands (?=[`$<])", "adds "],
+    ["\\b(can|may|must|will|would|should|could|cannot|to|not|never|might|they|classes|libraries|books|formats|themes) stand (its|a|an|the|their|one|no|each|every|another|two|three)\\b(?! (test|chance|ground)\\b)", "$1 add $2"],
+    ["\\b(can|may|must|will|would|should|could|cannot|to|not|never|might|they|classes|libraries|books|formats|themes) stand (?=[`$<])", "$1 add "],
+    ["\\bstood (its|a|an|the|their|one|no|each|every|another|two|three)\\b(?! (test|chance|ground)\\b)", "added $1"],
+    ["\\bstood (?=[`$<])", "added "],
+
+    ["\\bholds (only|no|nothing|none)\\b(?! (sometimes|where|when|if|while|for|because)\\b)", "has $1"],
+    ["\\bhold (only|no|nothing|none)\\b(?! (sometimes|where|when|if|while|for|because)\\b)", "have $1"],
+    ["\\b(book|chapter|catalogue|library|folder|block|row|card|section|page|cover|file|table|list|collection|part|shelf|set|map|registry|record|paragraph|sentence|line|cell|column|field|entry|object|array|element|document|note|tree|graph|index|class|type|instance|writing|theme|format|annotation|reference|subject|anchor|template|sheet|genome|digest|package|layer|notation|member|property|variable|constant|module|directory|branch|repository|archive|cache|store|slot|key|context) holds (?!(true|good|up|for|to|that|while|so|or|and|is|are|at|decides|written|open|still|back|off|on|out|together|across)\\b)", "$1 has "],
+    ["\\b(books|chapters|catalogues|libraries|folders|blocks|rows|cards|sections|pages|covers|files|tables|lists|collections|parts|fields|entries|objects|elements|documents|notes|classes|types|instances|writings|themes|formats|annotations|references|subjects|templates|layers|members|modules) hold (?!(true|good|up|for|to|that|while|so|or|and|is|are|at|open|still|back|off|on|out|together|across)\\b)", "$1 have "],
+
+    ["\\bcarries\\b(?! (over|out|on|through|forward|across|into|to|from|between|down|up|us|you|me)\\b)", "has"],
+    ["\\bCarries\\b(?! (over|out|on|through|forward|across|into|to|from|between|down|up|us|you|me)\\b)", "Has"],
+    ["\\bcarry\\b(?! (over|out|on|through|forward|across|into|to|from|between|down|up|us|you|me)\\b)", "have"],
+    ["(?<!\\b(?:is|was|were|been|be|being|the|a|are|and|not|never|gets?|got) )\\bcarried (no|a|an|the|its|one|two|three|four|every|both|all|only|them|it)\\b", "had $1"],
+    ["(?<!\\b(?:is|was|were|been|be|being|the|a|are|and|not|never|gets?|got) )\\bcarried (?=[`$])", "had "],
+
+    [", the way (a|an|the) ", ", as $1 "]
+]

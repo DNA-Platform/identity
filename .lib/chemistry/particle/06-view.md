@@ -8,9 +8,9 @@ A particle's `view()` method is the JSX-producing boundary. It is the closest th
 
 This chapter covers what `view()` returns, how `$apply` reads props, how augmentation works, and what `$rendering$` and `$viewCache$` carry.
 
-## `view()` — the default
+## `view()`: the default
 
-The default [`view()`][view-method] returns `this.toString()` — the particle's symbol. That is rarely what a subclass wants; subclasses override `view()` to return JSX:
+The default [`view()`][view-method] returns `this.toString()`: the particle's symbol. That is rarely what a subclass wants; subclasses override `view()` to return JSX:
 
 ```typescript
 class $Counter extends $Particle {
@@ -23,7 +23,7 @@ class $Counter extends $Particle {
 
 The signature is `view(): ReactNode`. The framework calls `view()` from inside the render body of `$lift`'s Component (and from `chemical.view`'s own callers); the result is what React reconciles.
 
-## `$apply` — props onto the instance
+## `$apply`: props onto the instance
 
 [`[$apply$](props)`][apply-method] is the framework's mechanism for copying React props onto the particle as own properties. It runs at the start of every render in `$lift`'s Component body, before the filter chain and `view()`.
 
@@ -41,21 +41,21 @@ protected [$apply$](props?: $Props) {
 
 Three behaviors:
 
-- **`children` is stored under `[$children$]`** — the symbol-keyed slot, not as `$children`. Children are not a reactive prop; they are structural input to the render.
+- **`children` is stored under `[$children$]`**: the symbol-keyed slot, not as `$children`. Children are not a reactive prop; they are structural input to the render.
 - **`key` and `ref` are skipped.** Both are React-internal; copying them would shadow the framework's own use.
-- **Every other prop is `$`-prefixed and assigned.** This is what makes `<Counter count={3} />` deliver `3` to `this.$count` — the JSX prop becomes a `$`-prefixed write through the bond setter. (If `$count` is a reactive bond, this fires reactivity; if not, it lands as a plain own property.)
+- **Every other prop is `$`-prefixed and assigned.** This is what makes `<Counter count={3} />` deliver `3` to `this.$count`: the JSX prop becomes a `$`-prefixed write through the bond setter. (If `$count` is a reactive bond, this fires reactivity; if not, it lands as a plain own property.)
 
-`$apply` is `protected` — subclasses can override it to customize prop translation, but ordinary code does not call it. The render body calls it; nothing else should.
+`$apply` is `protected`: subclasses can override it to customize prop translation, but ordinary code does not call it. The render body calls it; nothing else should.
 
-## Augmentation — wrapping handlers in scope
+## Augmentation: wrapping handlers in scope
 
-After `view()` returns, the render body in `$lift` calls `augment(view, react)`. Augmentation walks the JSX tree and wraps every event handler with a reactivity scope, so any bond writes inside the handler are batched and finalized atomically. The `react` callback passed to `augment` is the closure that schedules a re-render of this derivative — it is what handlers ultimately fire when a bond write triggers reaction.
+After `view()` returns, the render body in `$lift` calls `augment(view, react)`. Augmentation walks the JSX tree and wraps every event handler with a reactivity scope, so any bond writes inside the handler are batched and finalized atomically. The `react` callback passed to `augment` is the closure that schedules a re-render of this derivative; it is what handlers ultimately fire when a bond write triggers reaction.
 
 The implementation lives in [`augment.ts`][augment-src]; this chapter only notes the contract: in, a JSX tree from `view()`; out, a JSX tree where every event handler is `withScope(originalHandler, react)`. The reactivity-scope mechanism is documented in the [reactivity contract][reactivity-contract].
 
-## `$rendering$` — the re-entrancy flag
+## `$rendering$`: the re-entrancy flag
 
-[`[$rendering$]`][rendering-flag] is a boolean that the render body sets to `true` for the duration of the `$apply` -> `applyRenderFilters` -> `view` -> `augment` sequence, and back to `false` after. It exists because the bond setter consults it to suppress re-entrant `react()` calls during view computation. ***Since 2026-09-24 two more doors consult it: no scope records a read of a chemical while its flag is up, and `react()` refuses it — [a chemical is not dirty while it draws](../reactivity/01-reactive-properties.md#not-dirty-while-it-draws).***
+[`[$rendering$]`][rendering-flag] is a boolean that the render body sets to `true` for the duration of the `$apply` -> `applyRenderFilters` -> `view` -> `augment` sequence, and back to `false` after. It exists because the bond setter consults it to suppress re-entrant `react()` calls during view computation. ***Since 2026-09-24 two more doors consult it: no scope records a read of a chemical while its flag is up, and `react()` refuses it, [a chemical is not dirty while it draws](../reactivity/01-reactive-properties.md#not-dirty-while-it-draws).***
 
 The flow looks like this:
 
@@ -68,13 +68,13 @@ p[$viewCache$] = output
 p[$rendering$] = false
 ```
 
-If a render somehow triggered a write that fired `react()`, that would re-enter the render body — a render loop. The rendering flag short-circuits the recursion: a write during render *lands* in the backing but does not call `react()`. (The bond layer has the actual flag-check logic; this chapter just notes that `$Particle` carries the flag.)
+If a render somehow triggered a write that fired `react()`, that would re-enter the render body: a render loop. The rendering flag short-circuits the recursion: a write during render *lands* in the backing but does not call `react()`. (The bond layer has the actual flag-check logic; this chapter just notes that `$Particle` carries the flag.)
 
-## `$viewCache$` — last-rendered output
+## `$viewCache$`: last-rendered output
 
-[`[$viewCache$]`][view-cache] stores the most recent `view()` output. It is read by the deferred-effect `useEffect` in `$lift`, which re-runs `view()` post-render and diffs against the cache: if the second view differs from the first, force a re-render. This is the mechanism that catches state changes that didn't go through bond setters (deferred async work resolving, for example). ***And since 2026-10-08 it is also the answer the component gives when nothing changed:*** the render body opens with [the memo](04-lift.md#re-entry-on-re-render), and a chemical whose state, props, handed theme and reads all stand answers `$viewCache$` without drawing — the sequence below runs only when one of them moved.
+[`[$viewCache$]`][view-cache] stores the most recent `view()` output. It is read by the deferred-effect `useEffect` in `$lift`, which re-runs `view()` post-render and diffs against the cache: if the second view differs from the first, force a re-render. This is the mechanism that catches state changes that didn't go through bond setters (deferred async work resolving, for example). ***And since 2026-10-08 it is also the answer the component gives when nothing changed:*** the render body opens with [the memo](04-lift.md#re-entry-on-re-render), and a chemical whose state, props, handed theme and reads all stand answers `$viewCache$` without drawing, the sequence below runs only when one of them moved.
 
-The diff lives in [`reconcile.ts`][reconcile-src]; the cache mechanism only stores the previous output. The cache is also consulted by `chemical.view` semantics for identity-preserving mounts (this chapter does not cover those — see the chemical book).
+The diff lives in [`reconcile.ts`][reconcile-src]; the cache mechanism only stores the previous output. The cache is also consulted by `chemical.view` semantics for identity-preserving mounts (this chapter does not cover those: see the chemical book).
 
 ## The render flow, end to end
 
@@ -82,7 +82,7 @@ Putting it together, the per-render sequence is:
 
 1. **Apply props.** `$apply(props)` writes `$`-prefixed props onto the instance.
 2. **Consult filters.** `applyRenderFilters(p)` runs the filter chain. If a filter returns non-undefined, that is the output; skip the rest.
-3. **Compute the drawing.** `p[$rendering$] = true`; the render entry calls `[$renderView$]`, which calls **`frame()`** — never `view()` directly. `frame()` reads the [look](08-perspectives.md) off `[$views$]` and calls it, and `view` is look 0. *Overriding `frame()` and wrapping `super.frame()` is therefore how a particle WRAPS what it draws, which is what [the facade](../composition/13-the-facade.md) is built on.*
+3. **Compute the drawing.** `p[$rendering$] = true`; the render entry calls `[$renderView$]`, which calls **`frame()`**, never `view()` directly. `frame()` reads the [look](08-perspectives.md) off `[$views$]` and calls it, and `view` is look 0. *Overriding `frame()` and wrapping `super.frame()` is therefore how a particle WRAPS what it draws, which is what [the facade](../composition/13-the-facade.md) is built on.*
 4. **Augment.** `augment(jsx, react)` wraps event handlers.
 5. **Cache.** `p[$viewCache$] = augmented`.
 6. **Done.** `p[$rendering$] = false`; return.
@@ -91,11 +91,11 @@ After React commits the render, the deferred-effect hook re-runs the same `view(
 
 ## See also
 
-- [lift][] — where the render body lives, where these methods are called.
-- [render filters][] — the chain consulted between `$apply` and `view`.
+- [lift][], where the render body lives, where these methods are called.
+- [render filters][]: the chain consulted between `$apply` and `view`.
 - [the facade](../composition/13-the-facade.md) — what overriding `frame()` is for.
-- [reactivity contract][] — what the augmented handlers do.
-- [identity][] — what `toString()` returns when `view()` defaults to it.
+- [reactivity contract][]: what the augmented handlers do.
+- [identity][]: what `toString()` returns when `view()` defaults to it.
 
 <!-- citations -->
 [lift]: 04-lift.md

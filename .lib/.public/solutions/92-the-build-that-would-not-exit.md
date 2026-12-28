@@ -8,7 +8,7 @@
 
 ## Symptoms
 
-**`npm run build` in the package — `rollup -c`, the full build that emits `dist/lib.d.ts` — wrote every artifact and then never exited.** Measured twice on 2026-09-27: once chained before the package suite, which never started and was killed at the ten-minute cap with `dist/lib.d.ts` written at 00:03; once alone under a five-minute cap, killed with exit 124, `dist/lib.js` and `dist/lib.d.ts` written at 07:34, complete. **The artifacts are whole both times**; only the process stays.
+**`npm run build` in the package (`rollup -c`, the full build that emits `dist/lib.d.ts`) wrote every artifact and then never exited.** Measured twice on 2026-09-27: once chained before the package suite, which never started and was killed at the ten-minute cap with `dist/lib.d.ts` written at 00:03; once alone under a five-minute cap, killed with exit 124, `dist/lib.js` and `dist/lib.d.ts` written at 07:34, complete. **The artifacts are whole both times**; only the process stays.
 
 ## What did not work
 
@@ -17,7 +17,7 @@
 
 ## The mechanism
 
-**Not diagnosed.** The quick build, `rollup -c --environment QUICK`, exits as it should; the full build differs from it by the declaration emit. Whatever holds the process open holds it after the last file is written, which points at a handle a plugin leaves open rather than at work undone — but that is a reading, not a measurement, and the chapter says so.
+**Not diagnosed.** The quick build, `rollup -c --environment QUICK`, exits as it should; the full build differs from it by the declaration emit. Whatever holds the process open holds it after the last file is written, which points at a handle a plugin leaves open rather than at work undone, but that is a reading, not a measurement, and the chapter says so.
 
 ## The fix
 
@@ -25,6 +25,6 @@
 
 ## Prevention
 
-- **Never chain a suite behind the full build.** Build, read the artifacts' times, then test — the compiler's typecheck reads `dist/lib.d.ts`, which only the full build writes.
+- **Never chain a suite behind the full build.** Build, read the artifacts' times, then test: the compiler's typecheck reads `dist/lib.d.ts`, which only the full build writes.
 - **Filter a build's output after it has ended, never while deciding whether it has.** A grep that swallows the lines that would show a hang shows nothing at all.
 - **The diagnosis is owed**, to whoever next opens `rollup.config.cjs`: which plugin keeps the process alive after emit, measured with the plugins removed one at a time.

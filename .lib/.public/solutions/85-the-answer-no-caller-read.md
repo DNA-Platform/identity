@@ -10,7 +10,7 @@
 
 ***There wasn't one. That is the entire point of this chapter.***
 
-**For months the driver that reaches Claude Desktop clicked things successfully and reported every one of those clicks as a failure.** *The mouse moved, the button went down and came up, the app responded — and the method that did it returned `false`.* **Nothing broke, nothing was logged, no gate went red, and nobody noticed.**
+**For months the driver that reaches Claude Desktop clicked things successfully and reported every one of those clicks as a failure.** *The mouse moved, the button went down and came up, the app responded, and the method that did it returned `false`.* **Nothing broke, nothing was logged, no gate went red, and nobody noticed.**
 
 **It surfaced only on 2026-09-17, and only because one caller was changed to BELIEVE the answer.** *A working `/think` dispatch immediately began failing with:*
 
@@ -35,7 +35,7 @@
 
 ***`SetCursorPos` is declared `public static extern bool`.*** **In PowerShell an unassigned call to a non-void method writes its return value to the output stream**, *and the shell hands the whole stream back as one string.* **So the result was `True\ntrue`, and `.trim()` never equalled `'true'`.**
 
-*Proven by calling `SetCursorPos` with the cursor's own coordinates — nothing moved, and the emitted text was:*
+*Proven by calling `SetCursorPos` with the cursor's own coordinates: nothing moved, and the emitted text was:*
 
 ```
 True
@@ -46,7 +46,7 @@ true
 
 ## <a id="the-class"></a>The class, which is bigger than the bug
 
-***The wrong value is not the defect. The defect is that it survived.*** **Every caller discarded it** — *in the View layer the call sites read:*
+***The wrong value is not the defect. The defect is that it survived.*** **Every caller discarded it**, *in the View layer the call sites read:*
 
 ```ts
 async () => { await this.controller.clickSend(); },
@@ -59,7 +59,7 @@ async () => { await this.controller.clickSend(); },
 | | the lie |
 |---|---|
 | `clickByName` | returned `false` on every **successful** click |
-| `readValue` | `result?.trim() \|\| null` — `'' \|\| null` is `null`, so an **empty** composer and an **unreadable** element came back identical |
+| `readValue` | `result?.trim() \|\| null`: `'' \|\| null` is `null`, so an **empty** composer and an **unreadable** element came back identical |
 | `readDraft` | turned that `null` back into `''`, so the two mistakes **cancelled** and the pair looked correct |
 
 ***That last row is the thing to remember: two defects that agreed hid each other, and fixing one exposed the other.*** **The pair had passed every test and every use for months because their errors were inverse.**
@@ -68,7 +68,7 @@ async () => { await this.controller.clickSend(); },
 
 > ***Doug, 2026-09-17:*** **"you guys don't like to throw exceptions. I love exceptions so all bugs like that are on you. Eradicate them as you fix this."**
 
-***The rule that falls out, stated so it can be applied:*** **a SENSOR may answer `false` — that is a question with a real answer. An ACTUATOR that did not act must THROW.** *And "I could not see" must never return the same value as "it is not there", because those two are repaired in different files.*
+***The rule that falls out, stated so it can be applied:*** **a SENSOR may answer `false`, that is a question with a real answer. An ACTUATOR that did not act must THROW.** *And "I could not see" must never return the same value as "it is not there", because those two are repaired in different files.*
 
 **But the corollary is the harder half, and it was learned the same day by getting it wrong:** ***making callers trust a value that has always been a lie is how a working path breaks.*** *The throw is correct. It is also what turned a functioning dispatch into a hard failure, because the value it began believing had never been true.* **So the order is: make it honest FIRST, then make callers depend on it.**
 

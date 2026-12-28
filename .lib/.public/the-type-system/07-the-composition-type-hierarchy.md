@@ -18,7 +18,7 @@
 
 ## <a id="rung"></a>The rung below a type, by type inheritance
 
-**A class's level is the first level its type is an instance of, read up the class chain** — a List is a paragraph because `$TypeOfList extends $TypeOfParagraph`, a Row is a section, a Cover is a document. **The rung below is the next level down.** Three functions in Reflection and no member anywhere else:
+**A class's level is the first level its type is an instance of, read up the class chain**: a List is a paragraph because `$TypeOfList extends $TypeOfParagraph`, a Row is a section, a Cover is a document. **The rung below is the next level down.** Three functions in Reflection and no member anywhere else:
 
 | function | answers |
 |---|---|
@@ -41,8 +41,8 @@ A list's copy becomes items and a contents' parts are rows, and each supports th
 
 ## <a id="pointers"></a>Where the rest is
 
-- **What a level IS** — [The Levels of Writing](../the-semantics-of-books/15-the-levels-of-writing.md), the settled account, and *"each type carries the one below it"* in [The Book's Little Framework](../the-first-draft/04-the-book-s-little-framework.md#levels).
-- **Why types stay in the block** — *"All types should have their `specifically` run on the class. That is the way multiple inheritance works here"* — the same chapter, and [Shells Over Types](03-shells-over-types.md).
-- **The reading that uses the rung** — [`$Composition.parts()`](../../package/src/writing/Composition.tsx).
-- **Registration and scope** — chemistry's [The Representative](../../../chemistry/.public/.lib/composition/11-the-representative.md), and where a scope reaches.
-- **The sprint that ruled it** — [Sprint 58](../projection/64-sprint-58--the-chapter-that-is-its-view.md).
+- **What a level IS**: [The Levels of Writing](../the-semantics-of-books/15-the-levels-of-writing.md), the settled account, and *"each type carries the one below it"* in [The Book's Little Framework](../the-first-draft/04-the-book-s-little-framework.md#levels).
+- **Why types stay in the block**: *"All types should have their `specifically` run on the class. That is the way multiple inheritance works here"*: the same chapter, and [Shells Over Types](03-shells-over-types.md).
+- **The reading that uses the rung**: [`$Composition.parts()`](../../package/src/writing/Composition.tsx).
+- **Registration and scope**: chemistry's [The Representative](../../../chemistry/.public/.lib/composition/11-the-representative.md), and where a scope reaches.
+- **The sprint that ruled it**: [Sprint 58](../projection/64-sprint-58--the-chapter-that-is-its-view.md).

@@ -8,7 +8,7 @@
 
 ## What it is
 
-***"We will likely want a Date as a type of word, so add that too."*** — Doug, 2026-09-30. **A Date is a Word whose said words stand for a day the machine can read: written in the compiler's form, `[the last day of September](2026-09-30)`, it draws the said words in a `time` element carrying the machine date, and written as plain words it draws them in a `time` carrying none.** It reads the form through the one-line parse every such class reads it through, the [binder](../utilities/05-binder.md) utility — Doug: *"It should be a one liner and then the class assigns them as needed"* — and the compiler leaves a single-bracket form alone, so an author writes it by hand.
+***"We will likely want a Date as a type of word, so add that too."***: Doug, 2026-09-30. **A Date is a Word whose said words stand for a day the machine can read: written in the compiler's form, `[the last day of September](2026-09-30)`, it draws the said words in a `time` element carrying the machine date, and written as plain words it draws them in a `time` carrying none.** It reads the form through the one-line parse every such class reads it through, the [binder](../utilities/05-binder.md) utility, Doug: *"It should be a one liner and then the class assigns them as needed"*, and the compiler leaves a single-bracket form alone, so an author writes it by hand.
 
 | member | what it is | cited |
 |---|---|---|

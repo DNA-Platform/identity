@@ -15,7 +15,7 @@
 5 books read · 0 unchanged · 258 writings specified   ·   bound in 24.0s
 ```
 
-**Four of the five pages were identical to the byte**, at 43,983, and the root's own page was 23,053 — *smaller than the pages made from it.* None of the four held its own book: every one drew `pd-dougs-library`, the ROOT book's class, and a chapter written that morning could not be found in any published file.
+**Four of the five pages were identical to the byte**, at 43,983, and the root's own page was 23,053: *smaller than the pages made from it.* None of the four held its own book: every one drew `pd-dougs-library`, the ROOT book's class, and a chapter written that morning could not be found in any published file.
 
 ```
 43983 ./claude-and-our-projects/index.html
@@ -25,13 +25,13 @@
 43983 ./semantics-of-types-and-more/index.html
 ```
 
-***The size was the tell and it was read backwards for an hour.*** A shell should be SMALLER than a page. These were larger, which meant they were not shells — they were the root's page with something added.
+***The size was the tell and it was read backwards for an hour.*** A shell should be SMALLER than a page. These were larger, which meant they were not shells; they were the root's page with something added.
 
 ## What it is
 
 **The page TEMPLATE and a rendered PAGE were the same file.**
 
-[`draw.ts`](../../package/.binding/rendering/draw.ts) read the face's `index.html` as the template every book is drawn into. The bundle writes the shell there — and the ROOT book's own page is written there too, because the root's address is `/`. So the first book drawn destroyed the template, and every book after it was drawn into the root's finished page.
+[`draw.ts`](../../package/.binding/rendering/draw.ts) read the face's `index.html` as the template every book is drawn into. The bundle writes the shell there, and the ROOT book's own page is written there too, because the root's address is `/`. So the first book drawn destroyed the template, and every book after it was drawn into the root's finished page.
 
 ***And the injection kept quiet about it***, which is why no gate could fire. [`page.ts`](../../package/.binding/rendering/page.ts) puts the markup in by matching the EMPTY element:
 
@@ -39,7 +39,7 @@
 .replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
 ```
 
-**After the root has been written there is no empty element left**, so the replacement finds nothing, changes nothing, and returns the string it was given — **the root's page, whole.** *A `String.replace` that matches nothing is not an error in any language.*
+**After the root has been written there is no empty element left**, so the replacement finds nothing, changes nothing, and returns the string it was given: **the root's page, whole.** *A `String.replace` that matches nothing is not an error in any language.*
 
 **The `</head>` replacement DID still match**, every time, so each page got a second copy of the stylesheet and a second copy of the replay script. ***That is the twenty kilobytes, and it is why the copy was bigger than the original.***
 
@@ -47,14 +47,14 @@
 
 ***Nothing that ran could see it.*** The specification reads BOOKS, not pages, and every book specified: 258 writings, 0 failures. The library rules read the graph, and the graph is written at specify, before a page exists. The manifest records what was WRITTEN, and five files were written. **Every number in the build was true.**
 
-*The one instrument that would have caught it is a driver that opens each page and asserts visible text, and the master binding ships none — [it has no `design/` folder at all](../projection/79-sprint-73--the-essential-books.md), while both demos have one that never came from it.*
+*The one instrument that would have caught it is a driver that opens each page and asserts visible text, and the master binding ships none: [it has no `design/` folder at all](../projection/79-sprint-73--the-essential-books.md), while both demos have one that never came from it.*
 
 ## What did not work
 
 ***Three readings were wrong before the right one, and each was plausible.***
 
 - **"It is the hydration shell."** The branch already records that [a prerendered page is a shell that hydrates](../projection/79-sprint-73--the-essential-books.md#where), so identical pages looked like known behaviour. *It is not: a shell is small, and these were large.*
-- **"The routes or the modules are wrong."** They are not. A probe loaded every route and printed what came back — **each answered its own class and its own chapter count** — so the loading was never in question:
+- **"The routes or the modules are wrong."** They are not. A probe loaded every route and printed what came back (**each answered its own class and its own chapter count**) so the loading was never in question:
   ```
   Doug                      → $DougsLibrary          | chapters 3
   MY Library Log            → $MyLibraryLog          | chapters 4

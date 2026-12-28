@@ -9,9 +9,9 @@
 
 ## Symptoms
 
-***`application/books/claude/conversations/metalogical-subjectivity.tsx(16,61): error TS1005: '=' expected`*** and ***`';' expected`*** — the typecheck of Doug's library, on a file under the binding's `application/` that no one wrote by hand.
+***`application/books/claude/conversations/metalogical-subjectivity.tsx(16,61): error TS1005: '=' expected`*** and ***`';' expected`***: the typecheck of Doug's library, on a file under the binding's `application/` that no one wrote by hand.
 
-***`FAILED (23.0s)`*** after ***`reading ..reference, .claude, …`*** with Node's own stack above it and no `error` line of the binder's — the bind, the same minute, on the same library, which had passed its catalogue and its assembly.
+***`FAILED (23.0s)`*** after ***`reading ..reference, .claude, …`*** with Node's own stack above it and no `error` line of the binder's: the bind, the same minute, on the same library, which had passed its catalogue and its assembly.
 
 The generated line, read: `import TheMetalogicalRepresentationTheoremProofAndConnection-o8 from '…/o8-the-metalogical-representation-theorem-proof-and-connection-'`.
 

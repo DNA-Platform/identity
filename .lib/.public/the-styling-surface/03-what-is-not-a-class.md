@@ -10,14 +10,14 @@
 
 | attribute | on | written by | a rule may name it |
 |---|---|---|---|
-| `id` | a writing's own element | a Referent — a title's or heading's slug, a mention's | **no** — an id is an address, the router's and the catalogue's; a rule names the mark beside it, `pa-referent` |
-| `href` | an anchor layer | a Reference — the address the writing means | no; `.pa-reference` is the mark |
-| `hidden` | a parenthetical writing's own element | Parenthetical, under the policy | no — and a rule must not un-hide it; `[hidden]` is the platform's |
+| `id` | a writing's own element | a Referent: a title's or heading's slug, a mention's | **no**: an id is an address, the router's and the catalogue's; a rule names the mark beside it, `pa-referent` |
+| `href` | an anchor layer | a Reference: the address the writing means | no; `.pa-reference` is the mark |
+| `hidden` | a parenthetical writing's own element | Parenthetical, under the policy | no, and a rule must not un-hide it; `[hidden]` is the platform's |
 | `datetime` | a date's `time` | Date, from the written day | no; `.pd-date` |
-| `data-line` | a numbered line's `span.pd-code-line` | Code, under the policy | **yes, as content**: `.pd-code-line::before { content: attr(data-line) }` — the one attribute a rule reads, because the number is data and the look is the library's |
+| `data-line` | a numbered line's `span.pd-code-line` | Code, under the policy | **yes, as content**: `.pd-code-line::before { content: attr(data-line) }`, the one attribute a rule reads, because the number is data and the look is the library's |
 | `src`, `alt` | an `img` | Image, from the appended picture | no |
 | `class="language-x"` | a `code` element | Code, from the file's type | yes, if a highlighter theme is keyed by language; ours are not |
-## The theme's properties — in the sheet, not on the page
+## The theme's properties: in the sheet, not on the page
 
 A library's theme declares its properties as reactive fields and nothing else; the provider layer answers chemistry's `theme` with it, and chemistry's own provision hands every styled component beneath a live face over the theme, so `${({ theme }) => theme.ink}` is the field itself, templated into the generated rule: the sheet carries `color:#23262a`, and the page carries no declaration. A field written on the held theme remakes the face and regenerates the rules that read it. *A rule never carries the value as a literal*; it reads the field through the provider's props, which is the one form.
 
@@ -31,11 +31,11 @@ A library's theme declares its properties as reactive fields and nothing else; t
 | `.pd-image` | `img` | the appended picture | `.pd-image img { … }` |
 | `.pd-svg` | the file's own `svg` and its children | the appended file | `.pd-svg svg { … }` |
 
-*The rule:* a foreign element is named by its type **under the mark that holds it** and never bare — `.pd-image img`, never `img` — so a picture a library draws some other way is untouched.
+*The rule:* a foreign element is named by its type **under the mark that holds it** and never bare (`.pd-image img`, never `img`) so a picture a library draws some other way is untouched.
 
 ## The generated classes
 
-Every styled component — a Format's layer, an anchor, the theme's element, a library's own — wears two classes styled-components generates, `sc-<hash>` and the rule's own hash, beside the mark it was given through `attrs`. **A rule never names them**: they change with the template, differ between builds, and belong to the library that generated them. The mark is the stable name; that is what the marks are for.
+Every styled component (a Format's layer, an anchor, the theme's element, a library's own) wears two classes styled-components generates, `sc-<hash>` and the rule's own hash, beside the mark it was given through `attrs`. **A rule never names them**: they change with the template, differ between builds, and belong to the library that generated them. The mark is the stable name; that is what the marks are for.
 
 ## The layers
 

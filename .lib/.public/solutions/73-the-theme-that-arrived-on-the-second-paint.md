@@ -14,7 +14,7 @@
 
 A writing found its theme at draw time by **walking its parents for a theme annotation**, and fell back to the base theme's template when the walk found none. The theme was an annotation the book concatenated into its own block at its bond. Anything drawn before that walk could reach a bonded parent with a theme in its block was drawn in the base, and re-drawn once it could. Two phases, and the first one wrong.
 
-## What fixed it — Doug's design, verbatim
+## What fixed it: Doug's design, verbatim
 
 *"Put a theme property on writing. It asks parent for theme. On document and book, have it store and make theme instead. One property and two overrides."* And: *"The theme is for the whole book — register the theme to $Book."* And: *"specifically shouldn't create the theme. It validates that it's assigned if anything. You can have this done in the bond constructor."*
 

@@ -17,17 +17,17 @@ A cover drew this into the page:
 <div class="pd-chapter pd-cover pd-a-book" look="0">
 ```
 
-***`look` is not an html attribute.*** It is `$look` on `$Particle` — **the framework's own vocabulary for choosing which of a chemical's views draws it** — and it had reached the DOM, where nothing reads it and React passes it through untouched.
+***`look` is not an html attribute.*** It is `$look` on `$Particle`, **the framework's own vocabulary for choosing which of a chemical's views draws it**, and it had reached the DOM, where nothing reads it and React passes it through untouched.
 
 **It appeared only after a chapter kind composed a `<Chapter>` in its `frame()`.** A plain chapter had none, and a book composing `<Body>` had none, which made it look like the composition had caused it.
 
 ## What did not work
 
-***Reading `augment` first.*** That walk touches exactly three things — the assignment symbol, event handlers, and `facade`. It never writes `look`, and half an hour went to proving a negative.
+***Reading `augment` first.*** That walk touches exactly three things: the assignment symbol, event handlers, and `facade`. It never writes `look`, and half an hour went to proving a negative.
 
 ***Suspecting the styled path.*** `styling()` opens `const made = styledFor(particle); if (!made) return drawn;` and its own comment says *"Reached only when a selector was declared."* A cover declares none, and its div carried no `sc-` class, so it was never compiled. **The suspicion was reasonable and wrong**, and it survived longer than it should have because the composition made the timing look causal.
 
-***And the fix appeared not to work for twenty minutes*** — which was [the stale build, for the third time](05-the-suite-that-passed-against-a-stale-build.md).
+***And the fix appeared not to work for twenty minutes***: which was [the stale build, for the third time](05-the-suite-that-passed-against-a-stale-build.md).
 
 ## The mechanism
 
@@ -41,7 +41,7 @@ The set is stated once, with a comment that reads as a promise:
 const framework = new Set(['$look', '$show', '$hide', '$on', '$pid', '$facade']);
 ```
 
-**[`given()`](../../../chemistry/.public/package/src/abstraction/styled.ts) keeps the promise** — `if (name.charCodeAt(0) !== 36 || framework.has(name)) continue;`.
+**[`given()`](../../../chemistry/.public/package/src/abstraction/styled.ts) keeps the promise**: `if (name.charCodeAt(0) !== 36 || framework.has(name)) continue;`.
 
 **[`[$props$]()`](../../../chemistry/.public/package/src/abstraction/chemical.ts) does not.** It walks the bonds and then the own keys, and both loops end the same way:
 
@@ -51,19 +51,19 @@ const value = $this[key];
 if (value !== undefined) props[key.slice(1)] = value;
 ```
 
-***And `[$props$]()` is the seat that draws a tag.*** `$Html$.view()` is `React.createElement(this._type, this[$props$]())` — so **every raw element a view writes was being handed the framework's props**, with `$show`, `$hide`, `$pid` and `$facade` riding the same road whenever they were set.
+***And `[$props$]()` is the seat that draws a tag.*** `$Html$.view()` is `React.createElement(this._type, this[$props$]())`, so **every raw element a view writes was being handed the framework's props**, with `$show`, `$hide`, `$pid` and `$facade` riding the same road whenever they were set.
 
 **The composition did not cause it; it revealed it.** A cover framing a `<Chapter>` put a written `div` where one had not stood before.
 
 ## The fix
 
-**One home, two readers.** The set moved to [`symbols.ts`](../../../chemistry/.public/package/src/implementation/symbols.ts), beside `looks` — where the framework's vocabulary already lives — and both seats now import it. `[$props$]()` skips a framework prop in each of its two loops.
+**One home, two readers.** The set moved to [`symbols.ts`](../../../chemistry/.public/package/src/implementation/symbols.ts), beside `looks`, where the framework's vocabulary already lives, and both seats now import it. `[$props$]()` skips a framework prop in each of its two loops.
 
 ***Nothing else changed***, and both suites stood: chemistry `tsc` 0 · 68 files · 848/848, lib `tsc` 0 · 25 files · 519/519.
 
 ## Prevention
 
-***A closed set consulted by one of the seats that need it is a set stated in no place at all.*** The comment named the rule — *"the one thing a dress does not hand on"* — and the rule held in the file where it was written and nowhere else. **When a set is a rule, it belongs where both readers already import from**, which for this framework is `symbols.ts`.
+***A closed set consulted by one of the seats that need it is a set stated in no place at all.*** The comment named the rule, *"the one thing a dress does not hand on"*, and the rule held in the file where it was written and nowhere else. **When a set is a rule, it belongs where both readers already import from**, which for this framework is `symbols.ts`.
 
 ***And the class of fault is older than this instance.*** [The Coding Style](../the-coding-style/03-the-coding-style.md) already carries it as the reason that chapter exists: *a closed set stated in several places, checkable in none, is the fault this repository already paid for.* This is that fault with the set stated **once** and consulted **once of twice**, which is the same failure wearing a better disguise.
 

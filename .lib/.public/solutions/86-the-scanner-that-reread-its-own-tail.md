@@ -14,7 +14,7 @@
 unterminated openers   60000 chars   8657.39 ms   0 found   steps/char 10000.83
 ```
 
-**And every ordinary input was perfectly linear** — *0.91 steps per character, flat across sixteen doublings of a two-megabyte corpus.* ***So nothing a person would write exposed it.*** *The input that did was `'*[ '` repeated: an opener with no close, which is what a half-typed declaration looks like.*
+**And every ordinary input was perfectly linear**: *0.91 steps per character, flat across sixteen doublings of a two-megabyte corpus.* ***So nothing a person would write exposed it.*** *The input that did was `'*[ '` repeated: an opener with no close, which is what a half-typed declaration looks like.*
 
 ## <a id="why"></a>What it was
 
@@ -40,7 +40,7 @@ if (!closed) break;
 
 ## <a id="lesson"></a>The reason it was missed, which is the part worth keeping
 
-***The regexes were checked and they were fine.*** **`[^\]]*` and `[^)]*` are negated character classes with no alternation and no nesting, so no backtracking is possible in either** — *and from that I concluded the grammar was linear.*
+***The regexes were checked and they were fine.*** **`[^\]]*` and `[^)]*` are negated character classes with no alternation and no nesting, so no backtracking is possible in either**, *and from that I concluded the grammar was linear.*
 
 ***IT WAS THE WRONG CHECK.*** **"No backtracking matcher" is not "linear scanner."** *The blowup was not inside any pattern; it was in the loop around them, in code I had written by hand precisely to avoid regex hazards.* **Hand-rolling the scanner removed one class of blowup and introduced another, and the confidence from removing the first is what stopped the search.**
 
@@ -58,10 +58,10 @@ sigils found:        0
 
 **A third instance, same day:** *a hot-reload probe was configured with `hmr: false` and then used to report on hot-reload behaviour.*
 
-***THE GENERAL FORM:*** **a measurement of a mechanism that was never exercised measures nothing, and reads exactly like evidence.** *The tell is in the output every time — a count of zero, a disabled flag, an empty result — and it is only visible to someone who asks what the number would look like if the mechanism had not run at all.*
+***THE GENERAL FORM:*** **a measurement of a mechanism that was never exercised measures nothing, and reads exactly like evidence.** *The tell is in the output every time (a count of zero, a disabled flag, an empty result) and it is only visible to someone who asks what the number would look like if the mechanism had not run at all.*
 
 ## <a id="how"></a>How to find the next one
 
-***For the quadratic:*** **look for a loop that advances by one and retries after a failed inner scan.** *If the inner scan reads to the end of the input, the outer loop is quadratic. Ask what the failure means — usually it means no later attempt can succeed either, and the answer is `break`, not `i++`.*
+***For the quadratic:*** **look for a loop that advances by one and retries after a failed inner scan.** *If the inner scan reads to the end of the input, the outer loop is quadratic. Ask what the failure means: usually it means no later attempt can succeed either, and the answer is `break`, not `i++`.*
 
 ***For the hollow measurement:*** **make every probe report how many times the thing it is measuring actually ran**, *and read that number before reading the timing.* **A probe that cannot say how many times it did the work cannot say what the work costs.**

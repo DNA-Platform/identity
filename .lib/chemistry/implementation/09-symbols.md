@@ -6,7 +6,7 @@
 
 ## Definition
 
-Every Symbol used by the framework. Grouped by owner — `$Particle` symbols, `$Chemical` symbols, `$Atom` symbols, `$Reflection` symbols.
+Every Symbol used by the framework. Grouped by owner: `$Particle` symbols, `$Chemical` symbols, `$Atom` symbols, `$Reflection` symbols.
 
 ## See also
 

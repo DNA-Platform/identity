@@ -11,7 +11,7 @@
 
 ## The symptom, as it was met
 
-Doug asked whether the compiler running `specifically` would give a lot of feedback about what did not work. It would not. **`book.specify()` reads exactly one node — the book — and stops.**
+Doug asked whether the compiler running `specifically` would give a lot of feedback about what did not work. It would not. **`book.specify()` reads exactly one node, the book, and stops.**
 
 Two lines make it so, and neither looks wrong on its own.
 
@@ -23,13 +23,13 @@ Two lines make it so, and neither looks wrong on its own.
 
 ## Why it stayed hidden
 
-**Because the tests specify what they build, and they build one thing.** A test writes a section, calls `specify()` on it, and the rule fires — so the rules are demonstrably alive. What is never demonstrated is that a section standing *inside* a chapter is ever asked.
+**Because the tests specify what they build, and they build one thing.** A test writes a section, calls `specify()` on it, and the rule fires, so the rules are demonstrably alive. What is never demonstrated is that a section standing *inside* a chapter is ever asked.
 
-The `.spec` examples run the same way. Each example is rooted, specified, and passes — one node at a time, by hand. Nothing composes them and asks the composition.
+The `.spec` examples run the same way. Each example is rooted, specified, and passes: one node at a time, by hand. Nothing composes them and asks the composition.
 
 ## The correction, and what it costs
 
-Descending is one line and it is induction rather than a walk — each writing specifies its own parts, and those specify theirs:
+Descending is one line and it is induction rather than a walk: each writing specifies its own parts, and those specify theirs:
 
 ```ts
 for (const part of this.parts()) if (part !== this) part.specify();
@@ -39,7 +39,7 @@ for (const part of this.parts()) if (part !== this) part.specify();
 
 **Measured when the line was added: sixteen tests failed, in two families. The line is IN, and both families were worked through.**
 
-- **Sections written without a heading.** Fixtures built `section(paragraph(...))` all through the suite, and a section opens with its heading. These were fixtures that had never been valid and had never been asked. Repaired — the test helper's sections now open with one, and every count and copy the change shifted was updated with it.
+- **Sections written without a heading.** Fixtures built `section(paragraph(...))` all through the suite, and a section opens with its heading. These were fixtures that had never been valid and had never been asked. Repaired: the test helper's sections now open with one, and every count and copy the change shifted was updated with it.
 - **Rules firing on prose the parse itself produced.** *A sentence stops once, at its end* fired inside `.spec` examples that are correct as written. **This one is a real gap and it is still open.**
 
 ## The gap the descent uncovered, and it is still open

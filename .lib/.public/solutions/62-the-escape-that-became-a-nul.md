@@ -7,10 +7,10 @@
 
 ## Symptoms
 
-- ***A table of contents drew the rest of the stylesheet as its own text*** — every entry reading `counters(listed, .) �a0;}.cgqgzI{display:flex;gap:.35rem;}...` followed by the section's name.
+- ***A table of contents drew the rest of the stylesheet as its own text***: every entry reading `counters(listed, .) �a0;}.cgqgzI{display:flex;gap:.35rem;}...` followed by the section's name.
 - **`grep` then reported the source file as `Binary file src/article/Theme.tsx matches`**, and a replace against the string that was plainly in it matched **zero** times.
 
-## The mechanism — ***one escape, read twice, by two languages***
+## The mechanism: ***one escape, read twice, by two languages***
 
 CSS spells a non-breaking space `\00a0`. Written into a TypeScript string that is *also* a CSS value, the **JavaScript** escape rules run first, and `\0` is JS's **NUL**:
 
@@ -33,9 +33,9 @@ The value carried no meaning that a plain space did not, so it became one; where
 
 ***The greppable tell is a `Binary file … matches`.*** A source file is text; when `grep` calls one binary, something has written a control character into it, and the place to look is the nearest string that contains a backslash.
 
-## <a id="second"></a>THE SECOND INSTANCE, 2026-09-09 — ***a bracket, and no escape involved at all***
+## <a id="second"></a>THE SECOND INSTANCE, 2026-09-09: ***a bracket, and no escape involved at all***
 
-- ***A paper's citations drew as bare numbers, with no brackets*** — **`getComputedStyle(cite, '::before').content` answering `none`**, for a rule plainly present in the source and typechecking cleanly.
+- ***A paper's citations drew as bare numbers, with no brackets***: **`getComputedStyle(cite, '::before').content` answering `none`**, for a rule plainly present in the source and typechecking cleanly.
 
 ```ts
 @select('.pd-citation::before') opened_content = "'['";        // discarded in silence
@@ -44,7 +44,7 @@ The value carried no meaning that a plain space did not, so it became one; where
 
 ***A literal `[` inside a CSS `content` string is read by the tokeniser as the start of an ATTRIBUTE SELECTOR***, the declaration never balances, and the whole rule is dropped. **Nothing warns**: not TypeScript, which sees a fine string; not the build, which sees a fine object; not the browser, which simply has no rule to report.
 
-**So the boundary bites twice and only one of the two is about escaping.** *The first is a character the OUTER language eats. The second is a character the INNER language cannot read where it stands — and the fix is the same shape, an escape that says the character without being it.* ***The general form: a CSS value written in TypeScript is parsed twice, and either parser may discard it without a word.***
+**So the boundary bites twice and only one of the two is about escaping.** *The first is a character the OUTER language eats. The second is a character the INNER language cannot read where it stands, and the fix is the same shape, an escape that says the character without being it.* ***The general form: a CSS value written in TypeScript is parsed twice, and either parser may discard it without a word.***
 
 **The greppable tell for this one is a quoted `[`, `]`, `{` or `}` inside a `content`.**
 

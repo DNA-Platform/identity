@@ -8,6 +8,6 @@
 
 **What it is, in its own words:** *"Compiled from writing-library.events.md, E1–E67. The history is in the stream; this file cites it as (En)."* Every member cites the event that states it; Claude Desktop's readings are marked `[inference]`, his additions `[inserted — genesis undiscussed]`, and what is open `⚠`. By his account it type-checks under strict. Its header states the two principles the whole file is written to: *the bond constructor is unsafe by design, and the guarantees are in `specify`* (E65); and *each annotation applies its own specification to its writing through `specifically(writing)`, which is the genome* (E65).
 
-**It is a document, not the code.** Nothing in `library/.public/package` is built from it yet; the core is built from [the stream](02-the-event-stream.md) with this as its compiled reading, and Doug's rulings in the room override both — see [What We Need to Understand Better](05-what-we-need-to-understand-better.md).
+**It is a document, not the code.** Nothing in `library/.public/package` is built from it yet; the core is built from [the stream](02-the-event-stream.md) with this as its compiled reading, and Doug's rulings in the room override both: see [What We Need to Understand Better](05-what-we-need-to-understand-better.md).
 
 **How it is replaced.** Overwrite the resource with the newer document and change nothing else; update the date above.

@@ -17,7 +17,7 @@
 
 ## How it was found
 
-First by brute force, and withdrawn: `[memoize] = false` on `$Switch` made every control correct, and Doug refused it — *"don't brute force it. Why did we lose reactivity from first principles."* Then from the two defining lines: a `$()` lift of the closure also fixed it, because `$Function$` calls the function inside its own draw with itself as the drawer ([chemical.ts](../../../chemistry/.public/package/src/abstraction/chemical.ts), the class's comment says so), which proved the mechanism and was the wrong seam, since it kept the closure and brought the off-switch back on the wrapper.
+First by brute force, and withdrawn: `[memoize] = false` on `$Switch` made every control correct, and Doug refused it, *"don't brute force it. Why did we lose reactivity from first principles."* Then from the two defining lines: a `$()` lift of the closure also fixed it, because `$Function$` calls the function inside its own draw with itself as the drawer ([chemical.ts](../../../chemistry/.public/package/src/abstraction/chemical.ts), the class's comment says so), which proved the mechanism and was the wrong seam, since it kept the closure and brought the off-switch back on the wrapper.
 
 ## Why no gate caught it sooner
 

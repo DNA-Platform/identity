@@ -5,7 +5,7 @@
 
 ---
 
-*(**Doug's, 2026-08-22 — and corrected by him on 2026-08-23, when this chapter had begun formalizing it:** *"The back of a page is not literally the back of a page… It is another view. Possibly a perspective, but **it's not formalized. It is something an implementer implements and it has no default.**"* **So what follows is one paragraph of what he described and one measurement. Nothing here is a design, and nothing is proposed for the framework.**)*
+*(**Doug's, 2026-08-22, and corrected by him on 2026-08-23, when this chapter had begun formalizing it:** *"The back of a page is not literally the back of a page… It is another view. Possibly a perspective, but **it's not formalized. It is something an implementer implements and it has no default.**"* **So what follows is one paragraph of what he described and one measurement. Nothing here is a design, and nothing is proposed for the framework.**)*
 
 ## What he said
 
@@ -24,11 +24,11 @@
 | the attributes | `author` · `subject` · `canonical` | `$Cover`, already |
 | the links | `words.filter(w => w instanceof $Link)` | once [`$Link` is phrasal](../the-condition-report/04-semantics.md#s18) |
 
-***So it costs a `view()` and nothing else*** — **no member is added to any class to support it**, which is the only property that made it worth writing down at all.
+***So it costs a `view()` and nothing else***: **no member is added to any class to support it**, which is the only property that made it worth writing down at all.
 
 ## And what it settles about ANNOTATIONS, which are the framework's
 
-*Doug, in the same message: **"Attributes are the kinds of phrases on a page that we might want to pull out."*** **That sentence is about the model rather than about any view**, and it is [ruled and recorded where it belongs](../the-condition-report/04-semantics.md#s17): **an annotation is a phrase that is about its page rather than part of its reading** — word grade, parenthetical, enumerable.
+*Doug, in the same message: **"Attributes are the kinds of phrases on a page that we might want to pull out."*** **That sentence is about the model rather than about any view**, and it is [ruled and recorded where it belongs](../the-condition-report/04-semantics.md#s17): **an annotation is a phrase that is about its page rather than part of its reading**, word grade, parenthetical, enumerable.
 
 ***So an annotation does not need to reveal anything.*** **It needs to be findable, and it already is.** *Whatever an implementer builds to look at it is theirs.*
 
@@ -36,4 +36,4 @@
 
 ***The first draft named it, offered a word from the printing trade, argued which levels should have one, and asked how a reader turns to it.*** **All four are formalization, and the correction is that there is nothing here to formalize.**
 
-**The general form is worth more than the chapter:** ***when Doug describes something he would like to SEE, the answer is what an implementer can build out of what exists*** — **not a class, not a name, and not a place in the hierarchy.** *[The twenty ways to extend a book](../projection/18-the-theme.md#twenty) were read correctly that way; this was not.*
+**The general form is worth more than the chapter:** ***when Doug describes something he would like to SEE, the answer is what an implementer can build out of what exists***, **not a class, not a name, and not a place in the hierarchy.** *[The twenty ways to extend a book](../projection/18-the-theme.md#twenty) were read correctly that way; this was not.*

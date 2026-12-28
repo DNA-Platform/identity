@@ -12,19 +12,19 @@ Three roles:
 
 1. **Regression detection.** A change to source that breaks one of the 428 invariants fails CI. The test suite is the most reliable surface for catching unintended behavior change.
 2. **Specification crystallization.** Each `it(...)` description names a behavior. Reading the test list is one of the fastest ways to learn what the framework guarantees.
-3. **Future-developer documentation.** A test that fails after a refactor explains *what changed* in a way prose cannot — the assertion was true; now it is not.
+3. **Future-developer documentation.** A test that fails after a refactor explains *what changed* in a way prose cannot: the assertion was true; now it is not.
 
 ## What the test suite is not
 
-The test suite is not a *user guide* — its audience is the framework developer doing a refactor, not a component author learning the API. The user-facing surface is the [Lab](02-the-lab.md).
+The test suite is not a *user guide*: its audience is the framework developer doing a refactor, not a component author learning the API. The user-facing surface is the [Lab](02-the-lab.md).
 
-The test suite is also not *exhaustive*. 428 tests cover the bulk of the surface, but the absence of a test does not mean a behavior is unspecified — only that it is unpinned. Behaviors with no test are vulnerable to silent change.
+The test suite is also not *exhaustive*. 428 tests cover the bulk of the surface, but the absence of a test does not mean a behavior is unspecified, only that it is unpinned. Behaviors with no test are vulnerable to silent change.
 
 ## How the test suite and the Lab relate
 
 Each Lab specimen ideally cross-links to one or more unit tests that pin the same behavior. The Lab demonstrates; the test asserts. A reader who clicks "see the test" on a Lab page jumps to the formal `it(...)` block that captures the same claim programmatically.
 
-This bidirectional cross-link — specimen <-> test — is the strongest form of epistemic confidence the framework offers. A behavior with both is *demonstrated and pinned*. A behavior with only the Lab is *demonstrated but vulnerable*. A behavior with only the test is *pinned but obscure*. A behavior with neither is *speculation*.
+This bidirectional cross-link, specimen <-> test, is the strongest form of epistemic confidence the framework offers. A behavior with both is *demonstrated and pinned*. A behavior with only the Lab is *demonstrated but vulnerable*. A behavior with only the test is *pinned but obscure*. A behavior with neither is *speculation*.
 
 ## Where it lives
 
@@ -51,4 +51,4 @@ Tests that are commented out, marked `it.skip`, or never run do not pin anything
 
 ## The Testing book
 
-For the full treatment of test organization, the performance contract, specimens, and regression stories, see the [Testing](../testing/.cover.md) book. This chapter covers the epistemic role of testing — what it means to "know" behavior is correct. The Testing book covers the practice — how the suite is structured, what it costs, and how bugs are pinned.
+For the full treatment of test organization, the performance contract, specimens, and regression stories, see the [Testing](../testing/.cover.md) book. This chapter covers the epistemic role of testing: what it means to "know" behavior is correct. The Testing book covers the practice: how the suite is structured, what it costs, and how bugs are pinned.

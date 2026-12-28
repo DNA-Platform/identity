@@ -9,9 +9,9 @@
 
 ## Symptoms
 
-***the theme's rules printed as text down the left of the page, their values empty — `.pd-book .pd-library { padding: 0 18px; border: 0; } .pd-book .pd-me { … color: ; }`*** — the workbench, on the first page of a new kind of book in Doug's library, a conversation, in the hour its theme was written; the page drew behind the text, so it read as a layout's fault, and the printed rules were taken for a hot reload's residue, since they stood after a fresh load and after a cold restart alike.
+***the theme's rules printed as text down the left of the page, their values empty, `.pd-book .pd-library { padding: 0 18px; border: 0; } .pd-book .pd-me { … color: ; }`***, the workbench, on the first page of a new kind of book in Doug's library, a conversation, in the hour its theme was written; the page drew behind the text, so it read as a layout's fault, and the printed rules were taken for a hot reload's residue, since they stood after a fresh load and after a cold restart alike.
 
-***"Functions are not valid as a React child"***, ***"Maximum update depth exceeded"***, ***"Cannot update a component (`Component`) while rendering a different component (`Component`)"*** — the console on every fresh load of that page, while every other page of the library loaded clean; the count of the three varied between loads and their presence did not.
+***"Functions are not valid as a React child"***, ***"Maximum update depth exceeded"***, ***"Cannot update a component (`Component`) while rendering a different component (`Component`)"***: the console on every fresh load of that page, while every other page of the library loaded clean; the count of the three varied between loads and their presence did not.
 
 ## What it turned out to be
 

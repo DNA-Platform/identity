@@ -21,11 +21,11 @@
 
 **One class per class of writing, extending the parent's.** `WritingSpecification` holds *a piece of writing holds only writing*; a Letter's specification waives it by naming the rule again and returning false, since a letter may hold anything; a Composition's adds the rules of its level. A rule is a `$`-method that asserts with the framework's `$check` and says in its message what was wrong, in the shape of the thing and never a roster of classes. A rule asks the writing's collections through `contains`, `containsOne` and `find`, and computes nothing it could ask for.
 
-**What a rule never does.** Enumerate a roster of classes in its message; reach into another writing's specification — a writing checks itself and the cascade reaches the rest; run at any time but when the binder asks, since nothing in the library calls `specify`.
+**What a rule never does.** Enumerate a roster of classes in its message; reach into another writing's specification: a writing checks itself and the cascade reaches the rest; run at any time but when the binder asks, since nothing in the library calls `specify`.
 
 ## The promises
 
-Three, isolated in `.tests/specification.test.tsx` over a plain object and no writing: every `$`-rule collected up the prototype chain, base first, with the decorator naming each; `check` answering the failures in the words the rules threw, and none when the thing is up to code; a subclass replacing a rule by naming it again, waiving it by returning false, and adding its own. How a writing uses it — every enforced annotation weighing in through `specifies`, the cascade through contents and annotations, the bond not specifying — are Writing's promises in its own file.
+Three, isolated in `.tests/specification.test.tsx` over a plain object and no writing: every `$`-rule collected up the prototype chain, base first, with the decorator naming each; `check` answering the failures in the words the rules threw, and none when the thing is up to code; a subclass replacing a rule by naming it again, waiving it by returning false, and adding its own. How a writing uses it (every enforced annotation weighing in through `specifies`, the cascade through contents and annotations, the bond not specifying) are Writing's promises in its own file.
 
 ## The gate
 

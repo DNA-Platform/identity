@@ -16,7 +16,7 @@
 This writing is not a $Letter — it carries $TypeOfLetter.
 ```
 
-**The lookup found exactly what it was looking for and rejected it.** *Every failure said the same thing at a different level — `$File` carrying `$TypeOfFile`, `$Word` carrying `$TypeOfWord`* — **which reads like a broken comparison and is not one.**
+**The lookup found exactly what it was looking for and rejected it.** *Every failure said the same thing at a different level (`$File` carrying `$TypeOfFile`, `$Word` carrying `$TypeOfWord`*) **which reads like a broken comparison and is not one.**
 
 The member had just been introduced, by Doug, as a **field**:
 
@@ -37,7 +37,7 @@ one.canonicalForm === kind || one.canonicalForm.prototype instanceof kind
 - **Suspecting field-initialisation order.** `$TypeOfLetter`'s initialiser runs after `super()`, so `$Letter` is assigned last and should win. *It does.*
 - **Suspecting the class was undefined at evaluation.** `$Letter` is declared above `$TypeOfLetter` in the same file, and the initialiser runs at construction, long after both exist.
 
-## The mechanism — printed rather than reasoned about
+## The mechanism: printed rather than reasoned about
 
 ***One `console.log` in the comparison settled it in a minute:***
 
@@ -45,17 +45,17 @@ one.canonicalForm === kind || one.canonicalForm.prototype instanceof kind
 ASKED $Letter | carried [ [ '$TypeOfLetter', 'bound', false, 'object' ] ]
 ```
 
-**`canonicalForm` did not hold `$Letter`. It held a function whose name is `bound`** — *with a prototype, so it looks like a class* — **and `cf === $Letter` is `false`.**
+**`canonicalForm` did not hold `$Letter`. It held a function whose name is `bound`**: *with a prototype, so it looks like a class*, **and `cf === $Letter` is `false`.**
 
 ***A `$Chemical`'s FIELD holding a CLASS does not come back as that class.*** *The reactive property machinery transforms a function-valued field on its way in and out; what the reader gets is a bound wrapper, not the constructor that was written.*
 
-## The fix — one word
+## The fix: one word
 
 ```typescript
 get canonicalForm(): typeof $Writing { return $Letter; }
 ```
 
-***An accessor lives on the prototype and is never a reactive field, so nothing transforms it.*** **All twenty-one went green with no other change**, and the previous member — `finds`, which had been a getter all along — had worked for exactly this reason without anyone knowing why.
+***An accessor lives on the prototype and is never a reactive field, so nothing transforms it.*** **All twenty-one went green with no other change**, and the previous member (`finds`, which had been a getter all along) had worked for exactly this reason without anyone knowing why.
 
 ## The tell, so the next reader can grep for it
 
@@ -65,7 +65,7 @@ get canonicalForm(): typeof $Writing { return $Letter; }
 
 | a `$Chemical` field holding | |
 |---|---|
-| **regexes**, an `Intl.Segmenter`, a string, a number | ***fine*** — `patterns` and `graphemes` are fields and always were |
+| **regexes**, an `Intl.Segmenter`, a string, a number | ***fine***: `patterns` and `graphemes` are fields and always were |
 | ***a CLASS*** | ***transformed*** |
 
 *So the same member works in one form and not the other, which is why it survived review: the code was read, understood and correct, and it was still wrong.*
@@ -74,7 +74,7 @@ get canonicalForm(): typeof $Writing { return $Letter; }
 
 ***A member whose value is a class is an accessor, never a field.*** **If a chemical must hand back a constructor, it returns it from a getter.**
 
-*And the habit that found it in a minute after twenty minutes of reading: **print the value at the comparison.** [Solutions 12](12-the-writing-that-looped-its-page.md) says the same thing from the other side — isolate one variable and write the table down — and this is its cheap form, because the identity check had already told us the two objects differed and nobody had asked what the other one was.*
+*And the habit that found it in a minute after twenty minutes of reading: **print the value at the comparison.** [Solutions 12](12-the-writing-that-looped-its-page.md) says the same thing from the other side (isolate one variable and write the table down) and this is its cheap form, because the identity check had already told us the two objects differed and nobody had asked what the other one was.*
 
 ## See also
 

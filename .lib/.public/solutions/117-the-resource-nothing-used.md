@@ -9,7 +9,7 @@
 
 ## Symptoms
 
-***`error UNUSED-FILE: .claude/.conversations/metalogical-subjectivity/1-march-22-2025.tsx — 1-march-22-2025~the-transduction-theorem-refined.md stands beside this chapter and nothing in it inserts or imports it`*** — sixteen of them across two books, at the bind's catalogue, the minute after both books had been re-imported with the importer's overwrite flag, and the importer having reported both written and nothing kept.
+***`error UNUSED-FILE: .claude/.conversations/metalogical-subjectivity/1-march-22-2025.tsx — 1-march-22-2025~the-transduction-theorem-refined.md stands beside this chapter and nothing in it inserts or imports it`***: sixteen of them across two books, at the bind's catalogue, the minute after both books had been re-imported with the importer's overwrite flag, and the importer having reported both written and nothing kept.
 
 ## What it turned out to be
 

@@ -2,7 +2,7 @@
 
 - **author:** [Arthur](../../../../.claude/library/..teamsmanship/..team/arthur/arthur-or-the-shape-of-everything/.cover.md)
 - **coauthor:** [Queenie](../../../../.claude/library/..teamsmanship/..team/queenie/queenie-and-the-specification/.cover.md)
-- ***Written 2026-09-22 with the unit, to [How a Class Is Documented](../the-coding-style/08-how-a-class-is-documented.md); the code is [`src/writing/Section.tsx`](../../package/src/writing/Section.tsx) and [`src/writing/Heading.tsx`](../../package/src/writing/Heading.tsx), a file each since 2026-09-25 on Doug's *"Make Title and Heading their own files in library and writing respectively please"* — each asks `instanceof` of the other inside a method, a module cycle declared in the build with that reason — the promises [`.tests/section.test.tsx`](../../package/.tests/section.test.tsx). Two classes in one chapter because they are one relation, a section and the heading that means it.***
+- ***Written 2026-09-22 with the unit, to [How a Class Is Documented](../the-coding-style/08-how-a-class-is-documented.md); the code is [`src/writing/Section.tsx`](../../package/src/writing/Section.tsx) and [`src/writing/Heading.tsx`](../../package/src/writing/Heading.tsx), a file each since 2026-09-25 on Doug's *"Make Title and Heading their own files in library and writing respectively please"* (each asks `instanceof` of the other inside a method, a module cycle declared in the build with that reason) the promises [`.tests/section.test.tsx`](../../package/.tests/section.test.tsx). Two classes in one chapter because they are one relation, a section and the heading that means it.***
 
 ---
 
@@ -14,12 +14,12 @@
 |---|---|---|
 | `Section.$Define()` | stands `<Level>5</Level>`, `<Permissive />` and `<Closed />` | E7, E13; ruling 3 |
 | `Section.canonical` | overridden: its Heading, found by type among the contents, the first if several; none is a void | E7, E19; ruling 4 |
-| `Section.mention` | what its heading means — the Reference by which the section is reached, as a chapter's `mention` is its title's `means` | E7: *"first reference: Heading means its Section"*; Doug, 2026-09-26: *"The title of the section would mean itself, but the section would have that as a mention because the title represents the section"* — [Sprint 85](../projection/91-sprint-85--headings-and-routes.md#u2) |
+| `Section.mention` | what its heading means: the Reference by which the section is reached, as a chapter's `mention` is its title's `means` | E7: *"first reference: Heading means its Section"*; Doug, 2026-09-26: *"The title of the section would mean itself, but the section would have that as a mention because the title represents the section"* ([Sprint 85](../projection/91-sprint-85--headings-and-routes.md#u2)) |
 | `Section.specification` | `new SectionSpecification()`: **a section means through its heading** | E19 |
 | `Heading` | a Sentence, so at 3, permissive and open by Sentence's `$Define` | E7 |
 | `Heading.section` | its parent when that is a Section, else none; `heading.section.depth` is the depth E7 has it reach for | E7; ruling 4 |
-| `Heading.name` · `Heading.means` | its words — the name of the compiled pair when the heading is written as a mention, `[[[ What is claimed ]]]`, else its copy; and the Reference it stands to itself | Doug, 2026-09-26: *"The Heading is a self-referent because it is also the piece of writing being mentioned. One should have a self-reference on the heading"* |
-| `Heading.$Define()` | **does as a title does:** stands a Referent from `identifier.slug(name)`, so the heading wears the id its name slugs to, and a Self reference — to the url the compiler gave when the pair was written, else to `#` and that slug — so it links to itself either way; a heading with no words stands neither | *"Let's do like title. If no mention, the copy is slugged using the same utility and that is used as the mention and the id"* — [the Identifier](../utilities/04-identifier.md) |
+| `Heading.name` · `Heading.means` | its words: the name of the compiled pair when the heading is written as a mention, `[[[ What is claimed ]]]`, else its copy; and the Reference it stands to itself | Doug, 2026-09-26: *"The Heading is a self-referent because it is also the piece of writing being mentioned. One should have a self-reference on the heading"* |
+| `Heading.$Define()` | **does as a title does:** stands a Referent from `identifier.slug(name)`, so the heading wears the id its name slugs to, and a Self reference (to the url the compiler gave when the pair was written, else to `#` and that slug) so it links to itself either way; a heading with no words stands neither | *"Let's do like title. If no mention, the copy is slugged using the same utility and that is used as the mention and the id"* ([the Identifier](../utilities/04-identifier.md)) |
 | `Heading.write()` | its name when the pair was written, so the syntax never shows; its text as written otherwise, words and all | as Title's and Mention's |
 | `Heading.specification` | `new HeadingSpecification()`: **a heading is in a section** | E7 |
 
@@ -35,6 +35,6 @@ Nine in [`.tests/section.test.tsx`](../../package/.tests/section.test.tsx). Five
 
 ## Gate
 
-Typecheck 0 errors, quick build fresh, 73 of 73 across eight files on 2026-09-22; 242 of 242 across eighteen on 2026-09-26 with the heading's four, `efb7f48` — committed locally and not pushed.
+Typecheck 0 errors, quick build fresh, 73 of 73 across eight files on 2026-09-22; 242 of 242 across eighteen on 2026-09-26 with the heading's four, `efb7f48`: committed locally and not pushed.
 
 **Names.** Doug's: `Section`, `Heading`, `canonical`, `section`, `mention`, `name`, `means`. Ours, flagged: `SectionSpecification`, `HeadingSpecification`, the rules `$hasAHeading` and `$isInASection`.

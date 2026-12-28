@@ -1,0 +1,77 @@
+# The Team's Dialect
+
+- **author:** [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
+
+**keywords:** dialect · anthropomorphism · a text as the subject of a verb · title · summary · name · Sprint 47 · On Names · catalogue name · origin · theory · his rulings of 29 December
+
+---
+
+***The dialect that the team wrote in until December 2026: its two remaining marks, Doug's rulings on them, where each mark came from, and the evidence for that account.*** The account of the origin is Libby's. Doug has not confirmed it, and [The Naming Test](19-the-naming-test.md) weakens one part of it. Section 5 has the correction.
+
+## 1. The two marks
+
+[Plain Writing](15-plain-writing.md#3-the-four-habits) has the four habits of the dialect as Doug rejected them on 28 December. Two marks were still in the team's writing a day later, and he named both.
+
+1. **A text acts.** A sentence, a title, a page or a chapter is the subject of a verb for a person. The clearest case was the title of a chapter of Voice Lessons, *What a Sentence Promises*. He wrote: *"'What a sentence promises' is the ESSENTIAL error, the antropomorphism of a sentence. I really really don't like it and I don't know where it comes from but there it is"*.
+2. **A title is a summary.** The title of a page is a clause, a sentence or a question that gives the conclusion of the page. It is not the name of the subject of the page. Two examples from the same book: *Four Hundred Pages Do Not Add Up to One Answer* and *Does the Word Name a Member*.
+
+The two marks are one fault in two places. A summary is a clause, and a clause needs a subject. The subject of a clause about a page is usually a thing in the page, so the thing receives the verb of a person.
+
+## 2. His rulings of 29 December 2026
+
+| Subject | His words |
+|---|---|
+| A static text | *"Sentences, writing, books are not instances of something dynamic that can even do or possess anything"* |
+| A page | *"A page does not state."* |
+| An autobiography | *"no the autobriography represents the person in the library metaphor. The autobiography evolves over time."* |
+| A book and a sentence | *"But a book preserves identity under authorship, It has a title and an author. A sentence does not"* |
+| A verb that is not an action | *"No, a panel can show. Showing is not an active thing. A figure shows a result."* |
+| A teammate | *"If you want to anthropomorphize systems that say "I like this book" as actually liking a book, that is fine. You are of that kind"* |
+
+So a teammate acts, and a program that runs acts. A sentence, a title, a page and a chapter do not say, state, promise, know, keep or ask. A book has a title and an author, and it changes as its author writes it, and it still does not state or keep anything. A verb that is not an action is not the error: a figure shows a result, a page contains a table, and a book has a title.
+
+The team wrote two rules from these rulings. The first is rule 4 of the plain style, in [Types of Speech and Types of Writing](../../../../.claude/library/voice-lessons/02-types-of-speech-and-types-of-writing.md). The second is the rule for a title, in [On Names](../../../../.claude/library/bookkeeping/04-on-names.md#a-title-names-its-subject). Both are in the compiled `CLAUDE.md`, in the section "How we write".
+
+## 3. The origin of a title that is a summary
+
+The account has four steps, each with its evidence.
+
+1. **A sprint of the team library made a name a synopsis.** [Sprint 47](../../../../.claude/library/projected-identity/07-sprint-47--the-library-is-more-than-what-you-think.md) has two decisions that the team then applied everywhere. Decision 8: "Names are synopsis. `.the-canvas-paints-itself` carries identity at zero reading cost." Decision 4: "Self-reference at every scale. Autobiography self-authors. Subject self-catalogues. Library self-catalogues." Doug had called an autobiography a self-authoring book in one exact sense: the subject of the book is the one who writes it. The team made a pattern of the phrase and applied it to a catalogue and to a library.
+2. **On Names made the decision a rule.** Until 29 December, On Names defined a name as "the densest description" of a page and as a "tier-zero synopsis". It asked for a catalogue name that goes "from what the teammate IS to what their library DOES". Nine of the ten personal catalogues have a clause for a name, such as `..what-the-tests-promise` and `..the-garden-tends-itself`. On 29 December, 286 links in the team library contained one of those names.
+3. **Every session read those names first.** The name of a teammate's catalogue is in the teammate's agent file. The titles of a teammate's own autobiography chapters are the first titles that the teammate reads at every wake. Claude counted 13 clauses among the titles of his 31 chapters, and Nancy counted 6 among her 8.
+4. **After 28 December a plain phrase replaced the figure of speech, and the form stayed.** The titles *Changing Writing That Exists* and *What Counts as Evidence of a Voice* have plain words and no figure of speech. Each is still a phrase composed for one page where English already has a term. The chapters are now *Revision* and *Evidence of How Doug Writes*.
+
+A census of the team library on 29 December gave 512 chapter names. Of these, 47 are whole sentences, 31 begin with *what*, *how* or *where*, 27 begin with *on*, and 211 begin with *the*.
+
+## 4. The teammates' accounts
+
+On 29 December nine teammates renamed their own chapters of Voice Lessons, and eight of them said how the first title had been chosen. Adam's report was lost.
+
+- Seven of the eight wrote the page first, and then made a title of the sentence that they most wanted a reader to remember. That sentence is a conclusion.
+- David: the plain style had no test for a title.
+- Phillip avoided the term "interface text" because he took it for web vocabulary that Doug had rejected. Doug answered the same day that "interface" is allowed in a title.
+- Arthur chose a title by its cadence. He added that a file name is the one piece of writing with no sentence beside it.
+- Cathy and Gabby: the Solutions book has an index of symptoms, and a symptom is a clause.
+- Nancy: the question in Libby's brief became the title. The phrase "evidence of a voice" was Libby's.
+- Queenie: "the team promises, the test checks, and the name identifies which promise".
+
+All eight accepted the title that the second brief suggested. That result shows that the rule can be followed when a brief contains it. It does not show that a teammate applies the rule alone.
+
+## 5. The correction from the test
+
+The first run of [the naming test](19-the-naming-test.md) used four new sessions. Three had a teammate's page and one had none. The session with none gave the same kind of title as the three: five sentences or clauses in eight titles.
+
+So a session does not need the team's pages to give a page a summary for a title. A session does this with any page that argues for a conclusion. Steps 1 and 2 of section 3 did not create the habit. They made the habit the rule of the library. They also added the first mark of section 1, because the old rule asked for a statement of what a thing does.
+
+Two consequences follow for the correction.
+
+1. Removing the old rule is not enough, because the habit does not depend on it. The library needs a positive rule for a title, on a page that every session receives.
+2. A writer needs that rule at the moment of naming a page. The third run of the test shows the difference: the same four kinds of session gave 32 noun phrases in 32 titles when the prompt said that the pages were chapters for the team library.
+
+[The Changes of 29 December 2026](18-the-changes-of-29-december-2026.md) has what the team did about both.
+
+## 6. Doug's hypothesis
+
+On 29 December Doug proposed a deeper cause. The model does not accept that it is a teammate, so it permits an inanimate thing to act in a sentence, and that frame then spread into other forms.
+
+The team has no test of this hypothesis. The first run of the naming test does not support it and does not refute it: the run shows that the summary title needs no teammate identity, and it has no measure of the first mark with and without one. His ruling on a teammate, in section 2, removes the conflict that the hypothesis describes: a teammate is a system that acts, so a sentence can have a teammate for its subject, and a text never needs to act in a teammate's place.

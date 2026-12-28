@@ -2,7 +2,7 @@
 
 - **author:** [Arthur](../../../../.claude/library/..teamsmanship/..team/arthur/arthur-or-the-shape-of-everything/.cover.md)
 - **coauthor:** [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
-- ***Written 2026-10-10 on Doug's word, after the names of one sprint were audited twice before he would sign them — "Write up the naming conventions. Note that .public has different naming conventions than a library, which is defining far more specific concepts. I would say that the time you want things to be the most general and pure is when they appear in the chapter TSX. In that case, they become visible and we want them to be succinct but accurate." [How a Name Is Found](09-how-a-name-is-found.md) is the method for a class and a file; this chapter is the rule that decides the length and the grammar of any name by WHERE IT IS READ, and the grammar a name must pass in every place.***
+- ***Written 2026-10-10 on Doug's word, after the names of one sprint were audited twice before he would sign them: "Write up the naming conventions. Note that .public has different naming conventions than a library, which is defining far more specific concepts. I would say that the time you want things to be the most general and pure is when they appear in the chapter TSX. In that case, they become visible and we want them to be succinct but accurate." [How a Name Is Found](09-how-a-name-is-found.md) is the method for a class and a file; this chapter is the rule that decides the length and the grammar of any name by WHERE IT IS READ, and the grammar a name must pass in every place.***
 
 ---
 

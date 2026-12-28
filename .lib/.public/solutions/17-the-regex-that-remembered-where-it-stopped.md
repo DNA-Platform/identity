@@ -11,7 +11,7 @@
 
 - **The page's word count moved from 475 to 578** after the notation entered the model, with no change that should have added words.
 - **A word typed inside an unclosed fence was counted as writing.** `verify-demo.mjs` check 20 went red: the source grew and the count grew with it, where content is not writing and the count must hold.
-- **The facing-page comparison disagreed with itself on screen** — *"The readings DISAGREE — 21 words against 30"* — while the unit suite comparing **the same two objects** reported them equal.
+- **The facing-page comparison disagreed with itself on screen**: *"The readings DISAGREE — 21 words against 30"*, while the unit suite comparing **the same two objects** reported them equal.
 - Every unit suite was green throughout: lib 208/208, `tsc` 0.
 
 ## What did not work
@@ -20,7 +20,7 @@ Three explanations, each fitting some of the evidence and none of it:
 
 | theory | why it fit | why it was wrong |
 |---|---|---|
-| the lexer mishandles an unclosed fence | the fence check was the loudest failure | probed directly — the lexer returns **one `code` token** consuming to the end, exactly right |
+| the lexer mishandles an unclosed fence | the fence check was the loudest failure | probed directly: the lexer returns **one `code` token** consuming to the end, exactly right |
 | a kind is not being recognised, so its content becomes prose | would explain the extra words | the kinds' own promises passed |
 | the demo and the model disagree about what a part is | would explain the comparison | the comparison's **unit test passed on the same objects** |
 
@@ -40,7 +40,7 @@ divide(prose: string): string[] {
 
 **A global regex carries `lastIndex` between calls, and a module-level one carries it between callers.** The first section parsed leaves `lastIndex` wherever its last match ended; the second section starts its scan from that offset into a completely different string. Every section after the first was divided from the middle.
 
-That single fact produces all three symptoms at once — pieces missed, pieces merged, counts that vary with **how many sections were parsed before this one**.
+That single fact produces all three symptoms at once: pieces missed, pieces merged, counts that vary with **how many sections were parsed before this one**.
 
 **And the code it replaced did not have the bug.** The demo built the expression inside the function:
 
@@ -66,7 +66,7 @@ const display = () => /\$\$[\s\S]+?\$\$/g;
 
 The rule is narrow enough to apply without thinking: **if it is used with `.exec` in a loop or with `.test`, build it where it is used.** A regex is only safe to hoist when every use is `.match`, `.replace`, or a non-global `.exec`.
 
-**And the tell is worth more than the rule.** A defect whose symptom depends on **how much was processed before** — the first one right, later ones wrong; counts that shift when the page has more sections — is state that outlived a call. The suite missed it because a test builds one object and asks one question; the page builds many and asks in order.
+**And the tell is worth more than the rule.** A defect whose symptom depends on **how much was processed before**: the first one right, later ones wrong; counts that shift when the page has more sections: is state that outlived a call. The suite missed it because a test builds one object and asks one question; the page builds many and asks in order.
 
 ## See also
 

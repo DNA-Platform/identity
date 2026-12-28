@@ -6,7 +6,7 @@
 
 ---
 
-**Draw a writing in real Chrome and report what a reader saw, as computed style rather than as text found in a stylesheet.** *First run by hand 2026-09-23, on Sprint 80's Format and Theme, because the promises for both ran in happy-dom and happy-dom had already been caught injecting nothing at all for `createGlobalStyle` — so a feature could be green in the suite and blank on a page.*
+**Draw a writing in real Chrome and report what a reader saw, as computed style rather than as text found in a stylesheet.** *First run by hand 2026-09-23, on Sprint 80's Format and Theme, because the promises for both ran in happy-dom and happy-dom had already been caught injecting nothing at all for `createGlobalStyle`, so a feature could be green in the suite and blank on a page.*
 
 **Announce at start:** "Driving the writing, to see what a reader sees."
 
@@ -14,11 +14,11 @@
 
 ***Because the suite reads a stylesheet's text and a reader reads a painted element, and those are not the same claim.*** **The rule this serves is Doug's and it is older than the branch: no chemistry feature ships unseen.** *A promise that finds `border-left:3px solid blue` in a `<style>` tag has proved that styled-components emitted a rule. It has not proved that the rule reached the element, that the element is the one the writing drew, or that a second theme nesting over the first left the value it never named alone.*
 
-**Two things happen in happy-dom that make the distinction sharp.** *`createGlobalStyle` puts nothing in the sheet at all, so every design resting on a global rule — a class with its rules, a CSS variable, the rule that hides `pd-annotation` — is unmeasurable there. And nothing computes style, so a cascade is never resolved and a rule that is present but beaten looks exactly like a rule that won.*
+**Two things happen in happy-dom that make the distinction sharp.** *`createGlobalStyle` puts nothing in the sheet at all, so every design resting on a global rule (a class with its rules, a CSS variable, the rule that hides `pd-annotation`) is unmeasurable there. And nothing computes style, so a cascade is never resolved and a rule that is present but beaten looks exactly like a rule that won.*
 
 ## What it does
 
-**Bundles a page against the built `dist` with esbuild, opens it in headless Chrome, and walks the steps the page declares** — acting, settling, measuring and photographing each one. The page is an ordinary `.jsx` module, and it says what a reader should see **as data**, which is what keeps the driver from knowing anything about writing:
+**Bundles a page against the built `dist` with esbuild, opens it in headless Chrome, and walks the steps the page declares**: acting, settling, measuring and photographing each one. The page is an ordinary `.jsx` module, and it says what a reader should see **as data**, which is what keeps the driver from knowing anything about writing:
 
 ```js
 window.__page = [
@@ -30,7 +30,7 @@ window.__page = [
 ];
 ```
 
-***A check is a triple: a sentence, what was measured, and what it should be.*** **So a failure reads as a sentence about the page** — *`FAIL — a theme presented over it — the front theme wins the ink it names (got rgb(0, 0, 128) / want rgb(0, 128, 0))`* — *rather than as a diff of two objects, and the sentence is the one that goes in the sprint chapter.*
+***A check is a triple: a sentence, what was measured, and what it should be.*** **So a failure reads as a sentence about the page**, *`FAIL — a theme presented over it — the front theme wins the ink it names (got rgb(0, 0, 128) / want rgb(0, 128, 0))`*, *rather than as a diff of two objects, and the sentence is the one that goes in the sprint chapter.*
 
 ## Running it
 
@@ -40,7 +40,7 @@ cd ../.lib/the-public-skillset
 node 07-public-drive-the-writing--drive.mjs <page.jsx> [out-dir]
 ```
 
-[`07-public-drive-the-writing--page.jsx`](07-public-drive-the-writing--page.jsx) is the worked page, kept so the numbers below are reproducible rather than remembered. The photographs land in the out directory, one per step, and **they are looked at** — a green run that nobody opened is not a thing seen.
+[`07-public-drive-the-writing--page.jsx`](07-public-drive-the-writing--page.jsx) is the worked page, kept so the numbers below are reproducible rather than remembered. The photographs land in the out directory, one per step, and **they are looked at**: a green run that nobody opened is not a thing seen.
 
 ## The traps, each of which cost a run
 

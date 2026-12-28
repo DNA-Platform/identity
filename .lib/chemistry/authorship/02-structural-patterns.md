@@ -8,11 +8,11 @@ These are the patterns that recur across well-written chemicals. Each is a shape
 
 ## Constructor return
 
-A constructor may return a different object than `this`. This is not a hack — it is a design pattern. In $Chemistry:
+A constructor may return a different object than `this`. This is not a hack; it is a design pattern. In $Chemistry:
 
-- `$Particle(particular)` — when passed a non-Particle object, sets the particle as the object's prototype and returns the original object. Any structural thing can become a particle without changing what it is.
-- `[$resolveComponent$]` — the symbol-keyed internal method that resolves a chemical to its React FC. Called by the `$()` callable; never reached by author code.
-- `$Catalogue.constructor` — sets `this.$subject = this`, making the catalogue its own subject. Not a different-object return, but the same principle: construction establishes identity relationships that are not obvious from the `new` call.
+- `$Particle(particular)`: when passed a non-Particle object, sets the particle as the object's prototype and returns the original object. Any structural thing can become a particle without changing what it is.
+- `[$resolveComponent$]`: the symbol-keyed internal method that resolves a chemical to its React FC. Called by the `$()` callable; never reached by author code.
+- `$Catalogue.constructor`: sets `this.$subject = this`, making the catalogue its own subject. Not a different-object return, but the same principle: construction establishes identity relationships that are not obvious from the `new` call.
 
 When reading $Chemistry code, never assume `new X()` returns an `X`.
 
@@ -20,15 +20,15 @@ When reading $Chemistry code, never assume `new X()` returns an `X`.
 
 Inside the framework, objects are born by prototype delegation, not class instantiation:
 
-- `$Particle.use()` — creates a derived view of a particle for rendering
-- `$Component$.createChemical()` — creates the bound chemical that actually renders
-- `$SubjectiveRep.$as()` / `$of()` — creates role views in the reflection system
-- `$Referent.$as()` — creates role views in the semantics system
-- `$BondOrchestrationContext.clone()` — creates child orchestration contexts
+- `$Particle.use()`: creates a derived view of a particle for rendering
+- `$Component$.createChemical()`: creates the bound chemical that actually renders
+- `$SubjectiveRep.$as()` / `$of()`: creates role views in the reflection system
+- `$Referent.$as()`: creates role views in the semantics system
+- `$BondOrchestrationContext.clone()`: creates child orchestration contexts
 
 The only `new` calls are at top-level entry points: `new $Particle()`, `new $Chemical()`, `new $ObjectiveRep(...)`, `new $Catalogue(...)`. Everything downstream is `Object.create()`.
 
-This is not an optimization. It is the statement that identity is perspectival — the same underlying object viewed from different angles, sharing state through the prototype chain, diverging only where they must.
+This is not an optimization. It is the statement that identity is perspectival: the same underlying object viewed from different angles, sharing state through the prototype chain, diverging only where they must.
 
 ## Template-instance pattern
 
@@ -44,24 +44,24 @@ The `$isTemplate$` getter identifies templates. Templates receive special treatm
 
 Every `$Chemical` subclass has two constructors:
 
-1. **Class constructor** (`constructor()`) — object creation time. What the component *always* has.
-2. **Binding constructor** (`$ClassName(...)`) — render time. What *specific children* were given.
+1. **Class constructor** (`constructor()`): object creation time. What the component *always* has.
+2. **Binding constructor** (`$ClassName(...)`): render time. What *specific children* were given.
 
-The binding constructor is a method named after the class — or after any ancestor class: discovery walks the class chain and binds with the nearest match (2026-07-31), so view-authored subclasses declare none. No registration, no decorators, no configuration — but a typo in the method name still silently omits it.
+The binding constructor is a method named after the class, or after any ancestor class: discovery walks the class chain and binds with the nearest match (2026-07-31), so view-authored subclasses declare none. No registration, no decorators, no configuration, but a typo in the method name still silently omits it.
 
-`assertViewConstructors` now only rejects a class-named property that is not a function. Never write a ceremonial (empty or delegate-only) binding constructor to satisfy the chain — the chain satisfies itself, and an empty one makes the synthesis build chemicals for inputs nobody binds.
+`assertViewConstructors` now only rejects a class-named property that is not a function. Never write a ceremonial (empty or delegate-only) binding constructor to satisfy the chain: the chain satisfies itself, and an empty one makes the synthesis build chemicals for inputs nobody binds.
 
 ## Types express expectations
 
-The type system always states what is expected, never what might transiently be missing (Doug, 2026-08-03). At the end of a bond constructor — or wherever the design expects something to have to be a certain way — the member is typed as **present**: no `| undefined`, no `?`, on anything the bond assigns or a chain resolves. `chapter.book` is the canonical form: `get book(): $Book { return this.parent as $Book; }` — a retyping read, no runtime check, because a chapter in use stands in a book and the type says so. Chemicals need no structure outside of being rendered — existence comes from the bond and the render, and the types state that expectation rather than hedging it. `| undefined` is reserved for **honest absence**: a query that may truly have no answer (a document with no footer), never a dependency the design requires. Where a required chain can be broken by misuse, the getter **throws** with a spoken error; `valid()` is the no-throw guard.
+The type system always states what is expected, never what might transiently be missing (Doug, 2026-08-03). At the end of a bond constructor, or wherever the design expects something to have to be a certain way, the member is typed as **present**: no `| undefined`, no `?`, on anything the bond assigns or a chain resolves. `chapter.book` is the canonical form: `get book(): $Book { return this.parent as $Book; }`, a retyping read, no runtime check, because a chapter in use stands in a book and the type says so. Chemicals need no structure outside of being rendered: existence comes from the bond and the render, and the types state that expectation rather than hedging it. `| undefined` is reserved for **honest absence**: a query that may truly have no answer (a document with no footer), never a dependency the design requires. Where a required chain can be broken by misuse, the getter **throws** with a spoken error; `valid()` is the no-throw guard.
 
 ## Self-reference and circularity
 
 $Chemistry embraces self-reference:
 
-- `$Catalogue.$subject = this` — a catalogue is its own subject
-- `$type(undefined).$type === $type(undefined)` — types that ground the system refer to themselves
-- `$Identity` — a referent's relationship with itself fills all three positions in the triple
+- `$Catalogue.$subject = this`: a catalogue is its own subject
+- `$type(undefined).$type === $type(undefined)`: types that ground the system refer to themselves
+- `$Identity`: a referent's relationship with itself fills all three positions in the triple
 
 These are not accidents. They are axiomatic foundations. When you encounter a circular reference in $Chemistry, it is likely intentional and load-bearing.
 
@@ -79,11 +79,11 @@ class $Counter extends $Chemical {
 }
 ```
 
-The molecule's `$Reagent` installs a getter on the class template that returns a bound+scoped function per instance (cached via WeakMap). When a derivative reads `this.increment`, it gets a function already bound to itself. No `.bind()`, no arrow wrapper needed. This is one of the framework's strongest usability wins — component authors write natural OO code and it just works in React.
+The molecule's `$Reagent` installs a getter on the class template that returns a bound+scoped function per instance (cached via WeakMap). When a derivative reads `this.increment`, it gets a function already bound to itself. No `.bind()`, no arrow wrapper needed. This is one of the framework's strongest usability wins: component authors write natural OO code and it just works in React.
 
 ## Children as typed constructor arguments
 
-React components receive children as `ReactNode` — an opaque blob. $Chemistry chemicals receive children as **typed binding constructor arguments**:
+React components receive children as `ReactNode`: an opaque blob. $Chemistry chemicals receive children as **typed binding constructor arguments**:
 
 ```typescript
 class $Book extends $Chemical {
@@ -100,11 +100,11 @@ This means the component author *declares* what children it accepts, and the fra
 
 ## The family base class
 
-When a family of chemicals shares one implementation, the shared members live on a **concrete base class** between the framework root and the family — not on an interface each class re-implements, and not in a static helper class. The `.public` writing family is canonical: `$Referent → $Writing → {$Character, $Word, $Sentence, $Paragraph, $Section, $Title, $Subtitle, $Tagline}`. The base carries `block`, `copy`, `index`, `parenthetical`, the block bond (the chain resolution binds it for every subclass that declares none), and its `view()` renders the block — **`view()` is the only render seam; never invent another** (no `display`-style intermediaries; an override that wants the base rendering calls `super.view()`). The base declares the family default (`inline = true`); the kinds that break the flow unset it. A leaf shrinks to its `valid()` specification and its parse — `$Title` is ten lines.
+When a family of chemicals shares one implementation, the shared members live on a **concrete base class** between the framework root and the family, not on an interface each class re-implements, and not in a static helper class. The `.public` writing family is canonical: `$Referent → $Writing → {$Character, $Word, $Sentence, $Paragraph, $Section, $Title, $Subtitle, $Tagline}`. The base carries `block`, `copy`, `index`, `parenthetical`, the block bond (the chain resolution binds it for every subclass that declares none), and its `view()` renders the block: **`view()` is the only render seam; never invent another** (no `display`-style intermediaries; an override that wants the base rendering calls `super.view()`). The base declares the family default (`inline = true`); the kinds that break the flow unset it. A leaf shrinks to its `valid()` specification and its parse: `$Title` is ten lines.
 
-**Inheritance is never forced to satisfy an interface.** A class that shares a family's *shape* but not its *substance* implements the interface separately — `$Book`/`$Chapter` implement `$Composition` directly on `$Referent`, because a book carries no block and should not inherit one. Keep such interfaces self-contained (structural constraints inline, no `extends` against a class).
+**Inheritance is never forced to satisfy an interface.** A class that shares a family's *shape* but not its *substance* implements the interface separately: `$Book`/`$Chapter` implement `$Composition` directly on `$Referent`, because a book carries no block and should not inherit one. Keep such interfaces self-contained (structural constraints inline, no `extends` against a class).
 
-**Statics are utilities, never members** — they satisfy no semantics, implement no interface, are not inheritable — so no domain class carries one, and a static "extensions" class serving a single family is a member in a utility's coat: dissolve it into the base. Genuine many-shape utilities live in `tools/` (`text()`).
+**Statics are utilities, never members**: they satisfy no semantics, implement no interface, are not inheritable, so no domain class carries one, and a static "extensions" class serving a single family is a member in a utility's coat: dissolve it into the base. Genuine many-shape utilities live in `tools/` (`text()`).
 
 ## Reactive access via $use
 
@@ -123,10 +123,10 @@ Without the `'key'` argument: `const Card = $use(this.card)` returns just the co
 - **No spaces before colons in type annotations.** `name: string` not `name : string`.
 - **Minimal semicolons.** Present on statements, absent on declarations where TypeScript doesn't require them. The code follows whatever the existing file does.
 - **One-line form is for PROPERTIES only, and they stack.** C#-style: field declarations and simple accessors sit one per line, adjacent, no gaps. A get/set pair takes one line each, stacked. `get $name(): string { return this[$name$]; }`
-- **Methods are never one-line, and every pair of methods is separated by an empty line.** A constructor, a bond constructor, a static factory, `view()` — all methods. Even a one-statement body takes the multi-line form: signature, indented body, closing brace. A property whose body outgrows one line is written like a method and spaced like one. (Doug, 2026-07-28.)
+- **Methods are never one-line, and every pair of methods is separated by an empty line.** A constructor, a bond constructor, a static factory, `view()`: all methods. Even a one-statement body takes the multi-line form: signature, indented body, closing brace. A property whose body outgrows one line is written like a method and spaced like one. (Doug, 2026-07-28.)
 - **Chained member access on one line.** Ternaries stay inline unless they genuinely need wrapping.
 - **Import groups.** Symbol imports use structural comments: `import {// $SubjectiveRep ... } from './symbols'`. This labels the group without adding a separate comment line.
-- **No inline styles for styling decisions.** Colors, spacing, typography, layout — all flow through styled-components co-located with the chemical. Theme values come from the `ThemeProvider` via `(p) => p.theme.color.X`. **Allowed exception:** truly dynamic per-element values that styled-components can't reasonably express — a CSS variable computed from runtime state, x/y from a drag, width tied to a resize observer.
+- **No inline styles for styling decisions.** Colors, spacing, typography, layout: all flow through styled-components co-located with the chemical. Theme values come from the `ThemeProvider` via `(p) => p.theme.color.X`. **Allowed exception:** truly dynamic per-element values that styled-components can't reasonably express, a CSS variable computed from runtime state, x/y from a drag, width tied to a resize observer.
 
 ## Anti-patterns
 

@@ -15,7 +15,7 @@
 
 **This book, in the branch library at `library/.public/.lib`.** The team reads a branch library before the code beside it, so a rule here binds a teammate working in `library/`: which port, how a stub is written, that names and prose are Doug's. It costs nothing to add and is read by whoever catches up. It binds nobody who does not read it.
 
-**The manual, Subjective Reference, at `library/.reference`.** The library's own specification, published with it, the code of its book, theme and faces standing beside the prose. A rule of what the library *is* belongs there — the eight words, the title form, the one autobiography — because the binder enforces those, and a rule the binder enforces is already written in the manual's code. It binds every bind, whether or not anyone reads it.
+**The manual, Subjective Reference, at `library/.reference`.** The library's own specification, published with it, the code of its book, theme and faces standing beside the prose. A rule of what the library *is* belongs there (the eight words, the title form, the one autobiography) because the binder enforces those, and a rule the binder enforces is already written in the manual's code. It binds every bind, whether or not anyone reads it.
 
 **A compiled rule under `.claude/rules/`, from a chapter of the team library.** Platform files are compiled from library content by [Environmentalism](../../../../.claude/library/..environmentalism/.cover.md) and never edited by hand; a rule that must stand in front of every session, read or not, is compiled there as `team.md` and `voice.md` are. Whether such a file can be scoped to `library/**` by a path line is to be verified before it is relied on.
 

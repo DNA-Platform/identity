@@ -4,7 +4,7 @@
 
 ---
 
-The particle constructor has two modes. The default mode constructs a new particle from scratch — fresh identity, fresh phases map, prototype-chain everything from `$Particle.prototype`. The second mode, *particularization*, takes an existing object as its `particular` argument and turns *that object* into the carrier: the returned `this` is the user's original reference, with particle methods grafted on as own properties and the prototype chain re-pointed at the original object.
+The particle constructor has two modes. The default mode constructs a new particle from scratch: fresh identity, fresh phases map, prototype-chain everything from `$Particle.prototype`. The second mode, *particularization*, takes an existing object as its `particular` argument and turns *that object* into the carrier: the returned `this` is the user's original reference, with particle methods grafted on as own properties and the prototype chain re-pointed at the original object.
 
 ## The constructor-return identity trick
 
@@ -22,7 +22,7 @@ If `particular` is undefined, the constructor takes the default path: stamp [ide
 
 ## Lift, sever, mark
 
-The interesting case is `particular` being defined and not a particle. The constructor stamps identity onto `this` (which is the standard new-object) — *then* does something unusual: it lifts particle methods onto `this` as own properties, and re-points `this`'s prototype chain to the user's `particular` object.
+The interesting case is `particular` being defined and not a particle. The constructor stamps identity onto `this` (which is the standard new-object), *then* does something unusual: it lifts particle methods onto `this` as own properties, and re-points `this`'s prototype chain to the user's `particular` object.
 
 The lift loop walks the prototype chain that `this` *currently has* (the one ending at `$Particle.prototype` and then `Object.prototype`), copying every key it finds onto `this` as own properties:
 
@@ -39,7 +39,7 @@ while (proto && proto !== Object.prototype) {
 }
 ```
 
-The `constructor` key is skipped (carrying it onto a foreign object's surface is asking for trouble); and any key the carrier already owns is left alone (don't shadow user data). `Object.defineProperty` with the original descriptor preserves accessor semantics — `view()` getters, bond accessors, anything that depends on getter-form survives the lift.
+The `constructor` key is skipped (carrying it onto a foreign object's surface is asking for trouble); and any key the carrier already owns is left alone (don't shadow user data). `Object.defineProperty` with the original descriptor preserves accessor semantics: `view()` getters, bond accessors, anything that depends on getter-form survives the lift.
 
 After the lift, the marker is stamped as an own property:
 
@@ -65,20 +65,20 @@ Particularization is the framework's way of saying "make this object renderable 
 - **Particle methods work.** They live as own properties on the carrier; method dispatch finds them before the chain walk.
 - **`isParticle()` returns `true`.** The marker is an own property, not chain-resolved.
 
-What it does *not* preserve: `this instanceof $Particle` is **false**. The chain no longer goes through `$Particle.prototype`. This is why `isParticle()` exists — `instanceof $Particle` is unreliable for particularized carriers, and the framework needs a single test that works for both natural and particularized particles.
+What it does *not* preserve: `this instanceof $Particle` is **false**. The chain no longer goes through `$Particle.prototype`. This is why `isParticle()` exists: `instanceof $Particle` is unreliable for particularized carriers, and the framework needs a single test that works for both natural and particularized particles.
 
 ## When particularization is used
 
-The canonical use case is `$Error`: the framework lets you wrap an existing `Error` with `new $Exception(error)` and get back a renderable particle that *is still* the Error. Logs, stack traces, error-handler dispatch — all the things downstream code does with `instanceof Error` — keep working. The [particularization feature page][feat-particularization] covers the user-facing semantics; the [history page][hist-particularization] covers why the original `setPrototypeOf`-only design was walked back.
+The canonical use case is `$Error`: the framework lets you wrap an existing `Error` with `new $Exception(error)` and get back a renderable particle that *is still* the Error. Logs, stack traces, error-handler dispatch, all the things downstream code does with `instanceof Error`, keep working. The [particularization feature page][feat-particularization] covers the user-facing semantics; the [history page][hist-particularization] covers why the original `setPrototypeOf`-only design was walked back.
 
-In the framework's internal layer, particularization is also how *carriers* in scoping graphs get particle behavior without inheriting from `$Particle` — the chemical layer particularizes shadow objects at lift-time when the prototype-parent is a foreign reference.
+In the framework's internal layer, particularization is also how *carriers* in scoping graphs get particle behavior without inheriting from `$Particle`: the chemical layer particularizes shadow objects at lift-time when the prototype-parent is a foreign reference.
 
 ## See also
 
-- [identity][] — why the marker has to be copied as an own property after the chain is severed.
-- [feature: particularization][feat-particularization] — the user-facing semantics, with diagrams.
-- particularization history — design alternatives that were tried and walked back.
-- [particularization prototype-loss caveat][cav-particularization] — what the original (replaced-prototype) design broke.
+- [identity][]: why the marker has to be copied as an own property after the chain is severed.
+- [feature: particularization][feat-particularization], the user-facing semantics, with diagrams.
+- particularization history: design alternatives that were tried and walked back.
+- [particularization prototype-loss caveat][cav-particularization]: what the original (replaced-prototype) design broke.
 
 <!-- citations -->
 [identity]: 01-identity.md

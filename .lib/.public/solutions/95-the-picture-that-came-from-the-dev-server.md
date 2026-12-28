@@ -9,7 +9,7 @@
 
 ## Symptoms
 
-**A bound page drew its photograph with a source beginning `/@fs/` and carrying the picture's absolute path on the machine that bound it** — `/@fs/C:/Source/…/manual/6-the-mark-and-the-photograph.png` — an address no served face answers. Measured 2026-09-28 in Sprint 89 on the manual's chapter of the mark and the photograph: the bind reported success, the mark beside it drew inline, and the photograph was a broken image. The package's promises for Image were green throughout, since they hand the figure an address as text and never ask where it came from.
+**A bound page drew its photograph with a source beginning `/@fs/` and carrying the picture's absolute path on the machine that bound it**: `/@fs/C:/Source/…/manual/6-the-mark-and-the-photograph.png`: an address no served face answers. Measured 2026-09-28 in Sprint 89 on the manual's chapter of the mark and the photograph: the bind reported success, the mark beside it drew inline, and the photograph was a broken image. The package's promises for Image were green throughout, since they hand the figure an address as text and never ask where it came from.
 
 ## The mechanism
 
@@ -17,7 +17,7 @@ The assembled book module imported the picture as a module, so that the Append's
 
 ## The fix
 
-**A picture is never imported.** Its Append's text is `/<book folder>/<file>`, the address it will have beside the book's pages — [`assembly/book.ts`](../../package/.binding/assembly/book.ts), where `contents` writes an image resource as that string and a text resource as its raw import — and the render phase copies each image resource there, [`binding.ts`](../../package/.binding/binding.ts), after the pages are drawn. The structure stopped reading a picture at the same time — [`catalogue/structure.ts`](../../package/.binding/catalogue/structure.ts), *a picture is not read* — since three references had been found in a png's bytes.
+**A picture is never imported.** Its Append's text is `/<book folder>/<file>`, the address it will have beside the book's pages ([`assembly/book.ts`](../../package/.binding/assembly/book.ts), where `contents` writes an image resource as that string and a text resource as its raw import) and the render phase copies each image resource there, [`binding.ts`](../../package/.binding/binding.ts), after the pages are drawn. The structure stopped reading a picture at the same time ([`catalogue/structure.ts`](../../package/.binding/catalogue/structure.ts), *a picture is not read*) since three references had been found in a png's bytes.
 
 ## The lesson
 

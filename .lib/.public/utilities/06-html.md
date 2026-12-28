@@ -8,7 +8,7 @@
 
 ## What it is
 
-**The copy of a writing: what was written in it, as one string.** A writing's text is a [Collection](01-collection.md) of chemicals; the strings and elements written into it stand in it as blocks, and this joins the blocks' elements. It is one level deep — the prose around a nested writing and not what is inside it — and it never meets an annotation, since the bond sorts annotations out of the text before anything reads it. One method and one instance.
+**The copy of a writing: what was written in it, as one string.** A writing's text is a [Collection](01-collection.md) of chemicals; the strings and elements written into it stand in it as blocks, and this joins the blocks' elements. It is one level deep (the prose around a nested writing and not what is inside it) and it never meets an annotation, since the bond sorts annotations out of the text before anything reads it. One method and one instance.
 
 | member | what it is |
 |---|---|
@@ -17,7 +17,7 @@
 
 ## How it is extended
 
-It is not. Anything that needs a writing's words as a string — a Mention or Means reading the compiler's form, a Reference reading its address, a Figure copying an append's contents — calls `html.copy`, and the rule that copy is one level deep and annotation-free lives here once.
+It is not. Anything that needs a writing's words as a string (a Mention or Means reading the compiler's form, a Reference reading its address, a Figure copying an append's contents) calls `html.copy`, and the rule that copy is one level deep and annotation-free lives here once.
 
 ## Promises
 

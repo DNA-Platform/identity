@@ -9,7 +9,7 @@
 ## Symptoms
 
 - A footnote in the manifold rendered its number as **`0`**.
-- Every footnote in the demo, not only uncited ones — the whole apparatus counting from zero.
+- Every footnote in the demo, not only uncited ones: the whole apparatus counting from zero.
 - Suite green, driver 47/47. Only visible by **reading the page**.
 
 ## What did not work
@@ -25,7 +25,7 @@ A footnote's number was derived by walking the document's prose for the marks th
 return footer.document.keys.filter(k => mine.includes(k)).indexOf(this.$for) + 1;
 ```
 
-`document.keys` collected real `$Denote` chemicals from the prose. **The demo's prose has none** — it writes `^[seam]` as markdown text that the reader parses at render time. So `keys` was empty, `indexOf` returned `−1`, and `−1 + 1 = 0`.
+`document.keys` collected real `$Denote` chemicals from the prose. **The demo's prose has none**; it writes `^[seam]` as markdown text that the reader parses at render time. So `keys` was empty, `indexOf` returned `−1`, and `−1 + 1 = 0`.
 
 The defect is not arithmetic. It is a number **derived at the wrong altitude**: the footer knows its own footnotes and their order, and asking the prose to supply that made the model depend on a rendering convention the demo happened not to use.
 
@@ -43,6 +43,6 @@ Occurrence order, 1-indexed, cited or not. The prose-walk was deleted with the m
 
 **Ask the nearest thing that knows.** A derivation that reaches past the obvious owner to a distant source is a coupling, and it fails the moment the distant source is legitimately absent.
 
-**Counting starts at one.** A `+ 1` on an `indexOf` is a zero waiting for a miss — if the answer is a position, the not-found case must be an error or a validation failure, never a number.
+**Counting starts at one.** A `+ 1` on an `indexOf` is a zero waiting for a miss, if the answer is a position, the not-found case must be an error or a validation failure, never a number.
 
 **The driver proves flows; only reading proves the page.** This shipped through a green suite and a green driver. Doug found it by looking at a footnote.

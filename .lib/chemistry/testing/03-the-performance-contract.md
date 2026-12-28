@@ -41,7 +41,7 @@ After the tree is rendered, an event mutates ONE chemical's state. Cost does NOT
 | 100 | 0.190ms |
 | 200 | 0.285ms |
 
-**Scaling factor 200:10 is 1.67x — essentially flat.** Siblings don't re-render. The container doesn't re-render. Only the mutating chemical's subtree re-renders.
+**Scaling factor 200:10 is 1.67x, essentially flat.** Siblings don't re-render. The container doesn't re-render. Only the mutating chemical's subtree re-renders.
 
 ## Granularity tradeoff
 
