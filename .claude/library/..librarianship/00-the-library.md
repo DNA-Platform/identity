@@ -12,8 +12,8 @@ The library is ONE directory under `.claude/`. It contains three kinds of things
 
 | Prefix | Role | Self-referential? | Example |
 |--------|------|-------------------|---------|
-| `..` | Library catalogue | Yes — IS the library | [`..librarianship/`](.cover.md) |
-| `.` | Subject catalogue | Yes — IS the subject | [`..teamsmanship/`](../..teamsmanship/.cover.md) |
+| `..` | Library catalogue | Yes: it has an entry for itself | [`..librarianship/`](.cover.md) |
+| `.` | Subject catalogue | Yes: it has an entry for itself | [`..teamsmanship/`](../..teamsmanship/.cover.md) |
 | (none) | Regular book | No — belongs to a subject | `coding-policy/` |
 
 All three kinds are PEERS at the same directory level. A subject catalogue does NOT contain the books it catalogues. The books sit beside it. The subject links to them in its [cover](.cover.md). Each book declares its canonical subject in its frontmatter with a [`subject:` field](../bookkeeping/03-on-covers.md#subject).

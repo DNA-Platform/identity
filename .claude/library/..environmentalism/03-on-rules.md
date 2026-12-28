@@ -19,13 +19,15 @@ Rules with `paths:` frontmatter load only when Claude opens a file matching the 
 
 Path-scoped rules should exist for every significant territory in the [territory registry](../..teamsmanship/05-territory.md). The territory defines WHO owns a path. The rule enacts that ownership by loading the right context when files in that path enter the window.
 
+The compiler writes one path-scoped rule, `library.md`, which is scoped to `.claude/library/**`. It contains how to find a page, the fields of a cover, the four layers of synopsis, and a paragraph that sends a reader to [On Names](../bookkeeping/04-on-names.md) before naming or renaming a page.
+
 ## Global rules
 
-Rules without `paths:` frontmatter load every session. They apply universally. The current global rules demonstrate the pattern:
+Rules without `paths:` frontmatter load every session. They apply universally. The compiler writes two of them.
 
-**`team.md`** — links to the [library](../..librarianship/.cover.md) and [team](../..teamsmanship/.cover.md) catalogues. Ensures every session has a path into the library. Tells agents to read their autobiography after compaction.
+`team.md` contains links to the [library](../..librarianship/.cover.md) and [team](../..teamsmanship/.cover.md) catalogues, so that every session has a path into the library, and the instruction to read the last autobiography chapter after compaction.
 
-**`voice.md`** — embeds the nametag convention from [Voice](../teamspeak/01-voice.md). Arthur is the default voice. Every paragraph gets a tag. This rule must carry enough for the convention to work WITHOUT following the link — because the convention applies from the first paragraph of every session.
+`voice.md` contains the nametag convention from [Voice](../teamspeak/01-voice.md), with Arthur as the default speaker, and the six points that make a turn easy to scan. It then separates speech from writing with a list of three items about a page: the subject of a verb of doing can do it, a title is a name and not a summary, and a teammate reads [Voice Lessons](../voice-lessons/.cover.md) before writing a page that another reader opens. This rule contains enough for a teammate to follow the convention without opening a link, because the convention applies from the first paragraph of every session.
 
 ## Thickness calibration
 
@@ -37,7 +39,7 @@ When a rule's content drifts from the library book it links to, a reader followi
 
 [03-on-rules--compiler.ts](03-on-rules--compiler.ts) reads the [territory](../..teamsmanship/05-territory.md) assignments and the relevant library books, then generates `.claude/rules/*.md` files. Run with `npx tsx 03-on-rules--compiler.ts <library-path> [--write]`. Without `--write`, previews. With `--write`, writes the files.
 
-Path-scoped rules are generated from territory assignments. Global rules are generated from team-wide conventions. The specification defines what each rule must look like. The compiler assembles the content.
+Path-scoped rules are generated from territory assignments. Global rules are generated from team-wide conventions. The specification defines what each rule must look like. The compiler assembles the content. It writes three files, `team.md`, `voice.md` and `library.md`, all in plain standard English with no em dash.
 
 ## Provenance
 

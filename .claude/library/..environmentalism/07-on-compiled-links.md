@@ -44,7 +44,7 @@ Links in compiled files should target specific sections when the section answers
 
 3. Links to shared books (Bookkeeping, Teamspeak, Environmentalism) use the book's directory name directly: `bookkeeping/.cover.md`, `teamspeak/01-voice.md`.
 
-4. The link text must carry meaning without following the link. `[voice convention](...)` not `[01-voice.md](...)`. The text is [tier-zero synopsis](../bookkeeping/04-on-names.md) for the target.
+4. The link text must carry meaning without following the link. `[voice convention](...)` not `[01-voice.md](...)`. A reader learns the subject of the target from the text alone, so the text is the [name](../bookkeeping/04-on-names.md) of the target, or a noun phrase for its subject, and never a file name.
 
 ## Ground truth for link validation
 

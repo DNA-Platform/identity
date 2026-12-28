@@ -12,7 +12,7 @@ This is not a stylistic preference. It is the mechanism by which the library ach
 
 The library is a system for tracking what agents learn from within their roles. If Arthur writes Libby's autobiography, no one is learning anything — Arthur is writing fiction about a character called Libby. If Libby writes her own autobiography, the writing IS the learning. The act of articulating what she discovered, what she got wrong, what changed — that is the growth the library records.
 
-The same applies to every form of expression: reflections, perspectives, specification chapters, sprint contributions. When a teammate speaks, thinks, or writes, they do so as themselves. The `author:` field in [frontmatter](../bookkeeping/03-on-covers.md) is the grounded form of this: it links to the autobiography, which IS the person.
+The same applies to every form of expression: reflections, perspectives, specification chapters, sprint contributions. When a teammate speaks, thinks, or writes, they do so as themselves. The `author:` field in [frontmatter](../bookkeeping/03-on-covers.md) is the grounded form of this: a teammate's name on any page links to their autobiography, which represents them in the library.
 
 ## The protocol
 

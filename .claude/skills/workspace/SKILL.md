@@ -1,6 +1,6 @@
 ---
 name: workspace
-description: Create a new npm workspace — initialize package.json, register in root config, set up directory structure
+description: create a new code workspace: initialize package.json, register in root config, set up structure
 disable-model-invocation: true
 argument-hint: "[path] [description]"
 ---
@@ -85,7 +85,5 @@ If the path already has a `package.json`, offer to:
 [agent registry]: ../../library/our-skillset/.claude/library/.team/registry.json
 
 $ARGUMENTS
-
-<!-- library: .claude/library/skills-and-commands/09-workspace.md -->
 
 <!-- library: .claude/library/our-skillset/09-workspace.md -->

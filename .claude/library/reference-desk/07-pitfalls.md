@@ -28,6 +28,20 @@ Together: **35s → 7s** on the integration suite, **1675ms → 2ms** on a disci
 
 **What to do when something feels slow:** measure each layer separately before theorising. Run [`measure.ts`](../../src/scripts/measure.ts) — `npx tsx src/scripts/measure.ts`. It is read-only, it times every layer in one pass, and it found all of this immediately. Three plausible theories about the tree would have found nothing, because the tree was innocent.
 
+## PowerShell honours a CURLY quote as a string delimiter
+
+**Sprint 77 finding, 2026-09-18.** A message would not send. The driver printed PowerShell parse errors, and they quoted *the message's own prose* back as broken code — `Unexpected token 'THE' in expression or statement`, where `THE` was a heading in the text being sent.
+
+[`setValue`](../../src/uia.ts) builds a PowerShell script with the value inside single quotes and escapes it by doubling the apostrophe: `value.replace(/'/g, "''")`. That covers `'` (U+0027). **It does not cover `‘` (U+2018) or `’` (U+2019), and PowerShell accepts all three as string delimiters.** So one typographic apostrophe closes the value string early, and everything after it is parsed as PowerShell.
+
+**Two curly quotes were the whole cause.** Straightening them sent the same message immediately.
+
+**Why it looks intermittent, which is the part that wastes an afternoon:** an *even* number of curly quotes still parses — the string simply ends and restarts in the wrong places, producing a mangled value rather than a syntax error. So some messages go, some fail, and nothing about their size or shape predicts which. A 100KB message with an even count sent perfectly an hour before a 7KB one with an odd count would not.
+
+**And this library is made of curly quotes.** `Doug’s Library` is the name of the root book; it appears in almost every message the team sends outward.
+
+**What to do:** the escape must cover all three delimiters, not one. Until it does, straighten typographic quotes in anything typed through the driver — and when the driver reports a PowerShell parse error that quotes your own words back at you, that is this, not your prose.
+
 ## Never `app.exit()` from a tool
 
 `exit()` closes **Claude Desktop itself**, taking whatever the user was doing with it. A driver attached to a running app gives the computer back with `window.minimize()` and `auto.shell.close()` — the window goes away, the app does not. Minimize *before* closing the shell, because minimizing speaks through it.
@@ -136,3 +150,11 @@ If NONE of these appear within 30 seconds, phase 1 throws — the message wasn't
 ## The "Show more" ambiguity
 
 Multiple UI elements can have the same accessible name. "Show more" appears in project descriptions AND conversation lists. [`invokeByNameLast()`](../../src/uia.ts) takes the last match, which is usually the right one (conversation lists are lower on the page). But this is a heuristic, not a guarantee. See [UIA § Element finding strategies](04-01-platform--uia.md).
+
+## The composer looked for before the page had drawn it
+
+A page that was just navigated to puts its composer on the tree a beat after its URL changes, and a dispatch that looks once inside that beat reports "The composer is not on screen" for a screen that has one. Measured 2026-09-29: a new topic's write, born in the Claude project's composer, failed with that message while the tree read moments later carried `Edit | Write your prompt to Claude`, the first name the controller knows. The name was right; the moment was wrong — the same fault [`send`](../../src/components/composer.ts) had already met for its button on 2026-09-17. The repair is the same shape and not a name: the controller has a [`hasComposer`](../../src/controllers/composer-controller.ts) sensor beside `hasSendButton`, asked by name, and `clear`, the first touch a dispatch makes on a fresh page, waits on it through the gateway's taper — a look that exits on the first true answer, never a sleep. Doug: *"Edit the controllers carefully, so that it preserves use of the gateway. Fix the app, don't patch it."*
+
+## The header renamed its rename
+
+The conversation header's rename affordance is a Button named after the conversation with a suffix, and on 2026-09-29 the live tree showed the suffix had changed: ", rename session" where the driver had matched ", rename chat" in three places of [`conversation-controller.ts`](../../src/controllers/conversation-controller.ts). A new topic's read therefore reached the answer and failed at the rename, "Could not find the rename-chat button". The suffixes the app has worn now live in one list at the top of the controller, current first, and one private reading of the header serves the click and the title; the field the affordance opens, "Chat name" by the old grounding, is accepted under the name that followed the header's word too, to be confirmed on the first read that reaches it. A name is never matched twice in two places again: the second copy is how the first went stale unnoticed.

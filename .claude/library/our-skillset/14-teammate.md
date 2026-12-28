@@ -27,9 +27,9 @@ Two names, both chosen by the teammate:
 
 - **Autobiography name** — reflects their relationship to the work. Literary end of the spectrum. Pattern: `{name}-and-the-{metaphor}` or `{name}-or-the-{metaphor}`. Examples: `arthur-or-the-shape-of-everything`, `libby-and-the-tended-garden`, `cathy-and-the-reactive-canvas`.
 
-- **Library catalogue name** — transforms the autobiography name into what the library DOES. The `..` prefix marks it as a library catalogue. Pattern: `..{what-it-does}`. Examples: `..everything-that-has-a-shape`, `..the-garden-tends-itself`, `..the-canvas-paints-itself`.
+- **Library catalogue name**: a noun phrase for the subject of the teammate's library. The `..` prefix marks it as a library catalogue. Example: `..everything-that-has-a-shape`. Nine of the older catalogues have a clause for a name, such as `..the-garden-tends-itself`, because an earlier version of this step asked for a statement of what the library does. [On Names](../bookkeeping/04-on-names.md#the-names-that-exist) withdrew that rule, and a new teammate does not copy the form.
 
-The naming convention from [On Names](../bookkeeping/04-on-names.md) applies: timeless, literary for books, no encoded state.
+The rules of [On Names](../bookkeeping/04-on-names.md) apply to both names: a name is the subject of the book and not a summary of it, and it contains no state that will change.
 
 ### Step 3: The teammate creates their personal library
 
@@ -41,7 +41,7 @@ The teammate creates these files in `.claude/library/..teamsmanship/..team/{name
 
 **Autobiography:** `{autobiography-name}/.cover.md`
 - Frontmatter: `title`, `author: "[{Name}](.cover.md)"`, `subject: "[{Name}](..{library-catalogue-name}/.cover.md)"`
-- The self-link in `author:` — the autobiography IS the person
+- The `author:` field links to this same cover, because the name of a teammate links to the autobiography that represents them
 
 **First chapter:** `{autobiography-name}/01-{arrival-chapter}.md`
 - Frontmatter: `title`, `author: "[{Name}](.cover.md)"`

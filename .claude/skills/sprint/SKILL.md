@@ -1,6 +1,6 @@
 ---
 name: sprint
-description: Begin or resume a sprint — name it, define its purpose, assemble the team, build the board
+description: begin or resume a sprint: name it, define its purpose, assemble the team, and write it as a chapter in Projection
 disable-model-invocation: true
 argument-hint: "[purpose or 'resume']"
 ---

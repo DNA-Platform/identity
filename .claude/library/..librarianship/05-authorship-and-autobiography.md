@@ -16,17 +16,17 @@ The autobiography is:
 - **Cross-linked.** References to other books, other agents' autobiographies, [project history](../..teamsmanship/.cover.md). A memory without associations is worthless.
 - **Living.** Updated as the project evolves. The last chapter is the current-state marker — "I am here now."
 
-For all other books, `author:` links to the autobiography — not the [agent file](../../agents/). The autobiography is the author. The agent file is the platform's handle on the author. The autobiography is richer.
+For all other books, `author:` links to the autobiography — not the [agent file](../../agents/). The name in the link refers to the teammate. A reader who clicks the name opens a book, so a teammate who is an author has an autobiography. The autobiography represents the teammate in the library, and the agent file is the platform's short description of the teammate.
 
 ## The two-book minimum
 
 Each agent has AT MINIMUM two books in their [personal library](../..teamsmanship/.cover.md):
 
-1. **The canonical autobiography** — self-authored. The autobiography IS the teammate. It records experiences, growth, failure modes. The last chapter is the current-state marker.
+1. **The canonical autobiography** — the teammate writes it. The autobiography represents the teammate in the library. In it the teammate records what they did, what they learned and how they fail. The last chapter is the current-state marker.
 
-2. **The library catalogue** — a [subject catalogue](../bookkeeping/07-on-subjects.md) (`.` prefix, self-cataloguing) that IS the teammate's personal library identity. Authored by the autobiography. Catalogues itself + the autobiography + all other books the teammate has written.
+2. **The library catalogue** — a [subject catalogue](../bookkeeping/07-on-subjects.md) (`.` prefix, self-cataloguing) that catalogues the teammate's personal library: itself, the autobiography and every other book that the teammate has written. The teammate is its author, and its `author:` field links to the autobiography.
 
-Together: the autobiography IS the teammate (via self-authorship). The library catalogue IS the teammate's knowledge (via self-cataloguing). Identity through self-reference at two scales.
+Together: the autobiography represents the teammate, and the library catalogue represents what the teammate knows.
 
 ## The two thinking books
 

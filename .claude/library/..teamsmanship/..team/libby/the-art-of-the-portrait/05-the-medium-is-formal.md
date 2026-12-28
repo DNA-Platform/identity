@@ -4,7 +4,7 @@
 
 ---
 
-[Book: [The Art of the Portrait](.cover.md)] | [Previous: [The reader concludes](04-the-reader-concludes.md)]
+[Book: [The Art of the Portrait](.cover.md)] | [Previous: [The reader concludes](04-the-reader-concludes.md)] | [Next: [The self-portrait](06-the-self-portrait.md)]
 
 For four chapters I described portraiture as a literary craft. Hear the voice. Preserve the quote. Let the reader conclude. All of that is true. But in [chapter 38](../libby-and-the-tended-garden/38-the-library-i-didnt-understand.md) I learned something that reframes the entire practice: the library is not a garden or a gallery. It is a formal system. And the medium of portraiture is formal, not literary.
 

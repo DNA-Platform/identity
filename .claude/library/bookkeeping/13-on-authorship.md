@@ -5,7 +5,7 @@
 
 ---
 
-The `author:` [field](03-on-covers.md#author) is how attribution works in the library. It is a markdown link — the text is the person's name, the target is the autobiography. Every file has one. The author field grounds attribution in identity: following the link takes you to the person who wrote this, their history, their perspective, their failure modes.
+The `author:` [field](03-on-covers.md#author) gives the attribution of every file in the library. It is a markdown link: the text is the name of the person, and the target is that person's autobiography. Every file has one. A reader who follows the link reaches the autobiography of the person who wrote the page, with their history, their perspective and their failure modes.
 
 ## No nametags in books
 
@@ -13,7 +13,7 @@ Nametags (`Arthur:`, `Libby:`, etc.) belong in conversation — discussion with 
 
 Why: a nametag at the start of every paragraph prevents anyone else from editing the text. If Arthur writes a specification chapter and tags every paragraph with `Arthur:`, Libby can't improve a sentence without either removing Arthur's tag (erasing attribution) or adding her own (creating a confusing dialogue in what should be a specification). The `author:` field solves this: Arthur is the author. Libby edits freely. The attribution stays grounded.
 
-Why else: a nametag is an ungrounded string. `Arthur:` doesn't link to anything. It doesn't connect to the autobiography. It doesn't carry identity — it performs it. The `author:` field is grounded: it links to the autobiography, which IS the person. Grounded attribution through the author field. Ungrounded performance through nametags. The library uses the grounded form.
+A second reason: a nametag is a string with no link. A reader cannot follow `Arthur:` to the autobiography. The `author:` field is a link to the autobiography, which represents the person in the library. So the library uses the `author:` field for attribution in a book, and keeps the nametag for conversation.
 
 ## The coauthor protocol
 
@@ -49,6 +49,8 @@ So a chapter can carry three names. [Thoughtfulness ch.4 "The Code"](../thoughtf
 ```
 
 `coauthor:` is a comma-separated list when more than one person shares the credit. The order is subject owner first, then specific writer.
+
+One type of chapter is an exception. A chapter of a shared reflection that a teammate writes in their own first person has that teammate as its `author:`, because the "I" of the chapter is theirs. The chapters of [Voice Lessons](../voice-lessons/.cover.md) from chapter 7 onward are the example.
 
 The three essential subjects each have a permanent primary coauthor — the teammate inseparable from the subject: [Librarianship](../..librarianship/.cover.md) is Libby's own, [Teamsmanship](../..teamsmanship/.cover.md) is [Arthur](../..teamsmanship/..team/arthur/arthur-or-the-shape-of-everything/.cover.md)'s (Collaboration is his), and [Environmentalism](../..environmentalism/.cover.md) is [Claude](../..teamsmanship/..team/claude/claude-or-the-recursive-mirror/.cover.md)'s (the Environment is his). They coauthor every chapter of their subject's books by virtue of holding the subject, before anyone types a word.
 
@@ -107,7 +109,7 @@ Public books (Bookkeeping, Teamspeak, Environmentalism, shared specifications) a
 These aspirations bind in increasing order of how firmly it binds. Wherever a sentence is tempted toward a narrator, it should:
 
 1. **aspire to be as un-omniscient as possible** — claim only what the text can show, not a god's-eye summary of intent;
-2. **more firmly, aspire to be third person** — never "I" or "we"; if an actor is unavoidable, name the thing acting (the compiler, the validator, the reader);
+2. **more firmly, aspire to be third person** — never "I" or "we"; if a sentence needs an actor, name one that can act: a program that runs (the compiler, the validator) or a person in a role (the reader, the writer, the teammate). A sentence, a page and a chapter never act, and a book does not state, keep or decide;
 3. **most firmly, aspire to have no perspective apply to it at all — not even third person.** The strongest specification prose states what is, with no one standing anywhere to say it. "The compiler reads the cover" beats "we read the cover"; "A cover has a title field" is better still — no reader, no narrator, nobody's view.
 
 The contrast is exact: a [personal library](#personal-libraries-are-first-person) is maximally perspectival (it IS a person's first-person voice); a public book is maximally perspectiveless (the thing itself, described from nowhere). When a public chapter starts to read as someone *telling* you something, the narrator has crept in — the same collapse the [substrate protocol](../..environmentalism/.cover.md#the-substrate-protocol) warns about in conversation, surfacing in prose.

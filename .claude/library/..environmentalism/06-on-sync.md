@@ -10,26 +10,32 @@ The library travels between projects. It lives in its own repository at `github.
 
 ## <a id="the-standard-sync"></a>The standard sync, and it is almost always the only one
 
-**A session closes by pushing to the identity branch named after the repository, and to the project repository. That is the whole of it.**
+**A session closes by pushing identity to the shared branch, the branch libraries to the branch named after this repository, and the code to the project repository. That is the whole of it.**
 
-***It needs nothing complex, and the reason is structural rather than a simplification:*** **that branch is [the object of record](#the-commit-tool).** Nothing else writes to it, so there is no reconciliation, no merge, and no shared branch to clobber. *One writer, one branch.*
+**Four steps, and [the commit tool](06-on-sync--commit.sh) does all four:**
 
-> *Doug, 2026-08-21: **"sync to identity but the branch with this repo name — which this is the object of record of and thus needs nothing complex… and what is there not be a complete sync that would happen very rarely."***
+1. **`.claude/` and `CLAUDE.md` → the SHARED branch, `dna-platform`.** *It is project-neutral, several projects write to it, and **it is the branch Doug works on** — so [the clobber guard](#the-commit-tool) runs before the mirror.*
+2. **Every `library/*/.lib` → the branch named for this repository.** *A branch library is project-specific and this project is its only writer, so nothing has to be reconciled and no guard is needed.*
+3. **`.me/` → the [personal library's own checkout](#the-personal-library) beside this project, as its `library/`** — committed and pushed *from there*. *One person, one library, one writer; nothing has to name it because that checkout is already on its branch.*
+4. **The project's own code → the project repository.**
 
-**Two steps, and [the commit tool](06-on-sync--commit.sh) does both:**
+> ***Doug, 2026-09-05, restoring the shared branch:*** **"No it should be a shared dna-platform branch and that is the branch I will be working on."**
 
-1. **`.claude/` and every `library/*/.lib`** to the identity branch named for the repository.
-2. **The project's own code** to the project repository.
+***That reverses [the 2026-08-12 ruling](#the-branching-model) deliberately, and the reason is in the sentence:*** **a branch nobody works on is not where a person's identity should live.** *What the 08-12 ruling was avoiding — the mutual clobber — is real and returns with the shared branch, so the guard returns with it: **a mirror onto a shared branch is checked for deletions first, and rejects rather than silently reverting another project's work.*** *The branch libraries stay on their own branch, which is where the "one writer, one branch" argument still holds exactly.*
 
-***Everything below about tiers and downstream merges describes [the rare act](#the-rare-act), not this one.*** **A session that says "sync" means the two steps above.**
+***And neither destination is reached by borrowing a working copy*** — see [the worktree rule](#the-sync-works-in-its-own-worktree).
+
+***Everything below about tiers and downstream merges describes [the rare act](#the-rare-act), not this one.*** **A session that says "sync" means the four steps above** — *and it said "the two steps" for as long as there were three, which is what a list that grows without its sentence being reread looks like.*
 
 ## The branching model
 
-The identity repo uses a three-tier branching model. Each tier holds a different kind of content, and the tiers relate by inheritance:
+The identity repo uses a three-tier branching model. Each tier holds a different kind of content, and the tiers relate by inheritance — **the third tier has two kinds, one per question it answers: a project branch says WHAT the record is about, a personal branch says WHOSE it is.**
 
 - **`main`** is the template. It holds the library system itself — Bookkeeping conventions, Environmentalism specifications, the compilation and validation infrastructure, Teamspeak protocols. Content on `main` is team-neutral: any organization could adopt it without modification. It is the system that makes libraries possible, not any particular library's content.
 
 - **The organization branch** (e.g. `dna-platform`) holds the team's identity. Autobiographies, personal libraries, the team catalogue, accumulated knowledge — everything that makes this team THIS team. It extends `main` with team-specific content. A different organization would fork `main` and create its own organization branch with its own identity.
+
+- **Personal branches** (e.g. `dougs-library`) hold ONE PERSON'S [first-person library](../bookkeeping/14-on-perspective.md) at `library/`. Like a project branch it extends the organization branch and has a single writer; what distinguishes it is *whose* it is rather than *what* it is about. **It differs from every other branch here in one way: it is not reached, it is VISITED.** *A personal library has a checkout of its own beside the projects — `../dougs-library` — and that is where it is committed from, so the branch is simply whatever that folder is on.*
 
 - **Project branches** (e.g. `inexplicable-phenomena`) hold [branch library](../library-tree/01-branches.md) content — the `.lib/` directory for a specific project. Sprint histories, project documentation, project-specific plans. Each project branch extends the organization branch. The branch name matches the project it serves.
 
@@ -93,6 +99,35 @@ The consequence for archaeology: **to find a previous version of driver code, lo
 
 The identity repo uses Git and GitHub, but the sync pattern doesn't depend on them specifically. The principle is: identity lives in its own repository, travels by cloning, consistency is checked before sync. GitHub is the current implementation. The requirements are version control, a remote, a clone mechanism, and a branching model with merge support. Any system that provides those could host the identity. The specification is the pattern, not the platform.
 
+## <a id="the-personal-library"></a>The personal library — `.me/`
+
+**`.me/` is the mirror of `.claude/`: same connection mechanism, opposite person.** *That is [On Perspective](../bookkeeping/14-on-perspective.md)'s sentence, and the mechanism is now what makes it true rather than a shape described in advance.* **One slot in a repository for shared third-person identity, one for private first-person identity**, both gitignored, both mirrored to a branch of the identity repo, neither ever committed to the project repo.
+
+| | `.claude/` | `.me/` |
+|---|---|---|
+| **whose** | the team's, third person | one person's, [first person](../bookkeeping/14-on-perspective.md) |
+| **reached by** | a detached worktree, so no checkout is borrowed | **its own checkout beside the projects** — [visited](#visited), not reached |
+| **branch** | the shared `dna-platform` | whatever that checkout is already on |
+| **lands at** | `.claude/` on that branch | **`library/`** on that branch |
+| **writers** | several projects — so [the clobber guard](#the-commit-tool) | one — so deletions are listed, not blocked |
+| **validation** | enforced; a failure stops the push | reported; the errors are its author's |
+
+**It lands at `library/` and not at the branch root, and the reason is measured rather than chosen.** *A chapter in a personal library carries `../../.claude/…` author links. At `.me/<book>/` in a working copy and at `library/<book>/` on the branch those are the same two hops to the same place, so **sixteen of sixteen relative links in the first library synced this way resolved in both locations with nothing rewritten.** One directory deeper on either side and every one of them breaks.*
+
+## <a id="visited"></a>It is VISITED, not reached — ***ruled 2026-09-13***
+
+> ***Doug:*** **"Sync to ../dougs-library and push from there on the harddrive."** · **"You are going to sync to and from the library folder. So that .public in .me is .public in the library."**
+
+**Every other destination in this chapter is reached through [a detached worktree](#the-sync-works-in-its-own-worktree), precisely so that no working copy is borrowed. The personal library is the exception, and it is the exception because the working copy IS the destination.** *A personal library has a checkout of its own beside the projects — a worktree of the identity repo sitting on its own branch — and that is where its owner works and pushes from.*
+
+***So nothing names it.*** **The tool finds the one sibling checkout of the identity repo that is not the identity folder and not a sync worktree, and then asks that checkout what branch it is on.** *A design that derived the name instead — from a cataloguing book, a folder, a package file — was written and then deleted the same day, because* ***a checkout that already knows its branch does not need to be told its name.*** *`ME_LIBRARY` points at it directly when more than one exists.*
+
+**The worktree rule is not waived here; it is applied where it still bites.** *Its purpose was never the worktree — it was that a sync must not move somebody's uncommitted work. So this step* ***refuses to run at all*** *while the destination has uncommitted changes under `library/`, and names them. The other steps route around a working copy; this one stops in front of it.*
+
+**And the mirror's deletions are LISTED rather than blocked.** *The [clobber guard](#the-commit-tool) on `dna-platform` exists because several projects write there and a deletion is somebody else's work. One writer makes a deletion legitimate — a book removed is a book removed — so the tool prints what is going and continues. **Silence on that line means nothing is being lost**, which is worth more than a prompt nobody reads.*
+
+**Its validation is REPORTED, never enforced** — the one asymmetry with a branch library, and it follows from whose it is. *A `.lib` is ours and its errors are ours to fix, so a failure stops the push. A first-person library is [closed to everyone but its librarian](../bookkeeping/14-on-perspective.md#the-specification-no-one-enters-a-first-person-library): its errors are its author's, and* ***the team's filing must not be held hostage to a library it may not enter.***
+
 ## The commit tool
 
 [06-on-sync--commit.sh](06-on-sync--commit.sh) automates the three-way commit workflow. It runs from the project root and accepts a commit message as argument:
@@ -103,13 +138,44 @@ bash .claude/library/..environmentalism/06-on-sync--commit.sh "Sprint 61: commit
 
 The script detects what changed and routes each category to the right place — **and what it does is [the standard sync](#the-standard-sync), never a complete one:**
 
-- **Identity AND the branch libraries go to ONE place: the identity branch named after the repo.** `.claude/` and every `library/*/.lib` are mirrored onto it, committed and pushed together. **That branch is the object of record** — nothing else writes to it, so there is nothing to reconcile and no shared branch to clobber. *(Doug, 2026-08-12: "`.claude` and library branches get pushed to the identity branch with the repo name and this is the object of record so no syncing problems.")*
-- **There is no shared-branch step and no merge to `main`.** Both were removed on 2026-08-12: a shared `dna-platform` push is what created the mutual-clobber trap below, and the repo-named branch dissolves it rather than guarding against it. The branch is created on first push if missing; routing is derived from the project directory name and the `library/*/.lib` glob, never hardcoded.
-- **Project code changes**: committed and pushed in the project repo. Generates the project-root `CLAUDE.md` with link prefix adjustment.
+- **Identity goes to the SHARED branch `dna-platform`.** `.claude/` and `CLAUDE.md` are mirrored onto it, committed and pushed. *(Doug, 2026-09-05: "it should be a shared dna-platform branch and that is the branch I will be working on.")* ***Because it is shared, the mirror is guarded:*** **a listing pass runs first and reports anything the branch has that this copy lacks — a deletion this push would make.** *Anything reported stops the push with the paths named, because on a shared branch that is another project's work.* **`RECONCILED=1` says you have looked**, and the right answer is almost always `/pull` first.
+- **The branch libraries go to the branch named after the repo**, where this project is the only writer — so there is nothing to reconcile and no guard. *This is the half of the 2026-08-12 ruling that survived it.*
+- **There is no merge to `main`.** The branches are created on first push if missing; routing is derived from the project directory name and the `library/*/.lib` glob, never hardcoded.
+- <a id="the-tool-pushes-what-it-finds"></a>**Project code changes**: committed and pushed in the project repo. Generates the project-root `CLAUDE.md` with link prefix adjustment. ***And it pushes whatever it finds.*** The step is `git status --porcelain`, `git add -A`, `git commit`, `git push` — every uncommitted file the project repo tracks or could track goes to origin under the run's message, and nothing asks first; `.claude/` and every `.lib` are ignored there, the package and its test library are not. *Sprint 94 of the public branch, 2026-09-29, pushed the project's `main` twice this way while the standing rule was that nothing goes to origin until Doug says:* the first run found a cleanup in `src` uncommitted, the second the manual's theme chapter, and the rule stood in memory both times, unread. **So the project repo is read before every run — `git status --short` — and what is finished is committed by hand first.** A clean project repo is the one state in which the run touches only the identity branches; anything left uncommitted is published.
+
+**A run can be limited to the identity repo.** With `IDENTITY_ONLY=1` the tool validates, mirrors, commits and pushes `.claude/` and the branch libraries, and it does not touch the personal library or the project repo. With `IDENTITY_BRANCH` set to the name of the project as well, `.claude/` goes to the branch named after the repo, and the shared branch is not touched:
+
+```
+IDENTITY_ONLY=1 IDENTITY_BRANCH=inexplicable-phenomena bash .claude/library/..environmentalism/06-on-sync--commit.sh "message"
+```
+
+Use this form when Doug asks for a push to the branch named after the repo and to nothing else. The shared branch then does not have the change, and the next [standard sync](#the-standard-sync) carries it there.
 
 The script runs [validation](05-on-validation.md) before any commits. If validation fails, nothing is pushed. The branching model is enforced by the tool — the operator does not need to remember which branch to push to.
 
 The tool is bash, not TypeScript. It is git operations, not library parsing. It belongs beside this chapter as a resource because it is the mechanism that implements the sync specification.
+
+### <a id="the-sync-works-in-its-own-worktree"></a>THE SYNC NEVER TOUCHES THE SHARED IDENTITY CHECKOUT — ruled 2026-09-05
+
+> ***Doug, on being told a push had been blocked by four uncommitted files in the identity folder:*** **"You can pull to a folder, sync, and push? I had no clue you actually worked in the main folder. That is bad."**
+
+***Until this ruling the tool did `cd "$IDENTITY_REPO"; git checkout <project>`, mirrored, pushed, and then `git checkout main`.*** **It borrowed somebody else's working copy for the length of a sync**, and that is three faults in one line:
+
+| | |
+|---|---|
+| ***anyone's uncommitted work BLOCKS the push*** | *git rejects the checkout, and the session ends holding a record it cannot file* |
+| ***a failure mid-run STRANDS them*** | *the shared folder is left on a branch they did not choose, mirrored with this project's content* |
+| ***the return is a guess*** | *`git checkout main` assumes `main` is where they were* |
+
+**So the sync now works in a worktree of its own** — `../.identity-sync/<project>`, beside the identity repo and inside neither it nor the project:
+
+- ***A worktree shares the object database***, so it costs one checkout ever and is a fast-forward on every run after.
+- ***The shared folder is never read, never written, never moved.*** Uncommitted work there is now genuinely safe from the standard sync.
+- ***Nothing is put back, because nothing was taken*** — the `git checkout main` is gone.
+- ***If the branch IS checked out in the shared folder***, the tool **rejects and says so** rather than fighting over it. *A worktree and a checkout cannot hold one branch, and the right answer is a sentence to the operator, not a force.*
+- ***The location is overridable*** with `IDENTITY_WORKTREES`, for a machine that wants it elsewhere.
+
+***The failure that produced the ruling, recorded because it is the shape to recognise:*** **a session's whole record — a sprint chapter, three new chapters and five compacted covers — sat finished and unpushable behind four files somebody had left modified in the identity folder.** *The work was never at risk; the FILING was, which is the same thing one power cut later.*
 
 ## The setup tool
 
@@ -140,7 +206,7 @@ The general lesson is worth more than the fix: **a tool that only ever runs outw
 
 **The identity repo is the organization's identity, not a project.** It is where we work on `.claude`. There are no library branches in it, and its root is exactly five things: `.claude/`, `CLAUDE.md`, `README.md`, `.gitattributes`, `.gitignore`. The `dna-platform` branch has never carried anything else. That is the identity layer, entire.
 
-[Library Tree](../library-tree/01-branches.md#placement) places every branch beside the code it records — `$Chemistry` at `library/chemistry/.lib/` and Publicity at `library/.public/.lib/` in the inexplicable-phenomena repo, Altered States in the altered-states repo. **None of them lives here.**
+[Library Tree](../library-tree/01-branches.md#placement) places every branch beside the code it records — `$Chemistry` at `library/chemistry/.public/.lib/` and Publicity at `library/.public/.lib/` in the inexplicable-phenomena repo, Altered States in the altered-states repo. **None of them lives here.**
 
 The commit tool's project-branch step mirrors each discovered `library/*/.lib` into this repo as `.lib/<area>`, so `.lib/` reappears every time another project pushes. It is a mirror, never a home. **Delete it whenever it appears — always, without asking.** The one thing to do first is confirm each file exists in the project repo it belongs to; that is a thirty-second count, and it is the difference between removing a mirror and destroying a branch library.
 
@@ -151,6 +217,10 @@ The commit tool's project-branch step mirrors each discovered `library/*/.lib` i
 Every guard in this chapter protects *committed* history and *pushed* branches. None of them protect a working copy. A session's worth of uncommitted edits — modified files and, worse, new untracked files — is erased without trace by a checkout, a clean, or a mirror from a copy that happens to equal your HEAD, and git has nothing to restore from because nothing was ever recorded. We lost a session's work that way twice in one afternoon, and never identified the cause: the [dispatch tool](08-on-brains--dispatch.sh) contains no git commands, the repo has no hooks, and no teammate transcript contains a `checkout`, `restore`, `reset`, `clean`, or `stash`.
 
 Which is the point. **The cause was never found, and the fix did not depend on finding it.** Commit early and commit often; a commit is the only thing in this system that makes work survive a cause you cannot name. And when work is lost, **the recovery path is people, not git**: the library's shared chapters are recoverable because the conversation that produced them is still in context, and a teammate's personal chapters are recoverable because that teammate's [session persists](08-on-brains.md#the-surprising-part-persistence-is-native) and still holds what they wrote. Ask each author to write their own again — never let another voice reconstruct them, because a restored chapter is still that person's [first-person prose](../teamspeak/05-autonomy.md).
+
+**AMENDED 2026-09-05, and the amendment is narrow: the STANDARD SYNC no longer reaches a working copy at all.** *[It works in its own worktree](#the-sync-works-in-its-own-worktree)*, so a session's uncommitted edits in the identity folder can neither block a push nor be moved by one. ***Everything else in this section stands unchanged*** — the pull, the resolve and every complete sync still move files under a working copy, and a commit is still the only thing that makes work survive a cause you cannot name.
+
+**And the commit tool is this hazard's mirror image: it does not lose uncommitted project code, it publishes it.** [The project step](#the-tool-pushes-what-it-finds) commits and pushes whatever `git status` reports, so the same practice holds for the opposite reason — commit by hand first, and read the status before the run.
 
 **And the reconcile chain is the sharpest instance of this hazard, because the tools themselves send you into it** (2026-08-10, The Subject). A push was stopped mid-session and the tool's own advice was to reconcile down; [resolve](06-on-sync--resolve.sh)'s phase 2 then synced the verified branch into the working copy — and the branch, verified as it was, **did not yet hold the session's unpushed `.lib` records.** A sprint chapter, a Solutions chapter, chapter zero's edits and two cover entries were overwritten, and were rebuilt only because every word was still in the conversation. The practice that follows: **treat every reconcile as a session boundary.** Before running [pull](06-on-sync--pull.sh) or [resolve](06-on-sync--resolve.sh) mid-session, push the branch library first or copy it aside — the down-sync installs the branch's truth, and unpushed work is not part of that truth yet. The resolve's closing line — *CHECK BY HAND* — is not ceremony; it is the step that caught this.
 

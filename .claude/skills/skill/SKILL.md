@@ -1,6 +1,6 @@
 ---
 name: skill
-description: Create a new skill, command, or ability for this project — analyze the request, decide the right form, and build it
+description: create new skills: analyze the request, decide the right form, and build it
 disable-model-invocation: true
 argument-hint: "[description of what to build]"
 ---
@@ -108,7 +108,5 @@ Match this energy. A skill in this project should feel like it belongs next to t
 ## The request
 
 $ARGUMENTS
-
-<!-- library: .claude/library/skills-and-commands/06-skill.md -->
 
 <!-- library: .claude/library/our-skillset/06-skill.md -->

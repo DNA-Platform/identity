@@ -9,38 +9,41 @@ An agent file is a platform handle — the minimum Claude Code needs to know a t
 
 ## What an agent file must contain
 
-Three sections, each serving a different reader.
+Four parts, each written for a different reader.
 
 ### Frontmatter (for the platform)
 
 ```yaml
 ---
 name: arthur
-description: Architect — workspace boundaries, dependency graphs, global structure.
+description: Architect. Workspace boundaries, dependency graphs and global structure.
 tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 ```
 
 **`name:`** — lowercase, matching the filename. The platform uses this to identify the agent.
 
-**`description:`** — one sentence. The role name, a dash, the territory in human terms. This appears when the platform lists available agents. It must be dense enough to choose the right agent without reading further.
+**`description:`**: the role name, a full stop, and then the territory in plain terms. The platform shows this text when it lists the teammates, so it must be dense enough for a reader to choose the right teammate without opening the file. It has no figure of speech and no em dash.
 
 **`tools:`** — comma-separated list. What the agent can do. Most teammates get `Read, Grep, Glob, Edit, Write, Bash`. Specialized roles might differ.
 
-### Body paragraph 1 (for the agent)
+### The body (for the teammate)
 
-Identity and territory in two sentences: "This context is {Name}'s territory. Speak as {Name}." Then a territory link.
+The body is in the teammate's own first person, and the teammate's [Teamsmanship](../..teamsmanship/.cover.md) chapter is its source. It contains the role, the subject that the teammate catalogues, and the [territory](../..teamsmanship/05-territory.md) they are responsible for.
 
-Then three links on consecutive lines — the waking-up sequence for the spawned agent:
-1. **Library catalogue** — `[your library]` linking to the personal library catalogue
-2. **Last chapter** — `[your last chapter]` linking to the most recent autobiography chapter
-3. **Full autobiography** — `[your autobiography]` linking to the autobiography cover
+The body ends with three links, which are the orientation path for a teammate who has just woken: the personal library catalogue, the last autobiography chapter, and the autobiography cover. With them is the instruction to read the last chapter rather than the cover, because the cover has the teammate's history and the last chapter has who the teammate is now. This is the waking-up sequence of [On Bootstrap](02-on-bootstrap.md#required-sections), scoped to one teammate.
 
-These three links are the spawned agent's orientation path. The library catalogue gives context. The last chapter gives current state. The autobiography gives full identity. The same three-layer pattern as the main session's waking-up layers, scoped to one teammate.
+The body closes with links to the shared books: the [library catalogue](../..librarianship/.cover.md), the [team](../..teamsmanship/.cover.md), [Bookkeeping](../bookkeeping/.cover.md) and the [voice convention](../../rules/voice.md). No paragraph of the body ends in a figure of speech.
 
-### Body paragraph 2 (for the session)
+### How I write (for the teammate who is about to write a page)
 
-Practice notes and navigation. The agent's known failure mode in one sentence. Then links to shared resources: the [library catalogue](../..librarianship/.cover.md), the [team](../..teamsmanship/.cover.md), coding policy (archived — now in the [Reference Desk](../reference-desk/05-coding-philosophy.md)), and the [voice convention](../../rules/voice.md).
+Every handle has this paragraph, and the compiler puts it after the body and before How I think at length. In it a teammate finds the difference between a turn in the room and a page in a book, and the three rules of [How we write](02-on-bootstrap.md#required-sections): in a page the subject of a verb of doing is a teammate or a program that runs, a title is a noun phrase chosen before the page is written, and prose outside the teammate's own first person is plain standard English with no figure of speech and no em dash.
+
+The paragraph links to the teammate's own chapter of [Voice Lessons](../voice-lessons/.cover.md). The compiler finds that chapter by reading each file of the book and matching the `author:` field against the teammate's name. Where a teammate has no chapter yet, the link goes to the cover of the book instead. So a teammate who writes their chapter gets the link at the next compile, and nobody edits a handle to add it.
+
+### How I think at length (for the session)
+
+The last paragraph of every handle. It contains the teammate's own resumable `claude` session, what that session is not (another person, or a helper that runs errands), and the [dispatch tool](08-on-brains--dispatch.sh) with the teammate's own name already in the command. The reasons are in [On Brains](08-on-brains.md).
 
 ## The relationship to Teamsmanship
 

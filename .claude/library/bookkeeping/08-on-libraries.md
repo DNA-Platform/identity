@@ -5,7 +5,7 @@
 
 ---
 
-A library catalogue is a [subject catalogue](07-on-subjects.md) that IS the library. It is two levels of specialization above a regular [book](01-on-books.md) — marked by the `..` prefix. In the [type system](.cover.md#the-dot-type-system), the library catalogue is the most specialized type: it catalogues subjects, catalogues essential [specifications](11-on-specifications.md), and self-references as both the library and a subject within itself.
+A library catalogue is the [subject catalogue](07-on-subjects.md) for a whole library. It is two levels of specialization above a regular [book](01-on-books.md), and the `..` prefix marks it. In the [type system](.cover.md#the-dot-type-system), the library catalogue is the most specialized type: it catalogues subjects and essential [specifications](11-on-specifications.md), and it has an entry for itself, because it is one of the books of the library.
 
 ## The `..` prefix
 
@@ -27,9 +27,9 @@ The public library exception: [Teamsmanship](../..teamsmanship/.cover.md) uses t
 
 ## The library knowing itself
 
-The library catalogue IS [Librarianship](../..librarianship/.cover.md). The subject is Knowledge. The book is Librarianship. They are different [names](04-on-names.md) for different things: Knowledge is what the library contains, Librarianship is the practice of tending that knowledge. The library's self-knowledge is the catalogue's content.
+The library catalogue is the book [Librarianship](../..librarianship/.cover.md), and its subject is Knowledge. The two [names](04-on-names.md) are for two different things: Knowledge is what the library contains, and Librarianship is the practice of tending it. The catalogue has an entry for every subject and every book in the library, and Librarianship is one of those books.
 
-This self-reference is the library's most distinctive property. An autobiography IS the teammate — self-authoring. A subject catalogue IS the subject — self-cataloguing. A library catalogue IS the library — self-referencing. Each level of the [type system](.cover.md#the-dot-type-system) achieves identity through self-reference at its scale. The library is the highest scale.
+The same relation is at every level of the [type system](.cover.md#the-dot-type-system). An autobiography represents its teammate: the teammate writes it, and the teammate's name on any page links to it. A subject catalogue represents its subject: it has an entry for each book of the subject, and the `subject:` field of each book links to it. The library catalogue represents the library: it has an entry for everything in the library, itself included. In each case a book describes something, and a reference to that thing is a link to the book. The book is not the thing that it describes.
 
 ## Field guide chapters
 

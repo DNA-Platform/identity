@@ -5,37 +5,60 @@
 
 ---
 
-A name is the densest description in the library. You read it in every [link](06-on-links.md), every listing, every table of contents entry, every reference. It carries meaning at zero reading cost. Every other form of [synopsis](09-on-synopsis.md) — cover paragraph, TOC description, catalogue entry — requires opening a file. A name requires nothing. It is always visible.
+A name identifies a book, a chapter or a section. A reader sees it in every [link](06-on-links.md), every listing and every table of contents, before opening a file. A name is not a [synopsis](09-on-synopsis.md). A synopsis is a statement of what a page contains, and a name is only the subject of the page.
+
+## A title names its subject
+
+A title is a noun phrase, and its main noun is the subject of the page. *Revision*, *Interface Text* and *Test Names* are titles.
+
+The author takes the term that readers already use for the subject. The author looks first among the terms that the library defines, then in the field of the subject, then in ordinary English. The author composes a phrase only when no term exists.
+
+A title is not a clause, a sentence or a question. Each of those is a summary of the page, and the summary belongs in the synopsis. The library has five forms of title that failed:
+
+| Form | Example | The error |
+|---|---|---|
+| A clause with a thing as its subject | *What a Sentence Promises* | A person promises, and a sentence does not. |
+| A sentence with the conclusion of the page | *Four Hundred Pages Do Not Add Up to One Answer* | The reader cannot tell what the page is about. |
+| A question | *Does the Word Name a Member* | The reader cannot tell what the page is about. |
+| A phrase that only suggests the subject | *The Reader With No Memory* | A reader who searches for the subject does not find the page. |
+| A phrase composed of plain words where a term exists | *Changing Writing That Exists* | English has the term: revision. |
+
+The first form breaks a rule that covers every sentence. The subject of a verb of doing is someone or something that can do it. A person, a teammate and a program that runs can act. A sentence, a page and a chapter cannot, and a book does not state, keep or decide.
+
+This section covers every shared book and every book in a project's `.lib`. A teammate chooses the chapter titles of their own autobiography, and a title there is not a pattern for a title in any other book. Doug sees the file names of the team's books, also when he does not read their pages.
+
+The author chooses the title before writing the page, from the question that the page answers. A title chosen after the page is usually the sentence that the author most wants the reader to remember, and that sentence is a conclusion and not a name.
+
+## Tests of a title
+
+1. **The index.** Would the title be an entry in the index of a manual on the subject? An entry in an index is a noun or a noun phrase.
+2. **The search.** Are the words of the title the words that a reader would type to find the page?
+3. **The reader without the page.** A person who has not seen the page reads the title alone and says what the page is about. The author cannot do this test alone, because the author knows the page.
+4. **The link.** Read the title in a sentence: "See [Bookkeeping](../bookkeeping/.cover.md) for the specification." A name that needs a parenthesis after it is the wrong name.
 
 ## Timelessness
 
-Names must not encode current state. `.what-the-tests-promise` — timeless. `.what-428-tests-promise` — stale the moment test 429 is written. `inexplicable-phenomena` — timeless. `sprint-48-project` — stale in a week. The name survives after the state that inspired it has changed. Choose names that carry identity, not snapshots.
+A name does not contain a state that will change. `test-architecture` is timeless, and `the-428-tests` is wrong as soon as test 429 exists. `inexplicable-phenomena` is timeless, and `sprint-48-project` is out of date in a week. Choose a name that is still true after the state has changed.
 
-## The literary and the literal
+## The names that exist
 
-Names exist on a spectrum. At one end: the literary, the metaphorical, the names that evoke rather than describe. At the other: the domain-precise, the literal, the names that define.
+**Book names.** The first books of the team library have one common word for a name, used for a practice: *Bookkeeping*, *Librarianship*, *Teamsmanship*, *Teamspeak*. The title of a chapter does not follow their pattern.
 
-**Book names** lean literary. They name a practice, an art, a relationship. *Bookkeeping*, *Librarianship*, *Teamsmanship*, *Teamspeak*. These are the names of practices — the "-ship" and "-speak" and "-keeping" suffixes say "this is a way of doing, not just a thing to know." *Arthur, or the Shape of Everything*. *Libby and the Tended Garden*. *The Canvas Paints Itself*. These names carry voice.
+**Specification terms.** A specification term is the plain noun for what is defined: Book, Cover, Chapter, Subject, Library, Specification, Name, Link, Synopsis, Growth, Frontmatter. Each chapter of Bookkeeping has a title of the form *On Books*, and the term in the title is the specification term.
 
-**Specification terms** lean literal. They name what is defined: Book, Cover, Chapter, Subject, Library, Specification, Name, Link, Synopsis, Growth, Frontmatter. These are the fundamental terms of the domain. Artfulness gives way to semantic primacy — the definitive word ON something should name the something precisely.
+**Subject names.** A subject has the name of an area of knowledge: Knowledge, Collaboration, The Framework. The practice (Librarianship) and its subject (Knowledge) have different names. See [On Subjects](07-on-subjects.md).
 
-**Subject names** are the names of knowledge areas: Knowledge, Collaboration, The Framework. Not the practice name (Librarianship) but the subject name (Knowledge). The practice and the subject are different things — see [On Subjects](07-on-subjects.md).
+**Autobiography names.** A teammate names their own autobiography, for example `cathy-and-the-reactive-canvas`. See [authorship and autobiography](../..librarianship/05-authorship-and-autobiography.md).
 
-The "On" prefix bridges the two: "On Books" is a specification chapter with a literary title. It says "this is the authority speaking about books" — the essay tradition. The term stays precise (Book). The title adds just enough literary weight to say the authority is a person, not a schema.
+**Personal catalogue names.** Nine of the ten personal catalogues have a clause for a name, for example *What the Tests Promise* and *The Garden Tends Itself*. An earlier version of this chapter asked for that form: the name of a catalogue was a statement of what the library does. That rule is withdrawn, because teammates copied the form into the titles of chapters. Each teammate decides whether to rename their own catalogue.
 
 ## Names at every scale
 
-**Directory names** — kebab-case. `bookkeeping`, `on-books`, `..librarianship`. Readable in a file listing, linkable in URLs, greppable in code. The directory name IS the book's name in machine form.
+**Directory names** are in kebab-case: `bookkeeping`, `on-books`, `..librarianship`. A reader can read them in a file listing, link to them in a URL and search for them in code. The directory name is the name of the book for a program.
 
-**Display names** — the `title:` in [frontmatter](03-on-covers.md). *Bookkeeping*, *On Books*, *Librarianship*. Title case or sentence case as appropriate. The display name IS the book's name in human form.
+**Display names** are the `title:` in [frontmatter](03-on-covers.md): *Bookkeeping*, *On Books*, *Librarianship*. They are in title case or sentence case. The display name is the name of the book for a reader.
 
-**Section headings** — the `##` lines in a [chapter](02-on-chapters.md). Each heading generates a linkable anchor. Choose headings that work as link text. `## The flat structure` becomes `[the flat structure](11-the-flat-structure.md#the-flat-structure)`. The heading IS the section's name.
-
-**Autobiography names** reflect the author's relationship to the work, not their function. Not `cathy-autobiography` but `cathy-and-the-reactive-canvas`. The name carries identity. The library catalogue name echoes the autobiography but transforms it — from what the teammate IS to what their library DOES: `..the-canvas-paints-itself`. See [authorship and autobiography](../..librarianship/05-authorship-and-autobiography.md).
-
-## The naming test
-
-Read the name aloud in a sentence: "See [Bookkeeping](../bookkeeping/.cover.md) for the specification." Does the name carry meaning without the surrounding description? Could a reader encountering this link for the first time understand roughly what they'd find? If yes, the name works. If the name needs a parenthetical to make sense, it's the wrong name.
+**Section headings** are the `##` lines in a [chapter](02-on-chapters.md). A reader can link to each heading, so choose a heading that reads well as the text of a link: `## The flat structure` becomes `[the flat structure](11-the-flat-structure.md#the-flat-structure)`. A heading is the name of its section, and the rule for a title covers it.
 
 <!-- citations -->
 [chapters]: 02-on-chapters.md

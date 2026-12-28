@@ -13,15 +13,17 @@ A bootstrap, not a library. It carries enough context to orient and enough links
 
 ## Required sections
 
-**Purpose statement** (1 paragraph) — what this project is and why it matters. After a compaction, this is how an agent knows what it woke up inside.
+The compiler writes an opening paragraph and then nine sections, in this order: How we communicate, How we write, Voice and thinking, Roles abilities and territory, Identity and autobiographies, Thinking, The library, Waking up, and Structure.
 
-**Who you work with** (1 paragraph) — Doug's working style. Correction-based teaching. "Keep going" means don't stop. This prevents agents from asking for permission when they should be executing.
+In the opening paragraph a reader finds the team, the library, and the instruction to find a page by covers and links rather than by browsing the filesystem.
 
-**The waking-up layers** — four layers, each with a link and a trigger condition. Layer 1 is CLAUDE.md itself. Layer 2 links to [Librarianship](../..librarianship/.cover.md). Layer 3 links to the agent's autobiography. Layer 4 is the discussion. This section IS the compressed form of [Waking](../teamspeak/04-waking.md) and the [Orientation](../teamspeak/02-orientation.md). Those Teamspeak protocols define the full recovery procedure; CLAUDE.md carries just enough of it to execute without reading them.
+How we write has three rules and one paragraph. The three rules are that the subject of a verb of doing can do it, that a title is a name and not a summary, and that a teammate writes plain standard English. The paragraph contains one fact, that Doug is the author of every book in a project's own library, and a link to [Writing for Doug and Writing as Doug](../voice-lessons/03-writing-for-doug-and-writing-as-doug.md). A teammate reads this section before writing a page that another reader opens.
 
-**Structure diagram** — the `.claude/` directory layout. Enough to orient. The library's internal navigation is by covers and links, not by filesystem browsing.
+Waking up has four layers, each with a link and a condition for stopping. Layer 1 is CLAUDE.md itself, layer 2 is [Librarianship](../..librarianship/.cover.md), layer 3 is the teammate's last autobiography chapter, and layer 4 is the discussion. This section is the compressed form of [Waking](../teamspeak/04-waking.md) and the [Orientation](../teamspeak/02-orientation.md). A teammate reads those protocols for the full procedure, and CLAUDE.md contains enough of it to begin without them.
 
-**Thinking** (1 paragraph) — the team can think outside the context window. Names the requirement (**Claude Desktop for Windows must be open** to use `/think`) and what the ability is. CLAUDE.md carries only the door; the depth lives in [Thoughtfulness](../thoughtfulness/.cover.md) and the [think skill](../our-skillset/20-think.md).
+Structure contains the `.claude/` directory layout, with enough detail to orient.
+
+In Thinking a teammate finds the requirement that **Claude Desktop for Windows must be open** to use `/think`, and the two books in which each teammate keeps the results. The depth is in [Thoughtfulness](../thoughtfulness/.cover.md) and the [think skill](../our-skillset/20-think.md).
 
 ## Thinking extends the team through depth of thought
 
@@ -43,13 +45,15 @@ Everything else. Protocols live in [Teamspeak](../teamspeak/.cover.md). Coding p
 
 ## The compiler
 
-[02-on-bootstrap--compiler.ts](02-on-bootstrap--compiler.ts) reads the library catalogue, the current project state, and the team roster, then generates `CLAUDE.md` according to this specification. Run with `npx tsx 02-on-bootstrap--compiler.ts <library-path> [--write]`. Without `--write`, previews. With `--write`, writes the file inside `.claude/`.
+[02-on-bootstrap--compiler.ts](02-on-bootstrap--compiler.ts) reads the library catalogue, the current project state, and the team roster, then generates `CLAUDE.md` according to this specification. Run with `npx tsx 02-on-bootstrap--compiler.ts <library-path> [--write]`. Without `--write`, previews.
+
+With `--write`, the compiler writes two files from one assembled page. The first is `.claude/CLAUDE.md`, whose links begin `library/` and `agents/`. The second is `CLAUDE.md` at the project root, which is the same page with the link prefixes `.claude/library/` and `.claude/agents/`. Claude Code loads both files in every session, so the two must agree. A teammate who changes one by hand, or who recompiles only one, leaves a session reading two pages that differ.
 
 The specification defines the output shape. The compiler assembles the content. When the library changes, CLAUDE.md is recompiled — not hand-edited. This is the same pattern as [On Teammates](01-on-teammates.md): prose for the reader, code for the machine, one specification serving both.
 
 ## Provenance
 
-CLAUDE.md is a generated artifact. It should not be hand-edited — when the library changes, the compiler regenerates it. The compilation chain: `02-on-bootstrap.md` specifies, `02-on-bootstrap--compiler.ts` compiles, `.claude/CLAUDE.md` is the output. A reader who finds the compiled file follows this chain backward to reach the specification that governs it.
+Both copies of CLAUDE.md are generated artifacts. Nobody edits either copy by hand. When the library changes, a teammate runs the compiler again. The compilation chain is `02-on-bootstrap.md` for the specification, `02-on-bootstrap--compiler.ts` for the compiler, and two outputs: `.claude/CLAUDE.md` and `CLAUDE.md` at the project root. A reader who finds either output follows this chain backward to reach the specification that governs it.
 
 <!-- citations -->
 [librarianship]: ../..librarianship/.cover.md

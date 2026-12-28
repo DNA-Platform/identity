@@ -13,7 +13,7 @@ Between "I need to know something" and "I'm reading the chapter," there are four
 
 ### Layer 0: The name
 
-The [name](04-on-names.md) of a book, a chapter, a subject. Read in every [link](06-on-links.md), every listing, at zero cost — no file needs to be opened. *Bookkeeping* tells you the book specifies how books work. *On Covers* tells you the chapter is about covers. The name carries identity before any file is read. This is tier-zero synopsis — the densest possible description.
+The [name](04-on-names.md) of a book, a chapter or a subject. A reader sees it in every [link](06-on-links.md) and every listing without opening a file. *Bookkeeping* is the book about how books are kept. *On Covers* is the chapter about covers. A name is the subject of a page and not a summary of it, so the first summary is in layer 1.
 
 ### Layer 1: The library catalogue
 

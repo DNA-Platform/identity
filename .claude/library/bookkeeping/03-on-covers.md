@@ -34,7 +34,7 @@ A bullet list with bold labels. A horizontal rule separator. Then the content. T
 
 **`specification:`** is a plain label. The term this file specifies. Only on [specification](11-on-specifications.md) chapters and books.
 
-**`author:`** is a markdown link. Required on every file. The link text is the author's name. The link target is the autobiography — the book that IS the author. For autobiographies, the author is a self-link: `[Libby](.cover.md)` — the autobiography defines its own author. For all other files, the link goes to the autobiography. This keeps identity one click away from any page in the library.
+**`author:`** is a markdown link. Required on every file. The link text is the author's name. The link target is the author's autobiography, the book that represents the author in the library. In an autobiography, the link is to the book's own cover: `[Libby](.cover.md)`. In every other file, the link goes to the autobiography. So a reader of any page is one link away from the author's own account.
 
 **`coauthor:`** is a markdown link. Same format as author. Optional. For books with a secondary author, or chapters where someone else made substantial edits. See [On Authorship](13-on-authorship.md).
 

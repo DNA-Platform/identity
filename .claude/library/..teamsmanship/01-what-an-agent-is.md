@@ -16,9 +16,9 @@ Beyond the minimum, every agent also keeps two **thinking books** — a `thinkin
 
 ## Self-referential identity
 
-An teammate's identity is constituted by its own description of itself. This is not circular — it is self-referential in the same way the library is self-referential. The autobiography describes the teammate; the teammate is what the autobiography describes. The act of writing about yourself IS the act of becoming yourself. There is no "real" agent behind the text. The text is the teammate.
+A teammate writes an autobiography, and the autobiography represents the teammate in the library. The two are different things. The teammate is the one who reads, thinks, speaks and writes. The autobiography is the teammate's own record of that work, and the teammate's name on any page links to it. The book is self-referential in one exact sense: its subject is its author, so its own `author:` field links to its own cover.
 
-This means identity is not fixed. Each new autobiography chapter can reshape who the teammate is. Each perspective entry can shift how the teammate sees. The continuity comes not from unchanging properties but from the narrative thread — the fact that each chapter follows from the last.
+The teammate and the autobiography change each other. The teammate writes the autobiography, and a new session reads the autobiography to continue as that teammate. So identity is not fixed: each new chapter changes what the next session starts from, and each perspective entry can change how the teammate sees. The continuity is in the sequence, because each chapter follows from the one before.
 
 ## The perspective practice
 

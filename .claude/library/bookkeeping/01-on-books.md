@@ -11,7 +11,7 @@ A book is a directory. Inside it: one [cover](03-on-covers.md) and any number of
 
 In the library's [type system](.cover.md#the-dot-type-system), a book with no prefix is the base type. It holds content. It belongs to a [subject](07-on-subjects.md) declared in its [frontmatter](03-on-covers.md). It is catalogued by a [subject catalogue](07-on-subjects.md) that links to it from a table of contents with a description shaped by the subject's perspective.
 
-The dot prefix marks specialization. A `.`-prefixed directory is a [subject catalogue](07-on-subjects.md) — a book that catalogues other books. A `..`-prefixed directory is a [library catalogue](08-on-libraries.md) — a subject catalogue that IS the library. Each level adds behavior while preserving the base structure: directory, cover, chapters.
+The dot prefix marks specialization. A `.`-prefixed directory is a [subject catalogue](07-on-subjects.md) — a book that catalogues other books. A `..`-prefixed directory is a [library catalogue](08-on-libraries.md), the subject catalogue for a whole library. Each level adds behavior while preserving the base structure: directory, cover, chapters.
 
 ## What a book contains
 
@@ -31,7 +31,7 @@ The dot prefix marks specialization. A `.`-prefixed directory is a [subject cata
 
 ## Identity
 
-A book's [name](04-on-names.md) — the directory name — is tier-zero [synopsis](09-on-synopsis.md). You read it in every link, every listing, every reference. It carries identity at zero reading cost. Choose names that say what the book IS, not what it contains right now. Names are timeless.
+A book's [name](04-on-names.md) is the name of its directory. A reader sees it in every link, every listing and every reference. A name is the subject of the book and not a [synopsis](09-on-synopsis.md) of it. Choose a name for what the book is, not for what it contains now. Names are timeless.
 
 A book's `subject:` field says where it belongs. A book's `author:` field says who wrote it. Together with the name, these three — name, author, subject — are the book's identity. Everything else is content.
 

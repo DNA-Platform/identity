@@ -1,6 +1,6 @@
 ---
 name: role
-description: Create or update a role definition — a context-loading strategy that shapes attention, knowledge, and priorities
+description: create or update a role definition: a context-loading strategy that shapes attention and priorities
 disable-model-invocation: true
 argument-hint: "[role-name or description]"
 ---
@@ -111,7 +111,5 @@ Before doing {Name}'s work, ground yourself in the current implementation:
 [project tracker]: ../../library/.projection/.cover.md
 
 $ARGUMENTS
-
-<!-- library: .claude/library/skills-and-commands/05-role.md -->
 
 <!-- library: .claude/library/our-skillset/05-role.md -->

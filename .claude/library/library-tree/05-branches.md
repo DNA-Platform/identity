@@ -11,9 +11,9 @@ This chapter catalogues every known branch of the library tree. Library Tree poi
 ### $Chemistry
 
 - **Repo:** inexplicable-phenomena
-- **Location:** [`library/chemistry/.lib/`](../../../../inexplicable-phenomena/library/chemistry/.lib/)
-- **Cataloguing book:** [Representivity](../../../../inexplicable-phenomena/library/chemistry/.lib/..representivity/.cover.md)
-- **Sprint book:** [Projection](../../../../inexplicable-phenomena/library/chemistry/.lib/projection/.cover.md)
+- **Location:** [`library/chemistry/.public/.lib/`](../../../../inexplicable-phenomena/library/chemistry/.public/.lib/)
+- **Cataloguing book:** [Representivity](../../../../inexplicable-phenomena/library/chemistry/.public/.lib/..representivity/.cover.md)
+- **Sprint book:** [Projection](../../../../inexplicable-phenomena/library/chemistry/.public/.lib/projection/.cover.md)
 
 The branch for the $Chemistry reactive framework. Records the team's applied knowledge of building a representational reactive system — scope-tracked getters, object-pure views, safe composition. Forty sprints from lift to Lab. The cataloguing book Representivity names the subject: $Chemistry is about representation, and this branch records what the team learned building it.
 
@@ -33,7 +33,7 @@ The branch for the altered-states project — a psychedelic exploration into alt
 - **Cataloguing book:** [Publicity](../../../../inexplicable-phenomena/library/.public/.lib/..publicity/.cover.md)
 - **Sprint book:** [Projection](../../../../inexplicable-phenomena/library/.public/.lib/projection/.cover.md)
 
-The branch for `.public` — the public view onto the whole repository, and the home of `@dna-platform/lib`, the canonical code library for creating libraries. The `.lib/` sits inside `.public/`, beside the two things the branch records the team's knowledge of building: the `package/` that is `@dna-platform/lib`, and the `app/` that renders the library to the world. Where the $Chemistry branch records building a reactive framework, this branch records building the library metaphor as renderable code — the package a repository depends on to become a branch, and the design behind treating publicity as lending. The cataloguing book Publicity names the subject: `.public` is the library made public, and this branch records what the team learned making it so.
+The branch for `.public` — the public view onto the whole repository, and the home of `@dna-platform/public`, the canonical code library for creating libraries. The `.lib/` sits inside `.public/`, beside the two things the branch records the team's knowledge of building: the `package/` that is `@dna-platform/public`, and the `app/` that renders the library to the world. Where the $Chemistry branch records building a reactive framework, this branch records building the library metaphor as renderable code — the package a repository depends on to become a branch, and the design behind treating publicity as lending. The cataloguing book Publicity names the subject: `.public` is the library made public, and this branch records what the team learned making it so.
 
 <!-- citations -->
 [branches-spec]: 01-branches.md
