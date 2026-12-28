@@ -41,7 +41,7 @@ Through jr-compute003, which mounts the share. Pack locally, send the archive wh
 
 ```
 L=src/.lib/the-skillset/02-als-remote-lab--lab.sh; R=/mnt/jr-scratch04/users/doug
-git archive --format=tar -o code.tar HEAD -- src ':(exclude)src/pipelines/*/artifacts' ':(exclude)src/analyses'
+git archive --format=tar -o code.tar HEAD -- src ':(exclude)src/pipelines/*/artifacts' ':(exclude)src/analyses' ':(exclude)src/reports'
 tar --force-local -cf data.tar --exclude=superseded --exclude=.archive library/data/<dataset> library/data/.shared/<set> \
     src/pipelines/{digital_twin,matched,mei}/artifacts/<dataset>
 LAB_ROUTE=box bash $L run 003 "cat > $R/code.tar.part && mv $R/code.tar.part $R/code.tar" < code.tar
@@ -58,7 +58,8 @@ LAB_ROUTE=box bash $L run 003 "cd $R && sha256sum code.tar && tar -xf code.tar -
 - **The lock** is [02-als-remote-lab--lock-cu126.txt](02-als-remote-lab--lock-cu126.txt): the box's environment (Python 3.11.15, the same packages) with `torch==2.12.1+cu126`. The box's CUDA 13 build cannot drive a V100. Its input is [02-als-remote-lab--lock-cu126-input.txt](02-als-remote-lab--lock-cu126-input.txt), and its second line is the exact `uv pip compile` command.
 - **Install it with the strategy it was resolved with,** `--index-strategy unsafe-best-match`. Without it, uv takes each package from the first index that lists it, and PyTorch's index lists `certifi` and others at the wrong versions. The first build failed that way on 2026-12-28.
 - **Built on the node's disk, saved as one file.** A Job with no GPU (4 cores, 8 GB) installs uv, Python 3.11.15 into `/opt/py` and the lock into a venv at `/opt/env`, imports torch and the lab packages, and saves `/opt` as `/doug/env.tar`. The share is SMB, which keeps no symlinks, so a venv cannot live on it. Every later job begins with `tar -C / -xf /doug/env.tar` and runs `/opt/env/bin/python`.
-- Rebuild only when the lock changes.
+- **Then the second stage, `--no-deps`, as on the box** ([The environment](01-05-als-remote--the-environment.md), step 3). What is installed on Doug's machine past its metadata is not in the lock: the box keeps it in `.tools/no-deps-cuda.txt`. Today that is `mei` (sinzlab, commit `ab9cc647`, fetched as GitHub's archive of that commit, so no git is needed) and `suite2p==0.14.4`. The list is `/doug/no-deps.txt`. The first metamer job failed without it, on `No module named 'mei'` (runs/lab/20261228-160416-metamers-34451.*); the stage job is runs/lab/*-environment-no-deps.*. The test import is `from mei.modules import EnsembleModel`.
+- Rebuild only when the lock or the no-deps list changes.
 
 ## 4. A job: one Job file, driven from here
 
@@ -112,8 +113,6 @@ LAB_ROUTE=box bash src/.lib/the-skillset/02-als-remote-lab--job.sh <job.yaml> [m
 ## Where it stands
 
 - **2026-12-28:**
-  - The folder was made.
-  - The lock was sent.
-  - The first environment build failed on the index strategy; the second is running.
-  - 34451's code and data are being staged.
-  - The first pipeline job is the old metamer pipeline on 34451 through `--to averaged`, timed before the long phases.
+  - The folder was made and the lock sent. The environment was built on the second try (index strategy), then given its `--no-deps` stage after the first metamer job failed without `mei`; `env.tar` sha256 `58c802dd…`.
+  - 34451's code and data were staged through the box: 2.9 GB in 8,883 s, about 0.3 MB/s. **The hop is slow:** stage only what a job reads, and leave `src/reports` out of the code archive (it made the archive 1.1 GB).
+  - The first pipeline job is 34451's metamers, called as 33977's were (runs/run-20261212-0017-new-correction-pipeline/command.sh: `--phase` stimuli, path, averaged, recognition, scales, figures). Doug, 2026-12-28: *"Didn't ask for metamers - twin and MEI"*, then *"make sure ... that the twins, MEI and metamers are all generated"*.
