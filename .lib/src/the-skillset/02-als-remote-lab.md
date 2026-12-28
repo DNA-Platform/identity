@@ -12,6 +12,7 @@ Reach the Reimer lab at BCM: the lab's database, its compute servers and its GPU
 ## The protocols
 
 1. [The Reimer lab](02-01-als-remote-lab--the-reimer-lab.md) — what is reachable and how. Where our data is at the source (33977 in both processings). How the lab works by the book: personal containers from the lab's registry on the compute servers, tables filled by the lab's jobs, credentials in a `.env` beside the compose file. What our grant allows, and what has been asked of the lab.
+2. [The cluster](02-02-als-remote-lab--the-cluster.md) — **how to run our pipelines on the lab's GPUs**, start to finish. Through the box as a hop only. Stage code and data into Doug's folder `/mnt/jr-scratch04/users/doug`, checked by sha256. The environment is built once as `env.tar` and unpacked by every job. One Job file per run, driven from here by [the job driver](02-als-remote-lab--job.sh) and recorded in `runs/lab/`. Results come home the same way, and the folder is cleaned after.
 
 ## The routes
 
@@ -20,6 +21,7 @@ through the box:  this machine ──Tailscale SSH──► the box (lipshutzlab
 direct:           this machine, on BCM's VPN ─────────────────────────────────────────────────► the same
 ```
 
+- **We go through the box.** Doug, 2026-12-28: *"We connect to the labs servers through the box"*. Every call sets `LAB_ROUTE=box`, and the box is a **network hop only**: it forwards SSH and the cluster's API and holds nothing. No compute, no files and no git on it, since another session may be using it. The VPN route below is kept but not used.
 - **Two routes, one per call.** `LAB_ROUTE=box` or `direct` chooses. Unset, the tool goes direct when a compute server's sshd greets this machine itself (it is on BCM's network, by the VPN and Doug's BCM account), and through the box otherwise; each command that reaches the lab says which on stderr. So when the box is down, the VPN is the way in. The direct route was built on 2026-12-06, before the VPN was up on this machine: it is untested until it is. The routes, their state and what each needs are in [The route in](02-01-als-remote-lab--the-reimer-lab.md#the-route-in-the-box-or-bcms-vpn); where the lab work resumes is [Sprint 18](../../../library/.lib/projection/18-sprint-18--into-the-reimer-lab.md#where-things-stand).
 - **Every login is by this machine's key**, `~/.ssh/reimer_ed25519`, checked against the host keys this machine already holds; on the direct route only those are trusted, so a missing one fails closed rather than being learned. Through the box it jumps (`ssh -J`): the box forwards the connection and holds nothing, because its account is shared and a key stored there would let anyone on it into doug's lab account. Directly it goes straight to the server. The public half is in doug's `authorized_keys` on each compute server.
 - **The lab password** is `REIMER_PASSWORD` in `.env` at the project root here, and nowhere else (the [Root](01-06-als-remote--root.md) rule). It reaches the lab only as the first line of a process's stdin: never on a command line, never in an environment that `docker inspect` would show the whole docker group, never in a file. Every record is checked for it before it is committed.
@@ -48,6 +50,9 @@ bash $L container <name> <host> <file.py>  # a Python file in the lab's image; P
 bash $L tunnel up|down|status              # the lab database on 127.0.0.1:13306 here; down closes every forward
 bash $L kube <kubectl arguments>           # kubectl on the GPU cluster, namespace doug
 LAB_ROUTE=box|direct bash $L ...           # the route; unset, direct when the lab answers from here
+
+J=src/.lib/the-skillset/02-als-remote-lab--job.sh
+LAB_ROUTE=box bash $J <job.yaml> [minutes] # a Job on the cluster: apply, wait, log, delete, record in runs/lab/ (The cluster)
 ```
 
 Inside a `container` file, `PASSWORD` already holds the lab password. The file sets
