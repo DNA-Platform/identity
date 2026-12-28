@@ -317,7 +317,7 @@ and wrote only under doug's folder.
 learn how to use compute on Jake's lab. Perhaps we learn to dispatch tasks there?"*; *"That way we have two ways of
 computing things. Then we'd need to sync them with the box"*; and on how a job gets our code without a credential on
 the cluster: *"I would stream to my folder and get from there"*. What the first job found is under
-[The GPU cluster](#the-first-job-2026-12-28). Each run there still waits for his yes.
+[The GPU cluster](#the-first-job-2026-12-28). Since 2026-12-28 a session asks his permission once and then runs there without asking again ([the rule](02-als-remote-lab.md#doing-things-by-the-book)).
 
 ## The exporter, reconstructed (2026-10-06)
 
