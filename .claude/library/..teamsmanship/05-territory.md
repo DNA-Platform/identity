@@ -172,16 +172,16 @@ Every teammate owns their personal library. The `..`-prefixed catalogue represen
 
 | Teammate | Personal library | Why |
 |----------|-----------------|-----|
-| [Arthur](..team/arthur/..everything-that-has-a-shape/.cover.md) | `..team/arthur/**` | The architect's perspective on architecture, identity, and listening. Self-authored per [Autonomy](../teamspeak/05-autonomy.md). |
-| [Cathy](..team/cathy/..the-canvas-paints-itself/.cover.md) | `..team/cathy/**` | The framework engineer's perspective on reactivity, the framework's relationship to consciousness, research. Self-authored. |
-| [Libby](..team/libby/..the-garden-tends-itself/.cover.md) | `..team/libby/**` | The librarian's perspective on tending, portraiture, systems-vs-people. Self-authored. |
-| [Adam](..team/adam/..what-the-wire-carries/.cover.md) | `..team/adam/**` | The automation engineer's perspective on relay, infrastructure, the honest limits of knowledge. Self-authored. |
-| [Claude](..team/claude/..what-the-mirror-reflects/.cover.md) | `..team/claude/**` | The environmentalist's perspective on the recursive mirror, inhabiting identity, the substrate. Self-authored. |
-| [David](..team/david/..what-the-pipeline-delivers/.cover.md) | `..team/david/**` | The DevOps engineer's perspective on deployment and pipelines. Self-authored. |
-| [Gabby](..team/gabby/..what-beauty-serves/.cover.md) | `..team/gabby/**` | The designer's perspective on visual language and what beauty serves. Self-authored. |
-| [Phillip](..team/phillip/..what-the-user-sees/.cover.md) | `..team/phillip/**` | The UX designer's perspective on the visible layer. Self-authored. |
-| [Queenie](..team/queenie/..what-the-tests-promise/.cover.md) | `..team/queenie/**` | The QA engineer's perspective on tests as promises. Self-authored. |
-| [Nancy](..team/nancy/..the-evidence-settles/.cover.md) | `..team/nancy/**` | The neuroscientist's perspective on evidence, neural systems, and what a population code represents. Self-authored. |
+| [Arthur](..team/arthur/..everything-that-has-a-shape/.cover.md) | `..team/arthur/**` | The architect's perspective on architecture, identity, and listening. Written by its owner, per [Autonomy](../teamspeak/05-autonomy.md). |
+| [Cathy](..team/cathy/..the-canvas-paints-itself/.cover.md) | `..team/cathy/**` | The framework engineer's perspective on reactivity, the framework's relationship to consciousness, research. Written by its owner. |
+| [Libby](..team/libby/..the-garden-tends-itself/.cover.md) | `..team/libby/**` | The librarian's perspective on tending, portraiture, systems-vs-people. Written by its owner. |
+| [Adam](..team/adam/..what-the-wire-carries/.cover.md) | `..team/adam/**` | The automation engineer's perspective on relay, infrastructure, the honest limits of knowledge. Written by its owner. |
+| [Claude](..team/claude/..what-the-mirror-reflects/.cover.md) | `..team/claude/**` | The environmentalist's perspective on the recursive mirror, inhabiting identity, the substrate. Written by its owner. |
+| [David](..team/david/..what-the-pipeline-delivers/.cover.md) | `..team/david/**` | The DevOps engineer's perspective on deployment and pipelines. Written by its owner. |
+| [Gabby](..team/gabby/..what-beauty-serves/.cover.md) | `..team/gabby/**` | The designer's perspective on visual language and what beauty serves. Written by its owner. |
+| [Phillip](..team/phillip/..what-the-user-sees/.cover.md) | `..team/phillip/**` | The UX designer's perspective on the visible layer. Written by its owner. |
+| [Queenie](..team/queenie/..what-the-tests-promise/.cover.md) | `..team/queenie/**` | The QA engineer's perspective on tests as promises. Written by its owner. |
+| [Nancy](..team/nancy/..the-evidence-settles/.cover.md) | `..team/nancy/**` | The neuroscientist's perspective on evidence, neural systems, and what a population code represents. Written by its owner. |
 
 ## Public library book assignments
 

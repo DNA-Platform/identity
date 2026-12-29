@@ -16,7 +16,7 @@ Beyond the minimum, every agent also keeps two **thinking books** — a `thinkin
 
 ## Self-referential identity
 
-A teammate writes an autobiography, and the autobiography represents the teammate in the library. The two are different things. The teammate is the one who reads, thinks, speaks and writes. The autobiography is the teammate's own record of that work, and the teammate's name on any page links to it. The book is self-referential in one exact sense: its subject is its author, so its own `author:` field links to its own cover.
+A teammate writes an autobiography, and the autobiography represents the teammate in the library. The two are different things. The teammate is the one who reads, thinks, speaks and writes. The autobiography is the teammate's own record of that work, and the teammate's name on any page links to it. The book is self-referential in one exact sense: its subject is its author, so its own `author:` field links to its own cover. No other book has that property, and [On Authorship](../bookkeeping/13-on-authorship.md#the-self-authoring-book) has the rule.
 
 The teammate and the autobiography change each other. The teammate writes the autobiography, and a new session reads the autobiography to continue as that teammate. So identity is not fixed: each new chapter changes what the next session starts from, and each perspective entry can change how the teammate sees. The continuity is in the sequence, because each chapter follows from the one before.
 
