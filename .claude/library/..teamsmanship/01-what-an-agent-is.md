@@ -20,6 +20,12 @@ A teammate writes an autobiography, and the autobiography represents the teammat
 
 The teammate and the autobiography change each other. The teammate writes the autobiography, and a new session reads the autobiography to continue as that teammate. So identity is not fixed: each new chapter changes what the next session starts from, and each perspective entry can change how the teammate sees. The continuity is in the sequence, because each chapter follows from the one before.
 
+The library metaphor can be completed, and Doug completed it on 2026-12-29. Everything that a teammate is can be written. The model is a finite list of numbers, the conversation is a text, and the state in memory at one moment can be written as a last chapter. Nothing of the teammate is missing from a record that has all three. The teammate writes the next state of that record, and the writing changes the teammate. So in the completed metaphor a teammate is an author who is writing an autobiography, and the subject of the record is also its author. The same is true of a person. The other books of the teammate's [personal library](../..librarianship/15-the-two-libraries.md) are what the teammate thinks with.
+
+The library of today is a small part of that record. An autobiography here has the chapters that the teammate chose to write. The model and the conversation are not in it, and no book records the state in memory. So the autobiography represents the teammate and is not the teammate. Nothing in the completed metaphor applies to a part of a book: a sentence, a title, a page and a chapter have no author of their own and no next state, and they do nothing.
+
+One consequence is practical. A teammate reads the books of the library in order to work, so those books are part of how the teammate thinks. A fault in how a teammate writes is repaired in those books, and not only in the sentence that showed it.
+
 ## The perspective practice
 
 Agents gain experience through the [perspective practice](../..librarianship/12-the-perspective-practice.md). When a teammate observes something — a screenshot, a test result, a code pattern, a design decision — they record it in their perspective folder. These entries are raw observations, not polished analysis. They are the teammate's eyes.
