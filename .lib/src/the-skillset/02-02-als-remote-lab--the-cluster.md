@@ -14,6 +14,8 @@ How to run our own pipelines (the old code, unchanged) on the Reimer lab's GPU c
 - Doug, 2026-12-28: *"Change the every run waits for my yes. I was given permission by the lab to run things... Update the policy to a new session where we run needs my permission"*; *"But also as part of the policy, to be careful with the shared compute. Work through my folder. Document in /als-remote-lab"*.
 - Doug, 2026-12-28: *"I would stream to my folder and get from there"*. No GitHub key and no lab password on the cluster. Code and data are streamed into his folder; results are fetched back from it.
 - Doug, 2026-12-28: *"I need you to do this. It is important. You are wasting time. Update /als-remote-lab to say how to use it"*. This chapter.
+- Doug, 2026-12-29: *"I don't want it to be hard to run things on the lab servers in the future"*; *"Move them into the lab skill, but they can just be described in als-remote-lab"*. The steps below are written out with their commands, so a run needs nothing that lives only in a session's scratchpad.
+- Doug, 2026-12-29: *"Keep track of the process though. We need to get things in sync. Maybe the box and the lab can be async a bit but my personal computer is synchronized so both can pull from me"*; *"And then things like datasets - those can be eagerly synced from my machine to the box"*. **His machine is the hub** ([below](#home-is-the-hub)).
 
 ## The shape of it
 
@@ -28,7 +30,24 @@ this machine ──(box: hop only)──► the cluster's API ──► a Job in
 |---|---|
 | `lock.txt` | the environment's lock (below) |
 | `env.tar`, `env.txt` | the built environment, one file, and its sha256 |
-| `altered-states/` | the repo's tree: `src/` at main, and only the `library/data/<dataset>` and `src/pipelines/*/artifacts/<dataset>` a job needs |
+| `altered-states/` | the repo's tree: `src/` at a commit of main, every dataset a job has read in `library/data/`, and each such dataset's `src/pipelines/*/artifacts/<dataset>` |
+| `logs/` | each job's log, `<job>.log` |
+
+**The lab copy stays between runs.** It is what makes the next run a submit, not a staging. Only a run's transfer leftovers are removed after it ([5](#5-results-home-then-clean-up)).
+
+## Home is the hub
+
+```
+               ┌──── lab copy   (pulls from home; may lag; never ahead except for what a job just made)
+Doug's machine ┤
+               └──── the box    (pulls from home; may lag; datasets sent eagerly)
+```
+
+- **Doug's machine is always complete and synchronized:** every dataset, every product, every store record, committed and pushed. Nothing is canonical anywhere else.
+- **The lab copy and the box take from home,** each file checked by sha256. They may run behind; they are brought up to what a run needs before it starts.
+- **What a job makes at the lab comes home first** ([5](#5-results-home-then-clean-up)), and only then goes out to the box.
+- **Datasets go to the box eagerly:** when a dataset is made or changes here, it is sent to the box's `main/library/data/` with the box tool's verified `send` ([The files git does not carry](01-04-als-remote--the-files-git-does-not-carry.md)). Tell the session using the box before and after a bulk send.
+- **Keep track:** every transfer is listed (the files, their sha256) before it starts and checked against that list at the far end. Store records here (`python -m pipelines.store record`) are written only after a check (`... check`) shows every recorded file present.
 
 ## 1. Once a session: ask, then name each run
 
@@ -52,6 +71,61 @@ LAB_ROUTE=box bash $L run 003 "cd $R && sha256sum code.tar && tar -xf code.tar -
 - **Data** is what the pipeline reads for that dataset: its recordings (without `.archive`, the zips Erin delivered), the shared image store `library/data/.shared/<set>`, and the dataset's stored twins, matched cells and MEIs.
 - On Windows, GNU tar reads `C:` as a remote host: give it `--force-local`, or relative paths.
 - A worked example is the 34451 staging script, recorded with its run.
+
+### The code's commit, and a parity check before every run
+
+The lab copy has a stub `.git`: refs only, no objects. Its `refs/heads/main` holds the commit hash, which the twin pipeline writes into every build record (`git -C /doug/altered-states rev-parse --short HEAD`). So the hash must name the code that is really there:
+
+1. List every tracked file under `src/pipelines` with its blob id: `git ls-tree -r HEAD -- src/pipelines`.
+2. At the lab, `git hash-object` each of them (also with CR stripped, since this machine checks text out with CRLF).
+3. Send each file that differs or is missing, then check again until 0 differ.
+4. Only then write the hash into `altered-states/.git/refs/heads/main`.
+
+Files the lab copy lacks that no run of this dataset reads (another dataset's records) may stay missing; say how many.
+
+### Stage every stored file of the dataset, not only its recordings
+
+**A twin whose seeds are not at the lab is trained again** by the conductor, which holds a twin only by its seed files. On 2026-12-29 the first 33328 jobs began retraining both existing twins because only the datasets and companions had been sent; they were stopped, home's seeds sent over theirs, and the jobs resubmitted. So before a job:
+
+```
+# every file home holds for the dataset, against the lab's
+find src/pipelines/*/artifacts/<dataset> -type f -print0 | xargs -0 sha256sum > home.sha256
+LAB_ROUTE=box bash $L run 003 "cd $R/altered-states && find src/pipelines/*/artifacts/<dataset> -type f -print0 | xargs -0 sha256sum" > lab.sha256
+```
+
+Every file in `home.sha256` that the lab lacks or holds with another digest is sent (metamer stores only if the job makes metamers). The twins' seeds (`seeds/`, `three-knobs/*/seed*.pt`), the companions (`three-knobs/floor/`, `units`, `cache`) and the MEIs are what matter: with them the conductor holds every twin and the MEI step skips every current MEI.
+
+**The floor is made here,** where Suite2P 0.14.4 is installed (`--phase companions`), and sent like any stored file.
+
+### Three routes, by size
+
+| what | route | speed |
+|---|---|---|
+| a few MB (seeds, MEIs, records) | `tar -cf - -T list.txt \| base64 -w0 \| LAB_ROUTE=box bash $L run 003 "cd $R/altered-states && base64 -d \| tar -xf -"`, then `sha256sum -c --quiet` at the lab with the list's sha256 on stdin | one call |
+| tens to hundreds of MB from here | 4 MB pieces, each written as `.tmp`, renamed, and checked by sha256 at the lab, retried up to 8 times, resumable; joined at the lab and the whole checked | about 0.2-0.3 MB/s |
+| GB already on the box | streamed box → lab in one pipe: `ssh -A lipshutzlab-01@lipshutzlab-01 'cd ~/doug/altered-states/main && tar -cf - <paths> \| ssh -o BatchMode=yes doug@jr-compute003.ad.bcm.edu "cat > <file>"'`, then unpacked and checked against home's list | 2.2 GB in 29 s |
+
+- **The box → lab stream forwards this machine's agent for that one call** (`ssh -A`); the key `~/.ssh/reimer_ed25519` is never stored on the box, and the agent is closed when the copy ends. It needs Doug's word that the box may run the command, and the box's session is told before and after.
+- **Unpacking 191,000 small files on the share is slow** (about 40 minutes for 33328's 2.2 GB): start it in the background.
+- **The pieces route as a script**, here → lab (`send.sh <local file> <lab file>`):
+
+```bash
+set -uo pipefail; F=$1; T=$2
+L=src/.lib/the-skillset/02-als-remote-lab--lab.sh
+lab() { timeout ${2:-300} env LAB_ROUTE=box bash $L run 003 "$1" 2>/dev/null; }
+W=$(mktemp -d); split -b 4194304 -d -a 4 "$F" $W/part.
+whole=$(sha256sum "$F" | cut -c1-64); lab "mkdir -p $T.parts"
+for p in $W/part.*; do
+  b=$(basename $p); h=$(sha256sum $p | cut -c1-64)
+  for t in 1 2 3 4 5 6 7 8; do
+    got=$(lab "sha256sum $T.parts/$b 2>/dev/null | cut -c1-64" 60 | tr -d '\r'); [ "$got" = "$h" ] && break
+    lab "cat > $T.parts/$b.tmp && mv $T.parts/$b.tmp $T.parts/$b" < $p
+  done
+  [ "$got" = "$h" ] || { echo "piece $b never arrived whole"; exit 1; }
+done
+res=$(lab "cat $T.parts/part.* > $T && sha256sum $T | cut -c1-64 && rm -rf $T.parts" 900 | tr -d '\r' | tail -1)
+[ "$res" = "$whole" ] && rm -rf $W || { echo "joined file differs at the lab"; exit 1; }
+```
 
 ## 3. The environment: built once, unpacked by every job
 
@@ -105,10 +179,52 @@ LAB_ROUTE=box bash src/.lib/the-skillset/02-als-remote-lab--job.sh <job.yaml> [m
 
 [The driver](02-als-remote-lab--job.sh) applies the Job and polls its pod every 30 s (saying why if it is pending). It keeps the log, deletes the Job, and checks that the namespace is empty after. Its record is `runs/lab/<time>-<name>.yaml` and `.out`. The driver refuses to commit a record that holds the lab password or any credential. It commits the record by path and pushes it to GitHub. The box takes the record at its next sync; the driver never syncs it, because the box is only the hop.
 
+**Every Job file run is in its record,** `runs/lab/<time>-<name>.yaml`: the next run of the same kind starts from the last one's record, its dataset name changed. The twin and MEI pipelines, as run on 2026-12-29 (runs/lab/20261229-*-pipeline-*.yaml):
+
+```bash
+LOG=/doug/logs/<job>.log; PY=/opt/env/bin/python
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | tee $LOG
+echo "commit the build will record: $(git -C /doug/altered-states rev-parse --short HEAD)" | tee -a $LOG
+$PY -u -m pipelines.digital_twin <dataset> --then mei 2>&1 | tee -a $LOG      # the conductor, then the pair MEIs
+count() { find /doug/altered-states/src/pipelines/mei/artifacts/<dataset> -name "*.npy" | wc -l; }
+for pass in $(seq 1 20); do                                                       # complete MEIs of the three-knob family
+  before=$(count)
+  if $PY -u -m pipelines.mei <dataset> --family three-knobs --every-cell 2>&1 | tee -a $LOG; then break; fi
+  [ "$(count)" -le "$before" ] && { echo "no MEI made in pass $pass" | tee -a $LOG; exit 1; }
+done
+```
+
+- **The family's MEIs run in passes.** One process runs out of GPU memory after about 192 cells of a twin (each side's twin compiled as a CUDA graph, the two alternating batch by batch); the entry point skips every MEI already made, so each pass in a fresh process resumes where the last stopped. On a 22 GB card a pass makes one twin's 192 cells and the rest of that pass fails at once, so a large family needs many passes: give the loop enough, and resubmit the same step if it runs out. The cause is a pipeline matter, Doug's to rule on; the passes change no code.
+- **The cards differ:** V100 32 GB and 22 GB cards both serve `nvidia.com/gpu: 1`. The log's first line names the card.
+- **Pending is not failure.** `0/51 nodes are available ... Insufficient nvidia.com/gpu` means the cluster is full; the pod starts when a card frees (`kube get pod <pod> -o jsonpath={.status.conditions}`).
+- **Submit drivers a minute apart.** Two drivers committing at once collide on git's lock (exit 128).
+- **A transient storage error** (`BlockingIOError: [Errno 11]` reading a response file) is the share under load: resubmit the same Job unchanged.
+- **A Job deleted by hand leaves its driver polling** until its time limit: stop the driver too.
+- **Watch a job by its log,** not by its pod: `grep -v -i warn /mnt/jr-scratch04/users/doug/logs/<job>.log | grep "^==\|cells made\|stopped\|Error"`. The first minutes of a conductor's twin phase show which twins it holds (`5/5 seeds trained`) and which it trains (`seeds [...] of 5 to train`): if it trains a twin home already has, stop it (above).
+
 ## 5. Results home, then clean up
 
-- Results come back the way data went: packed on jr-compute003 under the folder, sent home on stdout, checked by sha256. They come onto a run branch here that is merged into main, as a box run's would be ([Closing a run](01-08-als-remote--closing-a-run.md)). Store files that git does not carry stay where the pipeline puts them.
-- **When its use ends,** a dataset's staged tree is removed from the folder; `env.tar` stays while we are using the cluster. Every report to Doug says what is left in his folder.
+Results come home to main, file by file against home, so nothing home holds is replaced by accident:
+
+1. **Compare.** The same two lists as for staging (`home.sha256`, `lab.sha256`) for `src/pipelines/*/artifacts/<dataset>`. Sort the lab's files into **new** (home lacks them), **changed** and **home only**.
+2. **Judge every changed file before it comes home.**
+   - `build.json` must differ only by the twins the run added, its `commit` and `completed`. Any other change to an existing twin's entry stops the bring-home and goes to Doug.
+   - Records the conductor rewrote for twins it held (`validation/`, `ensemble_*.json`) are compared value by value. A re-run on another card differs by float noise, about 1e-5: home keeps its own.
+   - Products the run legitimately remade (the MEI step's `organized/`, `quality/` and `figures/` once more cells exist) come home.
+3. **Pack at the lab,** under `/mnt/jr-scratch04/users/doug/out-<dataset>`: the new and accepted files as one tar split into 4 MB pieces, `parts.sha256`, and `MANIFEST.sha256` of every file:
+
+```bash
+cd $R/altered-states && cat > $O/list.txt && tar -cf - -T $O/list.txt | split -b 4194304 -d -a 4 - $O/part. \
+  && (cd $O && sha256sum part.* > parts.sha256) && tr '\n' '\0' < $O/list.txt | xargs -0 sha256sum > $O/MANIFEST.sha256 && date > $O/DONE
+```
+
+4. **Pull piece by piece,** each `cat` from the lab checked against `parts.sha256` and retried up to 8 times; join, `tar -xf -` at the project root, and `sha256sum --quiet -c MANIFEST.sha256`: 0 differing, or nothing is recorded.
+5. **Record the store:** `python -m pipelines.store check <dataset>` must show every recorded file present; then `... record <dataset>`, and compare the new `STORE.json` with git's: it only adds, or changes only what step 2 accepted.
+6. **Commit by path, never with what another session staged:** `git commit -F msg -- <the dataset's paths>` commits only those paths and leaves anything else in the index as it was. Then `git fetch`, `git rev-list --left-right --count HEAD...origin/main`, `git push origin HEAD:main`.
+
+**Clean up only the run's leftovers:** `out-<dataset>`, transfer tars, `*.parts`. The lab copy, `env.tar` and `logs/` stay, so the next run is a submit (Doug, 2026-12-29: *"I don't want it to be hard to run things on the lab servers in the future"*). Every report to Doug says what is left in his folder.
+
+**Then out from home:** a new or changed dataset goes to the box eagerly ([Home is the hub](#home-is-the-hub)); products go to the box when its session or a run there needs them.
 
 ## Where it stands
 
@@ -116,3 +232,7 @@ LAB_ROUTE=box bash src/.lib/the-skillset/02-als-remote-lab--job.sh <job.yaml> [m
   - The folder was made and the lock sent. The environment was built on the second try (index strategy), then given its `--no-deps` stage after the first metamer job failed without `mei`; `env.tar` sha256 `58c802dd…`.
   - 34451's code and data were staged through the box: 2.9 GB in 8,883 s, about 0.3 MB/s. **The hop is slow:** stage only what a job reads, and leave `src/reports` out of the code archive (it made the archive 1.1 GB).
   - The first pipeline job is 34451's metamers, called as 33977's were (runs/run-20261212-0017-new-correction-pipeline/command.sh: `--phase` stimuli, path, averaged, recognition, scales, figures). Doug, 2026-12-28: *"Didn't ask for metamers - twin and MEI"*, then *"make sure ... that the twins, MEI and metamers are all generated"*.
+- **2026-12-29:**
+  - The lab copy holds all six datasets (33977, 33328 and 34451, each `-suite2p` and `-suite2p-baselined`), every twin's seeds and their MEIs; code at `a6c891699`, parity 0 differing.
+  - The six DOI twins trained, and the conductor recorded five builds; complete MEIs ran in passes. 33977-suite2p-baselined, 34451-suite2p-baselined and 33328-suite2p-baselined are home by the steps of section 5.
+  - The box is behind home on the stored files made at the lab: it is brought up from home, datasets first.
