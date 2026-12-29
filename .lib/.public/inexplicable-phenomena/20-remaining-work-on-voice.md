@@ -26,6 +26,7 @@ In that session, run [the naming test](19-the-naming-test.md) with prompt B, and
 2. **The shared specifications.** The 93 files have 5.2 sentences in which a text acts for each 10,000 words. The team corrected the sentences about an autobiography and about a name, and did not read the files whole. Claude has said that On Teammates, On Bootstrap, On Rules and On Compiled Links are his to audit next.
 3. **Four more pages with the claim that a text constitutes a person.** Chapters 2, 3 and 6 of We Speak, and The Inexplicable Component in Librarianship. Cathy is the author of each and Libby is the coauthor.
 4. **The notes of this project.** The `.lib` folders have 1.4 million words and 8.0 sentences in which a text acts for each 10,000 words. They are records of work, and a record is not rewritten. A new note follows the rules.
+5. **The word "owner" for a book.** A book in the library has an author and no owner. Doug, 29 December: *"one does not own books in the library"*. The shared pages of the team library have 271 uses of *owns*, *owner*, *ownership* and their other forms. Many are about code and tools, and for those the team's term is "responsible". The uses about a book or a personal library are wrong, for example in The Two Libraries and On Authorship. On 29 December Libby replaced "self-authored" with "written by its owner" in Territory's table of personal libraries, which was this error, and then corrected the table and the sentence above it. No other page is corrected.
 
 ## 4. Findings about the tools
 
