@@ -8,11 +8,11 @@
 
 ***What the change of style has not done at the end of 29 December 2026, in the order in which each item affects new writing, with the reason for each and the teammate who owns it.*** [The Changes of 29 December 2026](18-the-changes-of-29-december-2026.md) has what was done.
 
-## 1. The test that the team could not run
+## 1. The test in a new session of Doug's
 
-A session started from the room uses the teammate pages as they were when the room's own session started. So no test of 29 December measured the new teammate pages. The first measure is a new session of Doug's.
+A session started from the room uses the teammate pages as they were when the room's own session started. So only a new session of Doug's can measure the new teammate pages.
 
-In that session, run [the naming test](19-the-naming-test.md) with prompt B, and read the title and the file name of the first page that each teammate writes. The team's claim that the old language will not return is a prediction until that session has written.
+The measure has two parts. The first is done: a new session of Doug's ran [the naming test](19-the-naming-test.md#4-the-results-of-29-december-2026) with prompt B as run 5, and all 32 titles were noun phrases, the same count as in run 3. The second remains: read the title and the file name of the first page that each teammate writes in a new session. The team's claim that the old language will not return is a prediction until a new session has written.
 
 ## 2. Pages that a session reads early
 
@@ -33,7 +33,7 @@ In that session, run [the naming test](19-the-naming-test.md) with prompt B, and
 1. **The guard of the commit tool reports nothing.** The guard lists the files that a push would delete from the shared branch. It runs the listing with a flag that removes the label of each file, and then it searches for that label. On 29 December the listing had one file to delete, and the guard reported none. Claude owns the tool.
 2. **The shared branch does not have the changes.** On Doug's order the push of 29 December went to the branch of the identity repository that is named after this repository. A team in another project receives the changes after the next standard sync.
 3. **No program checks a title.** The validator of books does not test whether a title is a clause. A check is possible for the common forms: a first word such as *what* or *how*, and a verb such as *is* or *does*. The team has not built it. A tool that checks is allowed, and a tool that rewrites is not.
-4. **A noun phrase can be too general.** In run 4 of the naming test, a reader of the title *Teammates* expected a list of the members of the team, and the page is a definition. The rule for a title does not prevent this. The test of the reader without the page does.
+4. **A noun phrase can be too general.** In run 4 of the naming test, a reader of the title *Teammates* expected a list of the members of the team, and the page is a definition. In run 6, a reader of *Agents* for the same page expected an account of the agent files that the compiler writes. A teammate who follows the rule for a title can still choose such a name. A teammate who applies the test of the reader without the page finds it.
 
 ## 5. Questions for Doug
 
