@@ -15,7 +15,7 @@ How to run our own pipelines (the old code, unchanged) on the Reimer lab's GPU c
 - Doug, 2026-12-28: *"I would stream to my folder and get from there"*. No GitHub key and no lab password on the cluster. Code and data are streamed into his folder; results are fetched back from it.
 - Doug, 2026-12-28: *"I need you to do this. It is important. You are wasting time. Update /als-remote-lab to say how to use it"*. This chapter.
 - Doug, 2026-12-29: *"I don't want it to be hard to run things on the lab servers in the future"*; *"Move them into the lab skill, but they can just be described in als-remote-lab"*. The steps below are written out with their commands, so a run needs nothing that lives only in a session's scratchpad.
-- Doug, 2026-12-29: *"Keep track of the process though. We need to get things in sync. Maybe the box and the lab can be async a bit but my personal computer is synchronized so both can pull from me"*; *"And then things like datasets - those can be eagerly synced from my machine to the box"*. **His machine is the hub** ([below](#home-is-the-hub)).
+- Doug, 2026-12-29: *"Keep track of the process though. We need to get things in sync. Maybe the box and the lab can be async a bit but my personal computer is synchronized so both can pull from me"*; *"And then things like datasets - those can be eagerly synced from my machine to the box"*. **His machine is the hub** ([Keeping the machines in step](02-03-als-remote-lab--keeping-the-machines-in-step.md)).
 
 ## The shape of it
 
@@ -37,17 +37,7 @@ this machine ──(box: hop only)──► the cluster's API ──► a Job in
 
 ## Home is the hub
 
-```
-               ┌──── lab copy   (pulls from home; may lag; never ahead except for what a job just made)
-Doug's machine ┤
-               └──── the box    (pulls from home; may lag; datasets sent eagerly)
-```
-
-- **Doug's machine is always complete and synchronized:** every dataset, every product, every store record, committed and pushed. Nothing is canonical anywhere else.
-- **The lab copy and the box take from home,** each file checked by sha256. They may run behind; they are brought up to what a run needs before it starts.
-- **What a job makes at the lab comes home first** ([5](#5-results-home-then-clean-up)), and only then goes out to the box.
-- **Datasets go to the box eagerly:** when a dataset is made or changes here, it is sent to the box's `main/library/data/` with the box tool's verified `send` ([The files git does not carry](01-04-als-remote--the-files-git-does-not-carry.md)). Tell the session using the box before and after a bulk send.
-- **Keep track:** every transfer is listed (the files, their sha256) before it starts and checked against that list at the far end. Store records here (`python -m pipelines.store record`) are written only after a check (`... check`) shows every recorded file present.
+Doug's machine is the truth; the lab copy and the box take from it, and what a job makes here comes home first. How every kind of file moves between the three machines, and how we keep track, is its own protocol: [Keeping the machines in step](02-03-als-remote-lab--keeping-the-machines-in-step.md).
 
 ## 1. Once a session: ask, then name each run
 
@@ -224,7 +214,7 @@ cd $R/altered-states && cat > $O/list.txt && tar -cf - -T $O/list.txt | split -b
 
 **Clean up only the run's leftovers:** `out-<dataset>`, transfer tars, `*.parts`. The lab copy, `env.tar` and `logs/` stay, so the next run is a submit (Doug, 2026-12-29: *"I don't want it to be hard to run things on the lab servers in the future"*). Every report to Doug says what is left in his folder.
 
-**Then out from home:** a new or changed dataset goes to the box eagerly ([Home is the hub](#home-is-the-hub)); products go to the box when its session or a run there needs them.
+**Then out from home:** a new or changed dataset goes to the box eagerly ([Keeping the machines in step](02-03-als-remote-lab--keeping-the-machines-in-step.md#a-sync-in-order)); products go to the box when its session or a run there needs them.
 
 ## Where it stands
 

@@ -13,6 +13,7 @@ Reach the Reimer lab at BCM: the lab's database, its compute servers and its GPU
 
 1. [The Reimer lab](02-01-als-remote-lab--the-reimer-lab.md) — what is reachable and how. Where our data is at the source (33977 in both processings). How the lab works by the book: personal containers from the lab's registry on the compute servers, tables filled by the lab's jobs, credentials in a `.env` beside the compose file. What our grant allows, and what has been asked of the lab.
 2. [The cluster](02-02-als-remote-lab--the-cluster.md) — **how to run our pipelines on the lab's GPUs**, start to finish. Through the box as a hop only. Stage code and data into Doug's folder `/mnt/jr-scratch04/users/doug`, checked by sha256. The environment is built once as `env.tar` and unpacked by every job. One Job file per run, driven from here by [the job driver](02-als-remote-lab--job.sh) and recorded in `runs/lab/`. Results come home the same way, and the folder is cleaned after.
+3. [Keeping the machines in step](02-03-als-remote-lab--keeping-the-machines-in-step.md) — **how to sync home, the box and the lab.** Home is the hub: always complete, committed and pushed; the box and the lab take from it and may lag; what either makes comes home first. What moves by git, by `send`, by the lab's pack and pull, and what never moves. The ledger is home's `STORE.json` records, every transfer checked by sha256, and every report says how far behind each machine is.
 
 ## The routes
 

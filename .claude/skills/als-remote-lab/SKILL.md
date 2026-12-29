@@ -19,6 +19,7 @@ Reach the Reimer lab at BCM: the lab's database, its compute servers and its GPU
 
 1. [The Reimer lab](../../../src/.lib/the-skillset/02-01-als-remote-lab--the-reimer-lab.md) — what is reachable and how. Where our data is at the source (33977 in both processings). How the lab works by the book: personal containers from the lab's registry on the compute servers, tables filled by the lab's jobs, credentials in a `.env` beside the compose file. What our grant allows, and what has been asked of the lab.
 2. [The cluster](../../../src/.lib/the-skillset/02-02-als-remote-lab--the-cluster.md) — **how to run our pipelines on the lab's GPUs**, start to finish. Through the box as a hop only. Stage code and data into Doug's folder `/mnt/jr-scratch04/users/doug`, checked by sha256. The environment is built once as `env.tar` and unpacked by every job. One Job file per run, driven from here by [the job driver](../../../src/.lib/the-skillset/02-als-remote-lab--job.sh) and recorded in `runs/lab/`. Results come home the same way, and the folder is cleaned after.
+3. [Keeping the machines in step](../../../src/.lib/the-skillset/02-03-als-remote-lab--keeping-the-machines-in-step.md) — **how to sync home, the box and the lab.** Home is the hub: always complete, committed and pushed; the box and the lab take from it and may lag; what either makes comes home first. What moves by git, by `send`, by the lab's pack and pull, and what never moves. The ledger is home's `STORE.json` records, every transfer checked by sha256, and every report says how far behind each machine is.
 
 ## The routes
 
@@ -43,7 +44,7 @@ direct:           this machine, on BCM's VPN ───────────�
 
 ## Records — everything in GitHub
 
-A probe or a container run is **recorded**: the command or file and everything it printed land in `runs/lab/<time>-<name>.*` and are committed and pushed. Through the box, the box is brought into step (`sync`); on the direct route, GitHub's main gets the record and the box takes it at its next sync. A record containing the lab password is refused. Long-running lab work will run on a branch and be merged back into `main`, the box's run protocol carried to the lab ([The run](../../../src/.lib/the-skillset/01-03-als-remote--the-run.md)). That needs the compute servers to reach GitHub, so it is built when the first long job needs it.
+A probe or a container run is **recorded**: the command or file and everything it printed land in `runs/lab/<time>-<name>.*` and are committed and pushed. On either route GitHub's main gets the record and the box takes it at its next sync: no git is run on the box for a lab record, because the box is only the hop and its checkout is another session's (Doug, 2026-12-28: *"The box is another sessions"*). A record containing the lab password is refused. Long-running lab work will run on a branch and be merged back into `main`, the box's run protocol carried to the lab ([The run](../../../src/.lib/the-skillset/01-03-als-remote--the-run.md)). That needs the compute servers to reach GitHub, so it is built when the first long job needs it.
 
 ## Commands
 
