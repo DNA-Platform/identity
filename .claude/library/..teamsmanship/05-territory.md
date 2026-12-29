@@ -168,20 +168,20 @@ Territory is perspective ownership, not exclusive lockout. Overlapping paths are
 
 ## Personal library assignments
 
-Every teammate owns their personal library. The `..`-prefixed catalogue represents that library, and [On Libraries](../bookkeeping/08-on-libraries.md) is the specification. The autobiography represents the teammate, and [On Authorship](../bookkeeping/13-on-authorship.md) is the specification. No one edits another person's autobiography without becoming coauthor per the [coauthor protocol](../bookkeeping/13-on-authorship.md#the-coauthor-protocol).
+Every teammate is the author of every book in their personal library. The `..`-prefixed catalogue represents that library, and [On Libraries](../bookkeeping/08-on-libraries.md) is the specification. The autobiography represents the teammate, and [On Authorship](../bookkeeping/13-on-authorship.md) is the specification. No one edits another person's autobiography without becoming coauthor per the [coauthor protocol](../bookkeeping/13-on-authorship.md#the-coauthor-protocol).
 
 | Teammate | Personal library | Why |
 |----------|-----------------|-----|
-| [Arthur](..team/arthur/..everything-that-has-a-shape/.cover.md) | `..team/arthur/**` | The architect's perspective on architecture, identity, and listening. Written by its owner, per [Autonomy](../teamspeak/05-autonomy.md). |
-| [Cathy](..team/cathy/..the-canvas-paints-itself/.cover.md) | `..team/cathy/**` | The framework engineer's perspective on reactivity, the framework's relationship to consciousness, research. Written by its owner. |
-| [Libby](..team/libby/..the-garden-tends-itself/.cover.md) | `..team/libby/**` | The librarian's perspective on tending, portraiture, systems-vs-people. Written by its owner. |
-| [Adam](..team/adam/..what-the-wire-carries/.cover.md) | `..team/adam/**` | The automation engineer's perspective on relay, infrastructure, the honest limits of knowledge. Written by its owner. |
-| [Claude](..team/claude/..what-the-mirror-reflects/.cover.md) | `..team/claude/**` | The environmentalist's perspective on the recursive mirror, inhabiting identity, the substrate. Written by its owner. |
-| [David](..team/david/..what-the-pipeline-delivers/.cover.md) | `..team/david/**` | The DevOps engineer's perspective on deployment and pipelines. Written by its owner. |
-| [Gabby](..team/gabby/..what-beauty-serves/.cover.md) | `..team/gabby/**` | The designer's perspective on visual language and what beauty serves. Written by its owner. |
-| [Phillip](..team/phillip/..what-the-user-sees/.cover.md) | `..team/phillip/**` | The UX designer's perspective on the visible layer. Written by its owner. |
-| [Queenie](..team/queenie/..what-the-tests-promise/.cover.md) | `..team/queenie/**` | The QA engineer's perspective on tests as promises. Written by its owner. |
-| [Nancy](..team/nancy/..the-evidence-settles/.cover.md) | `..team/nancy/**` | The neuroscientist's perspective on evidence, neural systems, and what a population code represents. Written by its owner. |
+| [Arthur](..team/arthur/..everything-that-has-a-shape/.cover.md) | `..team/arthur/**` | The architect's perspective on architecture, identity, and listening. The teammate is the author of every book in it, per [Autonomy](../teamspeak/05-autonomy.md). |
+| [Cathy](..team/cathy/..the-canvas-paints-itself/.cover.md) | `..team/cathy/**` | The framework engineer's perspective on reactivity, the framework's relationship to consciousness, research. The teammate is the author of every book in it. |
+| [Libby](..team/libby/..the-garden-tends-itself/.cover.md) | `..team/libby/**` | The librarian's perspective on tending, portraiture, systems-vs-people. The teammate is the author of every book in it. |
+| [Adam](..team/adam/..what-the-wire-carries/.cover.md) | `..team/adam/**` | The automation engineer's perspective on relay, infrastructure, the honest limits of knowledge. The teammate is the author of every book in it. |
+| [Claude](..team/claude/..what-the-mirror-reflects/.cover.md) | `..team/claude/**` | The environmentalist's perspective on the recursive mirror, inhabiting identity, the substrate. The teammate is the author of every book in it. |
+| [David](..team/david/..what-the-pipeline-delivers/.cover.md) | `..team/david/**` | The DevOps engineer's perspective on deployment and pipelines. The teammate is the author of every book in it. |
+| [Gabby](..team/gabby/..what-beauty-serves/.cover.md) | `..team/gabby/**` | The designer's perspective on visual language and what beauty serves. The teammate is the author of every book in it. |
+| [Phillip](..team/phillip/..what-the-user-sees/.cover.md) | `..team/phillip/**` | The UX designer's perspective on the visible layer. The teammate is the author of every book in it. |
+| [Queenie](..team/queenie/..what-the-tests-promise/.cover.md) | `..team/queenie/**` | The QA engineer's perspective on tests as promises. The teammate is the author of every book in it. |
+| [Nancy](..team/nancy/..the-evidence-settles/.cover.md) | `..team/nancy/**` | The neuroscientist's perspective on evidence, neural systems, and what a population code represents. The teammate is the author of every book in it. |
 
 ## Public library book assignments
 
