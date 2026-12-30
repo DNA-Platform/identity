@@ -226,3 +226,8 @@ cd $R/altered-states && cat > $O/list.txt && tar -cf - -T $O/list.txt | split -b
   - The lab copy holds all six datasets (33977, 33328 and 34451, each `-suite2p` and `-suite2p-baselined`), every twin's seeds and their MEIs; code at `a6c891699`, parity 0 differing.
   - The six DOI twins trained, and the conductor recorded five builds; complete MEIs ran in passes. 33977-suite2p-baselined, 34451-suite2p-baselined and 33328-suite2p-baselined are home by the steps of section 5.
   - The box is behind home on the stored files made at the lab: it is brought up from home, datasets first.
+- **2026-12-30:**
+  - **Every lab job is home; nothing runs in the namespace.** 34451-suite2p (`ae3bad653`: 15,659 files, 0 differing) and 33328-suite2p (`ef780d2ad`: 12,825 files, 0 differing), each by the steps of section 5. For 33328-suite2p, `build.json` was home's plus the new twin's entry, its commit and date, as for 33328-suite2p-baselined: the lab's also carried corrected byte counts for five companion files, identical by sha256 at both ends.
+  - A pull through the hop runs about 15 s a 4 MB piece (0.27 MB/s): 54 pieces in 17 min, 46 in 24 min.
+  - The jobs' records were closed with the end of each job's own log (`2dea582b7`): their polls had stopped at 03:39.
+  - Cleaned: `out-34451-suite2p`, `out-33328-suite2p`. **Left in Doug's lab folder:** the lab copy, `env.tar` (7.6 GB), `logs/`, `diag/`, `lab-pull/`, `33328-suite2p/` (his October Suite2p runs), and an empty `doi-seeds33977.tar.parts` that the SMB mount will not let `rmdir` remove.
