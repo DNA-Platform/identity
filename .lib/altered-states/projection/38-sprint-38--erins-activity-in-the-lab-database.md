@@ -175,6 +175,15 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   - The minions' `Activity.make` ends with `notify`: a Slack plot per field from the lab's bot to the session's user
     (Erin). Our runs had it off; the minions' cannot be. **Asked Doug before recording 1.**
 
+- Recording 1, 33977-12-2: DELETED (lab 10:3x-10:43 CST; fuse 6,459, meso 6,463 rows, each the audit's; 0 left;
+  CaImAn rows as the audit). REENTERED 10:44:35 CST (the page: "Inserted {... 'spike_method': 5, 'autosegment': True}
+  into AutoProcessing"; no CorrectionChannel line; the override still 6). Verify started 10:46 CST.
+- 41 minutes later no row refilled. `runs/lab/*-minion-progress` (read only): the scan's new Timestamp is in, it is
+  inside the window (216 scans). But **the minions have written nothing since 2026-12-29 21:53 CST**: the newest
+  19/7 Activity row is that time, the newest meso `~jobs` row 21:45 (33328-7-1 segmentation errors), no job reserved
+  now except stale ones (meso 6/5 for 34452-13-2 from 12-28, reso quality from 12-18). doug cannot list the minion
+  namespace's pods or cronjobs (Forbidden); the cluster's nodes are Ready. Told Doug.
+
 ## Where it stands
 
 **GOING on the minion route.** Doug, 2026-12-30 ~8:30 PM, to the Slack plots: *"Yes that's okay. If you feel
