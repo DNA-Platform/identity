@@ -54,6 +54,8 @@ inventing science"*, *"You recover if something fails. Nothing else. You have no
 6. **VERIFIED**: remove its backup, `rm -rf ~/doug-out/doug-repopulate-backup-<rec>-*` on jr-compute003 (*"cleanup
    the backups when tasks are done"*); mark the table; commit; next.
 
+**Before any delete, the recording's AutoProcessing row must say spike method 7** (the delete now refuses otherwise): the minions filter on it, and with 5 they never refill the key. Check with `src/lab/autoprocessing_spike_check.py`. Doug: *"The spikemethod was sloppy we knew that"*. Ming changes it; we never write AutoProcessing ourselves.
+
 The key is always the recording + `pipe_version 1, segmentation_method 19, spike_method 7`. Suite2p only, never
 CaImAn. Slack notify off. Never message on Slack; never talk to Ming or Erin; unknowns go to Doug.
 
@@ -194,12 +196,20 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   few minutes"*), after our 22:16 restore had put its old rows back. Doug: *"So hold on"*. **Holding.**
 - `runs/lab/20261230-222209-autoprocessing-spike-check` (read only): AutoProcessing.spike_method is **7** for 33977-12-2 (Ming's change), 34451's eight, 35952's two; **5** for 33977-12-1, 17-1, 17-3 and all eight of 34452's (in the window, override 6). The minions cannot refill 19/7 for those 11 while it says 5. Only AutoProcessing's own parts reference it by foreign key.
 
+- Doug, ~23:00: *"Yes, you should have [deleted again]. But check if the minion failed already. If so just pause, but
+  write down everything you need to remember."* `runs/lab/20261230-235911-minion-progress` (read only): no minion
+  error or reservation for 12-2; its 19/7 rows the restored ones (activity_time 2026-09-16 21:51-21:53); AutoProcessing
+  spike method 7. Nothing failed, so 12-2 deleted again (lab ~14:00 CST), then verify.
+- `repopulate_activity.py` delete: refuses unless AutoProcessing says spike method 7.
+
 ## Where it stands
 
-**HELD: every recording as it was; 33977-12-2 RESTORED** (2026-12-30 ~22:30 Doug's clock, every backed-up row back,
-the traces bit for bit; `runs/lab/20261230-221654-repopulate-restore-33977-12-2.out`). It stays re-entered: inside
-the minions' window until 2027-02-24, so when they run they may fill what else it lacks (stimulus.Sync), but not its
-19/7 Activity, which is there again. **The minions have written nothing since 2026-12-29 21:53 CST**; Doug wrote to
-Ming. No recording starts until the minions run: then 33977-12-2 again (delete, the re-entry already done and still
-in the window, verify), and on down the table. The box's headless Chrome is closed; `datapal_reenter.sh` starts it
-again, and prints the forward's ssh command if the forward is down.
+**GOING again, one recording: 33977-12-2** (spike method 7 since Ming's change): deleted a second time, the re-entry
+of 10:44 CST still in the window, then verify; VERIFIED -> remove its backup, report to Doug, next.
+
+The list from here, by AutoProcessing's spike method (`runs/lab/20261230-222209-autoprocessing-spike-check`):
+- **Ready (7):** 34451-4-1, 4-2, 8-1, 9-1 (outside the window: delete, re-enter on datapal, verify); 34451-15-1,
+  15-2, 17-1, 18-1 and 35952-6-1, 9-1 (inside: delete, verify). 34451's old four have no backup yet: back up first.
+- **Blocked (5):** 33977-12-1, 17-1, 17-3 and 34452's eight. Each needs Ming to set 7 first; for 34452 the 5 may be
+  what drives the lab's CaImAn on those scans, so it is Ming's call. Ask Doug; never write AutoProcessing ourselves.
+- So the table's order is not the order now: after 12-2, the ready ones, then the blocked ones as Ming clears them.
