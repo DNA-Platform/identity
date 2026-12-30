@@ -185,6 +185,14 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   namespace's pods or cronjobs (Forbidden); the cluster's nodes are Ready. Told Doug.
 - Doug sent Ming a message (his words, from our draft): 12-2 deleted and re-entered at 10:44, nothing picked up, no minion write since 21:53; asked him to look; the other scans held; 12-2's backup kept. **Holding: no recording starts until the minions run.** 12-2: leave deleted or restore at the verify's end (12:16 CST) is asked of Doug. Doug: *"After your timeout, whatever it is, do restore"*: when the verify ends, `REPOPULATE_GO="restore 33977-12-2" bash src/lab/repopulate_activity.sh restore 33977-12-2`; it must end `RESTORED 33977-12-2`.
 
+- Ming, 10:12 PM: *"It stucked at spike method 5, without spike method 7"*, *"minion won't pick it up"*. The cause:
+  the minions restrict by `next_scans = AutoProcessing & ...`, which carries `AutoProcessing.spike_method`, and
+  Activity's key_source has spike_method, so the restriction joins on it; 33977's AutoProcessing rows say 5. My
+  mistake: Ming's screenshot (relayed by Doug) had Spike Method 7, and I filled in 5, the current value, having read
+  that re-entry leaves the row alone. Also mine: "no minion write since 21:53" did not mean the minions were stopped
+  (a job that succeeds leaves no row). Ming then set 33977-12-2's spike method to 7 (*"Minion should pick it up in a
+  few minutes"*), after our 22:16 restore had put its old rows back. Doug: *"So hold on"*. **Holding.**
+
 ## Where it stands
 
 **HELD: every recording as it was; 33977-12-2 RESTORED** (2026-12-30 ~22:30 Doug's clock, every backed-up row back,
