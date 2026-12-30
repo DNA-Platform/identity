@@ -4,72 +4,120 @@
 
 ---
 
-## The assignment (read before every step, and again before every delete)
+## After a compaction: read this first, then do exactly this
 
-Doug, 2026-12-30:
+The conversation's summary is not the state. **The state is the table below and the records in `runs/lab/`.** If
+they disagree, the records and a read-only audit win.
+
+1. Read this chapter whole, then [src/lab/README.md](../../../src/lab/README.md) (its rules 1-9).
+2. **Is anything running at the lab?** Look, change nothing:
+   ```
+   LAB_ROUTE=box bash src/.lib/the-skillset/02-als-remote-lab--lab.sh run jr-compute003 \
+     "docker ps --filter name=doug-repopulate --format '{{.Names}} {{.Status}}'"
+   ```
+   If a `doug-repopulate-*` container runs: start nothing. Wait for it; read its log with `docker logs <name> | tail`.
+3. **What did the last run say?** `ls -t runs/lab/*-repopulate-replace-*.out | head -3`, and read the end of the
+   newest: `VERIFIED <rec>`, `NOT VERIFIED <rec>`, `REFUSED: ...`, or a traceback.
+4. Then, by what it said:
+   - `VERIFIED <rec>`, backup not yet removed: remove it (step 6 of the algorithm), mark the table, go on.
+   - `REFUSED` (nothing was deleted, the run refused before its delete): stop and tell Doug.
+   - `NOT VERIFIED`, a traceback, or a run cut off with no last line: **stop; recover**:
+     `REPOPULATE_GO="restore <rec>" bash src/lab/repopulate_activity.sh restore <rec>` (it reads where the database
+     stands and puts the backup back, committed only if bit for bit). Then tell Doug. Do not start the next.
+5. Mark the table here and commit before the next recording.
+
+## The algorithm (Doug's go on the list of 22, 2026-12-30: *"Go on this list"*)
+
+One recording at a time, in the table's order. Doug: *"You are executing a simple algorithm now"*, *"You are not
+inventing science"*, *"You recover if something fails. Nothing else. You have no authority to change the pipeline"*.
+
+1. **Back up**, if the table says not yet: `bash src/lab/repopulate_activity.sh backup <rec>` (read only; ends
+   `BACKUP <rec> <sha> {...}`).
+2. **Reread** this chapter, the README and the script (*"Always reread on delete"*). If `git status src/lab` shows the
+   script unchanged since its last whole reading, say so.
+3. **Replace**: `REPOPULATE_GO="replace <rec>" bash src/lab/repopulate_activity.sh replace <rec>`, in the background.
+   No rehearsal (`REPOPULATE_REHEARSE` unset). Inside it: the checks (code hashes, the key's attributes, Ming's audit =
+   our count = the recorded audit, the backup hashes right, untouched rows unchanged); Erin's traces computed in
+   memory; `delete_cascade(fuse.Activity, key)` then `delete_cascade(meso.Activity, key)`; populate
+   `meso.Activity`, `meso.ScanDone`, `fuse.Activity`; the check.
+4. **The check** must print `VERIFIED <rec>`: counts as the data says, the untouched rows (CaImAn) unchanged, the
+   stored traces bit for bit Erin's computation.
+5. **Anything else**: stop, recover (above), tell Doug.
+6. **VERIFIED**: remove its backup, `rm -rf ~/doug-out/doug-repopulate-backup-<rec>-*` on jr-compute003 (*"cleanup
+   the backups when tasks are done"*); mark the table; commit; next.
+
+The key is always the recording + `pipe_version 1, segmentation_method 19, spike_method 7`. Suite2p only, never
+CaImAn. Slack notify off. Never message on Slack; never talk to Ming or Erin; unknowns go to Doug.
+
+## The recordings: 6 datasets, 22 recordings (33328 skipped: no Suite2p in the database)
+
+| # | recording | condition | traces | backed up | replaced | backup removed |
+|---|---|---|---|---|---|---|
+| 1 | 33977-12-2 | pre, spontaneous | 6,455 | yes `529bb0f4` | running (started 03:4x) | |
+| 2 | 33977-12-1 | pre, images | 11,903 | yes `7f09dedd` | | |
+| 3 | 33977-17-1 | post, spontaneous | 7,234 | yes `f08d7c82` | | |
+| 4 | 33977-17-3 | post, images | 8,330 | yes `afe18028` | | |
+| 5 | 34451-4-1 | pre, images | 6,342 | | | |
+| 6 | 34451-4-2 | pre, spontaneous | 8,541 | | | |
+| 7 | 34451-8-1 | post, spontaneous | 9,975 | | | |
+| 8 | 34451-9-1 | post, images | 10,379 | | | |
+| 9 | 34452-3-1 | pre, images | 15,973 | | | |
+| 10 | 34452-3-2 | pre, spontaneous | 6,885 | | | |
+| 11 | 34452-5-1 | post, spontaneous | 6,776 | | | |
+| 12 | 34452-6-1 | post, images | 12,603 | | | |
+| 13 | 34452-11-1 | pre, images | 13,239 | | | |
+| 14 | 34452-11-2 | pre, spontaneous | 4,547 | | | |
+| 15 | 34452-13-1 | post, spontaneous | 4,140 | | | |
+| 16 | 34452-13-2 | post, images | 8,929 | | | |
+| 17 | 34451-15-1 | pre, images | 11,693 | yes `fe294cef` | | |
+| 18 | 34451-15-2 | pre, spontaneous | 2,842 | yes `ddc75069` | | |
+| 19 | 34451-17-1 | post, spontaneous | 3,234 | yes `56fcb394` | | |
+| 20 | 34451-18-1 | post, images | 9,072 | yes `5b9a6daa` | | |
+| 21 | 35952-6-1 | pre, images with blanks | 11,891 | | | |
+| 22 | 35952-9-1 | post, images with blanks | 8,288 | | | |
+
+Audits: 02:12 (the first eight) and 03:07 (the rest); Ming's audit and our count agree on every table of every one.
+
+## ETA
+
+Measured: backups ~250 traces/s; Erin's computation 6,455 traces in 53 s; a delete of 6,455 + 6,455 trace rows took
+~8-9 min (02:46, inside one transaction). Inserts not yet measured. Projected for all 189,271 traces: about 5.5 h
+without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the real times.
+
+## The assignment, his words (2026-12-30)
 
 - *"Switch to running Erin's data techniqe."* *"This studd is dangerous."*
-- *"Create a place in src for something. a folder called lab maybe? And put things you will run in there ... lots of
-  comments and reasons"*
-- *"We don't go forward until Ming, Erin and Jake say so"*. They said go at 2:35 AM.
 - *"No, I don't type things. You execute this and you need to do it right. You are running from our lab scripts? You
   know what you need to do to be safe? You have the backup plan ready?"*
 - *"That is the anchor, we need to generate that data in the official database"*
-- *"Erin fixed it"*, *"We don't care about us"*, *"We are runnign what she did"*, *"This is a wrote memorized task"*,
-  *"All we are doing is running simply things"*
-- *"For gods sake do not screw this up. You do not write code. You don't check against mine. Mine is not the object
-  of record"*
+- *"We are runnign what she did"*; *"You do not write code. You don't check against mine. Mine is not the object of
+  record"*
 - *"You should be working from the src/lab so you are keeping track of what you run with commends. Always reread on
   delete. Keep track of this in a sprint"*
-- *"You are dloing something simple. Coordinating the running of tghei pipeline for all datasets in Erin's spreadsheet
-  (the DOI ones)"*
-- The procedure, his message to the thread at 2:14 AM: audit_cascade on every scan keyed on segmentation 19 + spike
-  method 7; fuse.Activity deleted first, then meso.Activity, both repopulated; each scan's traces backed up first; one
-  scan at a time; *"checking the stored traces against what the patched code computes"*.
-
-## The anchors
-
-1. **The lab's database is the object of record, filled by Erin's code.** PR #54 (`df14d926`, *"add baseline
-   subtraction to suite2p deconvolution in Activity"*), merged by Ming as `f5a690cf`. Nothing of ours is compared.
-2. **Run only from [src/lab](../../../src/lab/README.md)**, through `repopulate_activity.sh`. Every run is recorded in
-   `runs/lab/`. No new code.
-3. **Reread before every delete:** the src/lab README, the script, and this chapter, whole.
-4. **The key:** animal, session, scan, `pipe_version 1`, `segmentation_method 19`, `spike_method 7`. Never a key that
-   could reach the CaImAn activity (segmentation 6, spike method 5).
-5. **Audit, backup, then delete:** Ming's `audit_cascade` and the literal count agree; every row backed up with a
-   sha256 manifest; fuse first, then meso; one scan per run; Slack notify off.
-6. **Stop at the first REFUSED, STOPPED or NOT VERIFIED.** Restore from the backup.
-
-## The scans
-
-The DOI rows of [Erin's spreadsheet](https://docs.google.com/spreadsheets/d/1l2SVq1vlUvVXznwIwLsqIgOteR99HrigI7pOQDzd3bc),
-read 2026-12-30. The first eight are the ones audited and backed up.
-
-| scan | condition | audit | backup (manifest sha256) | state |
-|---|---|---|---|---|
-| 33977-12-1 | pre, images | agrees | `7f09dedd` | old rows in place |
-| 33977-12-2 | pre, spontaneous | agrees | `529bb0f4` | pilot stopped in rehearsal; old rows in place |
-| 33977-17-1 | post, spontaneous | agrees | `f08d7c82` | old rows in place |
-| 33977-17-3 | post, images | agrees | `afe18028` | old rows in place |
-| 34451-15-1 | pre, images | agrees | `fe294cef` | old rows in place |
-| 34451-15-2 | pre, spontaneous | agrees | `ddc75069` | old rows in place |
-| 34451-17-1 | post, spontaneous | agrees | `56fcb394` | old rows in place |
-| 34451-18-1 | post, images | agrees | `5b9a6daa` | old rows in place |
-
-The other DOI rows (34451 sessions 4, 8, 9; 34452 sessions 3, 5, 6, 11, 13; 33328 sessions 6, 7; 35952 sessions 6, 9)
-are being audited, read only.
+- *"Coordinating the running of tghei pipeline for all datasets in Erin's spreadsheet (the DOI ones)"*
+- *"Guaranteeing that things are backed up, no more is deleted than expected, running the pipeline in the way Erin
+  specified to get the new patch which adds the baseline removal, and verifying that everythign runs okay"*
+- *"this is suite2p right. Do not do anything with Caiman"*; *"Skip 33328"*
+- *"Now you are NEVER allowed to message on Slack"*; *"You do not talk to Ming and Erin"*
+- *"Do this one at a time, and then cleanup the backups when tasks are done"*; *"Do not make this more complucated
+  than it is"*
+- What the lab approved is Doug's 2:14 message: audit keyed on segmentation 19 + spike method 7; back up each scan's
+  traces first; fuse.Activity deleted first, then meso.Activity, both repopulated; one scan at a time; *"checking the
+  stored traces against what the patched code computes"*.
 
 ## The ledger
 
-- 02:00, grant check: INSERT on `pipeline_meso.*` and `pipeline_fuse.*`, DELETE on the eight tables.
-- 02:12, audit of the eight: Ming's audit and the literal count agree on every table.
-- 02:38 to 02:42, backups of the eight, 9.1 GB in `~/doug-out/doug-repopulate-backup-*` on jr-compute003.
-- 02:44, pilot 33977-12-2: computed in memory (4 fields, 6,455 traces), then the rehearsal's INSERT was refused:
-  `INSERT command denied to user 'doug'@'10.28.0.122' for table '__activity'`. Rolled back; nothing deleted.
-- 02:56, grant recheck: `SHOW GRANTS` still lists INSERT on `pipeline_meso.*`. Audit of 33977-12-2: every table as
-  at 02:12.
-- After: the comparison with our own export taken out of the script, on Doug's word.
+- 02:00 grant check; 02:12 audit of the first eight (agree); 02:38-02:42 their backups (9.1 GB on jr-compute003).
+- 02:44 first replace of 33977-12-2: the rehearsal's INSERT refused (the schema-wide INSERT grant was shadowed by the
+  SELECT on `pipeline\_%`); rolled back, nothing deleted.
+- 03:07 audit of the other DOI recordings (agree); 33328 has no Suite2p at any stage (`runs/lab/*-suite2p-33328.*`).
+- 03:15 33977-12-2 started with the INSERT still unknown; stopped at 03:16 before anything was written; audit equal
+  to 02:12. **Never start a recording while something is unknown.** The rehearsal, a run used as a test and
+  `delete_cascade` without its prompt were mine, not the lab's; the rehearsal is dropped.
+- Ming changed the grant to INSERT, DELETE per table. `src/lab/insert_check.py` (zero rows, rolled back): INSERT works
+  on all 7 tables the populate writes.
+- Doug: *"Go on this list"*. Recording 1, 33977-12-2, started.
 
 ## Where it stands
 
-Waiting for the INSERT to work. Then: reread, the pilot again with the rehearsal, then the other seven one at a time.
+Recording 1 of 22 running. Next: its result to Doug with the measured times and a firm ETA, then recording 2.
