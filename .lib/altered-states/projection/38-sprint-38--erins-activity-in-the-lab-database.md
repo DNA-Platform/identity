@@ -53,7 +53,7 @@ CaImAn. Slack notify off. Never message on Slack; never talk to Ming or Erin; un
 
 | # | recording | condition | traces | backed up | replaced | backup removed |
 |---|---|---|---|---|---|---|
-| 1 | 33977-12-2 | pre, spontaneous | 6,455 | yes `529bb0f4` | running (started 03:4x) | |
+| 1 | 33977-12-2 | pre, spontaneous | 6,455 | yes `529bb0f4` | failed at meso.ScanDone (UPDATE denied); RESTORED 12:14, audit = 02:12 | kept |
 | 2 | 33977-12-1 | pre, images | 11,903 | yes `7f09dedd` | | |
 | 3 | 33977-17-1 | post, spontaneous | 7,234 | yes `f08d7c82` | | |
 | 4 | 33977-17-3 | post, images | 8,330 | yes `afe18028` | | |
@@ -116,8 +116,15 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   `delete_cascade` without its prompt were mine, not the lab's; the rehearsal is dropped.
 - Ming changed the grant to INSERT, DELETE per table. `src/lab/insert_check.py` (zero rows, rolled back): INSERT works
   on all 7 tables the populate writes.
-- Doug: *"Go on this list"*. Recording 1, 33977-12-2, started.
+- Doug: *"Go on this list"*. Recording 1, 33977-12-2, started (lab clock 11:51).
+- 33977-12-2: checks passed; Erin's traces computed in memory (57 s); deleted fuse 6,459 rows and meso 6,463 rows,
+  each exactly the audit's; populated meso.Activity (132 s); then **meso.ScanDone failed**: `UPDATE command denied ...
+  for table '__scan_done'`. Its make inserts the master with `skip_duplicates=True`, which DataJoint 0.12 sends as
+  `INSERT ... ON DUPLICATE KEY UPDATE`, and MySQL checks that as UPDATE. The grant has INSERT on `__scan_done`, not
+  UPDATE. Left: new meso.Activity rows, no ScanDone.Partial, no fuse.Activity. **Recovery started: restore.**
 
 ## Where it stands
 
-Recording 1 of 22 running. Next: its result to Doug with the measured times and a firm ETA, then recording 2.
+**Stopped at recording 1. 33977-12-2 RESTORED** (lab clock 12:14, every backed-up row back, traces bit for bit;
+the read-only audit after it equals 02:12 in every table, untouched rows included). Needs from the lab (through Doug): UPDATE on
+`pipeline_meso.__scan_done`. No recording starts until Doug says.
