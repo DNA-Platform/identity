@@ -192,6 +192,7 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   that re-entry leaves the row alone. Also mine: "no minion write since 21:53" did not mean the minions were stopped
   (a job that succeeds leaves no row). Ming then set 33977-12-2's spike method to 7 (*"Minion should pick it up in a
   few minutes"*), after our 22:16 restore had put its old rows back. Doug: *"So hold on"*. **Holding.**
+- `runs/lab/20261230-222209-autoprocessing-spike-check` (read only): AutoProcessing.spike_method is **7** for 33977-12-2 (Ming's change), 34451's eight, 35952's two; **5** for 33977-12-1, 17-1, 17-3 and all eight of 34452's (in the window, override 6). The minions cannot refill 19/7 for those 11 while it says 5. Only AutoProcessing's own parts reference it by foreign key.
 
 ## Where it stands
 
