@@ -180,4 +180,4 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
 **GOING on the minion route.** Doug, 2026-12-30 ~8:30 PM, to the Slack plots: *"Yes that's okay. If you feel
 confident, and you are doing proper backup, you have sprint notes and a compaction recovery plan, I say go for it"*.
 Recording 1, 33977-12-2: delete started 20:3x (lab clock); then re-enter, verify; VERIFIED -> remove its backup,
-next. The table above is the state.
+next. The table above is the state. Doug, after recording 1's delete: *"you can continue on if there is no problem, but do give me a report after each one, and confirm what happens next"*: after every VERIFIED, a short report to Doug (the numbers, what was checked) and the next recording named, then go on.
