@@ -134,6 +134,20 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   checkout at f5a690cf (three files byte-identical to GitHub master), run as doug from our container; the restore put
   the backed-up rows back with direct inserts (our code, identical rows). The minions (minion@ jr-compute007/008 in
   the jobs tables) populate Activity and ScanDone the lab's way. **Nothing starts until Doug rules on the route.**
+- Doug: *"See what you can find out. When you think you know, let's ask Ming to check if you are right"*. Found
+  (GitHub, reimerlab/Kubernets_Minions and pipeline's python/scripts, read in Doug's browser; then
+  runs/lab/*-minion-window, read only):
+  - suite2p-minion (every 5 min from :03) shallow-clones reimerlab/pipeline's default branch (NAS mirror as
+    fallback), pip-installs it and runs `Activity.populate(next_scans, {19, 7}, reserve_jobs=True)`: the minions run
+    master, Erin's patch in. ScanDone comes from the nomotion and kubelet minions once every field has Activity;
+    fuse.Activity and fuse.ScanDone from the kubelet minion. Activity's key_source does not read
+    AutoProcessing.spike_method.
+  - Every minion takes only scans with an AutoProcessing.Timestamp after today - 8 weeks (2026-11-04). **14 of 22
+    are inside; 8 are not:** 33977-12-1, 12-2, 17-1, 17-3 (2026-09-30) and 34451-4-1, 4-2, 8-1, 9-1 (2026-09-02).
+  - **For the 14 inside, our own populate would have raced the minion**, which re-fills a deleted key within about
+    5 minutes. Recording 1 (33977-12-2) is outside, so it did not.
+  - `~jobs`: no row for any of our 19/7 keys; one stale reservation for 34452-13-2's CaImAn Activity (6/5, minion,
+    12-28).
 
 ## Where it stands
 
