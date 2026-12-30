@@ -202,10 +202,24 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   spike method 7. Nothing failed, so 12-2 deleted again (lab ~14:00 CST), then verify.
 - `repopulate_activity.py` delete: refuses unless AutoProcessing says spike method 7.
 
+- **12-2's second delete FAILED, nothing lost** (`runs/lab/20261231-000034-repopulate-delete-33977-12-2.out`, lab
+  ~14:00-14:08 CST). Fuse's delete committed (6,459 rows, the audit's). Then, in the minutes before the meso delete,
+  **the kubelet minion refilled fuse.Activity from meso's old rows** - the scan is in the window with spike method 7
+  now. The meso delete hit the foreign key from the new `fuse.__activity__meso` rows and its transaction rolled back.
+  Read after (`runs/lab/20261231-000950-minion-progress`): meso as restored (4 Activity, 6,455 traces, 4 ScanDone
+  parts, activity_time 2026-09-16); fuse 4 Activity, 6,455 traces and now **4 Meso parts** (0 before: no longer
+  orphaned), written by the minion; no ~jobs error. The database is consistent; the minions do run.
+- What it means for every scan in the window: the delete's two transactions (fuse, then meso) leave a gap the kubelet
+  minion fills. The fix to propose to Doug: delete fuse's plan and meso's plan in ONE transaction (as the dropped
+  rehearsal did, but committed), so the minions' reads see all or nothing. And 12-2 needs a fresh read-only audit
+  first: fuse now has Meso parts, so the recorded EXPECTED no longer matches and the delete refuses.
+
 ## Where it stands
 
-**GOING again, one recording: 33977-12-2** (spike method 7 since Ming's change): deleted a second time, the re-entry
-of 10:44 CST still in the window, then verify; VERIFIED -> remove its backup, report to Doug, next.
+**PAUSED (Doug: "If so just pause, but write down everything you need to remember").** 33977-12-2 is whole: meso's
+old rows (as restored), fuse refilled by the kubelet minion with Meso parts; its backup is kept. Nothing is running.
+Waiting on Doug for: (1) a fresh audit of 12-2 (read only); (2) the delete changed to one transaction for fuse and meso;
+then 12-2 again. The list by spike method is below, unchanged.
 
 The list from here, by AutoProcessing's spike method (`runs/lab/20261230-222209-autoprocessing-spike-check`):
 - **Ready (7):** 34451-4-1, 4-2, 8-1, 9-1 (outside the window: delete, re-enter on datapal, verify); 34451-15-1,
