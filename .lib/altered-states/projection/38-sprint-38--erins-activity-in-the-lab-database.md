@@ -16,8 +16,9 @@ they disagree, the records and a read-only audit win.
      "docker ps --filter name=doug-repopulate --format '{{.Names}} {{.Status}}'"
    ```
    If a `doug-repopulate-*` container runs: start nothing. Wait for it; read its log with `docker logs <name> | tail`.
-3. **What did the last run say?** `ls -t runs/lab/*-repopulate-replace-*.out | head -3`, and read the end of the
-   newest: `VERIFIED <rec>`, `NOT VERIFIED <rec>`, `REFUSED: ...`, or a traceback.
+3. **What did the last run say?** `ls -t runs/lab/*-repopulate-{delete,verify}-*.out | head -3`, and read the end of
+   the newest: `DELETED <rec>`, `VERIFIED <rec>`, `NOT VERIFIED <rec>`, `REFUSED: ...`, or a traceback. A `DELETED`
+   with no verify after it: for the 8 old scans, check the scan was re-entered on datapal; then run verify.
 4. Then, by what it said:
    - `VERIFIED <rec>`, backup not yet removed: remove it (step 6 of the algorithm), mark the table, go on.
    - `REFUSED` (nothing was deleted, the run refused before its delete): stop and tell Doug.
@@ -35,13 +36,17 @@ inventing science"*, *"You recover if something fails. Nothing else. You have no
    `BACKUP <rec> <sha> {...}`).
 2. **Reread** this chapter, the README and the script (*"Always reread on delete"*). If `git status src/lab` shows the
    script unchanged since its last whole reading, say so.
-3. **Replace**: `REPOPULATE_GO="replace <rec>" bash src/lab/repopulate_activity.sh replace <rec>`, in the background.
-   No rehearsal (`REPOPULATE_REHEARSE` unset). Inside it: the checks (code hashes, the key's attributes, Ming's audit =
-   our count = the recorded audit, the backup hashes right, untouched rows unchanged); Erin's traces computed in
-   memory; `delete_cascade(fuse.Activity, key)` then `delete_cascade(meso.Activity, key)`; populate
-   `meso.Activity`, `meso.ScanDone`, `fuse.Activity`; the check.
-4. **The check** must print `VERIFIED <rec>`: counts as the data says, the untouched rows (CaImAn) unchanged, the
-   stored traces bit for bit Erin's computation.
+3. **Delete**: `REPOPULATE_GO="delete <rec>" bash src/lab/repopulate_activity.sh delete <rec>`, in the background.
+   Inside it: the checks (code hashes, the key's attributes, Ming's audit = our count = the recorded audit, the backup
+   hashes right, untouched rows unchanged); `delete_cascade(fuse.Activity, key)` then
+   `delete_cascade(meso.Activity, key)`. It populates nothing: **the lab's minions repopulate** (Ming, 5:21 PM).
+   Ends `DELETED <rec>`.
+   - **The 8 old scans** (33977's four; 34451 4-1, 4-2, 8-1, 9-1) are outside the minions' 8-week window: re-enter
+     the scan on datapal's AutoProcessing page from the box's headless Chrome, with its current values (README, the
+     steps, 3).
+4. **Verify**: `bash src/lab/repopulate_activity.sh verify <rec>`, in the background; it waits up to 90 min for the
+   minions. It must print `VERIFIED <rec>`: counts as the data says, every Activity row newer than the backup, the
+   untouched rows (CaImAn) unchanged, the stored traces bit for bit Erin's computation.
 5. **Anything else**: stop, recover (above), tell Doug.
 6. **VERIFIED**: remove its backup, `rm -rf ~/doug-out/doug-repopulate-backup-<rec>-*` on jr-compute003 (*"cleanup
    the backups when tasks are done"*); mark the table; commit; next.
@@ -149,10 +154,27 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   - `~jobs`: no row for any of our 19/7 keys; one stale reservation for 34452-13-2's CaImAn Activity (6/5, minion,
     12-28).
 
+- 2026-12-30, evening. Ming's steps for the 8 old scans (6:13-6:18 PM): the code is merged; delete their entries;
+  re-enter them on https://datapal.ad.bcm.edu/panel2/pipelines, *"then minions would pick them up in the next batch"*;
+  re-entering fills *"only what's missing"*. Doug: *"You can explore if you believe it will cause no harm"*, then
+  *"Do it from David's box"*.
+  - Read (datapal's `insert_buttonpress`; `AutoProcessing.insert`): re-entering an existing scan adds a Timestamp row
+    and rewrites the segmentation override; motion settings stay ("not updated", every field has MotionCorrection).
+    Each 33977 scan already has two timestamps (2026-09-30 10:36 and 19:46).
+  - `runs/lab/*-requeue-check*` (read only): what the minions would also find missing on the 8 - stimulus.Sync on
+    33977-12-2, 17-1, 34451-4-2, 8-1; pupil tracking on 34451-4-1, 9-1. By key_source 33977 also lacks segmentation 6
+    with spike methods 2, 3, 6, but `runs/lab/*-window-activity-check` shows the minions fill only 6/5 and 19/7 on
+    the 215 scans in their window, so those are not expected.
+  - The box reaches datapal (http; https has the lab's own CA). A headless Chrome runs in
+    `~/doug/altered-states/.tools/chrome-datapal` on the box, forwarded here to 127.0.0.1:19333. The form's defaults
+    are motion 0, spike 5, autosegment off, segmentation 6: every value is set by hand.
+  - `repopulate_activity.py`: `replace` and the rehearsal removed; `delete` and `verify` in their place.
+  - The minions' `Activity.make` ends with `notify`: a Slack plot per field from the lab's bot to the session's user
+    (Erin). Our runs had it off; the minions' cannot be. **Asked Doug before recording 1.**
+
 ## Where it stands
 
-**Stopped at recording 1. 33977-12-2 RESTORED** (lab clock 12:14, every backed-up row back, traces bit for bit;
-the read-only audit after it equals 02:12 in every table, untouched rows included). Needs from the lab (through Doug): UPDATE on
-`pipeline_meso.__scan_done` **and** `pipeline_meso.__scan_done__partial`; unchanged at the 2026-12-30 recheck, Ming
-asleep. When Doug says it has changed: run `src/lab/insert_check.py`, see UPDATE on both in SHOW GRANTS, then resume
-the algorithm at recording 1 (its backup is kept). No recording starts until Doug says.
+**Paused before recording 1 (33977-12-2) on the minion route**, on one question for Doug: the minions will post the
+lab bot's Slack plot to Erin, 4 per recording (88 for all 22). Everything else is known and ready: its backup is kept
+(`529bb0f4`), `delete` and `verify` are written, the datapal form answers from the box. Then, for 33977-12-2: delete,
+re-enter (motion 17, channel 1, spike 5, autosegment on, segmentation 6), verify; VERIFIED -> remove its backup, next.
