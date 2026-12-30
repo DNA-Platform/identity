@@ -127,6 +127,13 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   is enough there. Doug sent Ming the ask for UPDATE on both ScanDone tables.
 - 2026-12-30, the grant read again (runs/lab/20261230-153545-insert-check, writes nothing): **unchanged**, no UPDATE
   on either ScanDone table. Ming is asleep (Doug). Nothing at the lab is running or half done.
+- Ming, 5:21 PM (relayed by Doug, who said *"Sounds like we did something wrong"*): *"What pipeline code are you using
+  to populate the scans? Can't you use the minion to do that?"* and *"In principle, for provenance, if you are using
+  code that is not in the pipeline, you should do it in your own schemas. Otherwise, it is difficult to trace back how
+  it was populated."* The facts for Doug: the populate is the pipeline's own `populate()` from the lab's shared
+  checkout at f5a690cf (three files byte-identical to GitHub master), run as doug from our container; the restore put
+  the backed-up rows back with direct inserts (our code, identical rows). The minions (minion@ jr-compute007/008 in
+  the jobs tables) populate Activity and ScanDone the lab's way. **Nothing starts until Doug rules on the route.**
 
 ## Where it stands
 
