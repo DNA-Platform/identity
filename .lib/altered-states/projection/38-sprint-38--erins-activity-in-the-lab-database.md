@@ -41,9 +41,12 @@ inventing science"*, *"You recover if something fails. Nothing else. You have no
    hashes right, untouched rows unchanged); `delete_cascade(fuse.Activity, key)` then
    `delete_cascade(meso.Activity, key)`. It populates nothing: **the lab's minions repopulate** (Ming, 5:21 PM).
    Ends `DELETED <rec>`.
-   - **The 8 old scans** (33977's four; 34451 4-1, 4-2, 8-1, 9-1) are outside the minions' 8-week window: re-enter
-     the scan on datapal's AutoProcessing page from the box's headless Chrome, with its current values (README, the
-     steps, 3).
+   - **The 8 old scans** (33977's four; 34451 4-1, 4-2, 8-1, 9-1) are outside the minions' 8-week window: after
+     `DELETED`, `DATAPAL_GO="reenter <rec>" bash src/lab/datapal_reenter.sh reenter <rec>`, which must end
+     `REENTERED <rec>` (the form filled with the scan's current values, read back, then Insert key; record and
+     pictures in `runs/lab/*-datapal-reenter-<rec>.*`). It needs the forward to the box's headless Chrome running in
+     the background; if it is down the script prints the ssh command. A `DELETED` with no `REENTERED` after it, for
+     one of the 8: re-enter it, then verify.
 4. **Verify**: `bash src/lab/repopulate_activity.sh verify <rec>`, in the background; it waits up to 90 min for the
    minions. It must print `VERIFIED <rec>`: counts as the data says, every Activity row newer than the backup, the
    untouched rows (CaImAn) unchanged, the stored traces bit for bit Erin's computation.
@@ -174,7 +177,7 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
 
 ## Where it stands
 
-**Paused before recording 1 (33977-12-2) on the minion route**, on one question for Doug: the minions will post the
-lab bot's Slack plot to Erin, 4 per recording (88 for all 22). Everything else is known and ready: its backup is kept
-(`529bb0f4`), `delete` and `verify` are written, the datapal form answers from the box. Then, for 33977-12-2: delete,
-re-enter (motion 17, channel 1, spike 5, autosegment on, segmentation 6), verify; VERIFIED -> remove its backup, next.
+**GOING on the minion route.** Doug, 2026-12-30 ~8:30 PM, to the Slack plots: *"Yes that's okay. If you feel
+confident, and you are doing proper backup, you have sprint notes and a compaction recovery plan, I say go for it"*.
+Recording 1, 33977-12-2: delete started 20:3x (lab clock); then re-enter, verify; VERIFIED -> remove its backup,
+next. The table above is the state.
