@@ -122,9 +122,16 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   for table '__scan_done'`. Its make inserts the master with `skip_duplicates=True`, which DataJoint 0.12 sends as
   `INSERT ... ON DUPLICATE KEY UPDATE`, and MySQL checks that as UPDATE. The grant has INSERT on `__scan_done`, not
   UPDATE. Left: new meso.Activity rows, no ScanDone.Partial, no fuse.Activity. **Recovery started: restore.**
+- Read in the lab's code: `ScanDone.make` inserts `ScanDone.Partial` with `skip_duplicates=True` too, so it needs
+  UPDATE on `__scan_done__partial` as well. `fuse.Activity`'s make inserts plainly (master, `Meso`, `Trace`): INSERT
+  is enough there. Doug sent Ming the ask for UPDATE on both ScanDone tables.
+- 2026-12-30, the grant read again (runs/lab/20261230-153545-insert-check, writes nothing): **unchanged**, no UPDATE
+  on either ScanDone table. Ming is asleep (Doug). Nothing at the lab is running or half done.
 
 ## Where it stands
 
 **Stopped at recording 1. 33977-12-2 RESTORED** (lab clock 12:14, every backed-up row back, traces bit for bit;
 the read-only audit after it equals 02:12 in every table, untouched rows included). Needs from the lab (through Doug): UPDATE on
-`pipeline_meso.__scan_done`. No recording starts until Doug says.
+`pipeline_meso.__scan_done` **and** `pipeline_meso.__scan_done__partial`; unchanged at the 2026-12-30 recheck, Ming
+asleep. When Doug says it has changed: run `src/lab/insert_check.py`, see UPDATE on both in SHOW GRANTS, then resume
+the algorithm at recording 1 (its backup is kept). No recording starts until Doug says.
