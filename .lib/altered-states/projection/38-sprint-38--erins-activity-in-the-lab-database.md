@@ -61,7 +61,7 @@ CaImAn. Slack notify off. Never message on Slack; never talk to Ming or Erin; un
 
 | # | recording | condition | traces | backed up | replaced | backup removed |
 |---|---|---|---|---|---|---|
-| 1 | 33977-12-2 | pre, spontaneous | 6,455 | yes `529bb0f4` | failed at meso.ScanDone (UPDATE denied); RESTORED 12:14, audit = 02:12 | kept |
+| 1 | 33977-12-2 | pre, spontaneous | 6,455 | yes `529bb0f4` | failed at meso.ScanDone (UPDATE denied); RESTORED 12:14. Minion route: DELETED, REENTERED 10:44 CST, the minions idle, NOT VERIFIED after 90 min; RESTORED 12:3x CST (Doug) | kept |
 | 2 | 33977-12-1 | pre, images | 11,903 | yes `7f09dedd` | | |
 | 3 | 33977-17-1 | post, spontaneous | 7,234 | yes `f08d7c82` | | |
 | 4 | 33977-17-3 | post, images | 8,330 | yes `afe18028` | | |
@@ -187,7 +187,10 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
 
 ## Where it stands
 
-**GOING on the minion route.** Doug, 2026-12-30 ~8:30 PM, to the Slack plots: *"Yes that's okay. If you feel
-confident, and you are doing proper backup, you have sprint notes and a compaction recovery plan, I say go for it"*.
-Recording 1, 33977-12-2: delete started 20:3x (lab clock); then re-enter, verify; VERIFIED -> remove its backup,
-next. The table above is the state. Doug, after recording 1's delete: *"you can continue on if there is no problem, but do give me a report after each one, and confirm what happens next"*: after every VERIFIED, a short report to Doug (the numbers, what was checked) and the next recording named, then go on.
+**HELD: every recording as it was; 33977-12-2 RESTORED** (2026-12-30 ~22:30 Doug's clock, every backed-up row back,
+the traces bit for bit; `runs/lab/20261230-221654-repopulate-restore-33977-12-2.out`). It stays re-entered: inside
+the minions' window until 2027-02-24, so when they run they may fill what else it lacks (stimulus.Sync), but not its
+19/7 Activity, which is there again. **The minions have written nothing since 2026-12-29 21:53 CST**; Doug wrote to
+Ming. No recording starts until the minions run: then 33977-12-2 again (delete, the re-entry already done and still
+in the window, verify), and on down the table. The box's headless Chrome is closed; `datapal_reenter.sh` starts it
+again, and prints the forward's ssh command if the forward is down.
