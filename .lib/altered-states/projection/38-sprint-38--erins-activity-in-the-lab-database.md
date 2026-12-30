@@ -183,6 +183,7 @@ without the inserts, 9-10 h if inserts run like deletes. Recording 1 gives the r
   19/7 Activity row is that time, the newest meso `~jobs` row 21:45 (33328-7-1 segmentation errors), no job reserved
   now except stale ones (meso 6/5 for 34452-13-2 from 12-28, reso quality from 12-18). doug cannot list the minion
   namespace's pods or cronjobs (Forbidden); the cluster's nodes are Ready. Told Doug.
+- Doug sent Ming a message (his words, from our draft): 12-2 deleted and re-entered at 10:44, nothing picked up, no minion write since 21:53; asked him to look; the other scans held; 12-2's backup kept. **Holding: no recording starts until the minions run.** 12-2: leave deleted or restore at the verify's end (12:16 CST) is asked of Doug.
 
 ## Where it stands
 
