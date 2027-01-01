@@ -90,7 +90,7 @@
 
 ## The next action
 
-***BRAINSTORM, then build: the card cleanup and `find`/`findOne`.*** Doug's ask, verbatim, and it is the sprint:
+***BRAINSTORM, then build: the card cleanup and `find`/`findOne`.*** Doug's request, verbatim, and it is the sprint:
 
 > "We need whatever else implemented — the findOne etc… and using check everywhere, implementing replacements — look for one type of X (like Paragraph) and if not found, specify type of paragraph. Other places like that in list and table and cell perhaps… **I want type of annotation, and loosely coupled annotations. That is the big one.** I want a type of index card, which wholes a title that refers somehow, and a type of card catalogue that prints an index card compositionally but specifically has a book reference if that is any different, and then **I want the subject, author and title as types of sections and annotations, each its own different formula chain**"
 

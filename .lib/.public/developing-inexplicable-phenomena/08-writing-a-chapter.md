@@ -31,7 +31,7 @@ The team rewrote this chapter in the plain style on 28 December 2026. Every quot
 
 2.3 Every reference is a Means or a Mention that the binder resolves. The binder checks every link that a reader can follow. Doug, 2026-12-15: *"You know you need to use real .public links right? We need referential integrity. No link can be unchecked by the binder."*
 
-2.4 Each reference has a degree from [On References](../../../reference/3.5-on-references.tsx). References have one color and five degrees, and two of the degrees are visible before a person points at the reference. Cited is for a term that a reader needs in order to understand the text. Marked is for secondary material. Glossed is for material that a reader may explore. Quiet is for a reference into his autobiography. Doug, 2026-12-15: *"Cite me quietly. I have a feeling my autobiography will change a lot."* The Book had 43 references, every one Quiet or Glossed, and he saw none of them.
+2.4 Each reference has a degree from [On References](../../../reference/3.4-on-references.tsx). References have one color and five degrees, and two of the degrees are visible before a person points at the reference. Cited is for a term that a reader needs in order to understand the text. Marked is for secondary material. Glossed is for material that a reader may explore. Quiet is for a reference into his autobiography. Doug, 2026-12-15: *"Cite me quietly. I have a feeling my autobiography will change a lot."* The Book had 43 references, every one Quiet or Glossed, and he saw none of them.
 
 ## <a id="figures"></a>3. Figures
 

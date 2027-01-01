@@ -44,7 +44,7 @@ From the other session's message of 2026-10-18, each his: the HTML is the design
 
 ## Where things stand
 
-- **The design chapter stands:** [The Project's Page](../../../../.me/.claude/.design/3-the-project-page.tsx) in Claudes Design, listed in its table, its two concepts as mentions spent from its own prose, the six photographs beside it; the binder's check 0 faults with it. The chapter is his, ghostwritten, and his read of its copy is owed.
+- **The design chapter stands:** [The Project's Page](../../../../.me/.claude/.design/3-the-project-page.tsx) in Claudes Design, listed in its table, its two concepts as mentions spent from its own prose, the six photographs beside it; the binder's check 0 faults with it. The chapter is his, ghostwritten, and he has still to read its copy.
 - **The build, layout 1 of 004, in his library, 2026-10-18:**
   - `$ProjectManual` in [the project manual's code](../../../../.me/.manual/31-the-project-manual~code.tsx) reads its chapters by what they are: `files` are the spreads that append a file, `project` the one spread that appends none, `entries` the chapters holding a synopsis. It opens on the list, turning to a chapter only when one is asked for.
   - `$ProjectLayout` gives the page a third column on the list, `knowledge`, and takes it away when the page turns to a chapter; the head shows the crumbs, the cover's title in the serif and a report; the entries draw as rows, title, count and day, a month word before the first of each month, the whole row leading to the conversation through a reference laid over it; the side dresses every folder of the table folded, with a count on each month and a day on each row, since the manual's own folder rules dress only the folder of the open chapter.

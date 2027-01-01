@@ -180,7 +180,7 @@ Claims the code contradicts today (`run`/`read`): *"the ONE override left is `$F
 
 
 
-# <a id="plan"></a>THE PLAN — ***2026-09-13, the group as one sprint; HALTED at the list for Doug's go***
+# <a id="plan"></a>THE PLAN — ***2026-09-13, the group as one sprint; HALTED at the list for Doug's go-ahead***
 
 ## <a id="requirements"></a>Requirements — approved in the room, each cited to its ruling, each saying what is OBSERVED
 

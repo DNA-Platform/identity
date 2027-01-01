@@ -89,8 +89,8 @@ The sprint after [The Binder](37-the-binder.md) ended in a revert. The framework
 | **F4** | `<Ref>` three forms + router, `read()` through the catalogue | [Binder R87–R96](37-the-binder.md#requirements) | design proven pre-revert; member asks owed |
 | **F5** | the table — a TYPE; cell is the type below; `$columns` approved; specification checks columns divide cells; view lays cells | R110 | **ruled**; TableTrait struck, its tests rewrite |
 | **F6** | the styling frame — `name` on `$Type` approved; the `pd-` frame div off the template chain | R111 · R112 | **ruled**; chain reading flagged for his correction |
-| **F7** | the binder — nine doors, CHECK as `specify()` | inventory A4 | returns pending his read; no framework members |
-| **F8** | Wikimedia corpus + demo | inventory A5 | returns pending his read |
+| **F7** | the binder — nine doors, CHECK as `specify()` | inventory A4 | returns when he has read it; no framework members |
+| **F8** | Wikimedia corpus + demo | inventory A5 | returns when he has read it |
 | **F9** | declarations look like declarations | [The Cleaning](../the-condition-report/06-the-cleaning.md#declarations) | waits on a chemistry refactor HE directs |
 | **F10** | ~~the shallow battery~~ | R113 | **STRUCK as a feature** — the word was a proxy he did not recognize; the need is F13 |
 | **F11** | ~~the `means`-narrowing~~ | R113 | **STRUCK** — anchor in anchor is fine, the topmost controls |
@@ -153,7 +153,7 @@ The sprint after [The Binder](37-the-binder.md) ended in a revert. The framework
 | **U9** | **the kept-test reconciliation** — tests contradicting rulings rewritten: the `$$` spelling, TableTrait, promise 3, the labels shape | R110 R116 R119 | approved |
 | **U10** | **the Ref walk** — the `read()` seat, the three authored forms, the reference rules | F4 | **its own brainstorm round, not yet run** |
 
-**After the register:** the binder and the demo return pending his read (F7, F8); the chemistry declarations refactor waits on his direction (F9).
+**After the register:** the binder and the demo return when he has read them (F7, F8); the chemistry declarations refactor waits on his direction (F9).
 
 **Verification:** the 58-error map to 0 · the package suite green with the rewritten tests · every kind's `.spec` examples enrolled behind the three promises · and a served page seen, because no feature ships unseen.
 

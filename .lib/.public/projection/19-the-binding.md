@@ -656,7 +656,7 @@ verify-book:  3 checkpoints reached — THE WALK DID NOT FINISH
 
 # <a id="the-board"></a>THE END OF THIS SPRINT — the whole board
 
-*Written 2026-08-21 at Doug's ask: "I have lost track of this sprint. I need to see a big list of todos that constitutes the end of this sprint, so we can move on to review and compound."*
+*Written 2026-08-21 at Doug's request: "I have lost track of this sprint. I need to see a big list of todos that constitutes the end of this sprint, so we can move on to review and compound."*
 
 ## DONE, and verified fresh
 

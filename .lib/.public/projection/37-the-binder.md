@@ -185,7 +185,7 @@ Checked against every use found and it holds: `.cover.tsx` and `.synopsis.tsx` s
 
 <a id="r96"></a>**R96** — **`<Ref>` takes three forms, and two of them are STRONGLY TYPED.**
 
-***His ask:*** *"I would like strong typing. Do we get it if we use the ref as a prop or is there syntax for getting strong typing the way we have it too with interpolation?"* **Both, and neither needs anything built.**
+***His request:*** *"I would like strong typing. Do we get it if we use the ref as a prop or is there syntax for getting strong typing the way we have it too with interpolation?"* **Both, and neither needs anything built.**
 
 **A prop is typed because chemistry computes it.** [`$Properties<T>`](../../../chemistry/.public/package/src/implementation/types.ts) maps a chemical's `$`-prefixed members to props with the `$` stripped — so a class declaring `$to?: $Book` **has a typed `to` prop by construction**, and a non-book will not compile. *The archived `$Link` (v1, `.archive/reference/Link.tsx`, deleted) already used this shape with `$url?: string`.*
 
@@ -446,8 +446,8 @@ The router beyond `read()` following its path. The parse above word — *a sente
 1. **`<Ref>` in three forms + router** — the sprint's main part. Design proven (markdown/prop/held; form decides internal vs external; react-router `Link` for internal). Re-add asking per member.
 2. **The flat hierarchy** — he RULED it ("flat inheritance, no kin"). The mechanical flatten (kinds onto machinery bases) is what he wants; the *standing mechanism* is his open design — his sketch is `type.stands(asked)` on `$Type` using the type chain, NOT the invented lattice walk in Lib. **`kin` is OUT.**
 3. **The styling frame** — he ruled it a **property + a frame application**: `pd-` classes from a cached `name` on the type (`name = 'Type'; this.cache(this.name)`), labels reading `type.name` and a trait's copy-or-name, and **simple per-kind `frame` overrides** (a div-kind overrides frame; that is fine and expected). `flows`, the `dress` getter, and the `Dress` alias are all OUT — replaced by polymorphism.
-4. **The binder (U64)** — built and proven from zero in `binding/` (nine doors, CHECK as `specify()`, red path at exit 1). It touches no framework member; it can return largely intact, pending his read of its own conventions.
-5. **Wikimedia corpus + demo (U65)** — the corpus stands (`specify()`-clean) and the app walked it 8/8 in a browser. Demo content, not framework — returns pending his read.
+4. **The binder (U64)** — built and proven from zero in `binding/` (nine doors, CHECK as `specify()`, red path at exit 1). It touches no framework member; it can return largely intact, until he has read its own conventions.
+5. **Wikimedia corpus + demo (U65)** — the corpus stands (`specify()`-clean) and the app walked it 8/8 in a browser. Demo content, not framework — returns when he has read it.
 
 **B · He gave the DESIGN this session; rebuild to the design, not to my invention:**
 6. **The type is simple; the nine hand theirs back.** His words: no `carried` — `specify` requires exactly one written type and assigns it to `type`; the levels declare their type in the bond before `super`. (My `carried`/lattice version is reverted.)

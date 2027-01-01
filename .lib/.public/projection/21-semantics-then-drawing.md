@@ -1326,7 +1326,7 @@ read(parts)  =  { c.read() | c in chapters }
 
 ***THAT IS A CODE READING AND IT IS NOT AN AUDIT.*** **[The letter Doug wrote for the framework](20-the-audit.md#the-letter-and-what-it-asked-for) asked six things, and the compiler has been asked ONE of them.**
 
-| Doug's ask, from the letter | asked of `lib` | asked of the compiler |
+| Doug's request, from the letter | asked of `lib` | asked of the compiler |
 |---|---|---|
 | **1 · say what the design principles ARE** | ***yes*** — [the principles read off the code](20-the-audit.md#part-i--the-principles-read-off-the-code) | ***NO.*** *One line exists — [the unit of code is a phase](../the-coding-style/01-the-unit-of-code.md) — and nothing else* |
 | **2 · note what is DIFFERENT** | ***yes*** | ***partly*** — [the three codebases](../the-condition-report/07-the-three-codebases.md) measured it and registered differences, not faults |

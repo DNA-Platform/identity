@@ -144,7 +144,7 @@
 | `npm run build:quick` | `dist/lib.js` emitted, one empty chunk, 149 ms |
 | `npm test` | no test files, exit 0 |
 
-**The convention for what comes back.** Every folder pulled into `src` carries an `index.ts` that re-exports its files, and the root `index.ts` re-exports the folders. That is Doug's ask and the shape the rollup and vitest resolution already handle.
+**The convention for what comes back.** Every folder pulled into `src` carries an `index.ts` that re-exports its files, and the root `index.ts` re-exports the folders. That is Doug's request and the shape the rollup and vitest resolution already handle.
 
 ## The pull-back register
 

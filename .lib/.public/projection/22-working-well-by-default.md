@@ -294,7 +294,7 @@
 | **the missing guard** | `walk.ts` holds 5 complaint sites | *the synopsis diagnostic is a **sixth line*** |
 | **`see.ts` · `check.ts` references** | 17 and 19, mostly documentation | [R143](#r143)'s renames reach the library, not just the code |
 
-> ***THE EFFICIENCY RULING, which is Doug's ask turned into a rule for this plan:*** **units are organized BY FILE wherever the requirements permit, so no file is opened twice.** *Three requirements land in one edit of the seam; three land in one edit of `Book.tsx`.*
+> ***THE EFFICIENCY RULING, which is Doug's request turned into a rule for this plan:*** **units are organized BY FILE wherever the requirements permit, so no file is opened twice.** *Three requirements land in one edit of the seam; three land in one edit of `Book.tsx`.*
 
 # The decisions
 

@@ -149,6 +149,10 @@ All 32 titles are noun phrases, as in run 3. Pages 3 and 8 have the same titles 
 
 The reader of Nancy's list was right for six pages, and the reader of Arthur's list for seven. Two of the three failures are like *Teammates* in run 4. *Agents* is a bare plural, and page 5 is a definition of an agent. *Experience and Representation* has two nouns joined by *and*, and page 6 is an argument that experience is representation. The third failure is in the term of the page itself: engineers use *known good state* for a release or a commit, and page 2 is about a script that returns an application to its home screen. Neither reader of page 3 expected its conclusion, that a pipeline never filters conversations by metadata alone.
 
+**Doug's verdict on run 5.** Doug failed *Scope of a Green Result*, which Queenie's and Nancy's sessions gave for page 4 and which the reader of Nancy's list passed. He ruled that *green* is fine in the right context. His last word on run 5, on 29 December 2026, as the new session of run 5 reported it:
+
+> *You said those were titles. They are bad titles. A title needs to stand alone*
+
 ## 5. The conclusions
 
 1. A new session gives a page that argues for a conclusion a sentence for a title. It does this with no teammate page, so the habit is not the team's alone.
@@ -156,7 +160,7 @@ The reader of Nancy's list was right for six pages, and the reader of Arthur's l
 3. With prompt B, in which the pages are chapters for the team library, every title was a noun phrase.
 4. The comparison for conclusion 3 is not complete, because no run used prompt B before the change. The nearest evidence is the work of 28 December: nine teammates each wrote a chapter for Voice Lessons, a book of the team library, and eight of the nine chapters needed a new title the next day.
 5. A new session of Doug's, with the new teammate pages, gave 32 noun phrases in 32 titles with prompt B. The count is the same as in run 3. So run 5 shows no effect of the new teammate pages on the form of a title, and it could show none, because run 3 had no clause to remove.
-6. A noun phrase passed the test of the reader without the page for 13 of 16 titles in run 6 and for 7 of 8 in run 4. The removed titles passed for 5 of 8 in run 4. Of the four noun phrases that failed, two are bare plurals, *Teammates* and *Agents*, one has two nouns joined by *and*, and one is a term that engineers use for something else.
+6. A noun phrase passed the test of the reader without the page for 13 of 16 titles in run 6 and for 7 of 8 in run 4. The removed titles passed for 5 of 8 in run 4. Of the four noun phrases that failed, two are bare plurals, *Teammates* and *Agents*, one has two nouns joined by *and*, and one is a term that engineers use for something else. Doug's test is stricter: a title needs to stand alone. He failed *Scope of a Green Result*, which the reader passed.
 
 ## 6. The limits
 
@@ -166,4 +170,5 @@ The reader of Nancy's list was right for six pages, and the reader of Arthur's l
 - Each cell of a table is one title from one session. A second run of the same prompt gives different titles. The count of run 2 is three more than the count of run 1, and the team can name no cause.
 - Run 3 differs from run 2 in two ways: the prompt presented the pages as the team's own, and it permitted a session to open other files. The test does not separate the two.
 - Runs 4 and 6 each had one reader for each list, and one teammate judged the answers.
+- The record does not say which titles of run 5 Doug's last word covers.
 - The test measures the title of a page. It has no measure of the sentences in a page. The count of a text as the subject of a verb, in [The Changes of 29 December 2026](18-the-changes-of-29-december-2026.md#7-the-counts), is the measure for those.

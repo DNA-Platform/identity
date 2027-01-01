@@ -103,3 +103,22 @@ On 29 December Doug proposed a deeper cause. The model does not accept that it i
 The team has no test of this hypothesis. The first run of the naming test does not support it and does not refute it: the run shows that the summary title needs no teammate identity, and it has no measure of the first mark with and without one. His ruling on a teammate, in section 2, removes the conflict that the hypothesis describes: a teammate is a system that acts, so a sentence can have a teammate for its subject, and a text never needs to act in a teammate's place.
 
 One case from the same day agrees with the hypothesis. It is one case and not a test. Libby wrote that the complete book was "being updated", and that "something reads the copy in memory and writes its next state". The act had an author, the teammate, and both sentences left the author out. Doug corrected them with the row "The writing of the next state" of the table in section 2.
+
+## 7. A phrase that the team coined and copied
+
+On 30 December 2026 a report to Doug had the heading "Three things for your look". He wrote: *"note for memory that is important - this is terrible language, and we did a HUGE language correction. Things for me to look at. "Your look" is not English. Write a note in memory and in the various books in the library that this is an example of viral language misuse and we need to stop it because this team has to write. Cath and Claude in particular need to purge this kind of thing from code identifiers and documentation as well as the writing"*.
+
+His correction of the phrase is "Things for me to look at". Written to him, the heading is "Three things for you to look at".
+
+The count on that day: "his look" or "your look" stood 22 times in the books of this branch library, and 11 of the 22 were in the chapter of one sprint. The phrase stood in no code, in no chapter of the design book or of the Reference Manual, and in no test. It also stood in the messages between two sessions of the team, and the second session wrote it in its own record.
+
+The team's reading, which he has not confirmed:
+
+1. Nobody chose the phrase. A teammate shortened "until he has looked at it" once, in a record. Each later writer read the record and wrote the short phrase again. After some copies the phrase looked like the team's normal English. The team reads his word "viral" as this copying.
+2. The team's own records are not evidence of English. A phrase is not correct because a sprint chapter, a note in memory or a message from another session has it.
+3. The form of this case is a clause shortened to a possessive and a noun: "his look" for "he looks at it". The repair is the clause, with the person as its subject and the verb as a verb: "for him to look at", "until he has looked at them", "after he approves it".
+4. Other phrases of the same form are frequent in the same records: "his yes", "on his word", "for his word". He has not ruled on them. A writer asks him with example sentences before a sweep changes them, by [the method](15-plain-writing.md#6-the-method).
+
+A test for a writer: would a technical writer who has never read the team's records write this phrase? If not, the writer writes the plain clause.
+
+This mark differs in its cause from the two marks of section 1. Those came from a rule of the library that asked for the wrong form. This one has no rule behind it. It comes from copying, so no change of a rule removes it, and each writer checks each phrase. He named the scope: code identifiers, documentation, and the writing. Cathy and Claude lead the purge.

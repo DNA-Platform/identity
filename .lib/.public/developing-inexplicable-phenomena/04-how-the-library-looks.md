@@ -51,7 +51,7 @@
 
 3.9 The classes are `$ContentTree`, `$Branch`, `$Leaf`, `$PageLeaf`, `$Turn` and `$PartNavigation` in [the reference manual's code](../../../reference/2.4.2-on-content-catalogues~code.tsx), and `$Fold` and `$Toggle` in [the parts' code](../../../reference/1.4-on-parts~code.tsx). The manual specifies them: [The Reference Manual](../../../reference/4-on-reference.tsx), section 5, and [The Parts](../../../reference/1.4-on-parts.tsx), section 4. The tree belongs to a manual, and `$ReferenceManual` declares it: [The Right Scope](02-the-right-scope.md#worked) 2.1.
 
-3.10 While a book is in the editor mode, only the open chapter and the table of contents are rendered: [The Book](../../../reference/2-on-books.tsx) 2.6. The measurement is in [Working Fast and Proving a Change](05-working-fast-and-proving-a-change.md#prove-once) 3.7.
+3.10 While a book is in the editor mode, a chapter is rendered when it first opens, and it stays in the page after that, hidden. The same is true of an illustration in the Illustrator, once its frames have loaded. The measurement is in [Working Fast and Proving a Change](05-working-fast-and-proving-a-change.md#prove-once) 3.7.
 
 ## <a id="where-a-book-opens"></a>4. Where a book opens
 

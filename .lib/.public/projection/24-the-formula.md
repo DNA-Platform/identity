@@ -234,7 +234,7 @@ $Type  >  $Book  >  $Dictionary
 
 ## <a id="an-embedded-factory"></a>What pattern this is, named precisely
 
-***Doug's read: "an embedded factory pattern… a react-flavored one." It is, and the precise name is doing work.***
+***Doug's reading: "an embedded factory pattern… a react-flavored one." It is, and the precise name is doing work.***
 
 **It is not an abstract factory.** A factory registry hands you a **constructor to call**; this hands you a **specimen to copy** — which is the prototype registry, and it is what [`$lift`](../../../chemistry/.public/package/src/abstraction/particle.ts) already does: `Object.create(template)`.
 

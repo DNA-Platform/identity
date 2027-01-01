@@ -371,7 +371,7 @@ Read before anything is built, each for the reason beside it.
 - [Writing a Chapter](../developing-inexplicable-phenomena/08-writing-a-chapter.md), 4.3 and 5: a design book is his voice less styled, it lays out the semantic beside the aesthetic, and every paragraph carries a Summary.
 - [How a Name Is Found](../the-coding-style/09-how-a-name-is-found.md): Names to Come is still open.
 - His [My Voice](../../../identity/.subject/2-my-voice.tsx), [My Sense of Organization](../../../identity/.subject/3-my-sense-of-organization.tsx) and [My Semantics](../../../identity/.subject/4-my-semantics.tsx): the voice the chapter is written in.
-- The manual's [On Interactives](../../../reference/3.4-on-interactives.tsx), [On Margins](../../../reference/1.7-on-margins.tsx), [On Interactions](../../../reference/1.8-on-interactions.tsx) and [On Tests](../../../reference/2.4.8-on-tests.tsx): what Books has to agree with.
+- The manual's [On Interactives](../../../reference/3.3-on-interactives.tsx), [On Margins](../../../reference/1.7-on-margins.tsx), [On Interactions](../../../reference/1.8-on-interactions.tsx) and [On Tests](../../../reference/2.4.8-on-tests.tsx): what Books has to agree with.
 
 ## <a id="found"></a>What the team found in Books on 26 December
 
@@ -400,7 +400,7 @@ Read for the discussion he asked for. Facts, not a plan.
 ### The words
 
 - **R4.** The opening of Books is rewritten with life, in his voice. *Observed:* his word on it, in a note or in the room. Until then it is a draft.
-- **R5.** Every paragraph carries a Summary, and the summaries read in order give an overview of the chapter. *Observed:* no paragraph without one, promises apart, and the summaries printed in order here for his read.
+- **R5.** Every paragraph carries a Summary, and the summaries read in order give an overview of the chapter. *Observed:* no paragraph without one, promises apart, and the summaries printed in order here for him to read.
 - **R6.** No struck word and no reference the binder cannot resolve. *Observed:* a sweep that counts 0, and the design book specified clean.
 
 ### The illustrations
@@ -754,7 +754,7 @@ Promised in Books as its twenty-first hidden paragraph, "The size of The Three R
 
 **His notes cleared.** Keys' note is emptied. The other three now hold one line each from us saying what was done or what is kept. His words are here in full.
 
-**Found, not changed.** The second session read Books for the second person after his words to it on register, and found "to find your way" twice in the lead of Books, and the template's control words ("Keeps your place.", "What do you think?"). Both files are this session's. Books' lines wait for his read of Books; the template's words are a sweep of their own.
+**Found, not changed.** The second session read Books for the second person after his words to it on register, and found "to find your way" twice in the lead of Books, and the template's control words ("Keeps your place.", "What do you think?"). Both files are this session's. Books' lines wait until he has read Books; the template's words are a sweep of their own.
 
 ### <a id="below"></a>A meaning below the figure, built as a choice in the design
 

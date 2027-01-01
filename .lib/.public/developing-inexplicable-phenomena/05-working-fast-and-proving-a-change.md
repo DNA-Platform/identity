@@ -37,7 +37,7 @@
 
 2.4 While he is watching the page, show a change by saving it. Do not delay it in order to photograph it first.
 
-2.5 A file beside a chapter does not hot reload. Restart the dev server after editing one. Measured 2026-11-22 on the first library, and not measured again on this one.
+2.5 A file beside a chapter does hot reload, since 30 December 2026, when the binder began to watch the files that a chapter inserts. Measured on 1 January 2027: a sentence is on the open page after 1.0 s, code of the Reference Manual after 1.3 s, and a rule of a theme after 2.1 to 2.8 s. A change of `.pubconfig` still needs a restart. [The Tasks of a Bind](../inexplicable-phenomena/23-the-tasks-of-a-bind.md) has what a save checks and what only a bind does.
 
 ## <a id="prove-once"></a>3. Prove it once
 
@@ -53,4 +53,4 @@
 
 3.6 [Serving the Library](../inexplicable-phenomena/01-serving-the-library.md) has the rule for the port and the addresses: 4343 and no other.
 
-3.7 Profile a slow or janky page before naming a cause. Doug, 2026-12-07: *"The componenet is far too slow"*. Measured: opening another chapter in the manual took 1.4 to 3.5 seconds, because the book rendered all seventeen chapters again and highlighted the code of each chapter twice. Rendering only the open chapter and the table of contents in the editor mode reduced the median to 270 milliseconds. And about the scroll jump after opening a chapter: *"Check for that janky hop - I think it has to do with placment of anchors."* Measured: the browser scrolled to the anchor of the title and stopped 75 pixels down. A scroll margin on that anchor reduced it to 0.
+3.7 Profile a slow or janky page before naming a cause. Doug, 2026-12-07: *"The componenet is far too slow"*. Measured: opening another chapter in the manual took 1.4 to 3.5 seconds, because the book rendered all seventeen chapters again and highlighted the code of each chapter twice. Rendering only the open chapter and the table of contents in the editor mode reduced the median to 270 milliseconds. That repair treated the effect, and it made every return to a chapter as slow as its first opening. The cause was found on 2 January 2027: a figure that looks for its file in its chapter while it draws is drawn again whenever the chapter changes, and [a lookup that is kept](../inexplicable-phenomena/22-the-classes-of-the-package.md) ends that. And about the scroll jump after opening a chapter: *"Check for that janky hop - I think it has to do with placment of anchors."* Measured: the browser scrolled to the anchor of the title and stopped 75 pixels down. A scroll margin on that anchor reduced it to 0.

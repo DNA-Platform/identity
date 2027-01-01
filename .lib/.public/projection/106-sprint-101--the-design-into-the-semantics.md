@@ -239,7 +239,7 @@ The grade by the three tests and his feedback, written into this chapter; `/ce-c
 
 ## Where things stand
 
-**Next: nothing in this sprint. It is cancelled; the next step is `/ce-work` on [Sprint 102](107-sprint-102--designing-together.md), after his go.**
+**Next: nothing in this sprint. It is cancelled; the next step is `/ce-work` on [Sprint 102](107-sprint-102--designing-together.md), after his go-ahead.**
 
 **Why it failed, in his words, in the order he said them.** *"Well a lot of your options aren't functional… Outline is nonsensical… it is okay but sad."* *"I don't want a book to have a color. I want it to have a color scheme."* *"I HATE out of the tube user effects, preferring subtlety and nuance… You can't see relativity. The relative way that things are paired to make complex designs."* *"Why can't you look at your designs and say — would any website ever look like this?"* *"Your library is being overcome with black… I am going back to pencil."* *"I just didn't want pink."* *"I hate what I see here. My brain wants to vomit looking at it. We are a long long way away from something usable… The black isn't working. Drop the black. It's too loud. Go light. Gentle. Pastels with accent colors… I feel so much pain and sadness looking at this work."* And the method that replaces this sprint's: *"It's time for you and me to do this on our own… We are going to start from scratch… you and I are going to iterate rapidly in HTML, then you are going to use hot reload to apply them… LITERALLY start with the data that is in each book, bring it into html, so we can rapidly evolve the design by just looking at the same HTML page, photographing and integrating into the design book as we go."*
 

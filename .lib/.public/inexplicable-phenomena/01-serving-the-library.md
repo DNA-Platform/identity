@@ -25,10 +25,11 @@ The base is `/inexplicable-phenomena/`, the repository's name, so the bound site
 
 ```
 cd library/.public/.binding
-NODE_OPTIONS=--max-old-space-size=10240 npm run bind
+NODE_OPTIONS=--max-old-space-size=10240 npm run bind              # no tests
+NODE_OPTIONS=--max-old-space-size=10240 npm run bind -- tested    # with the tests, before a deployment
 npm run preview -- --port 4343 --strictPort
 ```
 
 The library is `library/`. Until 20 December 2026 it was `library++`, and the first library stood at `library/`; on Doug's word of that day, *"You can switch library++ to library and put library in the archive"*, the first went to `.archive/our-library`, which git does not keep and nothing binds. A piece of work is bound once, at its close: [Working Fast and Proving a Change](../developing-inexplicable-phenomena/05-working-fast-and-proving-a-change.md#prove-once).
 
-`--strictPort` is the rule's teeth: a taken port fails rather than sliding to 4344, where a page would be mistaken for this site. The preview serves what the last bind left in the compilation folder, `library/.public/.public` since 14 December 2026, when `.public` became a book and its `.pubconfig` named the folder, committed as it was bound, and needs no restart after a bind: five binds of Sprint 121 were read through one preview. The workbench, `node library/reference/3.3-on-workbenches~workbench.mjs`, serves the sources live on Vite's 5173 and photographs a look; it is closed before any folder under `library/` is renamed and reopened after `.pubconfig` changes, for the reasons [Sprint 121](../projection/126-sprint-121--every-book-a-stub.md) records.
+`--strictPort` is the rule's teeth: a taken port fails rather than sliding to 4344, where a page would be mistaken for this site. The preview serves what the last bind left in the compilation folder, `library/.public/.public` since 14 December 2026, when `.public` became a book and its `.pubconfig` named the folder, committed as it was bound, and needs no restart after a bind: five binds of Sprint 121 were read through one preview. The workbench, `node library/.public/.binding/scripts/workbench.mjs`, serves the sources live on Vite's 5173 and photographs a look; it is closed before any folder under `library/` is renamed and reopened after `.pubconfig` changes, for the reasons [Sprint 121](../projection/126-sprint-121--every-book-a-stub.md) records.

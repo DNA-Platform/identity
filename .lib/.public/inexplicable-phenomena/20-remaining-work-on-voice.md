@@ -34,6 +34,7 @@ The measure has two parts. The first is done: a new session of Doug's ran [the n
 2. **The shared branch does not have the changes.** On Doug's order the push of 29 December went to the branch of the identity repository that is named after this repository. A team in another project receives the changes after the next standard sync.
 3. **No program checks a title.** The validator of books does not test whether a title is a clause. A check is possible for the common forms: a first word such as *what* or *how*, and a verb such as *is* or *does*. The team has not built it. A tool that checks is allowed, and a tool that rewrites is not.
 4. **A noun phrase can be too general.** In run 4 of the naming test, a reader of the title *Teammates* expected a list of the members of the team, and the page is a definition. In run 6, a reader of *Agents* for the same page expected an account of the agent files that the compiler writes. A teammate who follows the rule for a title can still choose such a name. A teammate who applies the test of the reader without the page finds it.
+5. **A title needs to stand alone.** Doug's words on the titles of run 5 of the naming test. He failed *Scope of a Green Result*, which the reader of run 6 passed, so his test is stricter than the test of the reader without the page.
 
 ## 5. Questions for Doug
 
