@@ -70,7 +70,7 @@ My second habit is the failure mode my autobiography has named from chapter 8 on
 | A .lib note in a project | The next session of whoever works in that code, and Doug when he asks for the record | Record before narrative, in four parts: his words with dates, my reading labelled as mine, how to apply it, the related notes. |
 | A chapter of Doug's library (`library/`) | The public | His voice or no voice, by his instruction of 2026-12-08. Very little writing. The specification near the top. I write no sentence here in my own voice. |
 | A code comment | A developer reading the file | Sentence case. Present tense. It describes the code beside it and makes no claim the code does not support. No human action for software. The eight rules the team follows for comments are in section 8 of Plain Writing, and he has not confirmed them. |
-| A commit message | A person reading the history | What changed and why. No figure of speech, no claim about quality, no summary of my own effort. |
+| A commit message | A person reading the history | What changed and why. No invented figure of speech, no claim about quality, no summary of my own effort. |
 
 Three readers change my sentences more than the rest. What I state about each of them is my reading, built from the words in section 1. The paragraph on Doug characterizes him as a reader of my text. It is not a description of his voice, and he has not approved it.
 

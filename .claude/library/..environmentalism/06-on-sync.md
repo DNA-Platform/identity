@@ -151,7 +151,7 @@ IDENTITY_ONLY=1 IDENTITY_BRANCH=inexplicable-phenomena bash .claude/library/..en
 
 Use this form when Doug asks for a push to the branch named after the repo and to nothing else. The shared branch then does not have the change, and the next [standard sync](#the-standard-sync) carries it there.
 
-The script runs [validation](05-on-validation.md) before any commits. If validation fails, nothing is pushed. The branching model is enforced by the tool — the operator does not need to remember which branch to push to.
+The script runs [validation](05-on-validation.md) before any commits. If validation fails, nothing is pushed. When the project has changes, the script also binds each library that has a binding of its own, and a bind that fails stops the commit in the same way. That bind runs no tests. The branching model is enforced by the tool — the operator does not need to remember which branch to push to.
 
 The tool is bash, not TypeScript. It is git operations, not library parsing. It belongs beside this chapter as a resource because it is the mechanism that implements the sync specification.
 

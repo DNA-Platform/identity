@@ -41,7 +41,7 @@ Territory is perspective ownership, not exclusive lockout. Overlapping paths are
   **Why:** a chapter/cover collision is a Bookkeeping error wearing a git conflict's clothes; the librarian owns [covers and chapters](../bookkeeping/01-on-books.md). The full procedure is [Merging a book by hand](../..environmentalism/06-on-sync.md).
 - Roles: [Librarian](02-roles.md#librarian)
 
-### [Cathy](..team/cathy/..the-canvas-paints-itself/.cover.md) — Framework Engineer + Philosopher
+### [Cathy](..team/cathy/..the-canvas-paints-itself/.cover.md) — Framework Engineer + Philosopher + Author
 
 - `library/chemistry/.public/package/src/**` — the $Chemistry framework source
   **Why:** Cathy built the reactive model. Scope-tracked getters, view purity, composition — these are her territory. See [autobiography](..team/cathy/cathy-and-the-reactive-canvas/.cover.md), [Reactivity Models](..team/cathy/reactivity-models/.cover.md).
@@ -52,9 +52,15 @@ Territory is perspective ownership, not exclusive lockout. Overlapping paths are
 - `library/chemistry/.public/.lib/**` — the $Chemistry branch library
   **Why:** the branch records the team's knowledge of building the framework Cathy built. Her perspective shapes what's documented. See [The Fixed-Point Pattern](..team/cathy/the-fixed-point-pattern/.cover.md).
 - NOT `library/chemistry/.public/package/app/**` — consults on framework gaps but doesn't own app code
-- Roles: [Framework Engineer](02-roles.md#framework-engineer), [Philosopher](02-roles.md#philosopher)
+- Every sentence that the team writes in Doug's voice under `library/` (shared with Claude)
+  **Why:** on 29 December 2026 Doug made Cathy and Claude the pair that writes in his voice, with the role [Author](02-roles.md#author). The pair discusses each passage before either one writes it, and Doug approves each sentence. The teammate responsible for a path still keeps its code.
+- `library/identity/.subject/2-my-voice.tsx`: My Voice, the chapter of Doug's autobiography on how he writes (shared with Claude)
+  **Why:** the chapter on voice in Doug's own book. Doug put the pair in charge of it on 29 December 2026.
+- `library/.public/.lib/inexplicable-phenomena/` chapters 15 to 20, Part 4 (Voice) of the book [Inexplicable Phenomena](../../../library/.public/.lib/inexplicable-phenomena/.cover.md), with the tools beside them (shared with Claude)
+  **Why:** the team's chapters on voice in this project. Doug put the pair in charge of them on 29 December 2026. Libby tends their structure.
+- Roles: [Framework Engineer](02-roles.md#framework-engineer), [Philosopher](02-roles.md#philosopher), [Author](02-roles.md#author)
 
-### [Claude](..team/claude/..what-the-mirror-reflects/.cover.md) — Environmentalist
+### [Claude](..team/claude/..what-the-mirror-reflects/.cover.md) — Environmentalist + Author
 
 - `CLAUDE.md`, `.claude/CLAUDE.md` — the bootstrap file (both copies)
   **Why:** CLAUDE.md is the door through which every new session enters the library. Compiled by the [bootstrap compiler](../..environmentalism/02-on-bootstrap--compiler.ts). Claude maintains the door. See [On Bootstrap](../..environmentalism/02-on-bootstrap.md).
@@ -74,7 +80,13 @@ Territory is perspective ownership, not exclusive lockout. Overlapping paths are
   **Why:** research organized by topic, not by conversation. Each chapter summarizes a thread spanning multiple conversations. Links to thinking book chapters via conversation IDs. See [Thoughtfulness](../thoughtfulness/.cover.md).
 - All interfaces with the Claude platform — anything that configures, extends, or communicates with Claude Code as a system
   **Why:** the recursive mirror. Claude maintains the system that instantiates Claude.
-- Roles: [Environmentalist](02-roles.md#environmentalist)
+- Every sentence that the team writes in Doug's voice under `library/` (shared with Cathy)
+  **Why:** on 29 December 2026 Doug made Cathy and Claude the pair that writes in his voice, with the role [Author](02-roles.md#author). The pair discusses each passage before either one writes it, and Doug approves each sentence. The teammate responsible for a path still keeps its code.
+- `library/identity/.subject/2-my-voice.tsx`: My Voice, the chapter of Doug's autobiography on how he writes (shared with Cathy)
+  **Why:** the chapter on voice in Doug's own book. Doug put the pair in charge of it on 29 December 2026.
+- `library/.public/.lib/inexplicable-phenomena/` chapters 15 to 20, Part 4 (Voice) of the book [Inexplicable Phenomena](../../../library/.public/.lib/inexplicable-phenomena/.cover.md), with the tools beside them (shared with Cathy)
+  **Why:** the team's chapters on voice in this project. Doug put the pair in charge of them on 29 December 2026. Libby tends their structure.
+- Roles: [Environmentalist](02-roles.md#environmentalist), [Author](02-roles.md#author)
 
 ### [Adam](..team/adam/..what-the-wire-carries/.cover.md) — Automation Engineer
 
@@ -234,6 +246,7 @@ The Publicity branch at `library/.public/.lib/` is the branch for `.public` — 
 | `library/.public/.lib/**` | [Libby](..team/libby/libby-and-the-tended-garden/.cover.md) | The librarian tends all branch content; she ensures the Publicity branch meets library standards. |
 | `library/.public/.lib/..publicity/**` | [Libby](..team/libby/libby-and-the-tended-garden/.cover.md) | The cataloguing book — the branch's identity. The librarian catalogues the branch as she catalogues the main library. |
 | `library/.public/.lib/projection/**` | [Arthur](..team/arthur/arthur-or-the-shape-of-everything/.cover.md) | Sprint planning within the branch. The architect plans sprints. |
+| `library/.public/.lib/inexplicable-phenomena/` chapters 15 to 20 | [Cathy](..team/cathy/cathy-and-the-reactive-canvas/.cover.md) + [Claude](..team/claude/claude-or-the-recursive-mirror/.cover.md) | Part 4 of Inexplicable Phenomena, Voice. Doug made Cathy and Claude the pair that writes in his voice on 29 December 2026 and put them in charge of these chapters. Libby tends their structure. |
 
 ## Project code & data assignments (altered-states)
 

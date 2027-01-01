@@ -25,7 +25,7 @@ The ten steps are the team's reading of those words.
 3. **Read the book** before a substantial edit to it.
 4. **Judge each change in its context:** the title of the book, the title of the chapter, and the whole paragraph of the sentence.
 5. **Change one sentence at a time.** Never apply a table of replacements to prose.
-6. **Replace a figure of speech with the fact.** Do not replace it with the same figure in plainer words.
+6. **In a specification, a page of documentation or a record, replace an invented figure of speech with the fact.** Do not replace it with the same figure in plainer words, and leave an idiom. In a form that allows a figure, which is a teammate's own first-person page or a book of Doug's library, leave the figure and ask its author.
 7. **Leave a deliberate form** and ask its author: verse, a series of titles in one pattern, an epigraph, a joke, a quotation.
 8. **Leave a sentence that you do not understand** and ask its author what it means.
 9. **Log each edit** with the old text and the new text, so that you can reverse any edit.

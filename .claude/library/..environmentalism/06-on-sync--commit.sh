@@ -344,8 +344,31 @@ else
     echo "WARNING: npx not found, skipping validation"
 fi
 
+# A LIBRARY THAT DOES NOT BIND IS NOT COMMITTED. Each library of the project that has a binding of its own
+# is bound here, so the site in the commit is the site that its sources make. This bind runs no tests: the
+# manifest names each untested book, and the deployment refuses a site that has one.
+# (Doug, 2027-01-01: "We can't have a commit that refuses if the bind fails?")
+if [ "$has_project_changes" = true ]; then
+    for binding in "$PROJECT_ROOT"/library*/.public/.binding; do
+        [ -f "$binding/package.json" ] || continue
+        bound_library="$(basename "$(dirname "$(dirname "$binding")")")"
+        if [ "$DRY_RUN" = true ]; then
+            echo "[dry-run] would bind $bound_library, and refuse the commit if the bind fails"
+            continue
+        fi
+        echo "Binding $bound_library..."
+        if (cd "$binding" && NODE_OPTIONS="--max-old-space-size=10240" npm run bind 2>&1); then
+            echo "  Bind ($bound_library): PASS"
+        else
+            echo "  Bind ($bound_library): FAIL"
+            validation_passed=false
+        fi
+        echo ""
+    done
+fi
+
 if [ "$validation_passed" = false ]; then
-    echo "ERROR: Structural validation failed. Fix errors before committing."
+    echo "ERROR: Validation failed. Nothing was committed. Fix the errors above, then run again."
     exit 1
 fi
 echo ""

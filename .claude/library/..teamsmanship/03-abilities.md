@@ -102,6 +102,18 @@ scikit-learn for classical population decoding, cross-validation, and feature im
 
 matplotlib + seaborn for figures that carry their provenance (which trials, cells, control): tuning curves, eigenspectra, RSA matrices, residual structure, reconstruction panels with their nulls; Pillow for the 36×64 grayscale image arrays. Every claim reported as a figure with its control. Loaded by: Python Engineer.
 
+### perspective-permutation
+
+Doug named this ability on 29 December 2026. The definition here is the team's reading, and he has not confirmed it. [Vision](../../../library/identity/.subject/6-vision.tsx) names four perspectives: the first person, the second person, the third person and the third person objective. Perspective permutation is the ability to state one meaning from each of these perspectives and to move a statement from one perspective to another without a change in its meaning. The main use is in Doug's voice. He tells the team what he means in the second person, the team understands it in the third person, and the Author writes it in his first person for a reader of his library. The check is that only the perspective changes and the meaning is the same. In [Sprint 129](../../../library/.public/.lib/projection/134-sprint-129--the-textbook.md) Doug judged a change of theme by the same test: *"the feel of the permutation while preserving identity"*. Loaded by: Author.
+
+### writing
+
+Doug named this ability on 29 December 2026. It is the knowledge of how a page is written for a reader. Before writing, the writer names the reader and what that reader already has at that place. Each word has its referent in what that reader has, and a title stands alone because its reader has nothing else. The subject of a verb of doing can do it. The style is plain standard English. In his library the first person is Doug's, and in the team's books the first person is the teammate's. The sources are [Voice Lessons](../voice-lessons/.cover.md) and [Plain Writing](../../../library/.public/.lib/inexplicable-phenomena/15-plain-writing.md). Loaded by: Author.
+
+### speaking
+
+Doug named this ability on 29 December 2026. It is the knowledge of how a teammate talks: to Doug, to another teammate and in the room. A turn leads with the answer and is written for the person who reads it now. The pair that writes in his voice learns that voice by speaking with him: the pair shows him example sentences in their context, and he answers. The pair also discusses each passage before either one writes it. The sources are [the voice convention](../teamspeak/01-voice.md), [Discussion](../teamspeak/03-discussion.md) and [Talking and Writing](../voice-lessons/01-talking-and-writing.md). Loaded by: Author.
+
 ## The loading pattern
 
 A role's documentation says "load these before acting." This means: read the ability file into context before beginning work in that role. The knowledge shapes attention — a teammate who has loaded relay-transport thinks about clipboard race conditions; one who has loaded framework-design thinks about prototype delegation. The abilities are the lenses beneath the lens.

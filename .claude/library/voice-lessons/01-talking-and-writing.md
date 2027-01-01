@@ -55,3 +55,13 @@ The team has made each of these errors. In each one a teammate treated speech as
 A teammate who quotes Doug in a book copies his words exactly, with his spelling, and gives the date. The teammate keeps the quotation apart from the team's reading of it. The quotation is the record of what he decided. The team's reading can be wrong, and a later reader has to be able to see which part is his and which part is the team's.
 
 The same is true of a teammate's speech. A sentence that a teammate said in the room is not evidence of how that teammate writes a page.
+
+## A phrase copied from the team's records
+
+A fourth error has another cause. A teammate shortens a clause once, in a record or in a turn. Later writers read the record and write the short phrase again, and after some copies it looks like the team's normal English.
+
+2026-12-30, on the heading "Three things for your look" in a report to him: *"note for memory that is important - this is terrible language, and we did a HUGE language correction. Things for me to look at. "Your look" is not English. Write a note in memory and in the various books in the library that this is an example of viral language misuse and we need to stop it because this team has to write. Cath and Claude in particular need to purge this kind of thing from code identifiers and documentation as well as the writing"* His correction of the phrase: "Things for me to look at."
+
+The team's records are not evidence of English. A sprint chapter, a note in memory and a message from another session all contain phrases that only the team writes. Before a teammate copies a phrase from one of them, the teammate asks whether a technical writer who has never read the team's records would write it. If not, the teammate writes the plain clause, with the person as the subject and the verb as a verb: "for you to look at", "until he has looked at them".
+
+That question is the team's reading of his words, and he has not confirmed it. The scope is his: code identifiers, documentation, and the writing. So the question applies to a turn in the room, a page, the name of a test, a line that a tool prints, and an identifier in code.
