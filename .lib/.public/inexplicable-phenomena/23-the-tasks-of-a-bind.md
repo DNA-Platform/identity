@@ -18,7 +18,7 @@ Run them in `library/.public/.binding`, with `NODE_OPTIONS=--max-old-space-size=
 | Command | What runs |
 | --- | --- |
 | `npm run bind` | Every task except the tests. |
-| `npm run bind -- tested` | The tests too, for each book that changed since its tests last passed. Before a deployment, before a sprint ends, and at least once a day in a long sprint. |
+| `npm run bind -- tested` | The tests too: each file of tests that has not passed since it, its imports or its book changed. A change to one file of tests runs that file alone. Before a deployment, before a sprint ends, and at least once a day in a long sprint. |
 | `npm run bind -- design` | `specify` and `test` read only that book. Any other book that changed keeps its last page. |
 | `npm run bind -- fresh` | Every task, with nothing reused. |
 | `npm run bind -- configure inventory catalogue` | Only the tasks named. These three check the whole library in 2 seconds and build nothing. |
@@ -39,7 +39,7 @@ The times are of a bind on 1 January 2027 in which one file of the Reference Man
 | `render` | Draws the page of each changed book. | A book that throws an error. | 5.5 s |
 | `proof` | Reads every built page as a browser does. | A link to nothing, an id used twice, markup that the browser would rearrange. | 0.2 s |
 | `record` | Writes the record for the next bind and removes files that no source writes any more. | | 0.0 s |
-| `test` | Runs the tests beside the chapters. Only with `tested`. | A test that fails. | about 30 min for both books that have tests |
+| `test` | Runs the tests beside the chapters. Only with `tested`. | A test that fails. | about 27 min for all 30 files, and 73 s for the file of the Wireframe alone |
 
 If `proof` refuses a page, the other pages are recorded, and the next bind draws that page alone. If a test fails, the site is already written.
 

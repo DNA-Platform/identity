@@ -3,7 +3,7 @@
 - **author:** [Arthur](../../../../.claude/library/..teamsmanship/..team/arthur/arthur-or-the-shape-of-everything/.cover.md)
 - **coauthor:** [Libby](../../../../.claude/library/..teamsmanship/..team/libby/libby-and-the-tended-garden/.cover.md)
 - **opened:** 1 January 2027, after [the retro of Sprint 137](142-sprint-137--the-presentation.md#retro-discussion). The title is a proxy.
-- **status:** built and tested at 20:01 on 1 January 2027. Nothing is committed, and the built site does not have the fixes. Doug has not reviewed it yet.
+- **status:** closed on 2 January 2027. [What goes to the next sprint](#next) is one list.
 
 ---
 
@@ -160,7 +160,27 @@ It was built for every save, tried on the live page and taken out the same night
 
 **The page as a surface for writing.** Doug, 2 January 2027: *"We are about to start doing interactive writing where the page will become a writing surface. Mostly it can work with the annotations, but you will be live editing the page. Maybe there can be a way where you make changes without refresh where possible, and then give me an update button. We'll come up with a protocol for this soon"*. Nothing of it is built before that protocol. What we know today: an edit of Books is on the page after about 0.9 s, because the browser makes the whole book again, and the slide that was open stays. A change of words alone could go into its paragraph. A change of code needs the book made again, and that is the case for the button.
 
-**The debug browser, driven by a session.** Doug, 2 January 2027: *"Doesn't that help you with our debug browser? And if it doesn't should it or could it?"* Since 01:11 a session that starts in this project has the tools of the server `debug-browser`: chrome-devtools-mcp 1.17.0, attached to the Chrome on port 9333. It was tried on that browser: it listed the four open tabs and read Books, about 5 ms for a call after the first connection. Two of its tools read and answer the comments that a person writes on the page in the developer tools of Chrome 159 or later. The debug browser is Chrome 159. That is half of annotating with prompts without building it, so the next sprint tries it first. The comments were read about and not tried.
+**The debug browser, driven by a session.** Doug, 2 January 2027: *"Doesn't that help you with our debug browser? And if it doesn't should it or could it?"* Since 01:11 a session that starts in this project has the tools of the server `debug-browser`: chrome-devtools-mcp 1.17.0, attached to the Chrome on port 9333, with [everything that it sends switched off](#what-it-sent). It was tried on that browser: it listed the four open tabs and read Books, about 5 ms for a call after the first connection. Two of its tools read and answer the comments that a person writes on the page in the developer tools of Chrome 159 or later. The debug browser is Chrome 159. That is half of annotating with prompts without building it, so the next sprint tries it first. The comments were read about and not tried.
+
+<a id="what-it-sent"></a>**What the Chrome plugin sent, and how it was switched off.** Doug, 2 January 2027: *"can you turn off what it sends to google in general? I did not want that and it appears when you installed it it was opt in. Please feel free to limit it in any way I would find invasive. You installed it. I always turn infomraion sending off."*
+
+The plugin reports its use to Google unless a switch says otherwise, and nobody had looked for that before the install. It was installed on 1 January at 23:42. Four open sessions ran it until it was stopped on 2 January at 04:56. Their reports contain the version, the system, the switches and the names of the tools used. No session had used a tool, so no page address was in them. That was read in the code of the plugin, and the reports themselves were not seen.
+
+- The plugin is uninstalled, and its four running copies were stopped. The helper that sends the reports was stopped first, because it sends a last one at the end.
+- In its place every project has the server `debug-browser`, version 1.17.0, installed on the computer, so that a start asks npm for nothing. The reports, the lookup of page addresses and the check for a new version are off, each in the command and in the settings.
+- In this project it drives the Chrome on port 9333. In any other project it opens a separate Chrome with an empty profile, in which the addresses of Google are blocked, except its fonts.
+
+**It was checked by watching the connections**, through a start, a page and a speed trace, on the local site and on the live site. The server connected to no other computer. Its Chrome tried four addresses of Google and was refused, and connected only to the site and to Google's fonts. With the switches of the plugin alone, the server still asked npm, and Chrome still asked Google for five things.
+
+<a id="typefaces"></a>**The typefaces are in the site.** Every page of the library loaded JetBrains Mono from Google, and every figure loaded it from jsDelivr, so both saw each reader. Doug allowed the move on 2 January 2027 (*"Yes you can"*). No page asks another server for anything now, and a promise in the browser tests of On Books covers all seven books and their sketches.
+
+- Four files are beside On Themes in the Reference Manual: `latin`, `regular`, `bold` and `italic`, 314 kB together. `latin` is the file that Google sent to Chrome. The other three are the files from jsDelivr, which also have the characters that draw boxes.
+- `.pubconfig` names the stylesheet `.binding/typefaces/typefaces.css`, which gives each file its name and weight. The licence of the typeface is beside it.
+- The binder serves a `.woff2` at its address, as it serves a picture. That is one line in `filenames.ts`, in both copies, and the sketches need it, because a sketch can name only a fixed address.
+- The seven books have no Greek, Cyrillic or Vietnamese letter in this typeface, so the files of Google for those were left out. Code with such a letter shows it in the computer's own typeface until its file is added.
+- Ten places, five pages and the five sketches, were compared with the live site, which still had the old typefaces. Nine were the same to the pixel.
+
+**The tenth was a fault that was live.** The sketch `content.html` had been captured from the workbench with its address, so its three frames asked for a page on the reader's own computer and stayed empty. The address is taken out, and the frames show the design again.
 
 **The installs, audited.** The language server of TypeScript is removed: it cannot start, because the packages of TypeScript 6 and 7 no longer have the program that it runs, and no session had asked it anything. TypeScript 7 has a language server of its own (`tsc --lsp --stdio`), and it reported a type error in a file of the manual after 1.9 s. The global TypeScript 7 stays, because two sessions use it.
 
@@ -241,11 +261,32 @@ The long bind of 2 January 2027, 00:58, ended after 1,394 s with five promises o
 
 **89 old files, 13.6 MB, were in the folder of the site**, half of its size. They came from binds on 31 December. A bind with `fresh` starts from an empty record of the bind before, so it removes none of the files of that bind, and no later bind knows them. That was read in `binding.ts`, and the bind of 23:20 that day was one with `fresh`. The files were moved out of the folder, and no page used them. Doug allowed the change of the binder on 2 January (*"Yes you may make that binder change"*): a bind with `fresh` now reads the record of the bind before when it removes files, and a promise in `keeping.regression.ts` covers it. That promise fails on the old code.
 
-**The second long bind, 01:45 to 02:12, missed one promise:** the test of the Wireframe read a new tab 1.6 s after its address was right, and in a long run the tab was not drawn by then. It waits for the section on the screen now. One missed file costs the whole run again, because the binder remembers a book that passed and not a file that passed. A memory for each file of tests would make the repair of one test cost about two minutes. It is a change of the binder, to ask Doug.
+**The second long bind, 01:45 to 02:12, missed one promise:** the test of the Wireframe read a new tab 1.6 s after its address was right, and in a long run the tab was not drawn by then. It waits for the section on the screen now. One missed file cost the whole run again, because the binder remembered a book that passed and not a file that passed. That is [repaired](#tests-by-file).
+
+<a id="tests-by-file"></a>**The binder remembers each file of tests that passed.** Doug allowed it on 2 January 2027 (*"yes this is fine"*), and it was built that morning in both copies of the binder. A change to one file of tests runs that file again, and any other change to its book runs all of them. The file that had cost the second long bind was changed and bound with tests: 83.6 s, of which the test took 72.9. The same repair had cost 27 minutes. A new promise in `testing.regression.ts` covers it. The results of the third long bind were carried over to each file, after a check that the digest of both books was still the one at which they had passed.
+
+**What the record does not see, as before:** a test of the Reference Manual that opens a page of the design book. A change to the design book alone does not run that test again.
 
 **The third long bind, 02:18 to 02:46, passed.** No promise is missed and no book is untested. The site has 110 files and 13.5 MB, and all of them are used.
 
+**Committed and published on 2 January 2027, 02:49, as `851a30e2`,** together with `41821778` of 31 December. The team's library went to the branch named after the project, as on 29 December, and the shared branch does not have these changes. The site was deployed, and the release is `v2027.01.02-851a30e`. The live design book is byte for byte the one that was built. Both jobs ran the check for an untested book for the first time, and it passed.
+
+**The push also published a package.** The job of the packages asks the registry of GitHub, and `@dna-platform/public` 0.0.3 was not there: its first publish there had failed on 29 December in the tests. So 0.0.3 on GitHub is the code of today, and 0.0.3 on npmjs is the code of 14 September 2026. The package on GitHub is private. David had looked only at npmjs and told Doug that nothing would be published. `@dna-platform/chemistry` 0.1.2 was there already and did not change. Before a push, ask the registry that the job asks: `gh api orgs/DNA-Platform/packages/npm/public/versions`.
+
 **To measure at 125%, start a browser at that scale.** A tab that is set to 1.25 in a browser at scale 1 rounds to whole points of the page and not to points of the screen, so its numbers do not hold for a laptop.
+
+**The last long bind, 05:21 to 05:41,** passed 28 of the 30 files. Two files missed three promises about scrolling and pointing, and both passed twice when they ran again alone. So the page is right, and those tests depend on how busy the computer is. The binder repeated the two files and not all 30.
+
+## <a id="next"></a>What goes to the next sprint
+
+1. **The time of the full test run.** Doug, 2 January 2027: *"Development time is really really long"*. The typefaces were changed in about ten minutes, and the run after them took 1,221 s, because a change to the theme runs all 30 files again, one after another. The waits that are written in the browser tests are 219 s of that. Where the rest goes was not measured. So each file is timed first. Then the files that do not depend on each other run at the same time, and a change runs the tests of what it touches.
+2. **`$Book` in small classes.** It has more than 770 lines. Each part gets its own class and quick unit tests. Every feature of the page as a surface for writing touches it.
+3. **The page as a surface for writing.** Doug sets [the protocol](#edit-mode) first: what he annotates, what a session changes on the open page, and when the Update button appears. The comments in the developer tools of Chrome are tried for it.
+4. **The packages that were held back:** vite 8 with its React plugin 6, and rollup 5. The next version of the package is 0.0.4, in both registries.
+5. **The tests.** The browser tests use the browser that is open. A test of the Reference Manual that opens the design book runs again when the design book changes. The tests of a page run as soon as that page changes, and not at the end.
+6. **Names and types:** `chapter.book` is typed in one place, `$Chapter.index` gets another name, and the proxies `Indexed`, `Series`, `Files and Switches`, `$Openable` and the title of this sprint get their names from Cathy.
+7. **For Doug to decide, because they change the package or $Chemistry:** fixed names for the styles that the package numbers, and the line in the package file of $Chemistry that ends the warning of Node in every bind.
+8. **Seen and small:** `extends $Paragraph today` runs past its edge in the second figure of Designs, and the row of squares at the head of a Presentation waits 84 px from its place.
 
 ## <a id="baseline"></a>Where the time of Sprint 137 went
 
